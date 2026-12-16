@@ -1,0 +1,145 @@
+{
+ "schema": "DISTINCTION-STANDARD/4",
+ "dated": "2026-12-18",
+ "supersedes": "DISTINCTION-STANDARD/3 (v3 只列三层骨架；v4 补全 L0 三侧面完整形式清单 + L1 投影/切分参考系参照物 + 切母体定义 + Mathlib 工具链，作 L0/L1 完整展开)",
+ "cut_mother": "切 = 拓扑耦合结构切分的三方向：①耦合=正切33→4加轴(lift,跨维升维,不丢信息 π∘L=id) ②相对关系=G4相位差θj−θi(同维参照,换帧不变,锁相=相位差恒定) ③投影=反切π同维读数(丢相对,L∘π≠id,损失正交勾股,E_n减半可控)。投影是'读'、耦合是'建'；接外部先耦合后投影，投影接不完整=缺耦合方向。详见 cut_threeway.json。",
+ "three_layers": {
+  "L0_base": "最底层构造=底座本体=切展开的三侧面，互相是同一底座非外部：QM(Born=‖z‖²/有理旋转/SU(2)/SU(3)/谐振子) + DEC(∂²=0/Stokes/δ/DFT/谱) + 相对论(s²/半快度/Doppler)。精确 Fraction，入冻。",
+  "L1_reference": "参考系构造(也是底层)：参照物=绝对不变量(K1/λ/‖z‖²/s²/χ/守恒Σδ/holonomy)；参考系=帧+群g=有限轴=对无限基座的投影π。投影(proj_sum保绝对/幂等/锚固定)+切分(轴数±1/守恒)共同补全参考系/参照物。",
+  "L2_external_mount": "外部挂点=52行外部理论台账。经底层口径(切母体三侧面)全部可用：约40行 Fraction 精确对齐(residual=0)，约10行 ln/连续谱夹逼对齐(2.5e-24)，NS正则性外部也open不声称。外部不是结构，是逻辑=有限推无限区间。"
+ },
+ "L0_sides_full": {
+  "relativity": [
+   "速度合成 compose(t,t)=2t/(1+t²)=v",
+   "半快度分解 t=γv/(γ+1)",
+   "γ=(1+t²)/(1−t²)",
+   "光锥 s²=t²−x² 不变",
+   "Doppler k(compose)=k·k 同态",
+   "换帧回静止 compose(v,−v)=0"
+  ],
+  "dec": [
+   "∂²=0",
+   "δ=∂* 伴随",
+   "Stokes Σδf=0",
+   "telescoping",
+   "holonomy=0",
+   "Leibniz δ(fg)",
+   "wedge 反称+∂²",
+   "Laplacian 谱 ω²=λ",
+   "DFT 正交 785/785",
+   "Parseval/卷积/谱定理",
+   "Green 函数 6/6"
+  ],
+  "qm": [
+   "Born ‖z‖²=1",
+   "有理旋转保范",
+   "SU(2) 四元数 13824/13824",
+   "SU(2) spin-1/2 576/576",
+   "SU(3) 全套",
+   "谐振子哈密顿 30/30",
+   "能量守恒 240/240",
+   "辛结构 1920/1920",
+   "拉格朗日/Legendre/作用量/变分",
+   "Rydberg δE=1/n²−1/m²"
+  ]
+ },
+ "L1_projection_cut": {
+  "projection": [
+   "有限帧=几根轴(d=2→2轴)=投影π",
+   "proj_sum 保绝对总量(FrameProjection.lean)",
+   "proj_idem 幂等(读数架稳定)",
+   "I(g·x)=I(x) 换帧不变(FrameLink.lean)",
+   "g·anchor=anchor 锚被群固定(AnchorFixed.lean)",
+   "损失 E_n=θ0/2^(n+1) 只丢相对可控(286)"
+  ],
+  "cut": [
+   "正切 33→4 加轴→守恒 Σδ=0",
+   "反切 4→33 分轴→holonomy",
+   "精度递推 θ→θ/2→E_n 减半",
+   "换帧互逆 compose(v,−v)=0→静止",
+   "参考系互换=正切反切互逆(relativity_cut_swap)"
+  ]
+ },
+ "judgment_rule": "判据=L0 三侧面互验(同一底座的不同侧面交叉核对=验明)；L2 挂点只作区间对齐不作判据。外部理论经底层口径全部可用：精确的精确接、区间的夹逼接、open的不声称。",
+ "tools": "Lean 4.36.0 + Mathlib(mathlib4-v4.36.0, 8段LEAN_PATH) 本机均在。n-cell 同调/爱因斯坦张量一般式/D 系列 Lean 化 均可推，不是达不到。Adjoint 双线性已真证。",
+ "components": [
+  {
+   "name": "切",
+   "structure": "链复形(C_k,∂),∂²=0,δ=∂*,精度θ→θ/2 (DEC侧面)",
+   "mount": "—(纯底座)",
+   "reference_object": "同调类/holonomy/守恒Σδ",
+   "reference_frame": "切层n/帧g"
+  },
+  {
+   "name": "五态",
+   "structure": "记录(σ,R_s,A,θ,φ)+K1=blake2b",
+   "mount": "—",
+   "reference_object": "K1绝对锚",
+   "reference_frame": "ns/ver/观测者"
+  },
+  {
+   "name": "神经元矩阵",
+   "structure": "LIF递推+内积(δ耦合实例)",
+   "mount": "发放阈值/时间常数(区间)",
+   "reference_object": "相位差/发放率",
+   "reference_frame": "tick/观测窗"
+  },
+  {
+   "name": "人脑机制",
+   "structure": "误差降=Dirichlet/Hopfield",
+   "mount": "学习率(区间)",
+   "reference_object": "能量E/误差",
+   "reference_frame": "层级/帧"
+  },
+  {
+   "name": "生物计算机",
+   "structure": "CRN守恒=∂²=0/DNA=π左逆/酶=缓存切",
+   "mount": "速率常数/键能(区间)",
+   "reference_object": "守恒量/键级",
+   "reference_frame": "浓度/温度"
+  },
+  {
+   "name": "读法SR/QM",
+   "structure": "s²不变/Born/δE(L0底座本体)",
+   "mount": "真实光谱标定(区间)",
+   "reference_object": "s²/‖z‖²/Δ",
+   "reference_frame": "boost帧/测量基"
+  },
+  {
+   "name": "对话/解析",
+   "structure": "π翻译/召回/解析逆",
+   "mount": "NL语义(区间)",
+   "reference_object": "原理/读法",
+   "reference_frame": "问句语境/语言"
+  },
+  {
+   "name": "生命/自创生",
+   "structure": "自环/不动点",
+   "mount": "适应度(区间)",
+   "reference_object": "稳态E/适应度",
+   "reference_frame": "代际/环境"
+  },
+  {
+   "name": "层级递推",
+   "structure": "3→4→5→6(∂²=0,χ=1)",
+   "mount": "—",
+   "reference_object": "Euler示性χ/同调",
+   "reference_frame": "维数层/切深"
+  },
+  {
+   "name": "多模态",
+   "structure": "c=λf跨模态/DFT",
+   "mount": "色度学标定(区间)",
+   "reference_object": "频率f",
+   "reference_frame": "模态观测"
+  }
+ ],
+ "honest_gaps": [
+  "学习件(对话/生命)结构vs挂点边界仍松",
+  "对话/生命参照系群g未具体写出",
+  "JEPA接口/命名/免疫未四分",
+  "爱因斯坦张量一般式待推(工具在,非达不到)",
+  "EigenRegen 已真证(Newton 恒等 var_regen/energy_regen/trace_regen 编译 exit0)",
+  "n-cell 同调 ∂²=0 任意维已接 Mathlib(AlternatingFaceMapComplex.d_squared, NcellHomology.lean 编译 exit0)"
+ ]
+}
