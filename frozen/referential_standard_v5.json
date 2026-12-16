@@ -1,0 +1,32 @@
+{
+ "schema": "REFERENTIAL-STANDARD/5",
+ "dated": "2026-12-17 20:55",
+ "axiom": "底层一切源自切分（唯一原语，拓扑形式）: 3=点(0-cell)、4=线(1-cell)、5=面(2-cell=new4)；切=边界∂(线∂=两端点)；33→4 耦合成立连接(边)；34取4=取线；顺切 L 与反切 π：π∘L=id、L∘π≠id。定量推论（非另一套）：θ→θ/2、Δθ=Δu=1、N→2N。",
+ "absolute_narrow": {
+  "only_one": true,
+  "what": "真空单位球的中心/原点+不变量(K1/frozen sha/root); 无坐标; 不可换",
+  "anchors": [
+   "canonical five-state",
+   "fivestate golden K1",
+   "root_intact",
+   "anchor_k1=K1:learn:primitive:0c4a92d96b2108f3ca99103f13261ede"
+  ]
+ },
+ "relative_broad": {
+  "what": "所有 frame=(origin,basis,frame_id,anchor_k1)+群 g(Aff(2,Q)/SO(2,Q)); 被动换帧与主动相对变化共用 g",
+  "invariants_belong_to_absolute": [
+   "λ",
+   "‖z‖²"
+  ]
+ },
+ "conditions_homed": {
+  "fivestate": "absolute",
+  "RF-FRAME": "relative",
+  "lambda/norm2": "absolute-side invariant",
+  "3-4-cut": "unique axiom",
+  "Kuramoto": "relative phase on absolute unit sphere",
+  "QN-INTERFACE": "variable reading of cuts",
+  "adapt/self_coherence": "relative selection signal",
+  "G5/adopted 38": "records on cut layers"
+ }
+}
