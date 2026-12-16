@@ -1,4 +1,4 @@
-# 孪生脑 · 统一精确基底（Twin Brain · Unified Exact Substrate）
+# 元计算 · 统一精确基底（Meta Computing · Unified Exact Substrate）
 
 > 署名：**阿余**（提出者/口径制定者）· 执行整理：**阿深（AI 助手）**
 
@@ -68,7 +68,7 @@ twin-brain/      研究主体（twin_ab_spectrum_full / complete_logic / real_pa
 
 ## 应用与主工程
 
-本仓库是「元语」基底（切=唯一原语=读法，三侧面投影）。主工程是「透明参数 AI / 孪生脑」——参数=神经元矩阵，JEPA=读法接口，逆向=观测解析回底座。基底往主工程用的入口：
+本仓库是「元语」基底（切=唯一原语=读法，三侧面投影）。主工程是「透明参数 AI / 元计算」——参数=神经元矩阵，JEPA=读法接口，逆向=观测解析回底座。基底往主工程用的入口：
 
 - 神经元矩阵：twin-brain/complete_logic.py（5 环恒等链：底座→神经元→人脑→生物计算机→读法）
 - JEPA 读法：观测→底座逆解析（twin-brain/real_parse.py）
