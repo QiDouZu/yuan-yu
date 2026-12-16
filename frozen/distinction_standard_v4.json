@@ -5,7 +5,7 @@
  "cut_mother": "切 = 拓扑耦合结构切分的三方向：①耦合=正切33→4加轴(lift,跨维升维,不丢信息 π∘L=id) ②相对关系=G4相位差θj−θi(同维参照,换帧不变,锁相=相位差恒定) ③投影=反切π同维读数(丢相对,L∘π≠id,损失正交勾股,E_n减半可控)。投影是'读'、耦合是'建'；接外部先耦合后投影，投影接不完整=缺耦合方向。详见 cut_threeway.json。",
  "three_layers": {
   "L0_base": "最底层构造=底座本体=切展开的三侧面，互相是同一底座非外部：QM(Born=‖z‖²/有理旋转/SU(2)/SU(3)/谐振子) + DEC(∂²=0/Stokes/δ/DFT/谱) + 相对论(s²/半快度/Doppler)。精确 Fraction，入冻。",
-  "L1_reference": "参考系构造(也是底层)：参照物=绝对不变量(K1/λ/‖z‖²/s²/χ/守恒Σδ/holonomy)；参考系=帧+群g=有限轴=对无限基座的投影π。投影(proj_sum保绝对/幂等/锚固定)+切分(轴数±1/守恒)共同补全参考系/参照物。",
+  "L1_reference": "参考系构造(也是底层)：参照物和参考系是一个东西，参照物=参考系的投影。参照物=SimplicialObject 的面映射(face maps)：点/线/面=0/1/2单纯形，边界 ∂=alternatingFaceMapComplex，∂²=0。狭义(惯性)=无限基座，广义(非惯性)=递推。",
   "L2_external_mount": "外部挂点=52行外部理论台账。经底层口径(切母体三侧面)全部可用：约40行 Fraction 精确对齐(residual=0)，约10行 ln/连续谱夹逼对齐(2.5e-24)，NS正则性外部也open不声称。外部不是结构，是逻辑=有限推无限区间。"
  },
  "L0_sides_full": {
@@ -141,6 +141,5 @@
   "爱因斯坦张量一般式待推(工具在,非达不到)",
   "EigenRegen 已真证(Newton 恒等 var_regen/energy_regen/trace_regen 编译 exit0)",
   "n-cell 同调 ∂²=0 任意维已接 Mathlib(AlternatingFaceMapComplex.d_squared, NcellHomology.lean 编译 exit0)"
- ],
- "L1_reference": "参照物 = 单纯对象(SimplicialObject)的面映射(face maps)：点=0单纯形、线=1单纯形、面=2单纯形；n维单纯形 X[n] 的面是 X[n−1]；边界 ∂=面映射交替和(alternatingFaceMapComplex)；∂²=0(ChainComplex.d_comp_d)。不变量=投影不动点/读数。"
+ ]
 }
