@@ -1,0 +1,17 @@
+{
+ "schema": "CUT-THREEWAY/1",
+ "dated": "2026-12-18",
+ "what": "切=拓扑耦合结构切分的三方向（阿余口径）：耦合 + 相对关系 + 投影。之前只写正切/反切，漏了'耦合不丢 vs 投影丢'的关键区分。",
+ "three_ways": {
+  "coupling": "耦合=正切 33→4 加轴（lift，跨维升维）。不丢信息：π∘L=id（collapse∘lift=id）。定理 coupling_pi_L。",
+  "relative_relation": "相对关系=G4 相位差 θj−θi（同维参照）。换帧不变：(b+g)−(a+g)=b−a；锁相=同频漂移下相位差恒定。定理 relative_diff_shift_invariant / phase_lock_constant_diff。",
+  "projection": "投影=反切 π 同维读数（丢相对）。有损：L∘π≠id；损失正交勾股 ‖y‖²=‖Lπy‖²+‖loss‖²，loss 和 0，E_n 减半可控。定理 projection_L_pi_ne / projection_loss_orthogonal。"
+ },
+ "key_insight": "投影是'读'（同维，丢相对），耦合是'建'（跨维升维，不丢）。之前一路只用投影去接外部→到处是投影损失、接不完整。接不完整=该用耦合升维补，不是继续同维投影逼近。",
+ "judgment": "接外部先试耦合（lift 保留相对细节）再投影读数；投影接不完整的外部结构=缺耦合方向，用 lift 补全。看到'无法接入'=底层缺形式，补全而非停在区间对齐。",
+ "theorems": {
+  "lean": "lean_audit/Coupling.lean（7 条：coupling_pi_L/projection_L_pi_ne/projection_loss_orthogonal/projection_loss_sum_zero/relative_diff_shift_invariant/phase_lock_constant_diff/relative_diff_zero_iff，编译 exit0）",
+  "python": "topology.py（π∘L=id, L∘π≠id 精确 Fraction）",
+  "existing_lean": "Projection.lean(pi_L/L_pi_ne) + ProjectionLoss.lean(pythagoras/loss_sum)"
+ }
+}
