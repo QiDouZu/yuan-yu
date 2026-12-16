@@ -1,0 +1,24 @@
+{
+ "schema": "CURRENT-STANDARDS/8",
+ "dated": "2026-12-18",
+ "frozen_scope": "生成结构精确（Fraction/符号）；逻辑区间不入冻",
+ "genesis_base": "genesis_base_v9.json (GENESIS-BASE/9: 切=相对切分; 拓扑维度切分 + 精度递推 都是切)",
+ "referential_standard": "referential_standard_v6.json (axiom=topology cut; +axes: 参考系=有限轴=投影,基座=无限轴=连续统)",
+ "proofs": [
+  "fivestate.py",
+  "schema_unify.py",
+  "canonical_five_state.json",
+  "symbolic_exact.py",
+  "inverse_cut.py",
+  "topology.py",
+  "cut_axiom.py"
+ ],
+ "external_reference": "研究\\底层重建_20261216\\参考\\external\\ (external_theory_solutions.json 52行 / multimodal_ledger.json / interval_reverify.json / parameter_lines.json / qn_interface.json)",
+ "archive": "frozen\\archive\\ (v1–v3, genesis_base v1)",
+ "distinction_standard": "distinction_standard_v4.json (三层+切母体+L0三侧面完整形式+L1投影/切分参考系参照物+Mathlib工具链)",
+ "translator": "TRANSLATOR_1.json (转化四方向: component_to_base / quantity_to_quantity / link_to_link / observation_to_base)",
+ "float_distinction": "float_distinction.json (浮点有无二元: 结构无浮点 vs 经验有浮点区间; 废收件.txt三层归类)",
+ "cut_threeway": "cut_threeway.json (切三方向: 耦合不丢/相对关系换帧不变/投影丢相对; Coupling.lean 7条定理)",
+ "axes_reference": "axes_reference.json (参考系=轴数目, 参照物=轴内组合=投影, 不变量=投影不动点, 损失=降轴丢相对)",
+ "unified_caliber": "unified_caliber.json (统合口径链: 切→五态→三侧面→参考系参照物→耦合投影→浮点→区间→生成性)"
+}
