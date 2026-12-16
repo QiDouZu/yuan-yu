@@ -1,0 +1,164 @@
+{
+  "schema": "BOTTOM-FROZEN-MANIFEST/8",
+  "scope": "冻结=生成结构（精确形式：Fraction/符号恒等）。external theory ledgers/intervals/reference moved to 参考/external（非冻结）。",
+  "dated": "2026-12-18",
+  "items": [
+    {
+      "file": "fivestate.py",
+      "path": "研究\\底层重建_20261216\\fivestate.py",
+      "bytes": 3413,
+      "sha256": "7d039410004bff22ca1f7b41e4adff957848e8776b08323184c8f4e57b15305a"
+    },
+    {
+      "file": "schema_unify.py",
+      "path": "研究\\底层重建_20261216\\unify\\schema_unify.py",
+      "bytes": 34946,
+      "sha256": "e02e68980e2e85f5d3834ca3a4509a436b8354d4aee8206075408359e735bcc9"
+    },
+    {
+      "file": "canonical_five_state.json",
+      "path": "研究\\五态桥_20261216\\canonical_five_state.json",
+      "bytes": 15109,
+      "sha256": "f39eca96a558ea270c5e61256bcd009ebf7929ee0775853d7074bc666a77117c"
+    },
+    {
+      "file": "yardstick_v0_manifest.json",
+      "path": "研究\\元矩阵全读规划_20261215\\尺_v0\\yardstick_v0_manifest.json",
+      "bytes": 313,
+      "sha256": "ed174cc6b467c2c97c6c500ad87805b1a08b8a2d4c0766ad715021d96bec6a61"
+    },
+    {
+      "file": "yardstick_v1_manifest.json",
+      "path": "研究\\元矩阵全读规划_20261215\\尺_v1_事实尺\\yardstick_v1_manifest.json",
+      "bytes": 216,
+      "sha256": "34826e351bd8e2c404b74bf6382e22a15cf708dd42d2a40100421ecc9057ddca"
+    },
+    {
+      "file": "symbolic_exact.py",
+      "path": "研究\\底层重建_20261216\\symbolic_exact.py",
+      "bytes": 1620,
+      "sha256": "9bb2d8d4fde7a65238c10f35eed13c362a34ed073208f3e05d571a5cff676948"
+    },
+    {
+      "file": "inverse_cut.py",
+      "path": "研究\\底层重建_20261216\\inverse_cut.py",
+      "bytes": 722,
+      "sha256": "5c72ab95a81ff6fe3c170060751bf0ce23df74c679f6b76e601c6b0284d0ccc4"
+    },
+    {
+      "file": "topology.py",
+      "path": "研究\\底层重建_20261216\\topology.py",
+      "bytes": 1447,
+      "sha256": "799d7d36a3b4ed48f8a6ba555ce479a8838ccf77301f1acdb5f49467d1888721"
+    },
+    {
+      "file": "cut_axiom.py",
+      "path": "研究\\底层重建_20261216\\cut_axiom.py",
+      "bytes": 706,
+      "sha256": "32c4e6133ced69d6792cca1cfa87e42eddbd6e2d43e0fac47ae0c1db18d0f836"
+    },
+    {
+      "file": "referential_standard_v5.json",
+      "path": "研究\\底层重建_20261216\\frozen\\referential_standard_v5.json",
+      "bytes": 1266,
+      "sha256": "b8af6e1437b252092d7e4bd63e81c36b6f7ba835b370e44e3a96ce7bdf368237"
+    },
+    {
+      "file": "topology_relativity.py",
+      "path": "研究\\底层重建_20261216\\topology_relativity.py",
+      "bytes": 988,
+      "sha256": "860f97a29e9f8afdde3134424cd39b7427f581da31986ca70005e402ea86ff38"
+    },
+    {
+      "file": "topology_relativity_forward.py",
+      "path": "研究\\底层重建_20261216\\topology_relativity_forward.py",
+      "bytes": 834,
+      "sha256": "2a4a774c3cff51136493e7809bee6d952a4bc02164c511a2b4c861222290827d"
+    },
+    {
+      "file": "boundary_dual.py",
+      "path": "研究\\底层重建_20261216\\boundary_dual.py",
+      "bytes": 1626,
+      "sha256": "6d76c35e119b28b7891f727e2433171ae5ab2a36ce10f665c632dfa37edafa4a"
+    },
+    {
+      "file": "exact_stokes_symbolic.py",
+      "path": "研究\\底层重建_20261216\\exact_stokes_symbolic.py",
+      "bytes": 833,
+      "sha256": "e869560487aff6b693750cab7873a324e91aea61ddbf02cc2e79b7d0d33c0c5e"
+    },
+    {
+      "file": "genesis_base_v9.json",
+      "path": "研究\\底层重建_20261216\\frozen\\genesis_base_v9.json",
+      "bytes": 3042,
+      "sha256": "9720b6f984252208a6d6307b9e860ea303cd8eae2d40e23cb5abca8cd508bdab"
+    },
+    {
+      "file": "BOTTOM-CONTRACT.json",
+      "path": "研究\\底层重建_20261216\\frozen\\BOTTOM-CONTRACT.json",
+      "bytes": 1057,
+      "sha256": "27129e8083b58eeea3a39e8c36508708e930dda636a77fb155fca756cf1df672"
+    },
+    {
+      "file": "distinction_standard_v1.json",
+      "path": "研究\\底层重建_20261216\\frozen\\distinction_standard_v1.json",
+      "bytes": 2322,
+      "sha256": "a1239c365d75d056ac3d74e70e5e2e1bedf2f358c5c1cdb04052a1ce5cce82a1"
+    },
+    {
+      "file": "distinction_standard_v2.json",
+      "path": "研究\\底层重建_20261216\\frozen\\distinction_standard_v2.json",
+      "bytes": 3555,
+      "sha256": "58485aca91c7eb35cbd23d33f26c4efdc2be8685512d09963a37d3b216d7713a"
+    },
+    {
+      "file": "distinction_standard_v3.json",
+      "path": "研究\\底层重建_20261216\\frozen\\distinction_standard_v3.json",
+      "bytes": 4358,
+      "sha256": "9cf7986a7e36887a39167747ebf309b89d444a2b9f5fd105e7a16b9bfb552ebe"
+    },
+    {
+      "file": "referential_standard_v6.json",
+      "path": "研究\\底层重建_20261216\\frozen\\referential_standard_v6.json",
+      "bytes": 1858,
+      "sha256": "42414c41f5212594a2e0a89cb00f3f775ca75640ebe8e38be290f4a9b173f747"
+    },
+    {
+      "file": "TRANSLATOR_1.json",
+      "path": "研究\\底层重建_20261216\\frozen\\TRANSLATOR_1.json",
+      "bytes": 1729,
+      "sha256": "99c957640066afbc4727a0df45ada619321416a4394f0177ec1a2d5e1486267d"
+    },
+    {
+      "file": "distinction_standard_v4.json",
+      "path": "研究\\底层重建_20261216\\frozen\\distinction_standard_v4.json",
+      "bytes": 5928,
+      "sha256": "26144d137c5ddbb6dce002c578dfcd018ad6b6b85fbd95964e142203c4a7f541"
+    },
+    {
+      "file": "float_distinction.json",
+      "path": "研究\\底层重建_20261216\\frozen\\float_distinction.json",
+      "bytes": 1436,
+      "sha256": "1be074c793c8650b08c13f4ccd038643a2e55d8aa1c246a6658f863349d20c26"
+    },
+    {
+      "file": "cut_threeway.json",
+      "path": "研究\\底层重建_20261216\\frozen\\cut_threeway.json",
+      "bytes": 1763,
+      "sha256": "f1e6e9d38caf36aca792543127996844db4eed53ad6d92ff79cc17531e98fc0b"
+    },
+    {
+      "file": "axes_reference.json",
+      "path": "研究\\底层重建_20261216\\frozen\\axes_reference.json",
+      "bytes": 1955,
+      "sha256": "5de827d936a1809ab9971797ad3470b8d0a60196d2078297e34f978cc6c394ef"
+    },
+    {
+      "file": "unified_caliber.json",
+      "path": "研究\\底层重建_20261216\\frozen\\unified_caliber.json",
+      "bytes": 3090,
+      "sha256": "36fbd3f43a0d8461b7e74c6d47adf53fb77814a75862278f61d38f06fa129b90"
+    }
+  ],
+  "count": 26
+}
