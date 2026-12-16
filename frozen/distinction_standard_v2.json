@@ -1,0 +1,90 @@
+{
+ "schema": "DISTINCTION-STANDARD/2",
+ "dated": "2026-12-18",
+ "supersedes": "DISTINCTION-STANDARD/1 (v1 逻辑列重复结构名、指派松、覆盖不全——没想全)",
+ "epistemology": {
+  "结构": "精确生成形式(算子/恒等式);无限推有限精确;我们的;入冻;验明(对照已成立外部)",
+  "逻辑": "外部命题/理论+误差区间;有限推无限近似;证明属此侧;不入冻",
+  "参照物": "被读的绝对不变量(具体量);narrow;换帧不变",
+  "参照系": "相对观测架(具体frame+群g);broad;读法=参照物在此系下的读数",
+  "关系": "结构是外部逻辑的一个解(精确匹配=验明);外部已成立→给我们证明"
+ },
+ "components": [
+  {
+   "name": "切",
+   "structure": "链复形(C_k,∂),∂²=0,δ=∂*,精度θ→θ/2",
+   "logic": "离散微积分DEC/Stokes定理(已成立数学)",
+   "reference_object": "同调类/holonomy整数圈/守恒Σδ",
+   "reference_frame": "切层n/帧g"
+  },
+  {
+   "name": "五态",
+   "structure": "记录(σ,R_s,A,θ,φ)+K1=blake2b canonical",
+   "logic": "信息/哈希完整性(已成立)",
+   "reference_object": "K1(绝对锚)",
+   "reference_frame": "ns/ver/观测者"
+  },
+  {
+   "name": "神经元矩阵",
+   "structure": "LIF递推 v'=leak·v+W·s+I,阈值重置;内积",
+   "logic": "神经科学LIF/Hebb(经验近似)",
+   "reference_object": "相位差/发放率不变量",
+   "reference_frame": "tick/观测窗"
+  },
+  {
+   "name": "人脑机制",
+   "structure": "误差降 pred+=lr·err;Hopfield E=-½Σwss 下降",
+   "logic": "预测编码/Hopfield理论(外部模型)",
+   "reference_object": "能量E/预测误差(被极小量)",
+   "reference_frame": "层级/帧"
+  },
+  {
+   "name": "生物计算机",
+   "structure": "CRN dA=-kAB;DNA互补;酶cost降",
+   "logic": "化学/CRN理论(外部)",
+   "reference_object": "守恒量(A+C)/键级",
+   "reference_frame": "浓度/环境/温度"
+  },
+  {
+   "name": "读法SR/QM",
+   "structure": "s²=t²-x² boost不变;Δ=δE;Born‖z‖²",
+   "logic": "SR/QM物理理论(已成立+测量区间)",
+   "reference_object": "s²/‖z‖²/Δ",
+   "reference_frame": "boost帧/测量基"
+  },
+  {
+   "name": "对话/解析",
+   "structure": "π翻译NL→特征→原理;原型召回;解析=逆",
+   "logic": "NL语义/外部意义(模糊)",
+   "reference_object": "原理/读法(不变意义)",
+   "reference_frame": "问句语境/语言"
+  },
+  {
+   "name": "生命/自创生",
+   "structure": "自环代谢/修复/繁殖/进化;closure produced⊇needed;不动点",
+   "logic": "生物学/自创生理论(外部)",
+   "reference_object": "稳态设定点E/适应度",
+   "reference_frame": "代际/环境"
+  },
+  {
+   "name": "层级递推",
+   "structure": "胞腔升维3→4→5→6(∂²=0,χ=1)+精度降",
+   "logic": "代数拓扑/单纯形理论(已成立)",
+   "reference_object": "Euler示性χ/同调",
+   "reference_frame": "维数层/切深"
+  },
+  {
+   "name": "多模态",
+   "structure": "c=λf跨模态;RGB→色;DFT",
+   "logic": "光学/色度学/Fourier(外部)",
+   "reference_object": "频率f(跨模态不变)",
+   "reference_frame": "模态(视/听/文)观测"
+  }
+ ],
+ "honest_gaps": [
+  "学习件(对话/生命)的结构vs逻辑边界仍松:训练出的权重算结构还是逻辑?待严格界定",
+  "对话/生命的参照系群g未具体写出(语境/代际的群作用不明确)",
+  "覆盖10组件,孪生脑其余件(JEPA接口/命名/免疫等)未四分",
+  "参照物'不变量'需逐件给出具体守恒式,部分仍是指派而非推导"
+ ]
+}
