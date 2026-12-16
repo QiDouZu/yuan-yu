@@ -19,6 +19,6 @@
  "translator": "TRANSLATOR_1.json (转化四方向: component_to_base / quantity_to_quantity / link_to_link / observation_to_base)",
  "float_distinction": "float_distinction.json (浮点有无二元: 结构无浮点 vs 经验有浮点区间; 废收件.txt三层归类)",
  "cut_threeway": "cut_threeway.json (切三方向: 耦合不丢/相对关系换帧不变/投影丢相对; Coupling.lean 7条定理)",
- "axes_reference": "axes_reference.json (参考系=轴数目, 参照物=轴内组合=投影, 不变量=投影不动点, 损失=降轴丢相对)",
+ "axes_reference": "axes_reference.json (参照物=SimplicialObject面映射face maps,切=加轴/减轴,同频耦合=面映射组合,∂²=0)",
  "unified_caliber": "unified_caliber.json (统合口径链: 切→五态→三侧面→参考系参照物→耦合投影→浮点→区间→生成性)"
 }
