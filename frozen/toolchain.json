@@ -1,0 +1,36 @@
+{
+ "schema": "TOOLCHAIN/1",
+ "dated": "2026-12-18",
+ "purpose": "固化验证工具链路径，任何子代理/会话/审阅者从这里拿地址，不再每次口头传。",
+ "python": {
+  "path": "C:\\Users\\QiDaoZu\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+  "note": "DSH bundled CPython 3.12；跑 Fraction 验证件用：& '<path>' -X utf8 '<file>.py'"
+ },
+ "lean": {
+  "version": "4.36.0",
+  "path": "D:\\大肥鱼工作区\\_down\\elan-home\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe"
+ },
+ "mathlib": {
+  "base": "D:\\大肥鱼工作区\\_down\\mathlib4-v4.36.0",
+  "lean_path": "D:\\大肥鱼工作区\\_down\\mathlib4-v4.36.0\\.lake\\build\\lib\\lean + 各 packages/*/.lake/build/lib/lean（8 段）",
+  "packages": [
+   "aesop",
+   "batteries",
+   "Cli",
+   "importGraph",
+   "LeanSearchClient",
+   "plausible",
+   "proofwidgets",
+   "Qq"
+  ]
+ },
+ "compile_command": [
+  "$lean='D:\\大肥鱼工作区\\_down\\elan-home\\toolchains\\leanprover--lean4---v4.36.0\\bin\\lean.exe'",
+  "$base='D:\\大肥鱼工作区\\_down\\mathlib4-v4.36.0'",
+  "$paths=@(\"$base\\.lake\\build\\lib\\lean\")",
+  "Get-ChildItem \"$base\\.lake\\packages\" -Directory | ForEach-Object { $b=Join-Path $_.FullName '.lake\\build\\lib\\lean'; if(Test-Path $b){$paths+=$b} }",
+  "$env:LEAN_PATH=($paths -join ';')",
+  "& $lean '<file>.lean'"
+ ],
+ "frozen_check": "python 研究\\底层重建_20261216\\frozen_check.py（期望 25/25 OK）"
+}
