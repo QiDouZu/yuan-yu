@@ -141,5 +141,6 @@
   "爱因斯坦张量一般式待推(工具在,非达不到)",
   "EigenRegen 已真证(Newton 恒等 var_regen/energy_regen/trace_regen 编译 exit0)",
   "n-cell 同调 ∂²=0 任意维已接 Mathlib(AlternatingFaceMapComplex.d_squared, NcellHomology.lean 编译 exit0)"
- ]
+ ],
+ "L1_reference": "参照物 = 单纯对象(SimplicialObject)的面映射(face maps)：点=0单纯形、线=1单纯形、面=2单纯形；n维单纯形 X[n] 的面是 X[n−1]；边界 ∂=面映射交替和(alternatingFaceMapComplex)；∂²=0(ChainComplex.d_comp_d)。不变量=投影不动点/读数。"
 }
