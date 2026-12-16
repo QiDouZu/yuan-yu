@@ -2,7 +2,7 @@
 
 本文件给出三项互相独立的复核：① frozen_check 口径清单校验；② lean_audit/ 29 个 Lean 文件的编译；③ sha256sum.txt 逐文件字节核对。命令均为 PowerShell，在仓库根目录执行。
 
-先说清仓库边界：本仓库是**公布副本**，`frozen_check.py` 和它读取的 `MANIFEST.json` 留在本地冻结工作区，**不在本仓库内**；因此第 1 项只能在本地冻结工作区跑（见下）。仓库内有 `sha256sum.txt`，可核对已公布的全部 59 个文件（`sha256sum.txt` 自身除外，清单 58 条）。
+先说清仓库边界：本仓库是**公布副本**，`frozen_check.py` 和它读取的 `MANIFEST.json` 留在本地冻结工作区，**不在本仓库内**；因此第 1 项只能在本地冻结工作区跑（见下）。仓库内有 `sha256sum.txt`，可核对已公布的全部 61 个文件（`sha256sum.txt` 自身除外，清单 60 条）。
 
 ## 1. frozen_check：期望 `FROZEN_MANIFEST_CHECK 25/25 OK`
 
@@ -73,8 +73,8 @@ $lean='D:\_down\elan-home\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe'; 
 
 - 位置：仓库根目录 `sha256sum.txt`，标准 sha256sum 文本格式，每行 `<64 位小写十六进制>  <相对路径>`（两个空格分隔，路径用 `/`，按路径序数排序，UTF-8 无 BOM、LF 换行、末尾换行）。
 - 生成：列出 GitHub 仓库 main 分支的全部 blob，逐个取原始字节到本地，用 `Get-FileHash -Algorithm SHA256` 计算。清单是对**仓库 blob 原始字节**算的（原样，不做 CRLF→LF 或 BOM 增删）。
-- 覆盖：清单 **58 条** = 仓库全部 **59 个文件**中除 `sha256sum.txt` 自身外的 58 个：`README.md` 1、`LICENSE` 1、`verify.md` 1、`exact/` 3、`frozen/` 11、`lean_audit/` 29、`twin-brain/` 11、`说辞对照表_20261218.md` 1。`sha256sum.txt` 不能包含自己的哈希，所以自身不在清单里。
-- 核对（Linux / macOS / WSL / Git Bash，仓库根目录，文件为未经换行转换的原始字节）：`sha256sum -c sha256sum.txt`，期望 58 行全部 `OK`。Windows 上 `git clone` 请加 `-c core.autocrlf=false`，或直接用 GitHub 的 Download ZIP / raw 文件，避免换行转换改变字节。
+- 覆盖：清单 **60 条** = 仓库全部 **61 个文件**中除 `sha256sum.txt` 自身外的 60 个：`README.md` 1、`LICENSE` 1、`verify.md` 1、`verify_all.py` 1、`exact/` 3、`frozen/` 11、`lean_audit/` 29、`twin-brain/` 12、`说辞对照表_20261218.md` 1。`sha256sum.txt` 不能包含自己的哈希，所以自身不在清单里。
+- 核对（Linux / macOS / WSL / Git Bash，仓库根目录，文件为未经换行转换的原始字节）：`sha256sum -c sha256sum.txt`，期望 60 行全部 `OK`。Windows 上 `git clone` 请加 `-c core.autocrlf=false`，或直接用 GitHub 的 Download ZIP / raw 文件，避免换行转换改变字节。
 
 Windows PowerShell 核对（不依赖 Git Bash，仓库根目录）：
 
@@ -89,4 +89,4 @@ Get-Content -Encoding UTF8 'sha256sum.txt' | ForEach-Object {
 "checked=$n bad=$bad"
 ```
 
-期望输出 `checked=58 bad=0`。
+期望输出 `checked=60 bad=0`。
