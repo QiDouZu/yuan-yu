@@ -1,0 +1,478 @@
+{
+ "schema": "YUAN-YU-UNIFIED-MATHLIB/1",
+ "dated": "2026-12-18",
+ "audit_snapshot_utc": "2026-12-16T10:10:57Z",
+ "status": "proposal for lead confirmation; frozen NOT modified by this subagent",
+ "source_of_truth": {
+  "frozen": "研究/底层重建_20261216/frozen/ (9 json snapshot; sha256 in frozen_snapshot)",
+  "mathlib": "D:/大肥鱼工作区/_down/mathlib4-v4.36.0/Mathlib (Lean 4.36.0)",
+  "published_repo": "D:/大肥鱼工作区/_repo_polish_yuan_yu/final_remote (mirror; axes_reference + distinction_standard_v4 changed since)"
+ },
+ "evidence_tags": {
+  "实测": "run on this machine this session",
+  "推算": "follows from a proof/label but not separately measured",
+  "猜测": "not proved, conjecture/metaphor"
+ },
+ "verification": {
+  "lean_file": "研究/孪生脑_独立_20261218/元语统合_Mathlib.lean",
+  "compile_exit_code": 0,
+  "compile_log": "研究/孪生脑_独立_20261218/元语统合_Mathlib.compile.log",
+  "compiled_at_ms": 16804,
+  "axioms_used": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "axioms_note": "#print axioms over all theorem declarations: only standard Lean axioms; some none; no sorryAx",
+  "forbidden_tokens": {
+   "sorry": 0,
+   "admit": 0,
+   "user_axiom": 0,
+   "native_decide": 0
+  },
+  "existing_lean_audit": {
+   "files": 37,
+   "exit_zero": 37,
+   "sorry": 0,
+   "admit": 0,
+   "user_axiom": 0
+  },
+  "note": "【实测】"
+ },
+ "chain": [
+  {
+   "id": "CUT-0",
+   "name": "切 (总纲)",
+   "status": "postulate",
+   "tag": "【猜测/公设】",
+   "statement": "「切」被用作统一总纲；它不是 Mathlib 的单一对象，本文件不把『切=唯一原语』当定理。可检验的具体算子见 RAISE / LOWER / BOUNDARY / PROJ / LOSS / INTERVAL。",
+   "mathlib_names": [],
+   "lean_decls": [],
+   "judgment": "保留为公设/研究纲领；不得写成已证明的结构结论。原 frozen 中把『切』直接等同于 ∂ 或 face maps 的文字是范畴混淆。"
+  },
+  {
+   "id": "RAISE",
+   "name": "升一维（原『加轴 / 耦合 / lift』）",
+   "status": "proved_new",
+   "tag": "【实测】",
+   "statement": "SimplicialObject 的退化映射（degeneracy map）σ i : X_n → X_{n+1}（i : Fin (n+1)）。它不丢信息：有左逆面映射 δ i.castSucc，δ ∘ σ = id；σ i 是单态。",
+   "mathlib_names": [
+    "CategoryTheory.SimplicialObject",
+    "CategoryTheory.SimplicialObject.σ",
+    "CategoryTheory.SimplicialObject.δ",
+    "CategoryTheory.SimplicialObject.δ_comp_σ_self",
+    "CategoryTheory.Category.assoc",
+    "CategoryTheory.Category.comp_id"
+   ],
+   "lean_decls": [
+    "YuanYuUnified.sigma_comp_delta",
+    "YuanYuUnified.sigma_mono"
+   ],
+   "note": "【实测】旧 frozen 写的『加轴 = face maps 组合』方向错；升一维是 σ（degeneracy map），不是 δ（face map）。『两个 0 单纯形合成 1 单纯形』已删（不成立）。"
+  },
+  {
+   "id": "LOWER",
+   "name": "降一维（原『减轴 / 投影 / 反切 / collapse』）",
+   "status": "proved_new_for_witness; not_universal",
+   "tag": "【实测】存在有损反例",
+   "statement": "SimplicialObject 的面映射（face map）δ i : X_{n+1} → X_n（i : Fin (n+2)）。在标准 1-单纯形 Δ[1] 上，δ 0 : Δ[1]_1 → Δ[1]_0 非单射：两条不同的 1-单纯形 edge01、edge11 的像相同。因此 δ 0 无左逆，且 δ 0 ≫ σ 0 ≠ id。",
+   "mathlib_names": [
+    "CategoryTheory.SimplicialObject.δ",
+    "SSet",
+    "SSet.stdSimplex",
+    "SSet.stdSimplex.edge",
+    "SSet.stdSimplex.δ_apply",
+    "SSet.stdSimplex.σ_apply",
+    "Function.Injective",
+    "CategoryTheory.SimplicialObject.σ"
+   ],
+   "lean_decls": [
+    "YuanYuUnified.edge01",
+    "YuanYuUnified.edge11",
+    "YuanYuUnified.edge01_ne_edge11",
+    "YuanYuUnified.delta_zero_not_injective",
+    "YuanYuUnified.not_leftInverse_of_not_injective",
+    "YuanYuUnified.delta_zero_not_leftInvertible",
+    "YuanYuUnified.delta_zero_comp_sigma_zero_ne_id"
+   ],
+   "note": "【实测】正确说法：面映射一般非单射；存在有损反例。不得写成『每次降维必丢』的全称命题（退化单纯形是 δ 的右逆 σ 的像，σ∘δ 在其上为恒等）。"
+  },
+  {
+   "id": "BOUNDARY",
+   "name": "边界 ∂ 与 ∂²=0",
+   "status": "proved_new (Mathlib re-export)",
+   "tag": "【实测】",
+   "statement": "交替面映射复形 alternatingFaceMapComplex 的微分是面映射的交替和 ∂_n = Σ_{i:Fin(n+2)} (-1)^i • X.δ i : X_{n+1} → X_n；满足 ∂_{n} ∘ ∂_{n+1} = 0（任意 n）。它是 ChainComplex（HomologicalComplex）的微分，d²=0 由 HomologicalComplex.d_comp_d 给出；同调为 HomologicalComplex.homology。",
+   "mathlib_names": [
+    "AlgebraicTopology.AlternatingFaceMapComplex.objD",
+    "AlgebraicTopology.AlternatingFaceMapComplex.d_squared",
+    "AlgebraicTopology.AlternatingFaceMapComplex.obj",
+    "AlgebraicTopology.AlternatingFaceMapComplex.obj_d_eq",
+    "CategoryTheory.ChainComplex",
+    "HomologicalComplex.d_comp_d",
+    "HomologicalComplex.homology",
+    "ModuleCat ℚ"
+   ],
+   "lean_decls": [
+    "YuanYuUnified.alternating_d_eq",
+    "YuanYuUnified.alternating_d_squared",
+    "YuanYuUnified.chain_d_comp_d",
+    "YuanYuUnified.simplicialHomology",
+    "NcellHomology.ncell_d_squared (existing)"
+   ],
+   "note": "【实测】∂ ≠ 上边缘 δ。f(v)−f(u) 是 0 上链的上边缘（coboundary）；旧 Adjoint.adjoint 只在 1 维 Int→Int 上证了它是 ∂ 的伴随。旧 frozen genesis_base_v9 G1 把两者都叫 ∂，必须改。"
+  },
+  {
+   "id": "PROJ",
+   "name": "投影 / 幂等 / 不动点",
+   "status": "proved_new",
+   "tag": "【实测】",
+   "statement": "在 ℚ 上的一般 n 坐标模型（n≠0）：算术平均 avg、平均投影 meanProj(y)_i = avg y，是 ℚ-线性映射 meanLin。它是投影：LinearMap.IsProj (LinearMap.range (meanLin n)) (meanLin n)，并满足 IsIdempotentElem (meanLin n)（P²=P）。其不动点恰为常值向量（∃ c, y = constVec c）；残差 y − meanProj y 的坐标和为零。",
+   "mathlib_names": [
+    "LinearMap.IsProj",
+    "LinearMap.range",
+    "LinearMap.mem_range_self",
+    "IsIdempotentElem",
+    "LinearMap.IsProj.isIdempotentElem",
+    "LinearMap",
+    "Finset.sum",
+    "Nat.cast"
+   ],
+   "lean_decls": [
+    "YuanYuUnified.avg",
+    "YuanYuUnified.meanProj",
+    "YuanYuUnified.constVec",
+    "YuanYuUnified.avg_const",
+    "YuanYuUnified.meanProj_idem",
+    "YuanYuUnified.meanProj_fixed_iff",
+    "YuanYuUnified.sum_sub_avg",
+    "YuanYuUnified.meanLin_isProj",
+    "YuanYuUnified.meanLin_isIdempotent"
+   ],
+   "note": "【实测】『参照物』不是 Mathlib 对象；在本模型中，可形式化的对应物只有『投影的像/不动点（常值向量）』。旧 frozen 的『参照物=绝对不变量』与『参照物=投影』冲突，且后者也不是定理；不要写『参照物=参考系』。"
+  },
+  {
+   "id": "LOSS",
+   "name": "投影有损（残差、勾股、零损失⇔不动点）",
+   "status": "proved_new",
+   "tag": "【实测】",
+   "statement": "对平均投影：残差 r_i = y_i − avg y；∑ r_i = 0；∑ y_i² = n·(avg y)² + ∑ r_i²（勾股/正交分解）；∑ r_i² ≥ 0；∑ r_i² = 0 ⇔ meanProj y = y。n=2 时有反例：![1,3] ≠ ![2,2] 但 meanProj 相同，故 meanProj 非单射、无左逆。",
+   "mathlib_names": [
+    "Finset.sum_nonneg",
+    "sq_nonneg",
+    "Finset.sum_eq_zero_iff_of_nonneg",
+    "sq_eq_zero_iff",
+    "Function.Injective",
+    "LinearMap.IsProj"
+   ],
+   "lean_decls": [
+    "YuanYuUnified.variance_decomposition",
+    "YuanYuUnified.variance_loss_nonneg",
+    "YuanYuUnified.variance_loss_eq_zero_iff",
+    "YuanYuUnified.meanProj_not_injective",
+    "YuanYuUnified.meanProj_no_leftInverse",
+    "YuanYuUnified.sum_sub_avg"
+   ],
+   "note": "【实测】只对平均投影证；不是任意线性投影的一般定理。旧 Lean 的 pythagoras 数值例 (1/2,1/4) 是此模型 n=2 的一个实例。『损失落区间』尚未与本节相连，见 INTERVAL。"
+  },
+  {
+   "id": "INTERVAL",
+   "name": "区间半径序列 E_n 与嵌套夹逼（区间留位）",
+   "status": "proved_new (for the defined sequence only)",
+   "tag": "【实测】E_n 的性质；【猜测/未形式化】『E_n=投影损失』",
+   "statement": "定义 E(θ0,n) = θ0 / 2^(n+1) ∈ ℚ。则 E(θ0,n+1)=E(θ0,n)/2（减半）；θ0>0 时 E>0、E 对 n 单调不增、∀ε>0 ∃n, E(θ0,n)<ε。定义 cell(c,θ0,n)=Set.Icc (c−E) (c+E)；cell(n+1) ⊆ cell(n)，cell 单调（Antitone）；⋂_n cell = {c}（mem_cell_all_iff）；区间宽度 2E_n = θ0/2^n。",
+   "mathlib_names": [
+    "Set.Icc",
+    "Set.mem_Icc",
+    "Antitone",
+    "exists_pow_lt_of_lt_one",
+    "abs_le",
+    "abs_pos"
+   ],
+   "lean_decls": [
+    "YuanYuUnified.E",
+    "YuanYuUnified.E_succ",
+    "YuanYuUnified.E_pos",
+    "YuanYuUnified.E_antitone",
+    "YuanYuUnified.E_lt_of_pos",
+    "YuanYuUnified.cell",
+    "YuanYuUnified.cell_succ_subset",
+    "YuanYuUnified.cell_antitone",
+    "YuanYuUnified.mem_cell_all_iff",
+    "YuanYuUnified.cell_width"
+   ],
+   "note": "【实测】这是 E_n 作为 ℚ 上有理数列的全部已证性质。没有证明任何投影的损失等于 E_n，也没有从 face maps 推出 E_n；『投影损失=E_n』仍是模型设定/未形式化。"
+  },
+  {
+   "id": "COUNT",
+   "name": "n-单纯形的 k 维面个数 = C(n+1,k+1)",
+   "status": "proved_new (combinatorial count only)",
+   "tag": "【实测】组合计数；『面』在此只是组合解释",
+   "statement": "Finset.powersetCard (k+1) (Finset.univ : Finset (Fin (n+1))) 的基数 = Nat.choose (n+1) (k+1)。即 (n+1)-元顶点集的 (k+1)-元子集个数是二项式系数。",
+   "mathlib_names": [
+    "Finset.powersetCard",
+    "Finset.card_powersetCard",
+    "Nat.choose"
+   ],
+   "lean_decls": [
+    "YuanYuUnified.simplex_face_count"
+   ],
+   "note": "【实测】Mathlib 没有『内嵌』这一对象；原 frozen 的『内嵌形式/组合形式爆炸』用词不标准。C(n+1,k+1) 是对的计数，不是拓扑定理。"
+  }
+ ],
+ "existing_audit_results": [
+  {
+   "id": "OLD-LOSSLESS",
+   "status": "proved_general_model",
+   "statement": "π∘L=id 在 List 复制/求和模型中通式：Projection.pi_L, AxesReference.invariant_under_axes, Coupling.coupling_pi_L, CutTwoWay.add_axis_no_loss, FrameProjection.proj_sum",
+   "mathlib_names": [
+    "List.replicate",
+    "List.sum",
+    "Finset.sum"
+   ],
+   "lean_decls": [
+    "Projection.pi_L",
+    "AxesReference.invariant_under_axes",
+    "Coupling.coupling_pi_L",
+    "CutTwoWay.add_axis_no_loss"
+   ],
+   "note": "【实测】这些是自定义 List/lift-collapse 模型，不是 Mathlib SimplicialObject。"
+  },
+  {
+   "id": "OLD-LOSSY-NUMERIC",
+   "status": "numeric_witness_only",
+   "statement": "L∘π≠id 只有具体数值：lift (collapse [1/2,1/4]) 2 ≠ [1/2,1/4]；proj (1,3)=proj(2,2) 但 (1,3)≠(2,2)；CouplingLiftN 仅 n=3",
+   "mathlib_names": [],
+   "lean_decls": [
+    "Projection.L_pi_ne",
+    "Coupling.projection_L_pi_ne",
+    "CouplingLift.proj_not_injective",
+    "CouplingLiftN.proj_not_inj_n3"
+   ],
+   "note": "【实测】通式缺；一般 N 重构只有 n=2,3。"
+  },
+  {
+   "id": "OLD-PYTHAGORAS",
+   "status": "numeric_only",
+   "statement": "勾股/损失和零旧 Lean 只有数值例：(1/2)^2+(1/4)^2=(3/8)^2+(3/8)^2+(1/8)^2+(-1/8)^2；AxesReference.loss_sum_zero 是 1/8−1/8=0",
+   "mathlib_names": [],
+   "lean_decls": [
+    "AxesReference.pythagoras_split",
+    "AxesReference.loss_sum_zero",
+    "ProjectionLoss.pythagoras",
+    "ProjectionLoss.loss_sum",
+    "Coupling.projection_loss_orthogonal",
+    "Coupling.projection_loss_sum_zero"
+   ],
+   "note": "【实测】新文件 variance_decomposition/variance_loss_* 提供了均值投影的通式。"
+  },
+  {
+   "id": "OLD-INTERVAL",
+   "status": "definition_level_only",
+   "statement": "width (a/2)(b/2)=width a b/2；width (a/2^n)(b/2^n)=(b−a)/2^n；bracket_contains 为恒真；没有极限/唯一性",
+   "mathlib_names": [],
+   "lean_decls": [
+    "IntervalArith.width_halving",
+    "IntervalArith.width_halves_to_zero",
+    "IntervalArith.width_add",
+    "IntervalArith.bracket_contains",
+    "CutTwoWay.proj_loss_halves",
+    "CutTwoWay.proj_loss_converges",
+    "CutError.error_halves"
+   ],
+   "note": "【实测】新文件 E_lt_of_pos/mem_cell_all_iff 第一次给出 ∃n 与唯一性（针对 E_n）。"
+  },
+  {
+   "id": "OLD-BOUNDARY",
+   "status": "only_mathlib_instance_general",
+   "statement": "任意维 ∂²=0 只有 NcellHomology.ncell_d_squared（Mathlib AlternatingFaceMapComplex.d_squared）；其余 d² 类为数值或三角闭合差",
+   "mathlib_names": [
+    "AlgebraicTopology.AlternatingFaceMapComplex.d_squared"
+   ],
+   "lean_decls": [
+    "NcellHomology.ncell_d_squared"
+   ],
+   "note": "【实测】旧 Lean 没有任何 SimplicialObject.δ/σ 的复合恒等式。"
+  },
+  {
+   "id": "OLD-DEC-RELATIVITY",
+   "status": "proved_general_side_results",
+   "statement": "D2_Stokes / D7_CurlFree / D10_StokesAdditivity / D9_TreeCohomology / LandGauss / LandHeisenberg / LandHJ / LandNoether / FrameLink / RelativityGeneral / SRDoppler / Telescope / SBPart 等为通式数学定理，多为切口径之外的侧支或外部对齐",
+   "mathlib_names": [
+    "Finset.sum",
+    "MvPolynomial"
+   ],
+   "lean_decls": [
+    "D2_Stokes.closed_chain_stokes",
+    "D7_CurlFree.curl_delta_zero",
+    "D10_StokesAdditivity.fan_triangulation",
+    "D9_TreeCohomology.tree_cochain_exact",
+    "LandGauss.sum_divg_eq_boundary",
+    "LandHeisenberg.cauchy_schwarz",
+    "LandNoether.poisson_Q_H_zero",
+    "FrameLink.boost_s2",
+    "RelativityGeneral.rel_key"
+   ],
+   "note": "【实测】37/37 exit 0；这些不是『切双向』本身的定理。"
+  },
+  {
+   "id": "OLD-TRIVIAL",
+   "status": "definitional_or_meta",
+   "statement": "theta_halving (θ/2=θ−θ/2)、loss_halving、mean_regen (rfl)、bracket_contains、Gate 元逻辑等为恒等式/重言/元逻辑，不含量",
+   "mathlib_names": [],
+   "lean_decls": [
+    "RecursionCut.theta_halving",
+    "RecursionCut.loss_halving",
+    "EigenRegen.mean_regen",
+    "IntervalArith.bracket_contains",
+    "Gate.certified_has_proof"
+   ],
+   "note": "【实测】可保留为代码，但不得当『已证结构定理』计数。"
+  }
+ ],
+ "not_formalized_or_removed": [
+  {
+   "term": "切=唯一原语",
+   "status": "postulate / 未形式化",
+   "reason": "Mathlib 无此对象；只能作研究纲领。"
+  },
+  {
+   "term": "33→4=两个0单纯形合成1单纯形",
+   "status": "rejected (wrong)",
+   "reason": "不是 SimplicialObject 的运算；general simplicial set 无边合成；Δ[1] 反例说明是两条 1-单纯形而非顶点合成。"
+  },
+  {
+   "term": "加轴=face maps 组合",
+   "status": "rejected (wrong direction)",
+   "reason": "face map δ 降维；升维是 degeneracy σ；正确恒等式 δ_comp_σ_self。"
+  },
+  {
+   "term": "参照物=参考系=面映射",
+   "status": "category error / 未形式化",
+   "reason": "面映射是态射 X_{n+1}→X_n；参照物非 Mathlib 对象。模型中只有投影的像/不动点。"
+  },
+  {
+   "term": "参照物=绝对不变量 (K1/λ/‖z‖²/s²/χ/holonomy)",
+   "status": "conflict / 未形式化",
+   "reason": "与『参照物=投影』冲突；K1 是 hash；λ/‖z‖²/s² 是具体不变量，不等于参照物。"
+  },
+  {
+   "term": "同频耦合 / 同频 / 驻波 / 行波 / 递归拓扑 / 频率切分",
+   "status": "逻辑侧比喻 / 未形式化",
+   "reason": "无 Mathlib 定义；且与 structure_vs_logic 自己声明矛盾。"
+  },
+  {
+   "term": "内嵌 / 内嵌递推 / 低参考系 / 高参考系 / 上限轴 / 轴内形式 / 相对组合 / 组合爆炸",
+   "status": "自造词 / 未形式化",
+   "reason": "无 Mathlib 定义；组合计数可用 Finset.powersetCard 表达。"
+  },
+  {
+   "term": "五态 σ/R_s/A/θ/φ + K1(blake2b)",
+   "status": "记录格式 / 非数学",
+   "reason": "无 Mathlib 对应。"
+  },
+  {
+   "term": "三侧面 = 切在三个基底上的投影读数",
+   "status": "未证明假说",
+   "reason": "具体数学对象存在，但『同一母体三投影』无定理。"
+  },
+  {
+   "term": "惯性/非惯性参考系 / 狭义基座=无限轴=连续统 / Aff(2,Q)/SO(2,Q) / 帧+群g",
+   "status": "物理诠释 / 未形式化",
+   "reason": "未在 Mathlib 核实；Mathlib 有群/模对象但未在此建立映射。"
+  },
+  {
+   "term": "圆法 / 割圆法 / 割球法 / S(n)=2^n / θ→θ/2 精度递推",
+   "status": "算法/历史/未形式化",
+   "reason": "只有个别算术恒等式（theta_halving 等），非结构定理。"
+  },
+  {
+   "term": "一类错误(误报) + 二类错误(漏报) 的差 = 投影损失",
+   "status": "rejected (statistics misuse)",
+   "reason": "Type I/II error 不是可相减的量；无定义。"
+  },
+  {
+   "term": "投影损失 = E_n = θ0/2^(n+1)（与投影相连）",
+   "status": "模型设定/未形式化",
+   "reason": "新文件只证 E_n 作为 ℚ 序列的性质；无定理把 meanProj 或 face map 的损失与 E_n 相连。"
+  },
+  {
+   "term": "P = NP / 所有问题有解 / 证明=定义内展开",
+   "status": "未证明/猜测",
+   "reason": "P vs NP 未解；internal_lossless 自认『严格证明需图灵机穷举框架，阿余不追求』；不得入 frozen 结论。"
+  },
+  {
+   "term": "浮点有无二元 = 结构无浮点 / 经验有浮点",
+   "status": "工程政策，非 Mathlib 结构",
+   "reason": "可保留为纪律；不是数学定理。"
+  }
+ ],
+ "contradictions_in_frozen": [
+  "参照物：distinction_standard_v4.L1_reference 说『参照物=绝对不变量(K1/λ/‖z‖²/s²/χ/…/holonomy)』 vs axes_reference v2 reference_object / unified_caliber 说『参照物=参考系的投影 / 面映射』。",
+  "参考系：axes_reference v2 reference_frame 说『参考系=轴数(维度 n)+惯性/非惯性(狭义惯性=无限基座=连续统; 广义非惯性=递推)』 vs distinction_standard_v4.L1_reference 说『参考系=帧+群g=有限轴=对无限基座的投影π』 vs unified_caliber step4（狭义惯性=无限连续统/广义非惯性=曲率）。",
+  "∂：genesis_base_v9.G1 说『反切 ∂(u→v)=终点−起点』（上边缘差）而同一 G1 又说『∂²=0』（链复形边界）；两者不是同一算子。",
+  "同频：unified_caliber.same_frequency.structure_vs_logic 说『结构侧只留 3离散/4连续/同频/频率切分/递归拓扑；驻波…不入冻』，但 same_frequency.core/closed_loop 与 axes_reference v2 cut.same_frequency 仍把驻波/行波/同频耦合当结构写。",
+  "axes_reference v2 的 cut.same_frequency 说『同频耦合=面映射的组合(compose face maps)』，而 Mathlib 的 δ_comp_δ/δ_comp_δ' 是降维复合（X_{n+2}→X_n），不是升维、也不是耦合；与同文件 what 说加轴=face maps 组合自相矛盾（face map 是降维）。",
+  "E_n：多处写『投影损失=E_n』；但没有任何 frozen 文字给出从具体投影到 E_n 的定义或证明。",
+  "README（已发布镜像）：写『28 个 Lean 文件，109 theorem + 9 example』，镜像实际 29 个 .lean；当前 lean_audit 37 个 .lean，144 theorem/lemma + 9 example（正则计数）。"
+ ],
+ "proof_gaps": [
+  "任意线性投影的损失= E_n 或落在 E_n 区间：未证/未定义。",
+  "任意 n 维的耦合重构（(avg, 偏差) 唯一重建）：旧 Lean 只 n=2、3；新文件对一般 n 只证投影侧，未证 lift 侧。",
+  "δ=∂* 任意维伴随：旧 Adjoint 只 1 维 Int→Int。",
+  "H¹=0 未用真同调群（旧 D9 只证任意 1-cochain 有势）。",
+  "『牛顿幂和唯一决定谱』未证（旧 EigenRegen 仅数值例 + 2 点方差恒等）。",
+  "『勾股正交』只对 meanProj 证；不是任意投影。",
+  "『L∘π≠id』不是全称；只具体反例/Δ[1] 有损见证。",
+  "『同调』只在 simplicialHomology 中命名，未算任何同调群。",
+  "『参照系 = 轴数』『三侧面同母体』『同频耦合』等无法形式化（未定义）。"
+ ],
+ "frozen_snapshot": {
+  "note": "sha256 snapshot; frozen was concurrently modified during audit. axes_reference.json read as AXES-REFERENCE/2 (1856 B) at end; other 8 unchanged from 10:10:57Z scan.",
+  "axes_reference.json": {
+   "bytes": 1856,
+   "sha256": "aded13d95285898f940734640dcb614e53158b55814d7c81970d8b6ed1fdfc52",
+   "schema": "AXES-REFERENCE/2",
+   "note": "rewritten at end of audit; report §3.2/§G use v2"
+  },
+  "unified_caliber.json": {
+   "bytes": 5919,
+   "sha256": "54214400c8b56ba11f8b632e55c3054f8df18e56dcb97cac01d83849af14aea8"
+  },
+  "distinction_standard_v4.json": {
+   "bytes": 6234,
+   "sha256": "c0f5afaf273da9e6863eec733b1674ce4680ef928d080eed32c0f75c158a7180"
+  },
+  "genesis_base_v9.json": {
+   "bytes": 3042,
+   "sha256": "9720b6f984252208a6d6307b9e860ea303cd8eae2d40e23cb5abca8cd508bdab"
+  },
+  "referential_standard_v6.json": {
+   "bytes": 1858,
+   "sha256": "42414c41f5212594a2e0a89cb00f3f775ca75640ebe8e38be290f4a9b173f747"
+  },
+  "cut_threeway.json": {
+   "bytes": 1763,
+   "sha256": "f1e6e9d38caf36aca792543127996844db4eed53ad6d92ff79cc17531e98fc0b"
+  },
+  "float_distinction.json": {
+   "bytes": 1436,
+   "sha256": "1be074c793c8650b08c13f4ccd038643a2e55d8aa1c246a6658f863349d20c26"
+  },
+  "TRANSLATOR_1.json": {
+   "bytes": 1729,
+   "sha256": "99c957640066afbc4727a0df45ada619321416a4394f0177ec1a2d5e1486267d"
+  },
+  "toolchain.json": {
+   "bytes": 1471,
+   "sha256": "11f394652fd29be2086522ce70f6d201dffc91920a23aac51a91e6fbe5770e32"
+  }
+ },
+ "deliverables": {
+  "audit_report_md": "研究/孪生脑_独立_20261218/口径核查报告_元语统合_20261218.md",
+  "unified_md": "研究/孪生脑_独立_20261218/完整统合口径_元语统合_20261218.md",
+  "unified_json": "研究/孪生脑_独立_20261218/完整统合口径_元语统合_20261218.json",
+  "new_lean": "研究/孪生脑_独立_20261218/元语统合_Mathlib.lean",
+  "compile_log": "研究/孪生脑_独立_20261218/元语统合_Mathlib.compile.log"
+ }
+}
