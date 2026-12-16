@@ -1,18 +1,17 @@
 {
- "schema": "AXES-REFERENCE/1",
+ "schema": "AXES-REFERENCE/2",
  "dated": "2026-12-18",
- "what": "切=加轴(升维 X[n]→X[n+1])/减轴(降维，投影，丢相对)；同频耦合=面映射的组合(compose face maps，33→4=两个0单纯形合成1单纯形)；点线面=0/1/2单纯形。 参照物 = 单纯对象(SimplicialObject)的面映射(face maps)：点=0单纯形、线=1单纯形、面=2单纯形；n维单纯形 X[n] 的面是 X[n−1]；边界 ∂=面映射交替和(alternatingFaceMapComplex)；∂²=0(ChainComplex.d_comp_d)。不变量=投影不动点/读数。",
- "axes_reference": {
-  "reference_frame": "参照系 = 上限轴 = 当前最高那根轴（连续/相对侧）。加轴=耦合（升维，N→N+1）后，新轴成为新参照系。",
-  "reference_object": "参照物 = 低参考系在高参考系的内嵌形式（内嵌递推）：低维参考系（点/线/面）在高维参考系（体）里的形式。内嵌递推=每切一次低维内嵌到高维；组合形式爆炸=n 维有 C(n+1,k+1) 个 k 维内嵌（组合数随维度指数增长）。",
-  "recursion_cut": "递推切分=同频耦合：切=同频的东西耦合加轴（33→4=点耦合同频成线）。每切一次，旧参考系(同频的旧轴)内嵌为新参考系里的内嵌形式，新轴成为新参考系。内嵌递推：0→1→2→...，每层低维是高维的内嵌形式；组合爆炸：n 维有 C(n+1,k+1) 个 k 维面。",
-  "invariant": "不变量 = 投影不动点 = 幂等 π(πy)=πy；换轴(加轴再减轴)不变 collapse∘lift=id。",
-  "projection_loss": "投影损失 = y − Lπy，和为零，勾股正交；同参照系递推结构降轴时丢相对。",
-  "same_frequency_coupling": "同频耦合 = 切的核心机制：两个同频(同层次)的东西耦合成一根新轴（同频耦合加轴）。不同频(不同层次)的东西不能直接耦合——那是挂不上(定义不能互相指)。"
+ "what": "切=双向：①加轴(升维,面映射组合,不丢 collapse∘lift=id)②减轴(降维,投影/反切,丢相对 lift∘collapse≠id)。每次切一次投影，投影有损落区间。",
+ "cut": {
+  "forms": "圆法、割圆法、割球法 → 维度递推；轴切=乘以2(S(n)=2^n)。",
+  "two_way": "加轴(升维 X[n]→X[n+1]，face maps 组合，33→4=两个0单纯形合成1单纯形) + 减轴(降维 X[n]→X[n−1]，投影/反切，丢相对)。",
+  "same_frequency": "同频耦合=面映射的组合(compose face maps)：同层次的东西才耦合加轴。"
  },
- "key": "参照物=SimplicialObject 的面映射(face maps)，切=加轴(升维)/减轴(投影)；同频耦合=面映射的组合。",
- "theorems": "lean_audit/AxesReference.lean（4条：proj_idempotent/invariant_under_axes/loss_sum_zero/pythagoras_split，编译 exit0）+ Projection.lean + ProjectionLoss.lean + Coupling.lean + cut_threeway.json",
+ "reference_frame": "参考系=轴数(维度 n) + 惯性/非惯性(相对论)：狭义(惯性)=无限(基座=无限轴=连续统，固定不递推，不变量 s²)；广义(非惯性)=递推(观测，变化，加速/曲率)。读法=在狭义无限基座上投影。",
+ "reference_object": "参照物和参考系是一个东西：参照物=参考系的投影(高维投影到低维)。参照物=SimplicialObject 的面映射(face maps)：点/线/面=0/1/2单纯形，n维单纯形 X[n] 的面是 X[n−1]，边界 ∂=alternatingFaceMapComplex，∂²=0(ChainComplex.d_comp_d)。",
+ "projection_loss": "投影损失=投影差值=参照物维度选择偏差(一类错误=高维当参照物误报/二类错误=低维当参照物漏报，命名待阿余优化)，落区间 E_n=θ0/2^(n+1) 减半。",
+ "invariant": "不变量=投影不动点=幂等 π(πy)=πy；换轴不变 collapse∘lift=id。",
  "no_solution_means": "挂不上(面映射不能组合/∂²≠0)=定义不能互相指=底层元语问题。除此之外全有解(证明=定义内推导)。",
- "reference_object": "参照物 = 单纯对象(SimplicialObject)的面映射(face maps)：点=0单纯形、线=1单纯形、面=2单纯形；n维单纯形 X[n] 的面是 X[n−1]；边界 ∂=面映射交替和(alternatingFaceMapComplex)；∂²=0(ChainComplex.d_comp_d)。不变量=投影不动点/读数。",
- "recursion_cut": "切=加轴(升维 X[n]→X[n+1])/减轴(降维，投影，丢相对)；同频耦合=面映射的组合(compose face maps，33→4=两个0单纯形合成1单纯形)；点线面=0/1/2单纯形。"
+ "theorems": "AxesReference.lean(4条)+Coupling.lean+CouplingLift.lean+Projection.lean+ProjectionLoss.lean+IntervalArith.lean+CutError.lean+CutTwoWay.lean",
+ "projection_error_types": "一类/二类错误（相对论精确表述，阿余原话）：二类错误(漏报)=低于当前的广义递推的非惯性参考系的参考系作为参照物，而直接使用其定理（漏了当前递推的信息）；一类错误(误报)=高于当前的广义递推的非惯性参考系的参考系作为参照物，而直接使用其定理（多算了高维的信息）。低/高是「惯性(狭义,无限基座,固定,最低)→非惯性(广义,递推,加速/曲率,逐层更高）」的相对论层级，不是维度切次数。相对论能直接表述这个且精确。差值=投影损失。"
 }
