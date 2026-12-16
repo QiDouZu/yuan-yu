@@ -1,0 +1,72 @@
+{
+ "schema": "DISTINCTION-STANDARD/1",
+ "dated": "2026-12-18",
+ "axiom": "两组区分必须分开，不得混淆",
+ "distinctions": {
+  "结构_vs_逻辑": {
+   "结构_structure": "我们的精确生成形式(Fraction/符号;切∂/δ/π;五态);无限推有限精确;入冻",
+   "逻辑_logic": "外部命题/理论+误差区间;有限推无限近似;证明(Lean)属逻辑侧;不入冻(参考/external)"
+  },
+  "参照物_vs_参照系": {
+   "参照物_reference_object": "被读的绝对不变量(‖z‖²,λ,s²,K1,锚);narrow absolute;换帧不变",
+   "参照系_reference_frame": "相对观测架(origin,basis,frame_id+群g);broad relative;读法=参照物在参照系下的读数"
+  }
+ },
+ "rules": [
+  "任何件必须四分标注:结构/逻辑/参照物/参照系",
+  "结构精确入冻;逻辑外部不入冻",
+  "参照物绝对(不变量);参照系相对(换帧等变)",
+  "验明=结构对照已成立外部逻辑(互相验明),非证明物理;外部给我们证明"
+ ],
+ "components": [
+  {
+   "name": "切",
+   "structure": "∂²=0/δ伴随/精度E减半",
+   "logic": "离散微积分DEC",
+   "reference_object": "Σδ=0/不变量",
+   "reference_frame": "帧g/切层"
+  },
+  {
+   "name": "神经元矩阵",
+   "structure": "LIF递推/内积匹配",
+   "logic": "神经科学LIF/Hebb",
+   "reference_object": "发放率/相位差",
+   "reference_frame": "tick/观测窗"
+  },
+  {
+   "name": "人脑机制",
+   "structure": "预测编码/Hopfield能量降",
+   "logic": "预测编码/Hopfield",
+   "reference_object": "能量/误差",
+   "reference_frame": "层级/帧"
+  },
+  {
+   "name": "生物计算机",
+   "structure": "CRN/DNA/酶算子",
+   "logic": "化学/CRN",
+   "reference_object": "守恒量/键级",
+   "reference_frame": "浓度/环境"
+  },
+  {
+   "name": "读法",
+   "structure": "SR s²/Rydberg δE/Born范数",
+   "logic": "SR/QM",
+   "reference_object": "s²/‖z‖²/Δ",
+   "reference_frame": "boost/帧"
+  },
+  {
+   "name": "对话",
+   "structure": "π翻译/原型召回",
+   "logic": "NL语义",
+   "reference_object": "原理/读法",
+   "reference_frame": "问句语境"
+  },
+  {
+   "name": "生命",
+   "structure": "自环/代谢/进化算子",
+   "logic": "生物学/自创生",
+   "reference_object": "稳态E/适应度",
+   "reference_frame": "代际/环境"
+  }
+ ]
+}
