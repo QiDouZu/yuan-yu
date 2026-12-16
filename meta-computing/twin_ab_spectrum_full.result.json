@@ -1,0 +1,1534 @@
+{
+ "caveats": [
+  "更正：Hα 656.28/Hβ 486.13/Hγ 434.05/Hδ 410.17/Hε 397.00 是空气波长，不是真空；本件用 NIST ASD show_av=3 真空观测值。",
+  "真值取 NIST 每 n 的主线观测混合值（无 J 分裂），不是单条精细结构分量；Rydberg 公式不含精细结构/兰姆移位/超精细。",
+  "高 n Balmer 部分主线被 NIST 标 bl（blend）；仍按实测列入主统计并逐行标记，另给非混合子集 MSE。",
+  "预测区间只传播标定线观测不确定度，不含理论模型误差；A_in_NIST_interval=False 表示模型误差/真值不确定度超出观测区间。",
+  "MSE 两个系各线等权（不是按测量精度加权）；分系列 MSE 另见 by_series。"
+ ],
+ "float_audit": {
+  "A_path": "Fraction only (decimal strings -> Fraction; integer arithmetic formatting); zero float()/float literals/math.*/numpy",
+  "comparison_path": "also Fraction; floats not needed even for comparison/display",
+  "note": "L2 empirical values enter as exact rationals of their published decimal strings plus symmetric uncertainty intervals."
+ },
+ "labels": {
+  "A": "【推算】底层换算：单线标定 K=c/R∞，λ=K/δE；全程 Fraction 精确有理数",
+  "B": "【推算】基线：所有线都猜标定线波长",
+  "ritz": "【推算对照】NIST ASD ritz_wl_vac，由实测能级推算，只对照不进主 MSE",
+  "truth": "【实测】NIST ASD obs_wl_vac(nm) ± unc_obs_wl；主 MSE 以它为真值"
+ },
+ "primary": {
+  "anchor": {
+   "K_c_over_Rinf_nm_exact": "36470103/400000",
+   "K_interval_nm_exact": [
+    "911751/10000",
+    "18235083/200000"
+   ],
+   "K_nm_decimal": "91.175257500000",
+   "[实测]lambda_anchor_vac_nm": "121.56701",
+   "[实测]unc_nm": "0.00021",
+   "deltaE_exact": "3/4",
+   "line": "Lyα",
+   "n_lower": 1,
+   "n_upper": 2,
+   "series": "Lyman"
+  },
+  "by_series": {
+   "Balmer": {
+    "A_interval_overlap": "20/35",
+    "benefit": true,
+    "heldout": 35,
+    "mse_A_nm2": "0.000015777895",
+    "mse_B_nm2": "72263.068205212214",
+    "nonblend_heldout": 29,
+    "nonblend_mse_A_nm2": "0.000005416005",
+    "nonblend_mse_B_nm2": "74808.240160545066",
+    "rmse_A_nm": "0.003972139",
+    "rmse_B_nm": "268.817909011"
+   },
+   "Lyman": {
+    "A_interval_overlap": "7/10",
+    "benefit": true,
+    "heldout": 10,
+    "mse_A_nm2": "0.000001447585",
+    "mse_B_nm2": "756.840978784500",
+    "nonblend_heldout": 10,
+    "nonblend_mse_A_nm2": "0.000001447585",
+    "nonblend_mse_B_nm2": "756.840978784500",
+    "rmse_A_nm": "0.001203156",
+    "rmse_B_nm": "27.510742970"
+   }
+  },
+  "counts": {
+   "balmer_heldout": 35,
+   "balmer_total": 35,
+   "blend_flagged_heldout": 6,
+   "calibration_in_heldout": false,
+   "calibration_lines": 1,
+   "heldout": 45,
+   "lyman_heldout": 10,
+   "lyman_total": 11,
+   "total_lines": 46
+  },
+  "heldout_lines": [
+   {
+    "NIST_intensity": "500000",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "656.457000000",
+     "656.463000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "656.460",
+    "[实测]NIST_unc_nm": "0.003",
+    "[推算]A_abs_err_nm": "0.001854000",
+    "[推算]A_err_nm": "0.001854000",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "656.460720000",
+     "656.462988000"
+    ],
+    "[推算]A_pred_nm": "656.461854000",
+    "[推算]B_abs_err_nm": "534.892990000",
+    "[推算]B_err_nm": "-534.892990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001346000",
+    "[推算对照]NIST_Ritz_vac_nm": "656.4632",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "5/36",
+    "line": "Hα",
+    "n_lower": 2,
+    "n_upper": 3,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "180000",
+    "NIST_line_ref": "L7439c30",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "486.266000000",
+     "486.276000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "486.271",
+    "[实测]NIST_unc_nm": "0.005",
+    "[推算]A_abs_err_nm": "0.002960000",
+    "[推算]A_err_nm": "-0.002960000",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "486.267200000",
+     "486.268880000"
+    ],
+    "[推算]A_pred_nm": "486.268040000",
+    "[推算]B_abs_err_nm": "364.703990000",
+    "[推算]B_err_nm": "-364.703990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001060000",
+    "[推算对照]NIST_Ritz_vac_nm": "486.2691",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "3/16",
+    "line": "Hβ",
+    "n_lower": 2,
+    "n_upper": 4,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "90000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "434.168600000",
+     "434.169800000"
+    ],
+    "[实测]NIST_obs_vac_nm": "434.1692",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.001307143",
+    "[推算]A_err_nm": "-0.001307143",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "434.167142857",
+     "434.168642857"
+    ],
+    "[推算]A_pred_nm": "434.167892857",
+    "[推算]B_abs_err_nm": "312.602190000",
+    "[推算]B_err_nm": "-312.602190000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001207143",
+    "[推算对照]NIST_Ritz_vac_nm": "434.1691",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "21/100",
+    "line": "Hγ",
+    "n_lower": 2,
+    "n_upper": 5,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "70000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "410.288600000",
+     "410.289800000"
+    ],
+    "[实测]NIST_obs_vac_nm": "410.2892",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.000541250",
+    "[推算]A_err_nm": "-0.000541250",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "410.287950000",
+     "410.289367500"
+    ],
+    "[推算]A_pred_nm": "410.288658750",
+    "[推算]B_abs_err_nm": "288.722190000",
+    "[推算]B_err_nm": "-288.722190000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001251250",
+    "[推算对照]NIST_Ritz_vac_nm": "410.28991",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "2/9",
+    "line": "Hδ",
+    "n_lower": 2,
+    "n_upper": 6,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "30000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "397.119200000",
+     "397.120400000"
+    ],
+    "[实测]NIST_obs_vac_nm": "397.1198",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.000900667",
+    "[推算]A_err_nm": "-0.000900667",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "397.118213333",
+     "397.119585333"
+    ],
+    "[推算]A_pred_nm": "397.118899333",
+    "[推算]B_abs_err_nm": "275.552790000",
+    "[推算]B_err_nm": "-275.552790000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001300667",
+    "[推算对照]NIST_Ritz_vac_nm": "397.12020",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "45/196",
+    "line": "Hε",
+    "n_lower": 2,
+    "n_upper": 7,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "70000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "389.016000000",
+     "389.017200000"
+    ],
+    "[实测]NIST_obs_vac_nm": "389.0166",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.002168000",
+    "[推算]A_err_nm": "-0.002168000",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "389.013760000",
+     "389.015104000"
+    ],
+    "[推算]A_pred_nm": "389.014432000",
+    "[推算]B_abs_err_nm": "267.449590000",
+    "[推算]B_err_nm": "-267.449590000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001338000",
+    "[推算对照]NIST_Ritz_vac_nm": "389.01577",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "15/64",
+    "line": "Hζ",
+    "n_lower": 2,
+    "n_upper": 8,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "30000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "383.647900000",
+     "383.649100000"
+    ],
+    "[实测]NIST_obs_vac_nm": "383.6485",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.001961948",
+    "[推算]A_err_nm": "-0.001961948",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "383.645875325",
+     "383.647200779"
+    ],
+    "[推算]A_pred_nm": "383.646538052",
+    "[推算]B_abs_err_nm": "262.081490000",
+    "[推算]B_err_nm": "-262.081490000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001351948",
+    "[推算对照]NIST_Ritz_vac_nm": "383.64789",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "77/324",
+    "line": "Hη",
+    "n_lower": 2,
+    "n_upper": 9,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "17000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "379.898100000",
+     "379.899300000"
+    ],
+    "[实测]NIST_obs_vac_nm": "379.8987",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.001793750",
+    "[推算]A_err_nm": "-0.001793750",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "379.896250000",
+     "379.897562500"
+    ],
+    "[推算]A_pred_nm": "379.896906250",
+    "[推算]B_abs_err_nm": "258.331690000",
+    "[推算]B_err_nm": "-258.331690000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001363750",
+    "[推算对照]NIST_Ritz_vac_nm": "379.89827",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "6/25",
+    "line": "Hθ",
+    "n_lower": 2,
+    "n_upper": 10,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "9000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "377.169800000",
+     "377.171000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "377.1704",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.000958718",
+    "[推算]A_err_nm": "-0.000958718",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "377.168789744",
+     "377.170092821"
+    ],
+    "[推算]A_pred_nm": "377.169441282",
+    "[推算]B_abs_err_nm": "255.603390000",
+    "[推算]B_err_nm": "-255.603390000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001368718",
+    "[推算对照]NIST_Ritz_vac_nm": "377.17081",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "117/484",
+    "line": "Hι",
+    "n_lower": 2,
+    "n_upper": 11,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "8000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "375.121100000",
+     "375.122300000"
+    ],
+    "[实测]NIST_obs_vac_nm": "375.1217",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.000640571",
+    "[推算]A_err_nm": "-0.000640571",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "375.120411429",
+     "375.121707429"
+    ],
+    "[推算]A_pred_nm": "375.121059429",
+    "[推算]B_abs_err_nm": "253.554690000",
+    "[推算]B_err_nm": "-253.554690000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001380571",
+    "[推算对照]NIST_Ritz_vac_nm": "375.12244",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "35/144",
+    "line": "Hκ",
+    "n_lower": 2,
+    "n_upper": 12,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "6000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "373.542500000",
+     "373.543700000"
+    ],
+    "[实测]NIST_obs_vac_nm": "373.5431",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.000832909",
+    "[推算]A_err_nm": "-0.000832909",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "373.541621818",
+     "373.542912364"
+    ],
+    "[推算]A_pred_nm": "373.542267091",
+    "[推算]B_abs_err_nm": "251.976090000",
+    "[推算]B_err_nm": "-251.976090000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001382909",
+    "[推算对照]NIST_Ritz_vac_nm": "373.54365",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "165/676",
+    "line": "Hλ",
+    "n_lower": 2,
+    "n_upper": 13,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "5000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "372.299900000",
+     "372.301100000"
+    ],
+    "[实测]NIST_obs_vac_nm": "372.3005",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.001531875",
+    "[推算]A_err_nm": "-0.001531875",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "372.298325000",
+     "372.299611250"
+    ],
+    "[推算]A_pred_nm": "372.298968125",
+    "[推算]B_abs_err_nm": "250.733490000",
+    "[推算]B_err_nm": "-250.733490000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001381875",
+    "[推算对照]NIST_Ritz_vac_nm": "372.30035",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "12/49",
+    "line": "Hμ",
+    "n_lower": 2,
+    "n_upper": 14,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "3300",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "371.302800000",
+     "371.304000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "371.3034",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.001446380",
+    "[推算]A_err_nm": "-0.001446380",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "371.301312217",
+     "371.302595023"
+    ],
+    "[推算]A_pred_nm": "371.301953620",
+    "[推算]B_abs_err_nm": "249.736390000",
+    "[推算]B_err_nm": "-249.736390000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001386380",
+    "[推算对照]NIST_Ritz_vac_nm": "371.30334",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "221/900",
+    "line": "Hν",
+    "n_lower": 2,
+    "n_upper": 15,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "2800",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "370.490700000",
+     "370.491900000"
+    ],
+    "[实测]NIST_obs_vac_nm": "370.4913",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.001364762",
+    "[推算]A_err_nm": "-0.001364762",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "370.489295238",
+     "370.490575238"
+    ],
+    "[推算]A_pred_nm": "370.489935238",
+    "[推算]B_abs_err_nm": "248.924290000",
+    "[推算]B_err_nm": "-248.924290000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001384762",
+    "[推算对照]NIST_Ritz_vac_nm": "370.49132",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "63/256",
+    "line": "Hξ",
+    "n_lower": 2,
+    "n_upper": 16,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "2300",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "369.820300000",
+     "369.821500000"
+    ],
+    "[实测]NIST_obs_vac_nm": "369.8209",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.001259053",
+    "[推算]A_err_nm": "-0.001259053",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "369.819002105",
+     "369.820279789"
+    ],
+    "[推算]A_pred_nm": "369.819640947",
+    "[推算]B_abs_err_nm": "248.253890000",
+    "[推算]B_err_nm": "-248.253890000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001389053",
+    "[推算对照]NIST_Ritz_vac_nm": "369.82103",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "285/1156",
+    "line": "Hο",
+    "n_lower": 2,
+    "n_upper": 17,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "2300",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "369.259600000",
+     "369.260800000"
+    ],
+    "[实测]NIST_obs_vac_nm": "369.2602",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.000407125",
+    "[推算]A_err_nm": "-0.000407125",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "369.259155000",
+     "369.260430750"
+    ],
+    "[推算]A_pred_nm": "369.259792875",
+    "[推算]B_abs_err_nm": "247.693190000",
+    "[推算]B_err_nm": "-247.693190000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001397125",
+    "[推算对照]NIST_Ritz_vac_nm": "369.26119",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "20/81",
+    "line": "Hπ",
+    "n_lower": 2,
+    "n_upper": 18,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "2000",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "368.787500000",
+     "368.788700000"
+    ],
+    "[实测]NIST_obs_vac_nm": "368.7881",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.000783950",
+    "[推算]A_err_nm": "-0.000783950",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "368.786678992",
+     "368.787953109"
+    ],
+    "[推算]A_pred_nm": "368.787316050",
+    "[推算]B_abs_err_nm": "247.221090000",
+    "[推算]B_err_nm": "-247.221090000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001393950",
+    "[推算对照]NIST_Ritz_vac_nm": "368.78871",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "357/1444",
+    "line": "Hρ",
+    "n_lower": 2,
+    "n_upper": 19,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "1700",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "368.386500000",
+     "368.387700000"
+    ],
+    "[实测]NIST_obs_vac_nm": "368.3871",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.002221212",
+    "[推算]A_err_nm": "-0.002221212",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "368.384242424",
+     "368.385515152"
+    ],
+    "[推算]A_pred_nm": "368.384878788",
+    "[推算]B_abs_err_nm": "246.820090000",
+    "[推算]B_err_nm": "-246.820090000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001391212",
+    "[推算对照]NIST_Ritz_vac_nm": "368.38627",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "99/400",
+    "line": "Hσ",
+    "n_lower": 2,
+    "n_upper": 20,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "1700",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "368.041200000",
+     "368.042400000"
+    ],
+    "[实测]NIST_obs_vac_nm": "368.0418",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.002545469",
+    "[推算]A_err_nm": "-0.002545469",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "368.038618764",
+     "368.039890297"
+    ],
+    "[推算]A_pred_nm": "368.039254531",
+    "[推算]B_abs_err_nm": "246.474790000",
+    "[推算]B_err_nm": "-246.474790000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001395469",
+    "[推算对照]NIST_Ritz_vac_nm": "368.04065",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "437/1764",
+    "line": "Hτ",
+    "n_lower": 2,
+    "n_upper": 21,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "1400",
+    "NIST_line_ref": "L7436c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "367.741700000",
+     "367.742900000"
+    ],
+    "[实测]NIST_obs_vac_nm": "367.7423",
+    "[实测]NIST_unc_nm": "0.0006",
+    "[推算]A_abs_err_nm": "0.002094750",
+    "[推算]A_err_nm": "-0.002094750",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "367.739570000",
+     "367.740840500"
+    ],
+    "[推算]A_pred_nm": "367.740205250",
+    "[推算]B_abs_err_nm": "246.175290000",
+    "[推算]B_err_nm": "-246.175290000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001394750",
+    "[推算对照]NIST_Ritz_vac_nm": "367.74160",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "30/121",
+    "line": "Hυ",
+    "n_lower": 2,
+    "n_upper": 22,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "1300",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "367.483000000",
+     "367.489000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "367.486",
+    "[实测]NIST_unc_nm": "0.003",
+    "[推算]A_abs_err_nm": "0.006295486",
+    "[推算]A_err_nm": "-0.006295486",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "367.479069714",
+     "367.480339314"
+    ],
+    "[推算]A_pred_nm": "367.479704514",
+    "[推算]B_abs_err_nm": "245.918990000",
+    "[推算]B_err_nm": "-245.918990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001395486",
+    "[推算对照]NIST_Ritz_vac_nm": "367.48110",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "525/2116",
+    "line": "Hφ",
+    "n_lower": 2,
+    "n_upper": 23,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "1200bl",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "367.227000000",
+     "367.247000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "367.237",
+    "[实测]NIST_unc_nm": "0.010",
+    "[推算]A_abs_err_nm": "0.014386853",
+    "[推算]A_err_nm": "0.014386853",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "367.250752448",
+     "367.252021259"
+    ],
+    "[推算]A_pred_nm": "367.251386853",
+    "[推算]B_abs_err_nm": "245.669990000",
+    "[推算]B_err_nm": "-245.669990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001403147",
+    "[推算对照]NIST_Ritz_vac_nm": "367.25279",
+    "blend_flagged_by_NIST": true,
+    "deltaE_exact": "143/576",
+    "line": "Hχ",
+    "n_lower": 2,
+    "n_upper": 24,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "1300",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "367.047000000",
+     "367.053000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "367.050",
+    "[实测]NIST_unc_nm": "0.003",
+    "[推算]A_abs_err_nm": "0.000150966",
+    "[推算]A_err_nm": "0.000150966",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "367.049516908",
+     "367.050785024"
+    ],
+    "[推算]A_pred_nm": "367.050150966",
+    "[推算]B_abs_err_nm": "245.482990000",
+    "[推算]B_err_nm": "-245.482990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001399034",
+    "[推算对照]NIST_Ritz_vac_nm": "367.05155",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "621/2500",
+    "line": "Hψ",
+    "n_lower": 2,
+    "n_upper": 25,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "1000",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "366.874000000",
+     "366.880000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "366.877",
+    "[实测]NIST_unc_nm": "0.003",
+    "[推算]A_abs_err_nm": "0.005130536",
+    "[推算]A_err_nm": "-0.005130536",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "366.871235714",
+     "366.872503214"
+    ],
+    "[推算]A_pred_nm": "366.871869464",
+    "[推算]B_abs_err_nm": "245.309990000",
+    "[推算]B_err_nm": "-245.309990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001400536",
+    "[推算对照]NIST_Ritz_vac_nm": "366.87327",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "42/169",
+    "line": "Hω",
+    "n_lower": 2,
+    "n_upper": 26,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "900",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "366.709000000",
+     "366.715000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "366.712",
+    "[实测]NIST_unc_nm": "0.003",
+    "[推算]A_abs_err_nm": "0.001173614",
+    "[推算]A_err_nm": "0.001173614",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "366.712540138",
+     "366.713807090"
+    ],
+    "[推算]A_pred_nm": "366.713173614",
+    "[推算]B_abs_err_nm": "245.144990000",
+    "[推算]B_err_nm": "-245.144990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001406386",
+    "[推算对照]NIST_Ritz_vac_nm": "366.71458",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "725/2916",
+    "line": "Balmer-n27",
+    "n_lower": 2,
+    "n_upper": 27,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "1000bl",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "366.559000000",
+     "366.579000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "366.569",
+    "[实测]NIST_unc_nm": "0.010",
+    "[推算]A_abs_err_nm": "0.002291692",
+    "[推算]A_err_nm": "0.002291692",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "366.570658462",
+     "366.571924923"
+    ],
+    "[推算]A_pred_nm": "366.571291692",
+    "[推算]B_abs_err_nm": "245.001990000",
+    "[推算]B_err_nm": "-245.001990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001398308",
+    "[推算对照]NIST_Ritz_vac_nm": "366.57269",
+    "blend_flagged_by_NIST": true,
+    "deltaE_exact": "195/784",
+    "line": "Balmer-n28",
+    "n_lower": 2,
+    "n_upper": 28,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "900bl",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "366.435000000",
+     "366.455000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "366.445",
+    "[实测]NIST_unc_nm": "0.010",
+    "[推算]A_abs_err_nm": "0.001073799",
+    "[推算]A_err_nm": "-0.001073799",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "366.443293190",
+     "366.444559211"
+    ],
+    "[推算]A_pred_nm": "366.443926201",
+    "[推算]B_abs_err_nm": "244.877990000",
+    "[推算]B_err_nm": "-244.877990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001403799",
+    "[推算对照]NIST_Ritz_vac_nm": "366.44533",
+    "blend_flagged_by_NIST": true,
+    "deltaE_exact": "837/3364",
+    "line": "Balmer-n29",
+    "n_lower": 2,
+    "n_upper": 29,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "1100bl",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "366.316000000",
+     "366.336000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "366.326",
+    "[实测]NIST_unc_nm": "0.010",
+    "[推算]A_abs_err_nm": "0.003159598",
+    "[推算]A_err_nm": "0.003159598",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "366.328526786",
+     "366.329792411"
+    ],
+    "[推算]A_pred_nm": "366.329159598",
+    "[推算]B_abs_err_nm": "244.758990000",
+    "[推算]B_err_nm": "-244.758990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001400402",
+    "[推算对照]NIST_Ritz_vac_nm": "366.33056",
+    "blend_flagged_by_NIST": true,
+    "deltaE_exact": "56/225",
+    "line": "Balmer-n30",
+    "n_lower": 2,
+    "n_upper": 30,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "800",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "366.228000000",
+     "366.234000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "366.231",
+    "[实测]NIST_unc_nm": "0.003",
+    "[推算]A_abs_err_nm": "0.005618777",
+    "[推算]A_err_nm": "-0.005618777",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "366.224748589",
+     "366.226013856"
+    ],
+    "[推算]A_pred_nm": "366.225381223",
+    "[推算]B_abs_err_nm": "244.663990000",
+    "[推算]B_err_nm": "-244.663990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001398777",
+    "[推算对照]NIST_Ritz_vac_nm": "366.22678",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "957/3844",
+    "line": "Balmer-n31",
+    "n_lower": 2,
+    "n_upper": 31,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "700bl",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "366.126000000",
+     "366.146000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "366.136",
+    "[实测]NIST_unc_nm": "0.010",
+    "[推算]A_abs_err_nm": "0.004769882",
+    "[推算]A_err_nm": "-0.004769882",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "366.130597647",
+     "366.131862588"
+    ],
+    "[推算]A_pred_nm": "366.131230118",
+    "[推算]B_abs_err_nm": "244.568990000",
+    "[推算]B_err_nm": "-244.568990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001399882",
+    "[推算对照]NIST_Ritz_vac_nm": "366.13263",
+    "blend_flagged_by_NIST": true,
+    "deltaE_exact": "255/1024",
+    "line": "Balmer-n32",
+    "n_lower": 2,
+    "n_upper": 32,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "700",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "366.042000000",
+     "366.048000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "366.045",
+    "[实测]NIST_unc_nm": "0.003",
+    "[推算]A_abs_err_nm": "0.000549926",
+    "[推算]A_err_nm": "0.000549926",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "366.044917604",
+     "366.046182249"
+    ],
+    "[推算]A_pred_nm": "366.045549926",
+    "[推算]B_abs_err_nm": "244.477990000",
+    "[推算]B_err_nm": "-244.477990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001400074",
+    "[推算对照]NIST_Ritz_vac_nm": "366.04695",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "1085/4356",
+    "line": "Balmer-n33",
+    "n_lower": 2,
+    "n_upper": 33,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "700",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "365.966000000",
+     "365.972000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "365.969",
+    "[实测]NIST_unc_nm": "0.003",
+    "[推算]A_abs_err_nm": "0.001646979",
+    "[推算]A_err_nm": "-0.001646979",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "365.966720833",
+     "365.967985208"
+    ],
+    "[推算]A_pred_nm": "365.967353021",
+    "[推算]B_abs_err_nm": "244.401990000",
+    "[推算]B_err_nm": "-244.401990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001406979",
+    "[推算对照]NIST_Ritz_vac_nm": "365.96876",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "72/289",
+    "line": "Balmer-n34",
+    "n_lower": 2,
+    "n_upper": 34,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "700bl",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "365.898000000",
+     "365.918000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "365.908",
+    "[实测]NIST_unc_nm": "0.010",
+    "[推算]A_abs_err_nm": "0.012208231",
+    "[推算]A_err_nm": "-0.012208231",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "365.895159705",
+     "365.896423833"
+    ],
+    "[推算]A_pred_nm": "365.895791769",
+    "[推算]B_abs_err_nm": "244.340990000",
+    "[推算]B_err_nm": "-244.340990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001408231",
+    "[推算对照]NIST_Ritz_vac_nm": "365.89720",
+    "blend_flagged_by_NIST": true,
+    "deltaE_exact": "1221/4900",
+    "line": "Balmer-n35",
+    "n_lower": 2,
+    "n_upper": 35,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "700",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "365.826000000",
+     "365.832000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "365.829",
+    "[实测]NIST_unc_nm": "0.003",
+    "[推算]A_abs_err_nm": "0.001135356",
+    "[推算]A_err_nm": "0.001135356",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "365.829503406",
+     "365.830767307"
+    ],
+    "[推算]A_pred_nm": "365.830135356",
+    "[推算]B_abs_err_nm": "244.261990000",
+    "[推算]B_err_nm": "-244.261990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001404644",
+    "[推算对照]NIST_Ritz_vac_nm": "365.83154",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "323/1296",
+    "line": "Balmer-n36",
+    "n_lower": 2,
+    "n_upper": 36,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "700",
+    "NIST_line_ref": "L7400c29",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "365.766000000",
+     "365.772000000"
+    ],
+    "[实测]NIST_obs_vac_nm": "365.769",
+    "[实测]NIST_unc_nm": "0.003",
+    "[推算]A_abs_err_nm": "0.000750967",
+    "[推算]A_err_nm": "0.000750967",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "365.769119121",
+     "365.770382813"
+    ],
+    "[推算]A_pred_nm": "365.769750967",
+    "[推算]B_abs_err_nm": "244.201990000",
+    "[推算]B_err_nm": "-244.201990000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.001409033",
+    "[推算对照]NIST_Ritz_vac_nm": "365.77116",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "1365/5476",
+    "line": "Balmer-n37",
+    "n_lower": 2,
+    "n_upper": 37,
+    "series": "Balmer"
+   },
+   {
+    "NIST_intensity": "250000",
+    "NIST_line_ref": "L3545",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "102.572500000",
+     "102.573100000"
+    ],
+    "[实测]NIST_obs_vac_nm": "102.5728",
+    "[实测]NIST_unc_nm": "0.0003",
+    "[推算]A_abs_err_nm": "0.000635313",
+    "[推算]A_err_nm": "-0.000635313",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "102.571987500",
+     "102.572341875"
+    ],
+    "[推算]A_pred_nm": "102.572164688",
+    "[推算]B_abs_err_nm": "18.994210000",
+    "[推算]B_err_nm": "18.994210000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.000035313",
+    "[推算对照]NIST_Ritz_vac_nm": "102.57220",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "8/9",
+    "line": "Lyβ",
+    "n_lower": 1,
+    "n_upper": 3,
+    "series": "Lyman"
+   },
+   {
+    "NIST_intensity": "83000",
+    "NIST_line_ref": "L8834",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "97.250300000",
+     "97.253100000"
+    ],
+    "[实测]NIST_obs_vac_nm": "97.2517",
+    "[实测]NIST_unc_nm": "0.0014",
+    "[推算]A_abs_err_nm": "0.001908000",
+    "[推算]A_err_nm": "0.001908000",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "97.253440000",
+     "97.253776000"
+    ],
+    "[推算]A_pred_nm": "97.253608000",
+    "[推算]B_abs_err_nm": "24.315310000",
+    "[推算]B_err_nm": "24.315310000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.000042000",
+    "[推算对照]NIST_Ritz_vac_nm": "97.253650",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "15/16",
+    "line": "Lyγ",
+    "n_lower": 1,
+    "n_upper": 4,
+    "series": "Lyman"
+   },
+   {
+    "NIST_intensity": "33000",
+    "NIST_line_ref": "L3545",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "94.973800000",
+     "94.974600000"
+    ],
+    "[实测]NIST_obs_vac_nm": "94.9742",
+    "[实测]NIST_unc_nm": "0.0004",
+    "[推算]A_abs_err_nm": "0.000026563",
+    "[推算]A_err_nm": "0.000026563",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "94.974062500",
+     "94.974390625"
+    ],
+    "[推算]A_pred_nm": "94.974226563",
+    "[推算]B_abs_err_nm": "26.592810000",
+    "[推算]B_err_nm": "26.592810000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.000060438",
+    "[推算对照]NIST_Ritz_vac_nm": "94.974287",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "24/25",
+    "line": "Lyδ",
+    "n_lower": 1,
+    "n_upper": 5,
+    "series": "Lyman"
+   },
+   {
+    "NIST_intensity": "19000",
+    "NIST_line_ref": "L8834",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "93.780000000",
+     "93.782800000"
+    ],
+    "[实测]NIST_obs_vac_nm": "93.7814",
+    "[实测]NIST_unc_nm": "0.0014",
+    "[推算]A_abs_err_nm": "0.001135143",
+    "[推算]A_err_nm": "-0.001135143",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "93.780102857",
+     "93.780426857"
+    ],
+    "[推算]A_pred_nm": "93.780264857",
+    "[推算]B_abs_err_nm": "27.785610000",
+    "[推算]B_err_nm": "27.785610000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.000066143",
+    "[推算对照]NIST_Ritz_vac_nm": "93.780331",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "35/36",
+    "line": "Lyε",
+    "n_lower": 1,
+    "n_upper": 6,
+    "series": "Lyman"
+   },
+   {
+    "NIST_intensity": "5600",
+    "NIST_line_ref": "L8834",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "93.073700000",
+     "93.076500000"
+    ],
+    "[实测]NIST_obs_vac_nm": "93.0751",
+    "[实测]NIST_unc_nm": "0.0014",
+    "[推算]A_abs_err_nm": "0.000357969",
+    "[推算]A_err_nm": "-0.000357969",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "93.074581250",
+     "93.074902813"
+    ],
+    "[推算]A_pred_nm": "93.074742031",
+    "[推算]B_abs_err_nm": "28.491910000",
+    "[推算]B_err_nm": "28.491910000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.000072169",
+    "[推算对照]NIST_Ritz_vac_nm": "93.0748142",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "48/49",
+    "line": "Lyζ",
+    "n_lower": 1,
+    "n_upper": 7,
+    "series": "Lyman"
+   },
+   {
+    "NIST_intensity": "11000",
+    "NIST_line_ref": "L8834",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "92.623500000",
+     "92.626300000"
+    ],
+    "[实测]NIST_obs_vac_nm": "92.6249",
+    "[实测]NIST_unc_nm": "0.0014",
+    "[推算]A_abs_err_nm": "0.002416190",
+    "[推算]A_err_nm": "-0.002416190",
+    "[推算]A_in_NIST_interval": false,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "92.622323810",
+     "92.622643810"
+    ],
+    "[推算]A_pred_nm": "92.622483810",
+    "[推算]B_abs_err_nm": "28.942110000",
+    "[推算]B_err_nm": "28.942110000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.000076690",
+    "[推算对照]NIST_Ritz_vac_nm": "92.6225605",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "63/64",
+    "line": "Lyη",
+    "n_lower": 1,
+    "n_upper": 8,
+    "series": "Lyman"
+   },
+   {
+    "NIST_intensity": "12000",
+    "NIST_line_ref": "L8834",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "92.313400000",
+     "92.316200000"
+    ],
+    "[实测]NIST_obs_vac_nm": "92.3148",
+    "[实测]NIST_unc_nm": "0.0014",
+    "[推算]A_abs_err_nm": "0.000148219",
+    "[推算]A_err_nm": "0.000148219",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "92.314788750",
+     "92.315107688"
+    ],
+    "[推算]A_pred_nm": "92.314948219",
+    "[推算]B_abs_err_nm": "29.252210000",
+    "[推算]B_err_nm": "29.252210000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.000079281",
+    "[推算对照]NIST_Ritz_vac_nm": "92.3150275",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "80/81",
+    "line": "Lyθ",
+    "n_lower": 1,
+    "n_upper": 9,
+    "series": "Lyman"
+   },
+   {
+    "NIST_intensity": "7400",
+    "NIST_line_ref": "L8834",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "92.093300000",
+     "92.096100000"
+    ],
+    "[实测]NIST_obs_vac_nm": "92.0947",
+    "[实测]NIST_unc_nm": "0.0014",
+    "[推算]A_abs_err_nm": "0.001519697",
+    "[推算]A_err_nm": "0.001519697",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "92.096060606",
+     "92.096378788"
+    ],
+    "[推算]A_pred_nm": "92.096219697",
+    "[推算]B_abs_err_nm": "29.472310000",
+    "[推算]B_err_nm": "29.472310000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.000080903",
+    "[推算对照]NIST_Ritz_vac_nm": "92.0963006",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "99/100",
+    "line": "Lyι",
+    "n_lower": 1,
+    "n_upper": 10,
+    "series": "Lyman"
+   },
+   {
+    "NIST_intensity": "6100",
+    "NIST_line_ref": "L8834",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "91.932800000",
+     "91.935600000"
+    ],
+    "[实测]NIST_obs_vac_nm": "91.9342",
+    "[实测]NIST_unc_nm": "0.0014",
+    "[推算]A_abs_err_nm": "0.000851313",
+    "[推算]A_err_nm": "0.000851313",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "91.934892500",
+     "91.935210125"
+    ],
+    "[推算]A_pred_nm": "91.935051313",
+    "[推算]B_abs_err_nm": "29.632810000",
+    "[推算]B_err_nm": "29.632810000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.000082088",
+    "[推算对照]NIST_Ritz_vac_nm": "91.9351334",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "120/121",
+    "line": "Lyκ",
+    "n_lower": 1,
+    "n_upper": 11,
+    "series": "Lyman"
+   },
+   {
+    "NIST_intensity": "5600",
+    "NIST_line_ref": "L8834",
+    "NIST_tp_ref": "T8637",
+    "[实测]NIST_interval_nm": [
+     "91.811200000",
+     "91.813800000"
+    ],
+    "[实测]NIST_obs_vac_nm": "91.8125",
+    "[实测]NIST_unc_nm": "0.0013",
+    "[推算]A_abs_err_nm": "0.000346713",
+    "[推算]A_err_nm": "0.000346713",
+    "[推算]A_in_NIST_interval": true,
+    "[推算]A_interval_nm_from_anchor_unc": [
+     "91.812688112",
+     "91.813005315"
+    ],
+    "[推算]A_pred_nm": "91.812846713",
+    "[推算]B_abs_err_nm": "29.754510000",
+    "[推算]B_err_nm": "29.754510000",
+    "[推算]B_pred_nm": "121.567010000",
+    "[推算对照]A_minus_Ritz_nm": "-0.000083287",
+    "[推算对照]NIST_Ritz_vac_nm": "91.8129300",
+    "blend_flagged_by_NIST": false,
+    "deltaE_exact": "143/144",
+    "line": "Lyλ",
+    "n_lower": 1,
+    "n_upper": 12,
+    "series": "Lyman"
+   }
+  ],
+  "totals": {
+   "A_interval_overlap": "27/45",
+   "[推算对照]mse_A_vs_NIST_Ritz_nm2": "0.000001461500",
+   "[推算对照]rmse_A_vs_NIST_Ritz_nm": "0.001208925",
+   "benefit": true,
+   "mse_A_nm2": "0.000012593382",
+   "mse_A_nm2_exact": "5135746018600669937666878301436824773/407813093641078419788125632000000000000000",
+   "mse_A_over_mse_B_decimal": "0.000000000223395",
+   "mse_A_over_mse_B_exact": "5135746018600669937666878301436824773/22989564125250201701251284722859493317216000000",
+   "mse_B_nm2": "56372.795488228278",
+   "mse_B_nm2_exact": "1014710318788109/18000000000",
+   "nonblend_heldout": 39,
+   "nonblend_mse_A_nm2": "0.000004398462",
+   "nonblend_mse_B_nm2": "55820.701908811587",
+   "rmse_A_nm": "0.003548715",
+   "rmse_B_nm": "237.429559002"
+  }
+ },
+ "robustness_alt_anchor": {
+  "note": "换一条线单独标定（只用 Hα，不用 Lyα）；held-out=其余45条，含 Lyα。",
+  "summary": {
+   "anchor": {
+    "K_c_over_Rinf_nm_exact": "3647/40",
+    "K_interval_nm_exact": [
+     "218819/2400",
+     "218821/2400"
+    ],
+    "K_nm_decimal": "91.175000000000",
+    "[实测]lambda_anchor_vac_nm": "656.460",
+    "[实测]unc_nm": "0.003",
+    "deltaE_exact": "5/36",
+    "line": "Hα",
+    "n_lower": 2,
+    "n_upper": 3,
+    "series": "Balmer"
+   },
+   "by_series": {
+    "Balmer": {
+     "A_interval_overlap": "19/34",
+     "benefit": true,
+     "heldout": 34,
+     "mse_A_nm2": "0.000019876805",
+     "mse_B_nm2": "78480.065361717059",
+     "nonblend_heldout": 28,
+     "nonblend_mse_A_nm2": "0.000009929703",
+     "nonblend_mse_B_nm2": "77272.877100977857",
+     "rmse_A_nm": "0.004458341",
+     "rmse_B_nm": "280.142937376"
+    },
+    "Lyman": {
+     "A_interval_overlap": "9/11",
+     "benefit": true,
+     "heldout": 11,
+     "mse_A_nm2": "0.000001379324",
+     "mse_B_nm2": "313371.428777500918",
+     "nonblend_heldout": 11,
+     "nonblend_mse_A_nm2": "0.000001379324",
+     "nonblend_mse_B_nm2": "313371.428777500918",
+     "rmse_A_nm": "0.001174446",
+     "rmse_B_nm": "559.795881350"
+    }
+   },
+   "counts": {
+    "balmer_heldout": 34,
+    "balmer_total": 35,
+    "blend_flagged_heldout": 6,
+    "calibration_in_heldout": false,
+    "calibration_lines": 1,
+    "heldout": 45,
+    "lyman_heldout": 11,
+    "lyman_total": 11,
+    "total_lines": 46
+   },
+   "totals": {
+    "A_interval_overlap": "28/45",
+    "[推算对照]mse_A_vs_NIST_Ritz_nm2": "0.000004506888",
+    "[推算对照]rmse_A_vs_NIST_Ritz_nm": "0.002122943",
+    "benefit": true,
+    "mse_A_nm2": "0.000015355198",
+    "mse_A_nm2_exact": "50320051637864135316667966280347/3277069502472951587583152400000000000",
+    "mse_A_over_mse_B_decimal": "0.000000000112991",
+    "mse_A_over_mse_B_exact": "50320051637864135316667966280347/445347041146427217014708276570611966754472",
+    "mse_B_nm2": "135897.954196686447",
+    "mse_B_nm2_exact": "20384693129502967/150000000000",
+    "nonblend_heldout": 39,
+    "nonblend_mse_A_nm2": "0.000007518057",
+    "nonblend_mse_B_nm2": "143864.776291792054",
+    "rmse_A_nm": "0.003918570",
+    "rmse_B_nm": "368.643397061"
+   }
+  }
+ },
+ "schema": "TWIN-AB-SPECTRUM-FULL/1",
+ "source": {
+  "balmer_query_range_nm": [
+   "360",
+   "700"
+  ],
+  "database": "NIST Atomic Spectra Database (ASD) Lines Form, H I",
+  "lyman_query_range_nm": [
+   "90",
+   "125"
+  ],
+  "retrieved": "2026-12-16",
+  "selection": "per n: lower=2 (Balmer) or 1s (Lyman), upper integer n without J/term fine-structure label; NIST observed vacuum wavelength + unc_obs",
+  "unit": "nm",
+  "url": "https://physics.nist.gov/PhysRefData/ASD/lines_form.html",
+  "vacuum_option": "show_av=3 (Vacuum all wavelengths)"
+ }
+}
