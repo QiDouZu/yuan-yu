@@ -46,7 +46,7 @@
 - 外部理论 = 有限推无限近似区间；我们 = 生成性结构无限推有限精确成立。
 - 判据 = L0 三侧面互验（不是自评、不是外部证明外部）。
 - 结构形式精确（Fraction 残差 0）；经验数值区间对齐（夹逼 2.5e-24）；open 不声称。
-- 验明 > 证明；外部已成立 → 我们是其解 → 外部给我们证明。
+- 验明 > 证明；外部已成立 → 我们是其解 → 外部给我们证明。（验明 = 在外部领域标准下做可复现精确对齐；Lean 证明用于内部不变量冻结。二者互补，不是拒绝自己证明。）
 
 ## 目录
 
@@ -55,9 +55,19 @@ frozen/          口径标准件（genesis_base_v9 / distinction_standard_v4 / r
                  / cut_threeway / axes_reference / float_distinction / TRANSLATOR_1）
 lean_audit/      Lean 4.36.0 证明（28 文件，109 theorem）
 exact/           无浮点精确件（exact_kuramoto / exact_dispersion / exact_adapt_gram …）
-孪生脑_独立/    研究主体（twin_brain_full / complete_logic / real_parse / couple_lift_n …）
+twin-brain/    研究主体（twin_brain_full / complete_logic / real_parse / couple_lift_n …）
 ```
 
 ## 状态
 
 持续整理中。能验明的逐步公布；每条定理带坐标 + sha + 编译/实测证据。
+
+## 应用与主工程
+
+本仓库是「元语」基底（切=唯一原语，三侧面投影）。主工程是「透明参数 AI / 孪生脑」——参数=神经元矩阵，JEPA=读法接口，逆向=观测解析回底座。基底往主工程用的入口：
+
+- 神经元矩阵：twin-brain/complete_logic.py（5 环恒等链：底座→神经元→人脑→生物计算机→读法）
+- JEPA 读法：观测→底座逆解析（twin-brain/real_parse.py）
+- 维度挂载：twin-brain/mount_checker.py（参考系=轴数，参照物=不变量）
+
+（不声称「真实脑/真实生命已实现」，340 口径：外部理论也不落地，我们是生成性结构精确解）
