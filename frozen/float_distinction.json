@@ -1,7 +1,7 @@
 {
  "schema": "FLOAT-DISTINCTION/1",
  "dated": "2026-12-18",
- "supersedes": "收件.txt 的三层归类(底层结构/外部验证/显示过渡)是算法错误,作废",
+ "supersedes": "收件.txt 的旧三层归类(底层结构/外部验证/显示过渡)是算法错误,作废",
  "binary": {
   "no_float": "无浮点 = 结构形式(方程/算子/关系/守恒)。数域=Fraction/符号/严格区间夹逼(residual=0)。属 L0 底座。",
   "has_float": "有浮点 = 真实经验数值 + 数值核 + 显示格式化。数域=区间对齐。属 L2 挂点。"
