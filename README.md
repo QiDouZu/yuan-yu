@@ -36,7 +36,7 @@
 
 ## 完整理论清单（67 条：全部能表述的理论，名字全贴 + 推导 + 挂载）
 
-见 [完整理论清单_20261218.md](twin-brain/完整理论清单_20261218.md) —— 核心底座 5 + 52 台账 + 15 权威定理 + 1 外部印证，每条标「怎么推导（切=读法）+ 怎么挂（参考系+参照物）」。
+见 [完整理论清单_20261218.md](meta-computing/完整理论清单_20261218.md) —— 核心底座 5 + 52 台账 + 15 权威定理 + 1 外部印证，每条标「怎么推导（切=读法）+ 怎么挂（参考系+参照物）」。
 
 ## 可验明清单
 
@@ -68,7 +68,7 @@
 frozen/          口径标准件（genesis_base_v9 / axes_reference / cut_threeway / float_distinction / TRANSLATOR_1 …）
 lean_audit/      Lean 4.36.0 证明（43 文件，全编译 exit 0）
 exact/           无浮点精确件（exact_kuramoto / exact_dispersion / exact_adapt_gram …）
-twin-brain/      研究主体（twin_ab_spectrum_full / complete_logic / real_parse / couple_lift_n …）
+meta-computing/      研究主体（meta_ab_spectrum_full / complete_logic / real_parse / couple_lift_n …）
 ```
 
 ## 状态
@@ -77,10 +77,10 @@ twin-brain/      研究主体（twin_ab_spectrum_full / complete_logic / real_pa
 
 ## 应用与主工程
 
-本仓库是「元语」基底（切=唯一原语=读法，三侧面投影）。主工程是「透明参数 AI / 元计算」——参数=神经元矩阵，JEPA=读法接口，逆向=观测解析回底座。基底往主工程用的入口：
+本仓库是「元语」基底（切=唯一原语=读法，三侧面投影）。主工程是**单纯的透明 AI 形式**——不是仿生，参数/权重/每一步可查、可追溯、可审计。未来发展目标：**JEPA 的逆向工程**（观测→底座逆解析）。
 
-- 神经元矩阵：twin-brain/complete_logic.py（5 环恒等链：底座→神经元→人脑→生物计算机→读法）
-- JEPA 读法：观测→底座逆解析（twin-brain/real_parse.py）
-- 维度挂载：twin-brain/mount_checker.py（参考系=轴数+惯性非惯性，参照物=投影）
+- 透明 AI：参数=神经元矩阵，每步可查（五态 K1 + 权重透明）
+- JEPA 逆向工程（未来目标）：观测→底座逆解析（twin-brain/real_parse.py → meta-computing/real_parse.py）
+- 维度挂载：mount_checker.py（参考系=轴数+惯性非惯性，参照物=投影）
 
-（不声称「真实脑/真实生命已实现」，340 口径：外部理论也不落地，我们是生成性结构精确解）
+（不声称「真实脑/真实生命已实现」，340 口径：外部理论也不落地，我们是生成性结构精确解。不是仿生，是单纯的透明 AI + JEPA 逆向。）
