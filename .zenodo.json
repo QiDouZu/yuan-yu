@@ -1,6 +1,6 @@
 {
   "title": "元语 · 孪生脑统一精确基底（Twin Brain · Unified Exact Substrate）",
-  "description": "切为唯一原语；量子力学、离散微积分、相对论是同一母体（切）在三个基底上的投影读数。外部理论经维度挂载接入，结构形式精确（Fraction/符号/Lean），经验数值区间夹逼对齐。含 29 个 Lean 4.36.0 证明（109 theorem）+ frozen 口径标准件 + 真实 NIST 谱线 held-out A-B。",
+  "description": "切为唯一原语；量子力学、离散微积分、相对论是同一母体（切）在三个基底上的投影读数。外部理论经维度挂载接入，结构形式精确（Fraction/符号/Lean），经验数值区间夹逼对齐。含 29 个 Lean 4.36.0 证明（144+ theorem）+ frozen 口径标准件 + 真实 NIST 谱线 held-out A-B。",
   "creators": [
     {
       "name": "阿余",
