@@ -1,0 +1,94 @@
+{
+ "schema": "DISTINCTION-STANDARD/3",
+ "dated": "2026-12-18",
+ "supersedes": "DISTINCTION-STANDARD/2 (v2 把底座三侧面 DEC/相对论/QM 误归 logic 侧，造成'外部证明外部'循环双标；v3 废此循环)",
+ "three_layers": {
+  "L0_base": "最底层构造=底座本体=切(唯一原语)展开的三侧面，互相是同一底座而非外部：QM(Born=‖z‖²、有理旋转G3/G6) + DEC(∂²=0、Stokes、δ伴随) + 相对论(s²=t²−x²、半快度compose)。精确 Fraction/符号，入冻。",
+  "L1_reference": "参考系构造(也是底层)：参照物=绝对不变量(K1/λ/‖z‖²/s²/χ)；参考系=帧+群g=有限轴=对无限基座的一次投影π(298)。",
+  "L2_external_mount": "外部挂点(真正的外部)：化学标定/生物统计/神经经验参数/热力学/真实光谱/语料/多模态读数。落在浮点区间，是 L0 在 L1 下的读数。不入冻，入 参考/external/。"
+ },
+ "judgment_rule": "判据=L0 三侧面互相验明(同一底座的不同侧面交叉核对=验明)；L2 挂点只作区间对齐，不作判据。废 289 '判据=外部结构' 的循环表述——DEC/相对论/QM 不是外部，是底座本体。",
+ "structure_vs_logic": {
+  "structure": "L0 三侧面 + L1 参考系构造 = 我们的精确生成形式，入冻",
+  "logic_mount": "L2 外部挂点 = 外部命题+误差区间，不入冻"
+ },
+ "components": [
+  {
+   "name": "切",
+   "structure": "链复形(C_k,∂), ∂²=0, δ=∂*, 精度θ→θ/2 (DEC侧面)",
+   "mount": "—(纯底座，无外部挂点)",
+   "reference_object": "同调类/holonomy/守恒Σδ",
+   "reference_frame": "切层n/帧g"
+  },
+  {
+   "name": "五态",
+   "structure": "记录(σ,R_s,A,θ,φ)+K1=blake2b canonical",
+   "mount": "—(哈希数学=底座)",
+   "reference_object": "K1(绝对锚)",
+   "reference_frame": "ns/ver/观测者"
+  },
+  {
+   "name": "神经元矩阵",
+   "structure": "LIF递推 v'=leak·v+W·s+I(δ耦合实例);内积",
+   "mount": "神经经验参数(发放阈值/时间常数)落区间",
+   "reference_object": "相位差/发放率",
+   "reference_frame": "tick/观测窗"
+  },
+  {
+   "name": "人脑机制",
+   "structure": "预测编码误差降=Dirichlet极小;Hopfield E=-½Σwss(拉普拉斯谱)",
+   "mount": "认知科学经验参数(学习率等)落区间",
+   "reference_object": "能量E/误差",
+   "reference_frame": "层级/帧"
+  },
+  {
+   "name": "生物计算机",
+   "structure": "CRN守恒=∂²=0化学实例;DNA互补=π左逆;酶催化=缓存切",
+   "mount": "化学反应速率常数/键能标定落区间",
+   "reference_object": "守恒量/键级",
+   "reference_frame": "浓度/温度"
+  },
+  {
+   "name": "读法SR/QM",
+   "structure": "s²=t²−x²不变;Born=‖z‖²;δE(SR+QM侧面=底座本体)",
+   "mount": "真实光谱/测量标定落区间(如Hα656.3nm实测)",
+   "reference_object": "s²/‖z‖²/Δ",
+   "reference_frame": "boost帧/测量基"
+  },
+  {
+   "name": "对话/解析",
+   "structure": "π翻译 NL→特征→原理;原型召回;解析逆",
+   "mount": "NL语义/语料落区间",
+   "reference_object": "原理/读法",
+   "reference_frame": "问句语境/语言"
+  },
+  {
+   "name": "生命/自创生",
+   "structure": "自环代谢/不动点 closure⊇needed",
+   "mount": "生物学经验/适应度落区间",
+   "reference_object": "稳态E/适应度",
+   "reference_frame": "代际/环境"
+  },
+  {
+   "name": "层级递推",
+   "structure": "胞腔升维3→4→5→6(∂²=0,χ=1)(DEC侧面)",
+   "mount": "—(代数拓扑=底座数学)",
+   "reference_object": "Euler示性χ/同调",
+   "reference_frame": "维数层/切深"
+  },
+  {
+   "name": "多模态",
+   "structure": "c=λf跨模态;DFT(相对论侧面+DEC谱)",
+   "mount": "光学/色度学标定落区间",
+   "reference_object": "频率f",
+   "reference_frame": "模态观测"
+  }
+ ],
+ "honest_gaps": [
+  "学习件(对话/生命)的结构vs挂点边界仍松:训练出的权重算结构(入冻)还是挂点(区间)?待严格界定",
+  "对话/生命的参照系群g未具体写出(语境/代际的群作用不明确)",
+  "覆盖10组件,孪生脑其余件(JEPA接口/命名/免疫等)未四分",
+  "参照物'不变量'需逐件给出具体守恒式,部分仍是指派而非推导",
+  "L2 外部挂点清单未穷举(化学标定/生物统计/神经参数的具体条目待列)"
+ ]
+}
