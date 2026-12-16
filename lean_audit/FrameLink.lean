@@ -1,5 +1,5 @@
 import Mathlib
--- 链接总schema: 参考系=群作用, 参照物=不变量 I(g·x)=I(x)。三实例:旋转保范/平移保相对差/boost保s²。
+-- 链接总schema: 参考系=群作用(轴数+惯性/非惯性), 参照物=参考系的投影, 不变量 I(g·x)=I(x) 是投影不动点读数。三实例:旋转保范/平移保相对差/boost保s²。
 theorem rot_norm (a b c s:ℚ)(h:c*c+s*s=1) : (c*a-s*b)^2+(s*a+c*b)^2 = a^2+b^2 := by
   have h2 : (c*a-s*b)^2+(s*a+c*b)^2 = (c*c+s*s)*(a*a+b*b) := by ring
   rw [h2, h]; ring
