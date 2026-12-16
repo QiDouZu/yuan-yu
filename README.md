@@ -53,9 +53,9 @@
 ```
 frozen/          口径标准件（genesis_base_v9 / distinction_standard_v4 / referential_standard_v6
                  / cut_threeway / axes_reference / float_distinction / TRANSLATOR_1）
-lean_audit/      Lean 4.36.0 证明（28 文件，109 theorem）
+lean_audit/      Lean 4.36.0 证明（29 文件，109 theorem）
 exact/           无浮点精确件（exact_kuramoto / exact_dispersion / exact_adapt_gram …）
-twin-brain/    研究主体（twin_brain_full / complete_logic / real_parse / couple_lift_n …）
+twin-brain/    研究主体（twin_ab_spectrum_full / complete_logic / real_parse / couple_lift_n …）
 ```
 
 ## 状态
