@@ -1,7 +1,7 @@
 {
  "schema": "DISTINCTION-STANDARD/4",
  "dated": "2026-12-18",
- "supersedes": "DISTINCTION-STANDARD/3 (v3 只列三层骨架；v4 补全 L0 三侧面完整形式清单 + L1 投影/切分参考系参照物 + 切母体定义 + Mathlib 工具链，作 L0/L1 完整展开)",
+ "supersedes": "DISTINCTION-STANDARD/3 (v3 只列旧三层骨架(已废,现两层)；v4 补全 L0 三侧面完整形式清单 + L1 投影/切分参考系参照物 + 切母体定义 + Mathlib 工具链，作 L0/L1 完整展开)",
  "cut_mother": "切 = 拓扑耦合结构切分的三方向：①耦合=正切33→4加轴(lift,跨维升维,不丢信息 π∘L=id) ②相对关系=G4相位差θj−θi(同维参照,换帧不变,锁相=相位差恒定) ③投影=反切π同维读数(丢相对,L∘π≠id,损失正交勾股,E_n减半可控)。投影是'读'、耦合是'建'；接外部先耦合后投影，投影接不完整=缺耦合方向。详见 cut_threeway.json。",
  "three_layers": {
   "L0_base": "最底层构造=底座本体=切展开的三侧面，互相是同一底座非外部：QM(Born=‖z‖²/有理旋转/SU(2)/SU(3)/谐振子) + DEC(∂²=0/Stokes/δ/DFT/谱) + 相对论(s²/半快度/Doppler)。精确 Fraction，入冻。",
