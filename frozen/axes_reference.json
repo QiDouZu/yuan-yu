@@ -1,7 +1,7 @@
 {
  "schema": "AXES-REFERENCE/1",
  "dated": "2026-12-18",
- "what": "参考系/参照物精确口径（阿余纠正）：内嵌 = 任何定理都是「参照物 + 参考系 + 同频耦合」的结构。参照系=轴数(维度)；参照物=低参考系在高参考系的内嵌形式；同频耦合=同频(同层次)的东西耦合加轴（33→4=点耦合同频成线）。挂不上(不能同频耦合)=定义不能互相指=底层元语问题（定义体系不自洽）。",
+ "what": "切=加轴(升维 X[n]→X[n+1])/减轴(降维，投影，丢相对)；同频耦合=面映射的组合(compose face maps，33→4=两个0单纯形合成1单纯形)；点线面=0/1/2单纯形。 参照物 = 单纯对象(SimplicialObject)的面映射(face maps)：点=0单纯形、线=1单纯形、面=2单纯形；n维单纯形 X[n] 的面是 X[n−1]；边界 ∂=面映射交替和(alternatingFaceMapComplex)；∂²=0(ChainComplex.d_comp_d)。不变量=投影不动点/读数。",
  "axes_reference": {
   "reference_frame": "参照系 = 上限轴 = 当前最高那根轴（连续/相对侧）。加轴=耦合（升维，N→N+1）后，新轴成为新参照系。",
   "reference_object": "参照物 = 低参考系在高参考系的内嵌形式（内嵌递推）：低维参考系（点/线/面）在高维参考系（体）里的形式。内嵌递推=每切一次低维内嵌到高维；组合形式爆炸=n 维有 C(n+1,k+1) 个 k 维内嵌（组合数随维度指数增长）。",
@@ -10,7 +10,9 @@
   "projection_loss": "投影损失 = y − Lπy，和为零，勾股正交；同参照系递推结构降轴时丢相对。",
   "same_frequency_coupling": "同频耦合 = 切的核心机制：两个同频(同层次)的东西耦合成一根新轴（同频耦合加轴）。不同频(不同层次)的东西不能直接耦合——那是挂不上(定义不能互相指)。"
  },
- "key": "内嵌=参照物+参考系+同频耦合。任何定理都是这三样的结构；挂不上=定义不能互相指=底层问题。",
+ "key": "参照物=SimplicialObject 的面映射(face maps)，切=加轴(升维)/减轴(投影)；同频耦合=面映射的组合。",
  "theorems": "lean_audit/AxesReference.lean（4条：proj_idempotent/invariant_under_axes/loss_sum_zero/pythagoras_split，编译 exit0）+ Projection.lean + ProjectionLoss.lean + Coupling.lean + cut_threeway.json",
- "no_solution_means": "挂不上(不能同频耦合) = 定义不能互相指 = 底层元语问题(定义体系不自洽，定义之间不能互相指向/推导)。除此之外，一切定理都是「参照物+参考系+同频耦合」的结构，全有解。"
+ "no_solution_means": "挂不上(面映射不能组合/∂²≠0)=定义不能互相指=底层元语问题。除此之外全有解(证明=定义内推导)。",
+ "reference_object": "参照物 = 单纯对象(SimplicialObject)的面映射(face maps)：点=0单纯形、线=1单纯形、面=2单纯形；n维单纯形 X[n] 的面是 X[n−1]；边界 ∂=面映射交替和(alternatingFaceMapComplex)；∂²=0(ChainComplex.d_comp_d)。不变量=投影不动点/读数。",
+ "recursion_cut": "切=加轴(升维 X[n]→X[n+1])/减轴(降维，投影，丢相对)；同频耦合=面映射的组合(compose face maps，33→4=两个0单纯形合成1单纯形)；点线面=0/1/2单纯形。"
 }
