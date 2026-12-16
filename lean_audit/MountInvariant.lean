@@ -1,6 +1,6 @@
 import Mathlib
--- MountInvariant.lean：维度挂载的两种不变 —— ①群作用不变(不变量=参照物) ②投影幂等(不动点)。
--- 对应 axes_reference.json：参照物=不变量(群作用不动点) + 投影不动点(幂等)。
+-- MountInvariant.lean：维度挂载的两种不变 —— ①群作用不变(不变量=投影不动点读数) ②投影幂等(不动点)。
+-- 对应 axes_reference.json：参照物=参考系的投影；不变量=投影不动点(幂等)是读数。
 
 -- ① 群作用不变：I(g·x)=I(x)，换轴(群作用)不动
 -- 例：SR s²=t²−x² 在 boost 下不变
