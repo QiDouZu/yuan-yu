@@ -7,7 +7,7 @@
  "directions": [
   {
    "dir": "component_to_base",
-   "file": "研究/孪生脑_独立_20261218/math_logic_transform.py",
+   "file": "研究/元计算_独立_20261218/math_logic_transform.py",
    "src": "13组件(神经元/化学/物理/动力学/膜/趋化/黏菌/JEPA接口)",
    "dst": "底座算子 ∂/δ/π/compose/半快度",
    "op": "映射T",
@@ -15,7 +15,7 @@
   },
   {
    "dir": "quantity_to_quantity",
-   "file": "研究/孪生脑_独立_20261218/base_mediated.py",
+   "file": "研究/元计算_独立_20261218/base_mediated.py",
    "src": "频率/波长/能量/速度",
    "dst": "互算",
    "op": "c=λf(G5)/半快度compose/δE",
@@ -23,7 +23,7 @@
   },
   {
    "dir": "link_to_link",
-   "file": "研究/孪生脑_独立_20261218/complete_logic.py",
+   "file": "研究/元计算_独立_20261218/complete_logic.py",
    "src": "底座→神经元→人脑→生物计算机→读法",
    "dst": "5环链",
    "op": "每环恒等+外部对照",
@@ -31,12 +31,12 @@
   },
   {
    "dir": "observation_to_base",
-   "file": "研究/孪生脑_独立_20261218/real_parse.py",
+   "file": "研究/元计算_独立_20261218/real_parse.py",
    "src": "真实观测(光谱/速度/文本)",
    "dst": "底座结构(量子数/半快度/原理)",
    "op": "逆解析",
    "identity": "Hα→(2,3) err<1e-3; 0.8c→t=1/2"
   }
  ],
- "status": "已实现未记录未冻结→本件补记录;冻结=口径(登记件),转化文件本体留孪生脑层MANIFEST"
+ "status": "已实现未记录未冻结→本件补记录;冻结=口径(登记件),转化文件本体留元计算层MANIFEST"
 }
