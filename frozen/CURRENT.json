@@ -15,9 +15,9 @@
  ],
  "external_reference": "研究\\底层重建_20261216\\参考\\external\\ (external_theory_solutions.json 52行 / multimodal_ledger.json / interval_reverify.json / parameter_lines.json / qn_interface.json)",
  "archive": "frozen\\archive\\ (v1–v3, genesis_base v1)",
- "distinction_standard": "distinction_standard_v4.json (三层+切母体+L0三侧面完整形式+L1投影/切分参考系参照物+Mathlib工具链)",
+ "distinction_standard": "distinction_standard_v4.json (两层:底层切+上层参考系参照物变化;切母体+三侧面+Mathlib工具链)",
  "translator": "TRANSLATOR_1.json (转化四方向: component_to_base / quantity_to_quantity / link_to_link / observation_to_base)",
- "float_distinction": "float_distinction.json (浮点有无二元: 结构无浮点 vs 经验有浮点区间; 废收件.txt三层归类)",
+ "float_distinction": "float_distinction.json (浮点有无二元: 结构无浮点 vs 经验有浮点区间; 废收件.txt旧三层归类)",
  "cut_threeway": "cut_threeway.json (切三方向: 耦合不丢/相对关系换帧不变/投影丢相对; Coupling.lean 7条定理)",
  "axes_reference": "axes_reference.json (参照物=SimplicialObject面映射face maps,切=加轴/减轴,同频耦合=面映射组合,∂²=0)",
  "unified_caliber": "unified_caliber.json (统合口径链: 切→五态→三侧面→参考系参照物→耦合投影→浮点→区间→生成性)"
