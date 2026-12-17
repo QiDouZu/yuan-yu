@@ -45,6 +45,7 @@ def main():
     ap.add_argument('--ref-kind'); ap.add_argument('--refs-of'); ap.add_argument('--ref-summary', action='store_true'); ap.add_argument('--unresolved-refs', action='store_true'); ap.add_argument('--ref-atom')
     ap.add_argument('--chain'); ap.add_argument('--chains', action='store_true')
     ap.add_argument('--explain')
+    ap.add_argument('--tickets', action='store_true'); ap.add_argument('--candidates', action='store_true')
     a = ap.parse_args()
     contracts = load('contracts.json')['contracts']; byid = {c['id']: c for c in contracts}
     crit = load('criteria.json'); cards = {c['id']: c for c in crit['cards']}
@@ -52,6 +53,23 @@ def main():
 
     def as_json(x):
         print(json.dumps(x, ensure_ascii=False, indent=1)); return 0
+
+    if a.tickets:
+        tk = load('redrill_tickets.json')
+        if a.json: return as_json(tk)
+        print('TICKET/1: %d 张候选票（只提案，auto_apply=false）' % len(tk['tickets']))
+        for t in tk['tickets']:
+            print('%s | %s [%s] | rule=%s' % (t['ticket_id'], t['contract'], t['current_status'], t['rule']))
+            for s in t.get('signal', []): print('    %s: …%s…' % (s['field'], s['quote']))
+            print('    -> ' + t['suggested_action'])
+        return 0
+    if a.candidates:
+        cc = load('coupling_candidates.json')
+        if a.json: return as_json(cc)
+        print('CANDIDATE/1: %d 条候选耦合（只是形状相似的线索，不是 proven）' % len(cc['candidates']))
+        for x in cc['candidates'][:a.limit]:
+            print('%s %.3f %s(%s) ~ %s(%s) | %s' % (x['candidate_id'], x['score'], x['from'], x['theorem_from'], x['to'], x['theorem_to'], ','.join(x['shared_features'])))
+        return 0
 
     if a.explain:
         ex = load('explanations.json'); entries = {e['id']: e for e in ex['entries']}

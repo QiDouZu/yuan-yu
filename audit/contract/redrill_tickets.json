@@ -1,0 +1,28 @@
+{
+ "schema": "TICKET/1",
+ "date": "2026-12-18",
+ "note": "重蒸馏票据扫描（只提案，不改 contracts.json）：R1=blocked/open 契约自述里已有反例/已证伪措辞 → 出票待人审。",
+ "scanned_non_proven": 11,
+ "tickets": [
+  {
+   "ticket_id": "RT-20261218-01",
+   "contract": "U3-loss-entropy-area",
+   "current_status": "blocked",
+   "kind": "hypothesis",
+   "rule": "R1_self_text_has_counterexample",
+   "signal": [
+    {
+     "field": "claim",
+     "quote": "式见 U3-general-equation 有反例）"
+    }
+   ],
+   "suggested_action": "HUMAN_REVIEW: 读 self_text 的反例，判断走 重蒸馏（收窄 claim / 降级 / 改判 falsified）",
+   "auto_apply": false,
+   "needs_human": true
+  }
+ ],
+ "count": 1,
+ "rules": [
+  "R1_self_text_has_counterexample"
+ ]
+}
