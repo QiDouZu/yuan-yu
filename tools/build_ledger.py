@@ -63,6 +63,7 @@ SILVER_DESC = {
  "SRDoppler":"Doppler 因子的代数互易/同态恒等式",
  "Telescope":"列表望远镜求和",
  "V2_ReDerivation":"v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）",
+ "V3_IntermediateLinks":"v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。",
 }
 
 MECH = {"rfl","simp","simp_all","dsimp","ring","ring_nf","norm_num","omega","linarith","nlinarith","grind","field_simp","positivity","trivial","decide","exact","assumption","constructor","intro","subst"}

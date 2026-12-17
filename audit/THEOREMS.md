@@ -1586,3 +1586,45 @@
 - 陈述：`(θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n + 1) = E θ0 (n + 1)`
 - 策略：rw, ring
 
+## `V3_IntermediateLinks::diagProj_idem`（银级 · active）
+- 位置：`lean_audit/V3_IntermediateLinks.lean:35`
+- 形态：重写/引用（simp+ext）
+- 陈述：`(x : ℚ × ℚ) : diagProj (diagProj x) = diagProj x`
+- 策略：simp, ext
+
+## `V3_IntermediateLinks::diagProj_orthogonal`（银级 · active）
+- 位置：`lean_audit/V3_IntermediateLinks.lean:38`
+- 形态：机械闭合（ring+simp）
+- 陈述：`(x : ℚ × ℚ) : dot (x - diagProj x) (diagProj x) = 0`
+- 策略：simp, ring
+
+## `V3_IntermediateLinks::pythagoras_diag`（银级 · active）
+- 位置：`lean_audit/V3_IntermediateLinks.lean:43`
+- 形态：机械闭合（ring+simp）
+- 陈述：`(x : ℚ × ℚ) : norm2 x = norm2 (diagProj x) + norm2 (x - diagProj x)`
+- 策略：simp, ring
+
+## `V3_IntermediateLinks::skewProj_idem`（银级 · active）
+- 位置：`lean_audit/V3_IntermediateLinks.lean:51`
+- 形态：重写/引用（simp+ext）
+- 陈述：`(x : ℚ × ℚ) : skewProj (skewProj x) = skewProj x`
+- 策略：simp, ext
+
+## `V3_IntermediateLinks::skewProj_not_orthogonal`（银级 · active）
+- 位置：`lean_audit/V3_IntermediateLinks.lean:54`
+- 形态：机械闭合（norm_num）
+- 陈述：`: dot (((0, 1) : ℚ × ℚ) - skewProj (0, 1)) (skewProj (0, 1)) ≠ 0`
+- 策略：norm_num
+
+## `V3_IntermediateLinks::skewProj_expands_norm2`（银级 · active）
+- 位置：`lean_audit/V3_IntermediateLinks.lean:58`
+- 形态：机械闭合（constructor+norm_num）
+- 陈述：`: norm2 (skewProj (0, 1)) = 4 ∧ norm2 (((0, 1) : ℚ × ℚ)) = 1`
+- 策略：norm_num, constructor
+
+## `V3_IntermediateLinks::idem_add_decomp`（银级 · active）
+- 位置：`lean_audit/V3_IntermediateLinks.lean:63`
+- 形态：定义重言（rfl/无策略）
+- 陈述：`{V : Type*} [AddCommGroup V] (P : V → V) (x : V) : P x + (x - P x) = x`
+- 策略：rfl/term
+

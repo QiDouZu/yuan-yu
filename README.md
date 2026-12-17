@@ -18,22 +18,22 @@
 | [audit/PROCESS_CHAIN.md](audit/PROCESS_CHAIN.md) | **过程证据链**：每条 theorem 的人读推导、Lean 形态、实际策略与 Mathlib/标准锚点；以及 G1–G8 未闭合桥 |
 | [audit/NL_TEST_REPORT.md](audit/NL_TEST_REPORT.md) | **人读口径数值测试 + 文献补全**：对同频/锁相、行波、卦限边界、弦弧差率（1/8 vs 1/4）、信息 bit、Lorentz、Collatz 的逐条测试与外部文献/Mathlib 锚点 |
 | [audit/AUDIT.md](audit/AUDIT.md) | 逐文件分级、证明形态统计（自动生成） |
-| [audit/THEOREMS.md](audit/THEOREMS.md) | 全部 264 条 theorem 的逐条陈述/位置/证明形态 |
+| [audit/THEOREMS.md](audit/THEOREMS.md) | 全部 271 条 theorem 的逐条陈述/位置/证明形态 |
 
 机器可读台账：[audit/theorem_ledger.json](audit/theorem_ledger.json)；编译记录：[audit/COMPILE.md](audit/COMPILE.md)。
 
 ## 清单（数字由 `tools/build_ledger.py` 从磁盘实测生成）
 
-- Lean 文件：**77** 个；`theorem`：**264** 条（active 242，deprecated 22）；`example`：**13** 个。
-- 分级（沿用旧口径）：金级 8 条（4 文件）、核心互指 33 条（11 文件）、银级 144 条（32 文件，含 v2 新重证 9 条）、银级（补录）57 条（24 文件）、铜级/作废 22 条（6 文件）。
-- 证明形态（关键词粗筛，非人工逐行复核）：机械闭合 116；重写/引用 76；结构化推导 48；定义重言 24。
+- Lean 文件：**78** 个；`theorem`：**271** 条（active 249，deprecated 22）；`example`：**13** 个。
+- 分级（沿用旧口径）：金级 8 条（4 文件）、核心互指 33 条（11 文件）、银级 151 条（33 文件，含 v2 新重证 9 条 + v3 中间环节 7 条）、银级（补录）57 条（24 文件）、铜级/作废 22 条（6 文件）。
+- 证明形态（关键词粗筛，非人工逐行复核）：机械闭合 120；重写/引用 78；结构化推导 48；定义重言 25。
 - 本地 Lean 4.36.0 + Mathlib 完整编译结果见 [audit/COMPILE.md](audit/COMPILE.md)。**不把未编译通过的文件计为验证通过。**
 
 ## 保留 / 降级 / 撤回
 
 | 类别 | 内容 | 处理 |
 |---|---|---|
-| 保留（过程证据链） | 264 条 theorem 全部有：结论原文/行号、人读推导、Lean 形态（策略）、Mathlib/标准锚点；其中 240 条已对齐、2 条部分对齐（rfl 重言式需修）、22 条作废 | 见 audit/PROCESS_CHAIN.md 与 process_chain.json；标准结果，不是新发现 |
+| 保留（过程证据链） | 271 条 theorem 全部有：结论原文/行号、人读推导、Lean 形态（策略）、Mathlib/标准锚点；其中 247 条已对齐、2 条部分对齐（rfl 重言式需修）、22 条作废 | 见 audit/PROCESS_CHAIN.md 与 process_chain.json；标准结果，不是新发现 |
 | 保留（严格） | 二维读数+相对差完全分解；正交投影勾股；速度合成=tanh加法；Doppler 同态；四元数范数乘法同态；离散望远镜；一般维离散 Gauss 散度定理；Lagrange 恒等式/Cauchy–Schwarz；形式 Poisson 括号 {Q,H}=0 | 见 PAPER_v2 第 1–3 节；标准结果，不是新发现 |
 | 保留（工程） | `exact/exact_kuramoto.py`（Fraction 区间算术，--selftest 19/19 通过）；`exact/exact_dispersion.py`、`exact/exact_adapt_gram.py` | 数值可靠性工具箱；验证算法误差，不验证统一理论 |
 | 降级 | 「五态」→ 工程数据模式；「切=同频=观察者视角」→ 启发式词典；透明仿生 AI → 2 特征线性 mod 3 分类教学 toy | 不称定理/产品 |
@@ -57,7 +57,7 @@ python exact/exact_kuramoto.py --selftest
 
 ## 目录
 
-- `lean_audit/`：77 个 Lean 文件（含 v2 新增 `V2_ReDerivation.lean`）；已作废文件仍在但文件头写 DEPRECATED。
+- `lean_audit/`：78 个 Lean 文件（含 v2 新增 `V2_ReDerivation.lean`、v3 新增 `V3_IntermediateLinks.lean`）；已作废文件仍在但文件头写 DEPRECATED。
 - `audit/`：本次审计产物（报告、词典、逐条台账、编译记录）。
 - `exact/`：有理/区间精确计算件。
 - `tools/`：台账与清单生成器。

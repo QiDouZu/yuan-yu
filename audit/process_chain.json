@@ -11,7 +11,8 @@
   "已对齐（初等数论）": 36,
   "已对齐（引用 Mathlib）": 2,
   "部分对齐（rfl 重言式需修）": 2,
-  "已对齐（v2 重推·定义展开）": 9
+  "已对齐（v2 重推·定义展开）": 9,
+  "已对齐（v3 中间环节·Lean 已证）": 7
  },
  "chains": [
   {
@@ -4483,6 +4484,121 @@
    "human_derivation": "设读数 P(p)=(p1+p2)/2、相对差 D(p)=p2−p1。完全分解：把 P、D 代入 L(a,d)=(a−d/2,a+d/2)，逐分量求平均/求差即回原值；反方向同理。只取读数不可逆：P(1,3)=P(2,2)=2 而两点不同；若存在 f 由读数恢复原点，则 f(2) 同时等于 (1,3) 与 (2,2)，矛盾。等分求和：m 个 x/m 相加得 x（m≠0）。E_n=θ0/2^(n+1)：E_{n+1}=E_n/2，且 E_n−E_{n+1}=E_{n+1}。",
    "anchor": "定义展开 + ring / field_simp / norm_num；标准对象为 ℚ² 线性分解与列表求和。",
    "chain_status": "已对齐（v2 重推·定义展开）"
+  },
+  {
+   "id": "V3_IntermediateLinks::diagProj_idem",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "line": 35,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(x : ℚ × ℚ) : diagProj (diagProj x) = diagProj x",
+   "proof_form": "重写/引用（simp+ext）",
+   "tactics": [
+    "simp",
+    "ext"
+   ],
+   "lean_proof": "by ext <;> simp [diagProj]",
+   "human_derivation": "① P(x,y)=((x+y)/2,(x+y)/2)：P∘P=P；r=x−Px 与 Px 的内积=(x−y)(x+y)/4+(y−x)(x+y)/4=0；故 ‖x‖²=‖Px‖²+‖r‖²。② Q(x,y)=(x+2y,0)：Q²=Q；取 x=(0,1)，Qx=(2,0)，‖Qx‖²=4>1=‖x‖²，且 <x−Qx,Qx>=<(−2,1),(2,0)>=−4≠0，所以 Q 非正交。③ 对任意加群上 P，P x+(x−P x)=x（阿贝尔群恒等）。这就是正交切无损/斜切有损的 Lean 内核；它不声称任意投影都无损。",
+   "anchor": "V3_IntermediateLinks.lean：diagProj_idem / diagProj_orthogonal / pythagoras_diag / skewProj_idem / skewProj_not_orthogonal / skewProj_expands_norm2 / idem_add_decomp；Lean 4.36.0 exit 0。外部锚点：Hilbert 空间投影定理（Rudin Ch.12；Halmos）；斜幂等投影范数>1 的标准结论。",
+   "chain_status": "已对齐（v3 中间环节·Lean 已证）"
+  },
+  {
+   "id": "V3_IntermediateLinks::diagProj_orthogonal",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "line": 38,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(x : ℚ × ℚ) : dot (x - diagProj x) (diagProj x) = 0",
+   "proof_form": "机械闭合（ring+simp）",
+   "tactics": [
+    "simp",
+    "ring"
+   ],
+   "lean_proof": "by simp [dot, diagProj] ring",
+   "human_derivation": "① P(x,y)=((x+y)/2,(x+y)/2)：P∘P=P；r=x−Px 与 Px 的内积=(x−y)(x+y)/4+(y−x)(x+y)/4=0；故 ‖x‖²=‖Px‖²+‖r‖²。② Q(x,y)=(x+2y,0)：Q²=Q；取 x=(0,1)，Qx=(2,0)，‖Qx‖²=4>1=‖x‖²，且 <x−Qx,Qx>=<(−2,1),(2,0)>=−4≠0，所以 Q 非正交。③ 对任意加群上 P，P x+(x−P x)=x（阿贝尔群恒等）。这就是正交切无损/斜切有损的 Lean 内核；它不声称任意投影都无损。",
+   "anchor": "V3_IntermediateLinks.lean：diagProj_idem / diagProj_orthogonal / pythagoras_diag / skewProj_idem / skewProj_not_orthogonal / skewProj_expands_norm2 / idem_add_decomp；Lean 4.36.0 exit 0。外部锚点：Hilbert 空间投影定理（Rudin Ch.12；Halmos）；斜幂等投影范数>1 的标准结论。",
+   "chain_status": "已对齐（v3 中间环节·Lean 已证）"
+  },
+  {
+   "id": "V3_IntermediateLinks::pythagoras_diag",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "line": 43,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(x : ℚ × ℚ) : norm2 x = norm2 (diagProj x) + norm2 (x - diagProj x)",
+   "proof_form": "机械闭合（ring+simp）",
+   "tactics": [
+    "simp",
+    "ring"
+   ],
+   "lean_proof": "by simp [norm2, dot, diagProj] ring",
+   "human_derivation": "① P(x,y)=((x+y)/2,(x+y)/2)：P∘P=P；r=x−Px 与 Px 的内积=(x−y)(x+y)/4+(y−x)(x+y)/4=0；故 ‖x‖²=‖Px‖²+‖r‖²。② Q(x,y)=(x+2y,0)：Q²=Q；取 x=(0,1)，Qx=(2,0)，‖Qx‖²=4>1=‖x‖²，且 <x−Qx,Qx>=<(−2,1),(2,0)>=−4≠0，所以 Q 非正交。③ 对任意加群上 P，P x+(x−P x)=x（阿贝尔群恒等）。这就是正交切无损/斜切有损的 Lean 内核；它不声称任意投影都无损。",
+   "anchor": "V3_IntermediateLinks.lean：diagProj_idem / diagProj_orthogonal / pythagoras_diag / skewProj_idem / skewProj_not_orthogonal / skewProj_expands_norm2 / idem_add_decomp；Lean 4.36.0 exit 0。外部锚点：Hilbert 空间投影定理（Rudin Ch.12；Halmos）；斜幂等投影范数>1 的标准结论。",
+   "chain_status": "已对齐（v3 中间环节·Lean 已证）"
+  },
+  {
+   "id": "V3_IntermediateLinks::skewProj_idem",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "line": 51,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(x : ℚ × ℚ) : skewProj (skewProj x) = skewProj x",
+   "proof_form": "重写/引用（simp+ext）",
+   "tactics": [
+    "simp",
+    "ext"
+   ],
+   "lean_proof": "by ext <;> simp [skewProj]",
+   "human_derivation": "① P(x,y)=((x+y)/2,(x+y)/2)：P∘P=P；r=x−Px 与 Px 的内积=(x−y)(x+y)/4+(y−x)(x+y)/4=0；故 ‖x‖²=‖Px‖²+‖r‖²。② Q(x,y)=(x+2y,0)：Q²=Q；取 x=(0,1)，Qx=(2,0)，‖Qx‖²=4>1=‖x‖²，且 <x−Qx,Qx>=<(−2,1),(2,0)>=−4≠0，所以 Q 非正交。③ 对任意加群上 P，P x+(x−P x)=x（阿贝尔群恒等）。这就是正交切无损/斜切有损的 Lean 内核；它不声称任意投影都无损。",
+   "anchor": "V3_IntermediateLinks.lean：diagProj_idem / diagProj_orthogonal / pythagoras_diag / skewProj_idem / skewProj_not_orthogonal / skewProj_expands_norm2 / idem_add_decomp；Lean 4.36.0 exit 0。外部锚点：Hilbert 空间投影定理（Rudin Ch.12；Halmos）；斜幂等投影范数>1 的标准结论。",
+   "chain_status": "已对齐（v3 中间环节·Lean 已证）"
+  },
+  {
+   "id": "V3_IntermediateLinks::skewProj_not_orthogonal",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "line": 54,
+   "tier": "银级",
+   "status": "active",
+   "statement": ": dot (((0, 1) : ℚ × ℚ) - skewProj (0, 1)) (skewProj (0, 1)) ≠ 0",
+   "proof_form": "机械闭合（norm_num）",
+   "tactics": [
+    "norm_num"
+   ],
+   "lean_proof": "by norm_num [dot, skewProj]",
+   "human_derivation": "① P(x,y)=((x+y)/2,(x+y)/2)：P∘P=P；r=x−Px 与 Px 的内积=(x−y)(x+y)/4+(y−x)(x+y)/4=0；故 ‖x‖²=‖Px‖²+‖r‖²。② Q(x,y)=(x+2y,0)：Q²=Q；取 x=(0,1)，Qx=(2,0)，‖Qx‖²=4>1=‖x‖²，且 <x−Qx,Qx>=<(−2,1),(2,0)>=−4≠0，所以 Q 非正交。③ 对任意加群上 P，P x+(x−P x)=x（阿贝尔群恒等）。这就是正交切无损/斜切有损的 Lean 内核；它不声称任意投影都无损。",
+   "anchor": "V3_IntermediateLinks.lean：diagProj_idem / diagProj_orthogonal / pythagoras_diag / skewProj_idem / skewProj_not_orthogonal / skewProj_expands_norm2 / idem_add_decomp；Lean 4.36.0 exit 0。外部锚点：Hilbert 空间投影定理（Rudin Ch.12；Halmos）；斜幂等投影范数>1 的标准结论。",
+   "chain_status": "已对齐（v3 中间环节·Lean 已证）"
+  },
+  {
+   "id": "V3_IntermediateLinks::skewProj_expands_norm2",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "line": 58,
+   "tier": "银级",
+   "status": "active",
+   "statement": ": norm2 (skewProj (0, 1)) = 4 ∧ norm2 (((0, 1) : ℚ × ℚ)) = 1",
+   "proof_form": "机械闭合（constructor+norm_num）",
+   "tactics": [
+    "norm_num",
+    "constructor"
+   ],
+   "lean_proof": "by constructor <;> norm_num [norm2, dot, skewProj]",
+   "human_derivation": "① P(x,y)=((x+y)/2,(x+y)/2)：P∘P=P；r=x−Px 与 Px 的内积=(x−y)(x+y)/4+(y−x)(x+y)/4=0；故 ‖x‖²=‖Px‖²+‖r‖²。② Q(x,y)=(x+2y,0)：Q²=Q；取 x=(0,1)，Qx=(2,0)，‖Qx‖²=4>1=‖x‖²，且 <x−Qx,Qx>=<(−2,1),(2,0)>=−4≠0，所以 Q 非正交。③ 对任意加群上 P，P x+(x−P x)=x（阿贝尔群恒等）。这就是正交切无损/斜切有损的 Lean 内核；它不声称任意投影都无损。",
+   "anchor": "V3_IntermediateLinks.lean：diagProj_idem / diagProj_orthogonal / pythagoras_diag / skewProj_idem / skewProj_not_orthogonal / skewProj_expands_norm2 / idem_add_decomp；Lean 4.36.0 exit 0。外部锚点：Hilbert 空间投影定理（Rudin Ch.12；Halmos）；斜幂等投影范数>1 的标准结论。",
+   "chain_status": "已对齐（v3 中间环节·Lean 已证）"
+  },
+  {
+   "id": "V3_IntermediateLinks::idem_add_decomp",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "line": 63,
+   "tier": "银级",
+   "status": "active",
+   "statement": "{V : Type*} [AddCommGroup V] (P : V → V) (x : V) : P x + (x - P x) = x",
+   "proof_form": "定义重言（rfl/无策略）",
+   "tactics": [],
+   "lean_proof": "by abel",
+   "human_derivation": "① P(x,y)=((x+y)/2,(x+y)/2)：P∘P=P；r=x−Px 与 Px 的内积=(x−y)(x+y)/4+(y−x)(x+y)/4=0；故 ‖x‖²=‖Px‖²+‖r‖²。② Q(x,y)=(x+2y,0)：Q²=Q；取 x=(0,1)，Qx=(2,0)，‖Qx‖²=4>1=‖x‖²，且 <x−Qx,Qx>=<(−2,1),(2,0)>=−4≠0，所以 Q 非正交。③ 对任意加群上 P，P x+(x−P x)=x（阿贝尔群恒等）。这就是正交切无损/斜切有损的 Lean 内核；它不声称任意投影都无损。",
+   "anchor": "V3_IntermediateLinks.lean：diagProj_idem / diagProj_orthogonal / pythagoras_diag / skewProj_idem / skewProj_not_orthogonal / skewProj_expands_norm2 / idem_add_decomp；Lean 4.36.0 exit 0。外部锚点：Hilbert 空间投影定理（Rudin Ch.12；Halmos）；斜幂等投影范数>1 的标准结论。",
+   "chain_status": "已对齐（v3 中间环节·Lean 已证）"
   }
  ]
 }

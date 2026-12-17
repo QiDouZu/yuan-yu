@@ -93,6 +93,11 @@
 - 文件：`lean_audit/V2_ReDerivation.lean`；同一 Lean 4.36.0 + Mathlib 环境，单独 `lean.exe <file>` 运行；**exit 0，无 error**。
 - 内容：9 条 theorem（P_L、D_L、L_PD、P_not_injective、P_cannot_recover、sum_diag、cut_lossless、E_succ、E_diff）。
 
+## 2b. v3 新增中间环节文件
+
+- 文件：`lean_audit/V3_IntermediateLinks.lean`；同一 Lean 4.36.0 + Mathlib 环境，单独运行，**exit 0，无 error/无 warning**。
+- 内容：7 条 theorem（diagProj_idem、diagProj_orthogonal、pythagoras_diag、skewProj_idem、skewProj_not_orthogonal、skewProj_expands_norm2、idem_add_decomp）。
+
 ## 3. 边界
 
 - 这是本地环境实测；GitHub 远端快照没有在本次重新编译（远端缺 twin-brain/ 等文件且版本旧）。

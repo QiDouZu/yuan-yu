@@ -15,6 +15,7 @@
 - 已对齐（引用 Mathlib）：2 条
 - 部分对齐（rfl 重言式需修）：2 条
 - 已对齐（v2 重推·定义展开）：9 条
+- 已对齐（v3 中间环节·Lean 已证）：7 条
 
 ## 逐文件过程链
 
@@ -965,6 +966,22 @@
 | `V2_ReDerivation::cut_lossless` | 60 | 定义重言（rfl/无策略） | rfl/term | `(x : ℚ) (m : ℕ) (hm : m ≠ 0) : (diag m x).sum = x` |
 | `V2_ReDerivation::E_succ` | 65 | 重写/引用（rw+ring+unfold） | rw, ring, unfold | `(θ0 : ℚ) (n : ℕ) : E θ0 (n + 1) = E θ0 n / 2` |
 | `V2_ReDerivation::E_diff` | 70 | 重写/引用（rw+ring） | rw, ring | `(θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n + 1) = E θ0 (n + 1)` |
+
+### lean_audit/V3_IntermediateLinks.lean（银级，已对齐（v3 中间环节·Lean 已证），7 条 theorem）
+
+**人读推导（本文件）：** ① P(x,y)=((x+y)/2,(x+y)/2)：P∘P=P；r=x−Px 与 Px 的内积=(x−y)(x+y)/4+(y−x)(x+y)/4=0；故 ‖x‖²=‖Px‖²+‖r‖²。② Q(x,y)=(x+2y,0)：Q²=Q；取 x=(0,1)，Qx=(2,0)，‖Qx‖²=4>1=‖x‖²，且 <x−Qx,Qx>=<(−2,1),(2,0)>=−4≠0，所以 Q 非正交。③ 对任意加群上 P，P x+(x−P x)=x（阿贝尔群恒等）。这就是正交切无损/斜切有损的 Lean 内核；它不声称任意投影都无损。
+
+**Mathlib/标准锚点：** V3_IntermediateLinks.lean：diagProj_idem / diagProj_orthogonal / pythagoras_diag / skewProj_idem / skewProj_not_orthogonal / skewProj_expands_norm2 / idem_add_decomp；Lean 4.36.0 exit 0。外部锚点：Hilbert 空间投影定理（Rudin Ch.12；Halmos）；斜幂等投影范数>1 的标准结论。
+
+| theorem | 行 | Lean 形态 | 策略 | 结论（陈述原文截断） |
+|---|---:|---|---|---|
+| `V3_IntermediateLinks::diagProj_idem` | 35 | 重写/引用（simp+ext） | simp, ext | `(x : ℚ × ℚ) : diagProj (diagProj x) = diagProj x` |
+| `V3_IntermediateLinks::diagProj_orthogonal` | 38 | 机械闭合（ring+simp） | simp, ring | `(x : ℚ × ℚ) : dot (x - diagProj x) (diagProj x) = 0` |
+| `V3_IntermediateLinks::pythagoras_diag` | 43 | 机械闭合（ring+simp） | simp, ring | `(x : ℚ × ℚ) : norm2 x = norm2 (diagProj x) + norm2 (x - diagProj x)` |
+| `V3_IntermediateLinks::skewProj_idem` | 51 | 重写/引用（simp+ext） | simp, ext | `(x : ℚ × ℚ) : skewProj (skewProj x) = skewProj x` |
+| `V3_IntermediateLinks::skewProj_not_orthogonal` | 54 | 机械闭合（norm_num） | norm_num | `: dot (((0, 1) : ℚ × ℚ) - skewProj (0, 1)) (skewProj (0, 1)) ≠ 0` |
+| `V3_IntermediateLinks::skewProj_expands_norm2` | 58 | 机械闭合（constructor+norm_num） | norm_num, constructor | `: norm2 (skewProj (0, 1)) = 4 ∧ norm2 (((0, 1) : ℚ × ℚ)) = 1` |
+| `V3_IntermediateLinks::idem_add_decomp` | 63 | 定义重言（rfl/无策略） | rfl/term | `{V : Type*} [AddCommGroup V] (P : V → V) (x : V) : P x + (x - P x) = x` |
 
 ## 未闭合的桥（G 清单，v2 状态）
 

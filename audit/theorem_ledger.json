@@ -1,27 +1,27 @@
 {
  "schema": "YUANYU-AUDIT-LEDGER/2",
- "generated_utc": "2026-12-17T06:18:25+00:00",
+ "generated_utc": "2026-12-17T06:35:07+00:00",
  "method": "静态解析 lean_audit/*.lean 的 theorem 块；tactics 为关键词匹配；不替代 Lean 编译。",
  "counts": {
-  "lean_files": 77,
-  "theorems": 264,
+  "lean_files": 78,
+  "theorems": 271,
   "examples": 13,
   "by_tier": {
-   "银级": 144,
+   "银级": 151,
    "铜级": 22,
    "金级": 8,
    "核心互指": 33,
    "银级（补录）": 57
   },
   "by_status": {
-   "active": 242,
+   "active": 249,
    "deprecated": 22
   },
   "by_proof_form": {
-   "机械闭合": 116,
-   "重写/引用": 76,
+   "机械闭合": 120,
+   "重写/引用": 78,
    "结构化推导": 48,
-   "定义重言": 24
+   "定义重言": 25
   }
  },
  "files": [
@@ -109,9 +109,9 @@
     "simp": 10,
     "omega": 18,
     "rw": 3,
-    "exact": 1,
+    "grind": 2,
     "have": 5,
-    "grind": 2
+    "exact": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -159,9 +159,9 @@
     "simp": 1,
     "norm_num": 3,
     "ring": 2,
-    "constructor": 1,
+    "intro": 1,
     "linarith": 1,
-    "intro": 1
+    "constructor": 1
    },
    "declared_lemmas": 2,
    "examples": 0
@@ -274,9 +274,9 @@
     "结构化推导（have）": 1
    },
    "tactics": {
-    "simp": 4,
     "omega": 5,
     "rw": 5,
+    "simp": 4,
     "have": 1
    },
    "declared_lemmas": 4,
@@ -316,8 +316,8 @@
     "结构化推导（refine）": 1
    },
    "tactics": {
-    "simp": 4,
     "rw": 3,
+    "simp": 4,
     "omega": 1,
     "exact": 2,
     "refine": 1,
@@ -341,12 +341,12 @@
     "重写/引用（ring_nf+unfold）": 2
    },
    "tactics": {
-    "rw": 1,
-    "nlinarith": 1,
     "unfold": 3,
-    "field_simp": 1,
+    "have": 1,
+    "rw": 1,
     "ring_nf": 3,
-    "have": 1
+    "field_simp": 1,
+    "nlinarith": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -522,11 +522,11 @@
     "结构化推导（have+refine）": 1
    },
    "tactics": {
-    "rw": 1,
-    "exact": 1,
     "unfold": 1,
-    "refine": 1,
+    "exact": 1,
     "have": 1,
+    "rw": 1,
+    "refine": 1,
     "intro": 1
    },
    "declared_lemmas": 9,
@@ -575,14 +575,14 @@
    },
    "tactics": {
     "ring": 3,
-    "simp": 1,
+    "have": 2,
     "rw": 2,
     "refine": 1,
-    "apply": 2,
-    "have": 2,
     "intro": 1,
-    "exact": 1,
+    "apply": 2,
+    "simp": 1,
     "linarith": 1,
+    "exact": 1,
     "norm_num": 1
    },
    "declared_lemmas": 0,
@@ -695,9 +695,9 @@
    "tactics": {
     "ring": 3,
     "intro": 1,
-    "refine": 1,
     "field_simp": 1,
     "have": 1,
+    "refine": 1,
     "rw": 1
    },
    "declared_lemmas": 0,
@@ -720,13 +720,13 @@
    },
    "tactics": {
     "ring": 4,
+    "have": 2,
+    "show": 1,
     "rw": 3,
     "field_simp": 2,
-    "show": 1,
+    "intro": 1,
     "apply": 1,
-    "norm_num": 3,
-    "have": 2,
-    "intro": 1
+    "norm_num": 3
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -746,8 +746,8 @@
     "重写/引用（rw+exact）": 1
    },
    "tactics": {
-    "norm_num": 2,
     "rw": 3,
+    "norm_num": 2,
     "exact": 1
    },
    "declared_lemmas": 0,
@@ -768,11 +768,11 @@
    },
    "tactics": {
     "ring": 2,
+    "have": 2,
     "rw": 2,
     "field_simp": 1,
-    "linarith": 2,
-    "have": 2,
-    "calc": 2
+    "calc": 2,
+    "linarith": 2
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -793,17 +793,17 @@
    },
    "tactics": {
     "ring": 1,
-    "rw": 2,
     "exact": 1,
+    "have": 2,
+    "rw": 2,
+    "ring_nf": 1,
     "field_simp": 1,
     "linarith": 2,
-    "ring_nf": 1,
-    "have": 2,
-    "nlinarith": 1,
     "unfold": 1,
-    "let": 1,
+    "intro": 1,
+    "nlinarith": 1,
     "norm_num": 1,
-    "intro": 1
+    "let": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -847,13 +847,13 @@
     "机械闭合（simp）": 1
    },
    "tactics": {
-    "simp": 2,
-    "rw": 1,
     "exact": 1,
-    "field_simp": 1,
-    "norm_num": 1,
     "have": 1,
-    "intro": 1
+    "rw": 1,
+    "field_simp": 1,
+    "intro": 1,
+    "simp": 2,
+    "norm_num": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -897,8 +897,8 @@
    },
    "tactics": {
     "have": 1,
-    "omega": 1,
-    "rw": 2
+    "rw": 2,
+    "omega": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -920,8 +920,8 @@
     "field_simp": 1,
     "have": 2,
     "rw": 2,
-    "norm_num": 1,
-    "ring": 1
+    "ring": 1,
+    "norm_num": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -944,11 +944,11 @@
     "机械闭合（exact）": 1
    },
    "tactics": {
-    "simp": 1,
     "rw": 1,
+    "simp": 1,
+    "simpa": 1,
     "have": 1,
     "let": 1,
-    "simpa": 1,
     "exact": 1
    },
    "declared_lemmas": 0,
@@ -992,8 +992,8 @@
    },
    "tactics": {
     "omega": 2,
-    "norm_num": 1,
     "have": 1,
+    "norm_num": 1,
     "intro": 1
    },
    "declared_lemmas": 0,
@@ -1017,8 +1017,8 @@
    },
    "tactics": {
     "norm_num": 1,
-    "omega": 3,
-    "rw": 2
+    "rw": 2,
+    "omega": 3
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1039,10 +1039,10 @@
     "重写/引用（simp+unfold）": 1
    },
    "tactics": {
-    "have": 1,
     "unfold": 2,
-    "simp": 2,
+    "have": 1,
     "rw": 1,
+    "simp": 2,
     "exact": 1
    },
    "declared_lemmas": 1,
@@ -1086,8 +1086,8 @@
    "tactics": {
     "exact": 1,
     "omega": 1,
-    "norm_num": 1,
     "have": 1,
+    "norm_num": 1,
     "intro": 1
    },
    "declared_lemmas": 0,
@@ -1128,8 +1128,8 @@
     "重写/引用（rw）": 1
    },
    "tactics": {
-    "norm_num": 1,
     "rw": 2,
+    "norm_num": 1,
     "omega": 1
    },
    "declared_lemmas": 0,
@@ -1191,12 +1191,12 @@
    },
    "tactics": {
     "ring": 1,
-    "rw": 1,
-    "field_simp": 1,
-    "linarith": 1,
+    "have": 1,
     "show": 1,
+    "rw": 1,
     "ring_nf": 1,
-    "have": 1
+    "field_simp": 1,
+    "linarith": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1217,11 +1217,11 @@
    },
    "tactics": {
     "ring": 1,
-    "rw": 1,
     "exact": 1,
     "show": 1,
-    "norm_num": 2,
-    "calc": 1
+    "rw": 1,
+    "calc": 1,
+    "norm_num": 2
    },
    "declared_lemmas": 0,
    "examples": 3
@@ -1259,13 +1259,13 @@
     "结构化推导（cases+have）": 1
    },
    "tactics": {
-    "simp": 1,
-    "rw": 1,
-    "exact": 1,
     "unfold": 1,
-    "cases": 1,
+    "exact": 1,
     "have": 1,
-    "decide": 1
+    "rw": 1,
+    "cases": 1,
+    "decide": 1,
+    "simp": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -1306,9 +1306,9 @@
     "重写/引用（rw）": 1
    },
    "tactics": {
+    "rw": 2,
     "omega": 1,
-    "intro": 1,
-    "rw": 2
+    "intro": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1351,13 +1351,13 @@
    "tactics": {
     "exact": 1,
     "rw": 1,
-    "ring": 2,
     "subst": 1,
-    "linarith": 1,
-    "ring_nf": 1,
-    "constructor": 1,
+    "ring": 2,
     "have": 1,
-    "intro": 2
+    "ring_nf": 1,
+    "intro": 2,
+    "linarith": 1,
+    "constructor": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1376,10 +1376,10 @@
     "结构化推导（have）": 1
    },
    "tactics": {
-    "norm_num": 1,
     "ring": 1,
     "have": 1,
-    "rw": 1
+    "rw": 1,
+    "norm_num": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1446,16 +1446,16 @@
    },
    "tactics": {
     "rw": 2,
-    "simp": 2,
+    "linarith": 1,
     "funext": 1,
     "exact": 1,
-    "rcases": 1,
-    "linarith": 1,
-    "cases": 1,
-    "by_contra": 1,
-    "apply": 1,
     "have": 2,
+    "rcases": 1,
+    "cases": 1,
     "intro": 2,
+    "apply": 1,
+    "simp": 2,
+    "by_contra": 1,
     "refine": 1,
     "decide": 1
    },
@@ -1479,12 +1479,12 @@
    },
    "tactics": {
     "exact": 1,
+    "have": 1,
     "show": 1,
-    "positivity": 1,
     "ring_nf": 1,
     "apply": 1,
     "norm_num": 1,
-    "have": 1,
+    "positivity": 1,
     "linarith": 1,
     "rw": 1
    },
@@ -1693,17 +1693,17 @@
     "结构化推导（have+rcases）": 1
    },
    "tactics": {
-    "ring": 1,
-    "subst": 1,
-    "nlinarith": 1,
-    "unfold": 1,
-    "linarith": 1,
-    "rcases": 1,
     "right": 1,
-    "constructor": 1,
-    "have": 1,
+    "subst": 1,
+    "unfold": 1,
     "left": 1,
-    "intro": 1
+    "ring": 1,
+    "have": 1,
+    "rcases": 1,
+    "intro": 1,
+    "nlinarith": 1,
+    "linarith": 1,
+    "constructor": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -1720,9 +1720,9 @@
     "重写/引用（rw+simp+grind）": 1
    },
    "tactics": {
-    "simp": 1,
     "grind": 1,
-    "rw": 1
+    "rw": 1,
+    "simp": 1
    },
    "declared_lemmas": 2,
    "examples": 0
@@ -1743,8 +1743,8 @@
    },
    "tactics": {
     "ring": 2,
-    "simp": 1,
-    "field_simp": 1
+    "field_simp": 1,
+    "simp": 1
    },
    "declared_lemmas": 2,
    "examples": 0
@@ -1761,10 +1761,10 @@
     "结构化推导（have）": 1
    },
    "tactics": {
-    "exact": 1,
+    "grind": 1,
     "have": 1,
     "omega": 1,
-    "grind": 1
+    "exact": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1782,9 +1782,9 @@
     "重写/引用（rw+omega）": 1
    },
    "tactics": {
-    "simp": 1,
     "omega": 2,
-    "rw": 2
+    "rw": 2,
+    "simp": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1817,11 +1817,38 @@
     "norm_num": 2,
     "constructor": 1,
     "have": 1,
-    "calc": 1,
     "rw": 3,
+    "calc": 1,
     "field_simp": 1
    },
    "declared_lemmas": 5,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "stem": "V3_IntermediateLinks",
+   "theorems": 7,
+   "tier": "银级",
+   "status": "active",
+   "note": "v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（simp+ext）": 2,
+    "机械闭合（ring+simp）": 2,
+    "机械闭合（norm_num）": 1,
+    "机械闭合（constructor+norm_num）": 1,
+    "定义重言（rfl/无策略）": 1
+   },
+   "tactics": {
+    "ext": 2,
+    "simp": 4,
+    "ring": 2,
+    "norm_num": 2,
+    "constructor": 1
+   },
+   "declared_lemmas": 4,
    "examples": 0
   }
  ],
@@ -7382,6 +7409,142 @@
    "tier": "银级",
    "status": "active",
    "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）"
+  },
+  {
+   "id": "V3_IntermediateLinks::diagProj_idem",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "name": "diagProj_idem",
+   "line": 35,
+   "statement": "(x : ℚ × ℚ) : diagProj (diagProj x) = diagProj x",
+   "proof": "by ext <;> simp [diagProj]",
+   "tactics": [
+    "simp",
+    "ext"
+   ],
+   "proof_form": "重写/引用（simp+ext）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。"
+  },
+  {
+   "id": "V3_IntermediateLinks::diagProj_orthogonal",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "name": "diagProj_orthogonal",
+   "line": 38,
+   "statement": "(x : ℚ × ℚ) : dot (x - diagProj x) (diagProj x) = 0",
+   "proof": "by simp [dot, diagProj] ring",
+   "tactics": [
+    "simp",
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring+simp）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。"
+  },
+  {
+   "id": "V3_IntermediateLinks::pythagoras_diag",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "name": "pythagoras_diag",
+   "line": 43,
+   "statement": "(x : ℚ × ℚ) : norm2 x = norm2 (diagProj x) + norm2 (x - diagProj x)",
+   "proof": "by simp [norm2, dot, diagProj] ring",
+   "tactics": [
+    "simp",
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring+simp）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。"
+  },
+  {
+   "id": "V3_IntermediateLinks::skewProj_idem",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "name": "skewProj_idem",
+   "line": 51,
+   "statement": "(x : ℚ × ℚ) : skewProj (skewProj x) = skewProj x",
+   "proof": "by ext <;> simp [skewProj]",
+   "tactics": [
+    "simp",
+    "ext"
+   ],
+   "proof_form": "重写/引用（simp+ext）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。"
+  },
+  {
+   "id": "V3_IntermediateLinks::skewProj_not_orthogonal",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "name": "skewProj_not_orthogonal",
+   "line": 54,
+   "statement": ": dot (((0, 1) : ℚ × ℚ) - skewProj (0, 1)) (skewProj (0, 1)) ≠ 0",
+   "proof": "by norm_num [dot, skewProj]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。"
+  },
+  {
+   "id": "V3_IntermediateLinks::skewProj_expands_norm2",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "name": "skewProj_expands_norm2",
+   "line": 58,
+   "statement": ": norm2 (skewProj (0, 1)) = 4 ∧ norm2 (((0, 1) : ℚ × ℚ)) = 1",
+   "proof": "by constructor <;> norm_num [norm2, dot, skewProj]",
+   "tactics": [
+    "norm_num",
+    "constructor"
+   ],
+   "proof_form": "机械闭合（constructor+norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。"
+  },
+  {
+   "id": "V3_IntermediateLinks::idem_add_decomp",
+   "file": "lean_audit/V3_IntermediateLinks.lean",
+   "name": "idem_add_decomp",
+   "line": 63,
+   "statement": "{V : Type*} [AddCommGroup V] (P : V → V) (x : V) : P x + (x - P x) = x",
+   "proof": "by abel",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。"
   }
  ]
 }
