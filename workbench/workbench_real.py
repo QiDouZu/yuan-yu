@@ -10,6 +10,7 @@ import os, sys, subprocess, re, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from workbench_core import Slot, Router, EpisodeStore, Workbench, retrieve, classify
+from rule_cycle import search as search_rules
 
 PY = r'D:\大肥鱼工作区\研究\cuda_env_20261212\venv\Scripts\python.exe'
 BRIDGE = r'D:\大肥鱼工作区\研究\DSH插件_二次消化_20261215\dsh-meta-matrix\qwen_bridge.py'
@@ -62,8 +63,18 @@ def main():
     tid = pos[0] if pos else 'T0004'
     tdir = os.path.join(SANDBOX_DIR, 'tasks', tid)
     spec = open(os.path.join(tdir, 'spec.md'), encoding='utf-8').read()[:1500]
-    q = '请解答代码沙箱任务 ' + tid + '。只输出 Python 代码块。\n\n' + spec
+    base_q = '请解答代码沙箱任务 ' + tid + '。只输出 Python 代码块。\n\n' + spec
+    hits = search_rules(base_q, k=2)
+    rule_ctx = ''
+    if hits:
+        lines = []
+        for h in hits:
+            r = h['rule']
+            lines.append('- ' + r['rule'] + (('\n  参考已验证解答：\n' + r['hint']) if r.get('hint') else ''))
+        rule_ctx = '\n\n【已审核条例补充（本地事后消化 → 阿余判对错 → 检索命中）】\n' + '\n'.join(lines)
+    q = base_q + rule_ctx
     ep = wb.ask(q)
+    ep['rules_used'] = [{'id': h['rule']['id'], 'score': h['score'], 'action': h['rule']['action']} for h in hits]
     if '--json' in sys.argv:
         print(json.dumps(ep, ensure_ascii=False)); return
     print(json.dumps({'id': ep['id'], 'task_type': ep['task_type'], 'route_to': ep['route_to'], 'student_ok': ep['student_ok'], 'teacher_slot': ep['teacher_slot'], 'teacher_ok': ep['teacher_ok'], 'gap': ep['gap'], 'recommendation': ep['recommendation'], 'verified_by': ep['verified_by'], 'teacher_answer_head': (ep['teacher_answer'] or '')[:160]}, ensure_ascii=False, indent=1))
