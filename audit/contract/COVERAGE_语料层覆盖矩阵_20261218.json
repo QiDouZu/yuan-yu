@@ -6,7 +6,7 @@
   "corpus_class": 49,
   "scope": 49,
   "provenance": 49,
-  "coupling_refs_nonempty": 30
+  "coupling_refs_nonempty": 26
  },
  "by_corpus_class": {
   "research_note": 43,
@@ -99,7 +99,7 @@
     "CPL-OBS-02",
     "CPL-OBS-03",
     "CPL-OBS-05",
-    "CPL-PROJ-03"
+    "CPL-PROJ-02"
    ]
   },
   {
@@ -195,7 +195,6 @@
    "n_evidence": 2,
    "coupling_refs": [
     "CPL-GR-01",
-    "CPL-GR-03",
     "CPL-3S-02"
    ]
   },
@@ -312,10 +311,7 @@
    ],
    "anchor": "总账 U3:47",
    "n_evidence": 9,
-   "coupling_refs": [
-    "CPL-PROJ-02",
-    "CPL-PROJ-03"
-   ]
+   "coupling_refs": []
   },
   {
    "id": "U6-coupling-gravity",
@@ -899,10 +895,7 @@
    ],
    "anchor": "阿余假设（数论接元语）",
    "n_evidence": 5,
-   "coupling_refs": [
-    "CPL-NUM-01",
-    "CPL-NUM-03"
-   ]
+   "coupling_refs": []
   },
   {
    "id": "HYP-general-to-special",
@@ -924,10 +917,7 @@
    ],
    "anchor": "阿余：广义回到1狭义猜想结构",
    "n_evidence": 7,
-   "coupling_refs": [
-    "CPL-NUM-02",
-    "CPL-NUM-03"
-   ]
+   "coupling_refs": []
   },
   {
    "id": "HYP-gr-sr-cut",
@@ -951,9 +941,7 @@
    ],
    "anchor": "阿余猜想（GR/SR 切分观测+无限回狭义）",
    "n_evidence": 7,
-   "coupling_refs": [
-    "CPL-GR-03"
-   ]
+   "coupling_refs": []
   },
   {
    "id": "HYP-gr-dec-topology",
@@ -1000,7 +988,7 @@
    "anchor": "阿余割圆术根源（DERIVATION §3/thread §4/MR9 弦<弧差距恒正）",
    "n_evidence": 8,
    "coupling_refs": [
-    "CPL-NUM-02"
+    "CPL-NUM-01"
    ]
   },
   {
@@ -1023,8 +1011,7 @@
    "n_evidence": 3,
    "coupling_refs": [
     "CPL-PROJ-01",
-    "CPL-PROJ-02",
-    "CPL-PROJ-03"
+    "CPL-PROJ-02"
    ]
   },
   {
@@ -1099,8 +1086,7 @@
    "n_evidence": 4,
    "coupling_refs": [
     "CPL-GR-01",
-    "CPL-GR-02",
-    "CPL-GR-03"
+    "CPL-GR-02"
    ]
   },
   {
@@ -1122,9 +1108,7 @@
    "anchor": "阿余大模型逻辑（整合即证伪）",
    "n_evidence": 3,
    "coupling_refs": [
-    "CPL-NUM-01",
-    "CPL-NUM-02",
-    "CPL-NUM-03"
+    "CPL-NUM-01"
    ]
   },
   {

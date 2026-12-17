@@ -1,7 +1,7 @@
 {
  "schema": "REFERENCES/1",
  "date": "2026-12-18",
- "note": "层 R 引用记录：evidence 自由文本 → 类型化引用 + Lean 声明原子。启发式分类（primary 按优先级取一，kinds 保留复数线索）；未解析 token 原样保留；条件取契约级 assumptions+scope（对外部权威原文条件不自动成立）。不改 contracts.json。",
+ "note": "层 R 引用记录：evidence 自由文本 → 类型化引用 + Lean 声明原子。启发式分类（primary 按优先级取一，kinds 保留复数线索）；缩写 token 按 ALIASES 上下文映射（atom.aliased_from 记录原名）；仍未解析的原样保留；条件取契约级 assumptions+scope（对外部权威原文条件不自动成立）。不改 contracts.json。",
  "kind_vocab": [
   "lean_local",
   "lean_module",
@@ -35,14 +35,15 @@
    "audit_record": 10,
    "internal_derivation": 84
   },
-  "atoms_resolved": 227,
+  "atoms_resolved": 249,
   "atoms_by_decl_kind": {
-   "theorem": 168,
-   "def": 57,
+   "theorem": 189,
+   "def": 58,
    "structure": 2
   },
-  "unresolved_tokens": 22,
-  "atoms_in_proven_contracts": 151
+  "unresolved_tokens": 0,
+  "aliased_atoms": 22,
+  "atoms_in_proven_contracts": 173
  },
  "refs": [
   {
@@ -2500,13 +2501,30 @@
      "file": "MetaModel.lean",
      "line": 448,
      "decl_kind": "theorem"
+    },
+    {
+     "name": "kuramoto_locking_condition",
+     "file": "MetaModel.lean",
+     "line": 457,
+     "decl_kind": "theorem",
+     "aliased_from": "locking_condition"
+    },
+    {
+     "name": "kuramoto_locking_necessary",
+     "file": "MetaModel.lean",
+     "line": 467,
+     "decl_kind": "theorem",
+     "aliased_from": "locking_necessary"
+    },
+    {
+     "name": "kuramoto_verified",
+     "file": "MetaModel.lean",
+     "line": 475,
+     "decl_kind": "theorem",
+     "aliased_from": "verified"
     }
    ],
-   "unresolved_tokens": [
-    "locking_condition",
-    "locking_necessary",
-    "verified"
-   ],
+   "unresolved_tokens": [],
    "conditions_from_contract": {
     "assumptions": [
      "弱耦合近全同极限环",
@@ -2622,13 +2640,30 @@
      "file": "MetaModel.lean",
      "line": 490,
      "decl_kind": "theorem"
+    },
+    {
+     "name": "landauer_bound",
+     "file": "MetaModel.lean",
+     "line": 501,
+     "decl_kind": "theorem",
+     "aliased_from": "bound"
+    },
+    {
+     "name": "landauer_bound_positive",
+     "file": "MetaModel.lean",
+     "line": 507,
+     "decl_kind": "theorem",
+     "aliased_from": "bound_positive"
+    },
+    {
+     "name": "landauer_verified",
+     "file": "MetaModel.lean",
+     "line": 515,
+     "decl_kind": "theorem",
+     "aliased_from": "verified"
     }
    ],
-   "unresolved_tokens": [
-    "bound",
-    "bound_positive",
-    "verified"
-   ],
+   "unresolved_tokens": [],
    "conditions_from_contract": {
     "assumptions": [
      "平衡MaxEnt",
@@ -2846,6 +2881,20 @@
      "decl_kind": "theorem"
     },
     {
+     "name": "bellRhoA_offdiag",
+     "file": "MetaModel.lean",
+     "line": 536,
+     "decl_kind": "theorem",
+     "aliased_from": "offdiag"
+    },
+    {
+     "name": "bellRhoA_is_half_I",
+     "file": "MetaModel.lean",
+     "line": 540,
+     "decl_kind": "theorem",
+     "aliased_from": "is_half_I"
+    },
+    {
      "name": "bell_reduced_entropy_ln2",
      "file": "MetaModel.lean",
      "line": 545,
@@ -2858,10 +2907,7 @@
      "decl_kind": "theorem"
     }
    ],
-   "unresolved_tokens": [
-    "offdiag",
-    "is_half_I"
-   ],
+   "unresolved_tokens": [],
    "conditions_from_contract": {
     "assumptions": [
      "密度矩阵Trρ=1",
@@ -4793,6 +4839,20 @@
      "decl_kind": "theorem"
     },
     {
+     "name": "precisionError_halving",
+     "file": "MetaModel.lean",
+     "line": 1649,
+     "decl_kind": "theorem",
+     "aliased_from": "halving"
+    },
+    {
+     "name": "precisionError_approaches_but_never_zero",
+     "file": "MetaModel.lean",
+     "line": 1657,
+     "decl_kind": "theorem",
+     "aliased_from": "approaches_but_never_zero"
+    },
+    {
      "name": "self_push_implies_coupling",
      "file": "MetaModel.lean",
      "line": 1668,
@@ -4817,10 +4877,7 @@
      "decl_kind": "theorem"
     }
    ],
-   "unresolved_tokens": [
-    "halving",
-    "approaches_but_never_zero"
-   ],
+   "unresolved_tokens": [],
    "conditions_from_contract": {
     "assumptions": [
      "割圆弦代弧（投影有损）",
@@ -4897,6 +4954,13 @@
      "decl_kind": "theorem"
     },
     {
+     "name": "precisionError",
+     "file": "MetaModel.lean",
+     "line": 1640,
+     "decl_kind": "def",
+     "aliased_from": "precisionError_explicit"
+    },
+    {
      "name": "precisionError_geometric_bound",
      "file": "MetaModel.lean",
      "line": 1709,
@@ -4927,9 +4991,7 @@
      "decl_kind": "theorem"
     }
    ],
-   "unresolved_tokens": [
-    "precisionError_explicit"
-   ],
+   "unresolved_tokens": [],
    "conditions_from_contract": {
     "assumptions": [
      "割圆弦代弧（投影有损）",
@@ -5069,17 +5131,34 @@
      "decl_kind": "theorem"
     },
     {
+     "name": "perimeterDeficit_nonneg",
+     "file": "MetaModel.lean",
+     "line": 1848,
+     "decl_kind": "theorem",
+     "aliased_from": "nonneg"
+    },
+    {
+     "name": "perimeterDeficit_cubic_bound",
+     "file": "MetaModel.lean",
+     "line": 1855,
+     "decl_kind": "theorem",
+     "aliased_from": "cubic_bound"
+    },
+    {
+     "name": "perimeterDeficit_ratio_upper",
+     "file": "MetaModel.lean",
+     "line": 1873,
+     "decl_kind": "theorem",
+     "aliased_from": "ratio_upper"
+    },
+    {
      "name": "perimeter_deficit_verified",
      "file": "MetaModel.lean",
      "line": 1884,
      "decl_kind": "theorem"
     }
    ],
-   "unresolved_tokens": [
-    "nonneg",
-    "cubic_bound",
-    "ratio_upper"
-   ],
+   "unresolved_tokens": [],
    "conditions_from_contract": {
     "assumptions": [
      "割圆弦代弧（投影有损）",
@@ -5247,6 +5326,20 @@
      "decl_kind": "theorem"
     },
     {
+     "name": "unify_relative_time_gauge",
+     "file": "MetaModel.lean",
+     "line": 1964,
+     "decl_kind": "theorem",
+     "aliased_from": "gauge"
+    },
+    {
+     "name": "unify_same_freq_zero_time",
+     "file": "MetaModel.lean",
+     "line": 1970,
+     "decl_kind": "theorem",
+     "aliased_from": "same_freq_zero"
+    },
+    {
      "name": "unified_time_gauge_invariant",
      "file": "MetaModel.lean",
      "line": 1976,
@@ -5265,10 +5358,7 @@
      "decl_kind": "theorem"
     }
    ],
-   "unresolved_tokens": [
-    "gauge",
-    "same_freq_zero"
-   ],
+   "unresolved_tokens": [],
    "conditions_from_contract": {
     "assumptions": [
      "子模型已证（参考）",
@@ -5347,6 +5437,20 @@
      "decl_kind": "theorem"
     },
     {
+     "name": "unify_observation_noninjective",
+     "file": "MetaModel.lean",
+     "line": 2021,
+     "decl_kind": "theorem",
+     "aliased_from": "noninjective"
+    },
+    {
+     "name": "unify_misrecognition",
+     "file": "MetaModel.lean",
+     "line": 2030,
+     "decl_kind": "theorem",
+     "aliased_from": "misrecognition"
+    },
+    {
      "name": "unified_observation_chain",
      "file": "MetaModel.lean",
      "line": 2036,
@@ -5365,10 +5469,7 @@
      "decl_kind": "theorem"
     }
    ],
-   "unresolved_tokens": [
-    "noninjective",
-    "misrecognition"
-   ],
+   "unresolved_tokens": [],
    "conditions_from_contract": {
     "assumptions": [
      "子模型已证（参考）",
@@ -5441,6 +5542,20 @@
      "decl_kind": "theorem"
     },
     {
+     "name": "unify_flat_zero_deficit",
+     "file": "MetaModel.lean",
+     "line": 2077,
+     "decl_kind": "theorem",
+     "aliased_from": "deficit"
+    },
+    {
+     "name": "unify_flat_zero_action",
+     "file": "MetaModel.lean",
+     "line": 2080,
+     "decl_kind": "theorem",
+     "aliased_from": "action"
+    },
+    {
      "name": "unified_flat_limit_sr",
      "file": "MetaModel.lean",
      "line": 2086,
@@ -5459,10 +5574,7 @@
      "decl_kind": "theorem"
     }
    ],
-   "unresolved_tokens": [
-    "deficit",
-    "action"
-   ],
+   "unresolved_tokens": [],
    "conditions_from_contract": {
     "assumptions": [
      "子模型已证（参考）",
@@ -5788,6 +5900,20 @@
      "decl_kind": "theorem"
     },
     {
+     "name": "unify_three_sides_z2",
+     "file": "MetaModel.lean",
+     "line": 2228,
+     "decl_kind": "theorem",
+     "aliased_from": "z2"
+    },
+    {
+     "name": "unify_three_sides_group",
+     "file": "MetaModel.lean",
+     "line": 2232,
+     "decl_kind": "theorem",
+     "aliased_from": "group"
+    },
+    {
      "name": "unified_three_sides_shared",
      "file": "MetaModel.lean",
      "line": 2237,
@@ -5806,10 +5932,7 @@
      "decl_kind": "theorem"
     }
    ],
-   "unresolved_tokens": [
-    "z2",
-    "group"
-   ],
+   "unresolved_tokens": [],
    "conditions_from_contract": {
     "assumptions": [
      "子模型已证（参考）",
@@ -6601,10 +6724,70 @@
    "contract_status": "proven"
   },
   {
+   "name": "kuramoto_locking_condition",
+   "file": "MetaModel.lean",
+   "line": 457,
+   "decl_kind": "theorem",
+   "aliased_from": "locking_condition",
+   "ref_id": "EXT-kuramoto#3",
+   "contract": "EXT-kuramoto",
+   "contract_status": "proven"
+  },
+  {
+   "name": "kuramoto_locking_necessary",
+   "file": "MetaModel.lean",
+   "line": 467,
+   "decl_kind": "theorem",
+   "aliased_from": "locking_necessary",
+   "ref_id": "EXT-kuramoto#3",
+   "contract": "EXT-kuramoto",
+   "contract_status": "proven"
+  },
+  {
+   "name": "kuramoto_verified",
+   "file": "MetaModel.lean",
+   "line": 475,
+   "decl_kind": "theorem",
+   "aliased_from": "verified",
+   "ref_id": "EXT-kuramoto#3",
+   "contract": "EXT-kuramoto",
+   "contract_status": "proven"
+  },
+  {
    "name": "landauer_isothermal_step",
    "file": "MetaModel.lean",
    "line": 490,
    "decl_kind": "theorem",
+   "ref_id": "EXT-landauer-jaynes#4",
+   "contract": "EXT-landauer-jaynes",
+   "contract_status": "proven"
+  },
+  {
+   "name": "landauer_bound",
+   "file": "MetaModel.lean",
+   "line": 501,
+   "decl_kind": "theorem",
+   "aliased_from": "bound",
+   "ref_id": "EXT-landauer-jaynes#4",
+   "contract": "EXT-landauer-jaynes",
+   "contract_status": "proven"
+  },
+  {
+   "name": "landauer_bound_positive",
+   "file": "MetaModel.lean",
+   "line": 507,
+   "decl_kind": "theorem",
+   "aliased_from": "bound_positive",
+   "ref_id": "EXT-landauer-jaynes#4",
+   "contract": "EXT-landauer-jaynes",
+   "contract_status": "proven"
+  },
+  {
+   "name": "landauer_verified",
+   "file": "MetaModel.lean",
+   "line": 515,
+   "decl_kind": "theorem",
+   "aliased_from": "verified",
    "ref_id": "EXT-landauer-jaynes#4",
    "contract": "EXT-landauer-jaynes",
    "contract_status": "proven"
@@ -6632,6 +6815,26 @@
    "file": "MetaModel.lean",
    "line": 530,
    "decl_kind": "theorem",
+   "ref_id": "EXT-bell-vn#4",
+   "contract": "EXT-bell-vn",
+   "contract_status": "proven"
+  },
+  {
+   "name": "bellRhoA_offdiag",
+   "file": "MetaModel.lean",
+   "line": 536,
+   "decl_kind": "theorem",
+   "aliased_from": "offdiag",
+   "ref_id": "EXT-bell-vn#4",
+   "contract": "EXT-bell-vn",
+   "contract_status": "proven"
+  },
+  {
+   "name": "bellRhoA_is_half_I",
+   "file": "MetaModel.lean",
+   "line": 540,
+   "decl_kind": "theorem",
+   "aliased_from": "is_half_I",
    "ref_id": "EXT-bell-vn#4",
    "contract": "EXT-bell-vn",
    "contract_status": "proven"
@@ -7321,6 +7524,26 @@
    "contract_status": "proven"
   },
   {
+   "name": "precisionError_halving",
+   "file": "MetaModel.lean",
+   "line": 1649,
+   "decl_kind": "theorem",
+   "aliased_from": "halving",
+   "ref_id": "REL-circle-method-closure#1",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "precisionError_approaches_but_never_zero",
+   "file": "MetaModel.lean",
+   "line": 1657,
+   "decl_kind": "theorem",
+   "aliased_from": "approaches_but_never_zero",
+   "ref_id": "REL-circle-method-closure#1",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
    "name": "self_push_implies_coupling",
    "file": "MetaModel.lean",
    "line": 1668,
@@ -7361,6 +7584,16 @@
    "file": "MetaModel.lean",
    "line": 1702,
    "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#4",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "precisionError",
+   "file": "MetaModel.lean",
+   "line": 1640,
+   "decl_kind": "def",
+   "aliased_from": "precisionError_explicit",
    "ref_id": "REL-circle-method-closure#4",
    "contract": "REL-circle-method-closure",
    "contract_status": "proven"
@@ -7510,6 +7743,36 @@
    "contract_status": "proven"
   },
   {
+   "name": "perimeterDeficit_nonneg",
+   "file": "MetaModel.lean",
+   "line": 1848,
+   "decl_kind": "theorem",
+   "aliased_from": "nonneg",
+   "ref_id": "REL-circle-method-closure#7",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "perimeterDeficit_cubic_bound",
+   "file": "MetaModel.lean",
+   "line": 1855,
+   "decl_kind": "theorem",
+   "aliased_from": "cubic_bound",
+   "ref_id": "REL-circle-method-closure#7",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "perimeterDeficit_ratio_upper",
+   "file": "MetaModel.lean",
+   "line": 1873,
+   "decl_kind": "theorem",
+   "aliased_from": "ratio_upper",
+   "ref_id": "REL-circle-method-closure#7",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
    "name": "perimeter_deficit_verified",
    "file": "MetaModel.lean",
    "line": 1884,
@@ -7600,6 +7863,26 @@
    "contract_status": "proven"
   },
   {
+   "name": "unify_relative_time_gauge",
+   "file": "MetaModel.lean",
+   "line": 1964,
+   "decl_kind": "theorem",
+   "aliased_from": "gauge",
+   "ref_id": "INT-time-freq-dimension#1",
+   "contract": "INT-time-freq-dimension",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_same_freq_zero_time",
+   "file": "MetaModel.lean",
+   "line": 1970,
+   "decl_kind": "theorem",
+   "aliased_from": "same_freq_zero",
+   "ref_id": "INT-time-freq-dimension#1",
+   "contract": "INT-time-freq-dimension",
+   "contract_status": "proven"
+  },
+  {
    "name": "unified_time_gauge_invariant",
    "file": "MetaModel.lean",
    "line": 1976,
@@ -7645,6 +7928,26 @@
    "contract_status": "proven"
   },
   {
+   "name": "unify_observation_noninjective",
+   "file": "MetaModel.lean",
+   "line": 2021,
+   "decl_kind": "theorem",
+   "aliased_from": "noninjective",
+   "ref_id": "INT-observation-theory#1",
+   "contract": "INT-observation-theory",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_misrecognition",
+   "file": "MetaModel.lean",
+   "line": 2030,
+   "decl_kind": "theorem",
+   "aliased_from": "misrecognition",
+   "ref_id": "INT-observation-theory#1",
+   "contract": "INT-observation-theory",
+   "contract_status": "proven"
+  },
+  {
    "name": "unified_observation_chain",
    "file": "MetaModel.lean",
    "line": 2036,
@@ -7676,6 +7979,26 @@
    "file": "MetaModel.lean",
    "line": 2074,
    "decl_kind": "theorem",
+   "ref_id": "INT-gr-sr-dec#1",
+   "contract": "INT-gr-sr-dec",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_flat_zero_deficit",
+   "file": "MetaModel.lean",
+   "line": 2077,
+   "decl_kind": "theorem",
+   "aliased_from": "deficit",
+   "ref_id": "INT-gr-sr-dec#1",
+   "contract": "INT-gr-sr-dec",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_flat_zero_action",
+   "file": "MetaModel.lean",
+   "line": 2080,
+   "decl_kind": "theorem",
+   "aliased_from": "action",
    "ref_id": "INT-gr-sr-dec#1",
    "contract": "INT-gr-sr-dec",
    "contract_status": "proven"
@@ -7856,6 +8179,26 @@
    "file": "MetaModel.lean",
    "line": 2224,
    "decl_kind": "theorem",
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_three_sides_z2",
+   "file": "MetaModel.lean",
+   "line": 2228,
+   "decl_kind": "theorem",
+   "aliased_from": "z2",
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_three_sides_group",
+   "file": "MetaModel.lean",
+   "line": 2232,
+   "decl_kind": "theorem",
+   "aliased_from": "group",
    "ref_id": "INT-three-sides#1",
    "contract": "INT-three-sides",
    "contract_status": "proven"
