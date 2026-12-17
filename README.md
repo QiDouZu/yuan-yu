@@ -21,6 +21,7 @@
 | [audit/contract/validate_contracts.py](audit/contract/validate_contracts.py) · [CONTRACT_审核契约_schema.md](audit/contract/CONTRACT_审核契约_schema.md) | 契约校验器（FAILS: 0）与 schema：可证伪必填、拦截显式、状态凭证据 |
 | [bridge_20261218/BRIDGE_验明与连接_20261218.md](bridge_20261218/BRIDGE_验明与连接_20261218.md) | 权威验明：假设背景 / 推导过程 / 得到什么 / 得不到什么 |
 | [bridge_20261218/SOURCES_证据索引_20261218.md](bridge_20261218/SOURCES_证据索引_20261218.md) | 证据索引：逐环坐标 |
+| [PLAN_透明框架_条件与规划_20261218.md](PLAN_透明框架_条件与规划_20261218.md) | **条件与规划（草案 v0.1）**：准入硬门、判据六件套、耦合准入、重蒸馏规程、P0–P6 |
 | [audit/RECHECK_严谨复核_20261218.md](audit/RECHECK_严谨复核_20261218.md) | 前序全量复核：K1–K16 冲突（32 横幅已加）；CALIBER 建议稿 C1–C7 待批 |
 | [audit/theorem_ledger.json](audit/theorem_ledger.json) · [audit/THEOREMS.md](audit/THEOREMS.md) | lean_audit 基线台账：79 文件 / 279 定理（本阶段未动） |
 | [PAPER_v2_重推版.md](PAPER_v2_重推版.md) | v2 人读论文（审计后重写版，仍为基线材料） |
