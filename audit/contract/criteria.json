@@ -1521,6 +1521,7 @@
     "U6-coupling-gravity"
    ],
    "coupling_refs": [
+    "CPL-PROJ-03",
     "CPL-THERMO-01"
    ]
   },
@@ -1965,7 +1966,8 @@
    ],
    "coupling_refs": [
     "CPL-PROJ-01",
-    "CPL-PROJ-02"
+    "CPL-PROJ-02",
+    "CPL-PROJ-03"
    ]
   },
   {

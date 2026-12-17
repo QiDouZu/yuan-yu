@@ -1,0 +1,22 @@
+{
+ "schema": "COUPLING_PROMOTIONS/1",
+ "date": "2026-12-18",
+ "promotions": [
+  {
+   "candidate_id": "CC-001",
+   "from": "EXT-bell-vn",
+   "to": "INT-projection-loss-unified",
+   "theorem_from": "bell_verified",
+   "theorem_to": "big_model_integration_verified",
+   "promoted_edge": "CPL-PROJ-03",
+   "witness": {
+    "file": "bridge_20261218/CouplingBellLoss.lean",
+    "name": "cc001_bell_entropy_bridge",
+    "line": 21,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "note": "候选 CC-001 的三维：model_conditions=1.0（同 m:real）、derivation_process=0.0、location=1.0（同文件）。经验证：定义等价级，非结构级新定理。其它候选未动作。"
+  }
+ ]
+}

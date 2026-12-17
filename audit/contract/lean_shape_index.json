@@ -2,8 +2,8 @@
  "schema": "SHAPE/1",
  "date": "2026-12-18",
  "note": "Lean 陈述形状索引（启发式：正则抽 binders/conclusion/typeclasses/常量/形状标签）。不是语义等价、不做类型检查；仅用于筛选与候选相似；候选耦合仍需联合声明 exit 0。",
- "files": 86,
- "total": 544,
+ "files": 87,
+ "total": 545,
  "vocab": {
   "conclusion_shape": [
    "iff",
@@ -409,6 +409,32 @@
     "trueRel"
    ],
    "model_tags": []
+  },
+  {
+   "name": "cc001_bell_entropy_bridge",
+   "kind": "theorem",
+   "file": "bridge_20261218/CouplingBellLoss.lean",
+   "line": 21,
+   "binders": "",
+   "hypotheses": [],
+   "conclusion": "bellReducedEntropy = unifiedProjectionLoss (bellRhoA true true) (bellRhoA false false) ∧ unifiedProjectionLoss (bellRhoA true true) (bellRhoA false false) = Real.log 2 ∧ bellReducedEntropy = Real.log 2 ∧ bellRhoA true true = 1 / 2 ∧ bellRhoA false false = 1 / 2",
+   "conclusion_shape": [
+    "and",
+    "eq"
+   ],
+   "typeclasses": [],
+   "mathlib_hits": [
+    "Real.",
+    "Real.log"
+   ],
+   "project_constants": [
+    "bellReducedEntropy",
+    "bellRhoA",
+    "unifiedProjectionLoss"
+   ],
+   "model_tags": [
+    "real"
+   ]
   },
   {
    "name": "phase_lock_iff",

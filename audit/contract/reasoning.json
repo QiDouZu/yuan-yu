@@ -64,7 +64,8 @@
    ],
    "coupling_edges": [
     "CPL-PROJ-01",
-    "CPL-PROJ-02"
+    "CPL-PROJ-02",
+    "CPL-PROJ-03"
    ],
    "coupling_status": "registered"
   },

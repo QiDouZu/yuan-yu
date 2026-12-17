@@ -669,6 +669,7 @@
    "anchor": "thread §10 Bell行",
    "n_evidence": 6,
    "coupling_refs": [
+    "CPL-PROJ-03",
     "CPL-THERMO-01"
    ]
   },
@@ -1008,7 +1009,8 @@
    "n_evidence": 3,
    "coupling_refs": [
     "CPL-PROJ-01",
-    "CPL-PROJ-02"
+    "CPL-PROJ-02",
+    "CPL-PROJ-03"
    ]
   },
   {

@@ -7,56 +7,8 @@
   "derivation_process": 0.3,
   "location": 0.3
  },
- "count": 37,
+ "count": 36,
  "candidates": [
-  {
-   "from": "EXT-bell-vn",
-   "to": "INT-projection-loss-unified",
-   "theorem_from": "bell_verified",
-   "theorem_to": "big_model_integration_verified",
-   "shape_similarity": 0.7,
-   "structural_score": 0.7,
-   "dims": {
-    "model_conditions": {
-     "score": 1.0,
-     "shared": [
-      "m:real"
-     ],
-     "n_from": 1,
-     "n_to": 1
-    },
-    "derivation_process": {
-     "score": 0.0,
-     "shared": [],
-     "style_from": "term",
-     "style_to": "term"
-    },
-    "location": {
-     "score": 1.0,
-     "same_file": true,
-     "file_from": "bridge_20261218/MetaModel.lean",
-     "file_to": "bridge_20261218/MetaModel.lean",
-     "line_from": 551,
-     "line_to": 1939
-    }
-   },
-   "shared_features": [
-    "c:H2",
-    "c:bellRhoA",
-    "l:Real.",
-    "l:Real.log",
-    "m:real",
-    "s:and",
-    "s:eq"
-   ],
-   "specific_shared": [
-    "c:H2",
-    "c:bellRhoA"
-   ],
-   "candidate_id": "CC-001",
-   "status": "candidate",
-   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
   {
    "from": "U2-type2-to-type1",
    "to": "YU-spacetime-default",
@@ -99,7 +51,7 @@
     "s:implies"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-002",
+   "candidate_id": "CC-001",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -145,7 +97,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-003",
+   "candidate_id": "CC-002",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -190,12 +142,58 @@
     "s:iff"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-004",
+   "candidate_id": "CC-003",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "R-obs-entropy",
+   "to": "EXT-bell-vn",
+   "theorem_from": "obs_entropy_relation",
+   "theorem_to": "bell_verified",
+   "shape_similarity": 0.667,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 2,
+     "n_to": 1
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 218,
+     "line_to": 551
+    }
+   },
+   "shared_features": [
+    "c:H2",
+    "l:Real.",
+    "l:Real.log",
+    "m:real",
+    "s:and",
+    "s:eq"
+   ],
+   "specific_shared": [
+    "c:H2"
+   ],
+   "candidate_id": "CC-004",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "YU-causal-chain",
    "to": "EXT-bell-vn",
    "theorem_from": "obs_entropy_relation",
    "theorem_to": "bell_verified",
@@ -241,52 +239,6 @@
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "YU-causal-chain",
-   "to": "EXT-bell-vn",
-   "theorem_from": "obs_entropy_relation",
-   "theorem_to": "bell_verified",
-   "shape_similarity": 0.667,
-   "structural_score": 0.5,
-   "dims": {
-    "model_conditions": {
-     "score": 0.5,
-     "shared": [
-      "m:real"
-     ],
-     "n_from": 2,
-     "n_to": 1
-    },
-    "derivation_process": {
-     "score": 0.0,
-     "shared": [],
-     "style_from": "term",
-     "style_to": "term"
-    },
-    "location": {
-     "score": 1.0,
-     "same_file": true,
-     "file_from": "bridge_20261218/MetaModel.lean",
-     "file_to": "bridge_20261218/MetaModel.lean",
-     "line_from": 218,
-     "line_to": 551
-    }
-   },
-   "shared_features": [
-    "c:H2",
-    "l:Real.",
-    "l:Real.log",
-    "m:real",
-    "s:and",
-    "s:eq"
-   ],
-   "specific_shared": [
-    "c:H2"
-   ],
-   "candidate_id": "CC-006",
-   "status": "candidate",
-   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
    "from": "R-obs-entropy",
    "to": "INT-projection-loss-unified",
    "theorem_from": "obs_entropy_relation",
@@ -328,7 +280,7 @@
    "specific_shared": [
     "c:H2"
    ],
-   "candidate_id": "CC-007",
+   "candidate_id": "CC-006",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -375,7 +327,7 @@
     "c:highDim",
     "c:readR"
    ],
-   "candidate_id": "CC-008",
+   "candidate_id": "CC-007",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -421,7 +373,7 @@
    "specific_shared": [
     "c:H2"
    ],
-   "candidate_id": "CC-009",
+   "candidate_id": "CC-008",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -467,7 +419,7 @@
     "s:implies"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-010",
+   "candidate_id": "CC-009",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -513,7 +465,7 @@
     "s:ineq"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-011",
+   "candidate_id": "CC-010",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -559,7 +511,7 @@
     "s:implies"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-012",
+   "candidate_id": "CC-011",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -601,7 +553,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-013",
+   "candidate_id": "CC-012",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -647,7 +599,7 @@
     "s:implies"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-014",
+   "candidate_id": "CC-013",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -692,7 +644,7 @@
    "specific_shared": [
     "c:gibbsEntropy"
    ],
-   "candidate_id": "CC-015",
+   "candidate_id": "CC-014",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -736,7 +688,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-016",
+   "candidate_id": "CC-015",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -782,7 +734,7 @@
    "specific_shared": [
     "c:H2"
    ],
-   "candidate_id": "CC-017",
+   "candidate_id": "CC-016",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -828,7 +780,7 @@
    "specific_shared": [
     "c:H2"
    ],
-   "candidate_id": "CC-018",
+   "candidate_id": "CC-017",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -871,7 +823,7 @@
     "s:ineq"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-019",
+   "candidate_id": "CC-018",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -915,7 +867,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-020",
+   "candidate_id": "CC-019",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -959,7 +911,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-021",
+   "candidate_id": "CC-020",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1001,7 +953,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-022",
+   "candidate_id": "CC-021",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1043,7 +995,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-023",
+   "candidate_id": "CC-022",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1085,7 +1037,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-024",
+   "candidate_id": "CC-023",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1127,7 +1079,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-025",
+   "candidate_id": "CC-024",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1170,7 +1122,7 @@
     "s:ineq"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-026",
+   "candidate_id": "CC-025",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1217,7 +1169,7 @@
     "c:highDim",
     "c:readR"
    ],
-   "candidate_id": "CC-027",
+   "candidate_id": "CC-026",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1259,7 +1211,7 @@
     "s:ineq"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-028",
+   "candidate_id": "CC-027",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1307,7 +1259,7 @@
    "specific_shared": [
     "c:H2"
    ],
-   "candidate_id": "CC-029",
+   "candidate_id": "CC-028",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1355,7 +1307,7 @@
    "specific_shared": [
     "c:H2"
    ],
-   "candidate_id": "CC-030",
+   "candidate_id": "CC-029",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1401,7 +1353,7 @@
    "specific_shared": [
     "c:H2"
    ],
-   "candidate_id": "CC-031",
+   "candidate_id": "CC-030",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1447,7 +1399,7 @@
    "specific_shared": [
     "c:H2"
    ],
-   "candidate_id": "CC-032",
+   "candidate_id": "CC-031",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1489,7 +1441,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-033",
+   "candidate_id": "CC-032",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1528,7 +1480,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-034",
+   "candidate_id": "CC-033",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1567,7 +1519,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-035",
+   "candidate_id": "CC-034",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1606,7 +1558,7 @@
     "s:exists"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-036",
+   "candidate_id": "CC-035",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
@@ -1646,7 +1598,7 @@
    "specific_shared": [
     "c:L"
    ],
-   "candidate_id": "CC-037",
+   "candidate_id": "CC-036",
    "status": "candidate",
    "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   }

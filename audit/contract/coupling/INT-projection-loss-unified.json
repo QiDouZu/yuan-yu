@@ -9,7 +9,7 @@
   "line": 1939,
   "exit": 0
  },
- "notes": "L1 补登记：三条边由 MetaModel 现成整合段定理见证，均为 toy/定义展开级或分界定理级（逐边标 witness_strength）。边界：一般投影损失泛函/非均匀/无穷维未证。",
+ "notes": "L1 补登记：三条边由 MetaModel 现成整合段定理见证，均为 toy/定义展开级或分界定理级（逐边标 witness_strength）。边界：一般投影损失泛函/非均匀/无穷维未证。 L1 后增补：CPL-PROJ-03 由候选 CC-001 经 CouplingBellLoss.lean:cc001_bell_entropy_bridge（exit 0，definitional）升级。",
  "edges": [
   {
    "id": "CPL-PROJ-01",
@@ -48,6 +48,27 @@
    "boundary": "toy：二点先验 + 自项不可见构造性假设 + 常似然；一般 ω_self/Φ/高维先验未定义。",
    "falsification": "找自项不可见而读数减小自项熵的反例（toy 内 Lean 已证不存在：后验=先验）；或找 H2(1/2,1/2)≠ln2（已证不存在）。",
    "status": "proven"
+  },
+  {
+   "id": "CPL-PROJ-03",
+   "from": "EXT-bell-vn",
+   "to": "INT-projection-loss-unified",
+   "type": "same_object",
+   "shared_object": "同一泛函 H2、同一对象：bellReducedEntropy 与 unifiedProjectionLoss (bellRhoA true true) (bellRhoA false false) 定义上同为 H2 (bellRhoA true true) (bellRhoA false false)，同值 ln2",
+   "statement": "cc001_bell_entropy_bridge：bellReducedEntropy = unifiedProjectionLoss (bellRhoA true true) (bellRhoA false false) ∧ unifiedProjectionLoss … = Real.log 2 ∧ bellReducedEntropy = Real.log 2 ∧ bellRhoA true true = 1/2 ∧ bellRhoA false false = 1/2。Bell 约化熵（EXT-bell-vn）与统一投影损失（INT-projection-loss-unified）是同一泛函 H2 在同一对象上的值。",
+   "witness": {
+    "file": "bridge_20261218/CouplingBellLoss.lean",
+    "name": "cc001_bell_entropy_bridge",
+    "line": 21,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "witness_strength_reason": "候选 CC-001 升级：证明是定义展开（两者都是 H2 (bellRhoA true true) (bellRhoA false false)）+ 引用 unify_entanglement/bellReducedEntropy_ln2/bellRhoA_diag；不是新结构定理，按实标 definitional。",
+   "boundary": "toy 2×2 对角 Bell 约化态（ρ_A 对角 1/2,1/2）；不是一般密度矩阵/偏迹，不是新物理；不含相位/测量动力学。",
+   "falsification": "找 bellReducedEntropy ≠ unifiedProjectionLoss (bellRhoA true true) (bellRhoA false false) 的反例（Lean 已证不存在：定义同）；或 ln2 等式破裂（已证不存在）。",
+   "status": "proven",
+   "candidate_id": "CC-001",
+   "promoted_from": "CANDIDATE/2 CC-001"
   }
  ]
 }

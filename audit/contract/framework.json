@@ -7,7 +7,7 @@
   "cards": 34,
   "edges": 196,
   "dangling": 0,
-  "coupling_edges": 19,
+  "coupling_edges": 20,
   "by_status": {
    "proven": 34,
    "blocked": 4,
@@ -698,6 +698,7 @@
    ],
    "lean_raw": "MetaModel.lean:bell_verified",
    "coupling_refs": [
+    "CPL-PROJ-03",
     "CPL-THERMO-01"
    ],
    "parents": [
@@ -1118,7 +1119,8 @@
    "lean_raw": "MetaModel.lean:big_model_integration_verified",
    "coupling_refs": [
     "CPL-PROJ-01",
-    "CPL-PROJ-02"
+    "CPL-PROJ-02",
+    "CPL-PROJ-03"
    ],
    "parents": [
     "S2-proj",
@@ -2694,6 +2696,22 @@
     "exit": 0
    },
    "witness_strength": "substantive",
+   "status": "proven",
+   "chain": "INT-projection-loss-unified"
+  },
+  {
+   "id": "CPL-PROJ-03",
+   "from": "EXT-bell-vn",
+   "to": "INT-projection-loss-unified",
+   "type": "same_object",
+   "shared_object": "同一泛函 H2、同一对象：bellReducedEntropy 与 unifiedProjectionLoss (bellRhoA true true) (bellRhoA false false) 定义上同为 H2 (bellRhoA true true) (bellRhoA false false)，同值 ln2",
+   "witness": {
+    "file": "bridge_20261218/CouplingBellLoss.lean",
+    "name": "cc001_bell_entropy_bridge",
+    "line": 21,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
    "status": "proven",
    "chain": "INT-projection-loss-unified"
   },
