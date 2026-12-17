@@ -7,11 +7,12 @@
 
 **保留：多数人读推导是有效的标准数学/物理事实（割圆递推、行波=驻波、锁相⟺同频、Lorentz 保 s²、速度合成=tanh 加法、四元数范数同态、投影勾股、离散散度定理等），并逐条接入「人读推导→Lean形态→Mathlib锚点」的过程证据链；保留一个严格的读法词典与两个精确计算件。撤回：把标准结果升格为「唯一原语/五态定理/统一理论」的越界说法、AI 复述造成的错配（同构 vs 互补、43 文件全编译等），以及与 OpenAI 类比的经验验证和产品化宣称。**
 
-## 先读这二十一份（当前口径）
+## 先读这二十二份（当前口径）
 
 | 文件 | 内容 |
 |---|---|
 | [audit/MASTER_总整理_人读_Lean_外部假设.md](audit/MASTER_总整理_人读_Lean_外部假设.md) | **总入口**：原始前十六轮人读推导 + 当前 Lean 内核 + 外部定理/猜测的假设条件 + 问题清单（先看这一份） |
+| [audit/HUMAN_DERIVATION_THREAD_人读总串.md](audit/HUMAN_DERIVATION_THREAD_人读总串.md) | **人读一页线**：判据→正交轴切→正切/投影→有损逼近→同频→参考系→二类先于一类→时空一体/零点能/引力→外部桥；按阿余口径串起来 |
 | [audit/EXTERNAL_权威_假设_证伪条件_关系.md](audit/EXTERNAL_权威_假设_证伪条件_关系.md) | **外部权威逐条审计**：每条模型/假设、结论、失效/证伪条件、与元语的候选接口（Hilbert/Kuramoto/Lorentz/GR/Unruh/RT/ER=EPR/Landauer/Jaynes/Bell/宇称/光电…） |
 | [audit/SAME_ASSUMPTIONS_BRIDGE.md](audit/SAME_ASSUMPTIONS_BRIDGE.md) | **同假设下的联系方法论**：共享公理/同一对象/交集模型/弱类比四分；列出 Hilbert↔正交切、Kuramoto↔同频、Lorentz↔相对频率、Gibbs↔温度/零点能、量子信息↔最小二分等强候选 |
 | [audit/PROOF_FALSIFICATION_LEDGER_总账.md](audit/PROOF_FALSIFICATION_LEDGER_总账.md) | **证明与证伪总账**：已证条件命题、外部权威各自的假设/证明/证伪条件、仍待证命题（ω_self/Φ/二类→一类/零点能投影/引力桥等）的证明形态与证伪条件；不以作者判断代替证明/证伪 |
