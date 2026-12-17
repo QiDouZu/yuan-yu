@@ -41,9 +41,14 @@ for c in cs:
         if b.get('kind') in (None,'none') or not b.get('discharge_path'):
             fail(cid, 'blocked/open 必须有拦截 kind+discharge_path')
     if st == 'proven':
+        # 口径 2026-12-18：推导记录是主体；Lean exit 0 不再是硬门（参考面）。
+        # 硬门只查推导记录的骨架：命题/假设/结论/范围/证伪 五样非空。
         ta = c.get('theorem_annotation', {})
-        if ta.get('lean_file') and ta.get('lean_exit') != 0:
-            fail(cid, 'proven 必须 lean_exit=0')
+        if not str(c.get('claim','')).strip(): fail(cid, 'proven 缺 命题 claim')
+        if not (c.get('assumptions') or []): fail(cid, 'proven 缺 假设 assumptions')
+        if not str(ta.get('statement','')).strip(): fail(cid, 'proven 缺 结论 statement')
+        if not str((c.get('scope') or {}).get('domain','')).strip(): fail(cid, 'proven 缺 范围 scope.domain')
+        if not str((c.get('falsification') or {}).get('condition','')).strip(): fail(cid, 'proven 缺 证伪条件')
     b = c.get('blocker', {})
     if b.get('kind') and b['kind'] not in BLOCKERS:
         fail(cid, '未知拦截类型 ' + str(b['kind']))

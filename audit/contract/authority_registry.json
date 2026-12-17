@@ -2,7 +2,7 @@
  "schema": "AUTHORITY/1",
  "date": "2026-12-18",
  "note": "L4 authority 面注册表：来源=SOURCES 证据索引表格；每条含 URL/级别/坐标/match_keys；local_anchor=本地 SOURCES 文件 sha256；original_sha256=null（原文不在本地，未校验原件）。",
- "count": 19,
+ "count": 30,
  "entries": [
   {
    "id": "AUTH-01",
@@ -16,6 +16,7 @@
    "match_keys": [
     "Einstein"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -35,6 +36,7 @@
    "match_keys": [
     "Carroll"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -54,6 +56,7 @@
    "match_keys": [
     "Einstein"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -73,6 +76,7 @@
    "match_keys": [
     "Millikan"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -92,6 +96,7 @@
    "match_keys": [
     "Lee-Yang"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -111,6 +116,7 @@
    "match_keys": [
     "Wu"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -131,6 +137,7 @@
     "F-G",
     "Feynman"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -151,6 +158,7 @@
     "Kuramoto",
     "Strogatz"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -171,6 +179,7 @@
     "Landauer",
     "Bennett"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -191,6 +200,7 @@
    "match_keys": [
     "Jaynes"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -211,6 +221,7 @@
     "Unruh",
     "Crispino"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -230,6 +241,7 @@
    "match_keys": [
     "Bell"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -249,6 +261,7 @@
    "match_keys": [
     "CHSH"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -268,6 +281,7 @@
    "match_keys": [
     "Horodecki"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -288,6 +302,7 @@
     "N&C",
     "Nielsen"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -308,6 +323,7 @@
     "RT",
     "Ryu-Takayanagi"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -327,6 +343,7 @@
    "match_keys": [
     "ER=EPR"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -346,6 +363,7 @@
    "match_keys": [
     "Jacobson"
    ],
+   "url_status": "listed_in_sources",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
@@ -365,6 +383,227 @@
    "match_keys": [
     "Mattingly"
    ],
+   "url_status": "listed_in_sources",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Arnold Functional Analysis",
+   "urls": [
+    "https://www.cs.mcgill.ca/~akroit/math/analysis/Arnold%20Functional%20Analysis.pdf"
+   ],
+   "level": "META §7 R5 引用",
+   "coords": "Projection Theorem p.5/p.6；勾股/直和",
+   "section": "META 补",
+   "match_keys": [
+    "Arnold"
+   ],
+   "id": "AUTH-20",
+   "url_status": "listed_in_sources",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Cover–Thomas Ch.2",
+   "urls": [
+    "https://sites.stat.columbia.edu/liam/teaching/neurostat-fall17/papers/EM/Cover&Thomas-Ch2.pdf"
+   ],
+   "level": "META §7 R2 引用",
+   "coords": "Eq.2.1 熵定义；Thm.2.2.1 链式；Thm.2.8.1 DPI",
+   "section": "META 补",
+   "match_keys": [
+    "Cover-Thomas",
+    "Cover–Thomas",
+    "Cover"
+   ],
+   "id": "AUTH-21",
+   "url_status": "listed_in_sources",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Preskill Ph229 Ch.5",
+   "urls": [
+    "https://www.preskill.caltech.edu/ph229/notes/chap5.pdf"
+   ],
+   "level": "META §7 R2 引用",
+   "coords": "Eq.5.216 纯态纠缠熵",
+   "section": "META 补",
+   "match_keys": [
+    "Preskill"
+   ],
+   "id": "AUTH-22",
+   "url_status": "listed_in_sources",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Mashhoon locality",
+   "urls": [
+    "https://ar5iv.labs.arxiv.org/html/hep-th/0407278"
+   ],
+   "level": "META §7 R4 引用",
+   "coords": "Eq.10 locality 假设 + 适用界限",
+   "section": "META 补",
+   "match_keys": [
+    "Mashhoon"
+   ],
+   "id": "AUTH-23",
+   "url_status": "listed_in_sources",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Regge 1961 / 综述 1812.06193",
+   "urls": [
+    "https://arxiv.org/abs/1812.06193"
+   ],
+   "level": "META §13.3 引用",
+   "coords": "Regge 曲率=缺陷角；离散 Einstein 理论综述",
+   "section": "META 补",
+   "match_keys": [
+    "Regge"
+   ],
+   "id": "AUTH-24",
+   "url_status": "listed_in_sources",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Rinaldo CMU 36-752 Notes 6",
+   "urls": [
+    "https://stat.cmu.edu/~arinaldo/Teaching/36752/S18/Notes/lec_notes_6.pdf"
+   ],
+   "level": "META §7 R1 引用",
+   "coords": "p.4 Thm.11 Hilbert 闭子空间唯一最近元",
+   "section": "META 补",
+   "match_keys": [
+    "Rinaldo"
+   ],
+   "id": "AUTH-25",
+   "url_status": "listed_in_sources",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Lalley Conditional Expectation",
+   "urls": [
+    "https://galton.uchicago.edu/~lalley/Courses/385/ConditionalExpectation.pdf"
+   ],
+   "level": "META §7 R1 引用",
+   "coords": "p.1 Def.1 条件期望=正交投影；塔性质 p.2",
+   "section": "META 补",
+   "match_keys": [
+    "Lalley"
+   ],
+   "id": "AUTH-26",
+   "url_status": "listed_in_sources",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Zanchini EJP 2025",
+   "urls": [
+    "https://iopscience.iop.org/article/10.1088/1361-6404/adbd99/pdf"
+   ],
+   "level": "META §7 R4 引用",
+   "coords": "§4 Eq.16 加速接收器瞬时读数",
+   "section": "META 补",
+   "match_keys": [
+    "Zanchini"
+   ],
+   "id": "AUTH-27",
+   "url_status": "listed_in_sources",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Wald/MTW",
+   "urls": [],
+   "url_status": "missing",
+   "level": "引用中提及（无 URL）",
+   "coords": "GR 教材；SOURCES 索引未列",
+   "section": "META 补",
+   "match_keys": [
+    "Wald",
+    "MTW"
+   ],
+   "id": "AUTH-28",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Bourbaki Ch.4-6 / Orlik-Terao",
+   "urls": [],
+   "url_status": "missing",
+   "level": "引用中提及（无 URL）",
+   "coords": "超平面排列；SOURCES 索引未列",
+   "section": "META 补",
+   "match_keys": [
+    "Bourbaki",
+    "Orlik-Terao",
+    "Orlik",
+    "Terao"
+   ],
+   "id": "AUTH-29",
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "name": "Archimedes 割圆术",
+   "urls": [],
+   "url_status": "missing",
+   "level": "引用中提及（无 URL）",
+   "coords": "割圆术；SOURCES 索引未列",
+   "section": "META 补",
+   "match_keys": [
+    "Archimedes"
+   ],
+   "id": "AUTH-30",
    "local_anchor": {
     "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
     "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"

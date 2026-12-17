@@ -13,7 +13,7 @@
 """
 import os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-steps = ['build_corpus_layer.py', 'build_experiment_registry.py', 'build_coupling.py', 'build_criteria.py', 'build_framework.py', 'build_shape_index.py', 'build_references.py', 'build_reasoning.py', 'build_authority_registry.py', 'build_explanations.py', 'scan_redrill_tickets.py', 'propose_couplings.py', 'validate_contracts.py', 'validate_framework.py', 'validate_references.py', 'validate_reasoning.py', 'validate_authorities.py', 'validate_experiment.py', 'validate_explanations.py', 'validate_proposals.py']
+steps = ['build_corpus_layer.py', 'build_experiment_registry.py', 'build_coupling.py', 'build_criteria.py', 'build_framework.py', 'build_shape_index.py', 'build_references.py', 'build_reasoning.py', 'build_authority_registry.py', 'build_explanations.py', 'build_derivation_records.py', 'scan_redrill_tickets.py', 'propose_couplings.py', 'validate_contracts.py', 'validate_framework.py', 'validate_references.py', 'validate_reasoning.py', 'validate_authorities.py', 'validate_experiment.py', 'validate_explanations.py', 'validate_proposals.py', 'validate_derivations.py']
 rc = 0
 for s in steps:
     print('==== ' + s + ' ====')

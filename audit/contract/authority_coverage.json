@@ -3,25 +3,14 @@
  "date": "2026-12-18",
  "registry": "audit/contract/authority_registry.json",
  "authority_refs": 42,
- "matched_refs": 29,
- "unmatched_refs": [
-  "S2-proj#1 :: Arnold R5",
-  "S5-entropy-max#1 :: Cover-Thomas",
-  "R-obs-entropy#0 :: Cover-Thomas DPI R2",
-  "YU-cut-orthant#2 :: Bourbaki Ch.4-6/Orlik-Terao",
-  "YU-lossy-approx#2 :: Archimedes/Real.sin_lt",
-  "EXT-hilbert#1 :: Arnold R5",
-  "EXT-unruh#3 :: Mashhoon locality",
-  "EXT-bell-vn#2 :: Preskill Eq.5.216",
-  "EXT-gr#2 :: Wald/MTW",
-  "HYP-gr-dec-topology#1 :: Regge 1961；综述 arXiv:1812.06193（Regge 离散化爱因斯坦理论）",
-  "HYP-gr-dec-topology#4 :: MetaModel.lean:reggeAction/reggeAction_flat_zero/reggeAction_additive/reggeActio",
-  "REL-circle-method-closure#3 :: Archimedes 割圆术；Mathlib Real.sin_lt",
-  "INT-gr-sr-dec#3 :: Regge arXiv:1812.06193"
- ],
+ "matched_refs": 42,
+ "unmatched_refs": [],
  "matched": {
   "S1-phase#1": [
    "AUTH-08"
+  ],
+  "S2-proj#1": [
+   "AUTH-20"
   ],
   "S4-accel#3": [
    "AUTH-01",
@@ -30,12 +19,18 @@
   "S5-entropy-max#0": [
    "AUTH-10"
   ],
+  "S5-entropy-max#1": [
+   "AUTH-21"
+  ],
   "S6-thermo#2": [
    "AUTH-10"
   ],
   "S6-thermo#3": [
    "AUTH-09",
    "AUTH-10"
+  ],
+  "R-obs-entropy#0": [
+   "AUTH-21"
   ],
   "R-obs-entropy#1": [
    "AUTH-15"
@@ -48,10 +43,20 @@
   ],
   "U3-loss-entropy-area#5": [
    "AUTH-12",
-   "AUTH-15"
+   "AUTH-15",
+   "AUTH-22"
+  ],
+  "YU-cut-orthant#2": [
+   "AUTH-29"
+  ],
+  "YU-lossy-approx#2": [
+   "AUTH-30"
   ],
   "YU-spacetime-default#2": [
    "AUTH-02"
+  ],
+  "EXT-hilbert#1": [
+   "AUTH-20"
   ],
   "EXT-lorentz#1": [
    "AUTH-01",
@@ -81,8 +86,14 @@
   "EXT-unruh#1": [
    "AUTH-11"
   ],
+  "EXT-unruh#3": [
+   "AUTH-23"
+  ],
   "EXT-bell-vn#1": [
    "AUTH-15"
+  ],
+  "EXT-bell-vn#2": [
+   "AUTH-22"
   ],
   "EXT-bell-vn#4": [
    "AUTH-12",
@@ -107,8 +118,23 @@
   "EXT-gr#1": [
    "AUTH-02"
   ],
+  "EXT-gr#2": [
+   "AUTH-28"
+  ],
   "HYP-gr-sr-cut#1": [
    "AUTH-02"
+  ],
+  "HYP-gr-dec-topology#1": [
+   "AUTH-24"
+  ],
+  "HYP-gr-dec-topology#4": [
+   "AUTH-24"
+  ],
+  "REL-circle-method-closure#3": [
+   "AUTH-30"
+  ],
+  "INT-gr-sr-dec#3": [
+   "AUTH-24"
   ],
   "INT-thermo-info-entropy#2": [
    "AUTH-09",

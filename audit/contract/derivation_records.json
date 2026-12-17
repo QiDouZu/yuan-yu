@@ -1,0 +1,3247 @@
+{
+ "schema": "DERIVATIONS/1",
+ "date": "2026-12-18",
+ "note": "推导记录（主产物）从 explanations + contracts + criteria 派生：P 命题 / H 假设与范围 / L 形式化参考（Lean 的 P/H/R/C）/ 边界 / 证伪 / 正例反例 / blocker。",
+ "count": 49,
+ "with_lean_forms": 34,
+ "records": [
+  {
+   "id": "S1-phase",
+   "status": "proven",
+   "kind": "theorem",
+   "P": {
+    "claim": "自由线性相位：相位差恒定 ⟺ ω₁=ω₂",
+    "statement": "(∀t, phaseDiff p t = φ₁−φ₂) ↔ ω₁=ω₂"
+   },
+   "H": {
+    "assumptions": [
+     "θᵢ=ωᵢt+φᵢ",
+     "无耦合",
+     "ℝ"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℝ 上自由线性相位 θᵢ=ωᵢt+φᵢ，无耦合（phase_lock_iff）",
+    "scope_outside": "耦合振子、非线性相位、量子相位不在此定理内"
+   },
+   "lean_forms": [
+    {
+     "theorem": "phase_lock_iff",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 41,
+     "P": "(∀ t, phaseDiff p t = p.φ₁ - p.φ₂) ↔ p.ω₁ = p.ω₂",
+     "H": {
+      "binders": "(p : Phase)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": []
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "ring",
+       "linarith",
+       "constructor",
+       "intro",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": []
+     },
+     "C": "(∀ t, phaseDiff p t = p.φ₁ - p.φ₂) ↔ p.ω₁ = p.ω₂"
+    }
+   ],
+   "boundary": "耦合振子、非线性相位、量子相位不在此定理内",
+   "falsification": {
+    "condition": "在假设内找相位差恒定但 ω₁≠ω₂ 的反例（Lean 已证不存在）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "取 ω₁=ω₂=1, φ₁=φ₂=0：phaseDiff ≡ 0 恒定（同频 ⟺ 相位差恒定，正例）。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "S2-proj",
+   "status": "proven",
+   "kind": "theorem",
+   "P": {
+    "claim": "正交投影勾股/最小性；斜投影丢相对放大范数",
+    "statement": "‖y‖²=‖Py‖²+‖y−Py‖²"
+   },
+   "H": {
+    "assumptions": [
+     "Hilbert 完备",
+     "闭子空间 HasOrthogonalProjection"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "Hilbert 完备内积空间 + 闭子空间（HasOrthogonalProjection）：勾股/最小性；附 ℝⁿ 坐标投影非单射",
+    "scope_outside": "非完备/非闭子空间不适用；斜投影只作对比，不满足正交勾股"
+   },
+   "lean_forms": [
+    {
+     "theorem": "hilbert_pythagoras",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 338,
+     "P": "‖y‖^2 = ‖(U.starProjection y : E)‖^2 + ‖y - (U.starProjection y : E)‖^2",
+     "H": {
+      "binders": "{E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] (U : Submodule ℝ E) [U.HasOrthogonalProjection] (y : E)",
+      "hypotheses": [],
+      "typeclasses": [
+       "NormedAddCommGroup E",
+       "InnerProductSpace ℝ E",
+       "CompleteSpace E",
+       "U.HasOrthogonalProjection"
+      ],
+      "model_tags": [
+       "hilbert",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "rw",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": [
+       "CompleteSpace",
+       "HasOrthogonalProjection",
+       "InnerProductSpace",
+       "NormedAddCommGroup"
+      ]
+     },
+     "C": "‖y‖^2 = ‖(U.starProjection y : E)‖^2 + ‖y - (U.starProjection y : E)‖^2"
+    }
+   ],
+   "boundary": "非完备/非闭子空间不适用；斜投影只作对比，不满足正交勾股",
+   "falsification": {
+    "condition": "假设内找勾股/最小性失败反例（Mathlib 已证）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "E=ℝ²，U=x 轴，y=(3,4)：starProjection y=(3,0)，‖y‖²=25=9+16（勾股正例）；非单射例：proj(1,3)=2=proj(2,2)。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "S3-observer",
+   "status": "proven",
+   "kind": "theorem",
+   "P": {
+    "claim": "自项不可见 ⇒ 读数恰捕获外部、丢自身项",
+    "statement": "(∀t reading s t = reading s' t) ↔ extData s = extData s'"
+   },
+   "H": {
+    "assumptions": [
+     "自项不可见(构造性)",
+     "读数=外部相位"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "Observer 模型（ωs,ωe,φs,φe∈ℝ）：读数=外部相位 ωe·t+φe，自项不可见为构造性假设",
+    "scope_outside": "一般 ω_self/Φ 定义不在此；非构造性/真实观测者需另证"
+   },
+   "lean_forms": [
+    {
+     "theorem": "reading_captures_external",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 82,
+     "P": "(∀ t, obsReading s t = obsReading s' t) ↔ extData s = extData s'",
+     "H": {
+      "binders": "(s s' : Observer)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": []
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "linarith",
+       "constructor",
+       "intro",
+       "ext",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": []
+     },
+     "C": "(∀ t, obsReading s t = obsReading s' t) ↔ extData s = extData s'"
+    }
+   ],
+   "boundary": "一般 ω_self/Φ 定义不在此；非构造性/真实观测者需另证",
+   "falsification": {
+    "condition": "找读数相同但外部数据不同的反例（已证不存在）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "两观测者 extData 相同（ωe=1, φe=0）：obsReading 恒同 → 读数相等 ⟺ 外部数据相等。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "S4-accel",
+   "status": "proven",
+   "kind": "theorem",
+   "P": {
+    "claim": "匀固有加速 a、光like、瞬时共动：加速读数 = boost 读数 = ω₀exp(−aτ)",
+    "statement": "accelReading a τ ω₀ = ω₀ * Real.exp (-(a * τ))"
+   },
+   "H": {
+    "assumptions": [
+     "匀固有加速 a（光like 轨迹，瞬时共动系）",
+     "读数 = boostW(aτ) ω₀ ω₀（boost 快度 u=aτ）",
+     "ℝ toy（1+1 维）"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "ℝ toy（1+1 维）：匀固有加速 a、光like、瞬时共动；accelReading a τ ω₀ = ω₀·exp(−aτ)（boostW(aτ) 经 Real.cosh_sub_sinh）",
+    "scope_outside": "Unruh 温度需 QFT，不在内；一般 3+1 加速/曲率未形式化；Mashhoon locality 限短波列"
+   },
+   "lean_forms": [
+    {
+     "theorem": "accel_exp",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 101,
+     "P": "accelReading a τ ω₀ = ω₀ * Real.exp (-(a * τ))",
+     "H": {
+      "binders": "(a τ ω₀ : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "ring",
+       "rw",
+       "calc",
+       "unfold"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": [
+       "Real.",
+       "Real.exp"
+      ]
+     },
+     "C": "accelReading a τ ω₀ = ω₀ * Real.exp (-(a * τ))"
+    }
+   ],
+   "boundary": "Unruh 温度需 QFT，不在内；一般 3+1 加速/曲率未形式化；Mashhoon locality 限短波列",
+   "falsification": {
+    "condition": "找满足匀固有加速光like瞬时共动假设而 accelReading a τ ω₀ ≠ ω₀·exp(−aτ) 的反例（Lean 已证不存在，用 Real.cosh_sub_sinh）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "a=1, τ=1, ω₀=1：accelReading = e^{−1} = 1·exp(−1)。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "S5-entropy-max",
+   "status": "proven",
+   "kind": "theorem",
+   "P": {
+    "claim": "二点熵 H(p,1−p)≤ln2，均匀取最大",
+    "statement": "binEntropy p ≤ Real.log 2"
+   },
+   "H": {
+    "assumptions": [
+     "0<p<1",
+     "Shannon 自然对数"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "二点分布 p∈(0,1)，自然对数 Shannon 熵 H(p,1−p)≤ln2，p=1/2 取等",
+    "scope_outside": "多点/连续分布的最大熵不在此定理内"
+   },
+   "lean_forms": [
+    {
+     "theorem": "binEntropy_max",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 302,
+     "P": "binEntropy p ≤ Real.log 2",
+     "H": {
+      "binders": "(p : ℝ) (hp0 : 0 < p) (hp1 : p < 1)",
+      "hypotheses": [
+       {
+        "name": "hp0",
+        "type": "0 < p"
+       },
+       {
+        "name": "hp1",
+        "type": "p < 1"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "ring",
+       "linarith",
+       "field_simp",
+       "rw",
+       "norm_num",
+       "positivity",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [
+       "H2_half_ln2"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.log"
+      ]
+     },
+     "C": "binEntropy p ≤ Real.log 2"
+    }
+   ],
+   "boundary": "多点/连续分布的最大熵不在此定理内",
+   "falsification": {
+    "condition": "找 p 使 H(p,1−p)>ln2（已证不存在）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "p=1/2：binEntropy(1/2)=ln2 取最大（NL-06 数值核对）。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "S6-thermo",
+   "status": "proven",
+   "kind": "theorem",
+   "P": {
+    "claim": "二能级 Gibbs 分布（β=1/kT）：细致平衡 p₁/p₀=exp(−β(E₁−E₀))；β=0 时熵=ln2",
+    "statement": "(gibbsP β E₀ E₁).2 / (gibbsP β E₀ E₁).1 = Real.exp (-β * (E₁ - E₀)) ∧ gibbsEntropy 0 E₀ E₁ = Real.log 2"
+   },
+   "H": {
+    "assumptions": [
+     "二能级 E₀,E₁∈ℝ",
+     "Gibbs 分布 gibbsP ∝ exp(−βE)",
+     "β=1/kT（k_B=1 单位）"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "二能级 E₀,E₁∈ℝ，Gibbs 分布 gibbsP∝exp(−βE)（β=1/kT，k_B=1 单位）：细致平衡与 β=0 熵 ln2",
+    "scope_outside": "非平衡/非广延/多能级一般化不在内；Landauer 等温步另见 EXT-landauer-jaynes；Bennett 熵补偿是外部输入"
+   },
+   "lean_forms": [
+    {
+     "theorem": "gibbs_detailed_balance",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 150,
+     "P": "(gibbsP β E₀ E₁).2 / (gibbsP β E₀ E₁).1 = Real.exp (-β * (E₁ - E₀))",
+     "H": {
+      "binders": "(β E₀ E₁ : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "ring",
+       "linarith",
+       "field_simp",
+       "rw",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": [
+       "Real.",
+       "Real.exp"
+      ]
+     },
+     "C": "(gibbsP β E₀ E₁).2 / (gibbsP β E₀ E₁).1 = Real.exp (-β * (E₁ - E₀))"
+    },
+    {
+     "theorem": "gibbs_zero_beta_entropy",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 163,
+     "P": "gibbsEntropy 0 E₀ E₁ = Real.log 2",
+     "H": {
+      "binders": "(E₀ E₁ : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "exact",
+       "norm_num",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [
+       "H2_half_ln2"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.log"
+      ]
+     },
+     "C": "gibbsEntropy 0 E₀ E₁ = Real.log 2"
+    }
+   ],
+   "boundary": "非平衡/非广延/多能级一般化不在内；Landauer 等温步另见 EXT-landauer-jaynes；Bennett 熵补偿是外部输入",
+   "falsification": {
+    "condition": "找满足二能级 Gibbs 定义而 p₁/p₀ ≠ exp(−β(E₁−E₀)) 的反例（Lean 已证不存在）；或 β=0 熵 ≠ ln2 的反例（Lean 已证不存在）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "β=0：gibbsEntropy 0 E₀ E₁ = ln2（均匀）；细致平衡 p₁/p₀=exp(−β(E₁−E₀))。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "S7-dec",
+   "status": "proven",
+   "kind": "theorem",
+   "P": {
+    "claim": "∂²=0 任意维（切=边界，边界再取边界=空）",
+    "statement": "objD X (n+1) ≫ objD X n = 0"
+   },
+   "H": {
+    "assumptions": [
+     "SimplicialObject (ModuleCat ℚ)"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "任意维单纯对象（Mathlib SimplicialObject，ModuleCat ℚ）：∂²=0",
+    "scope_outside": "一般 QFT/曲率/物理解释层不在形式定理内"
+   },
+   "lean_forms": [
+    {
+     "theorem": "dec_d_squared",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 174,
+     "P": "AlternatingFaceMapComplex.objD X (n + 1) ≫ AlternatingFaceMapComplex.objD X n = 0",
+     "H": {
+      "binders": "(X : SimplicialObject (ModuleCat ℚ)) (n : ℕ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "complex",
+       "nat",
+       "rat",
+       "simplicial"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [],
+      "mathlib_hits": [
+       "AlternatingFaceMapComplex.",
+       "Complex."
+      ]
+     },
+     "C": "AlternatingFaceMapComplex.objD X (n + 1) ≫ AlternatingFaceMapComplex.objD X n = 0"
+    }
+   ],
+   "boundary": "一般 QFT/曲率/物理解释层不在形式定理内",
+   "falsification": {
+    "condition": "找单纯对象使 ∂²≠0（Mathlib 已证）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "任意 SimplicialObject X 与 n：objD X (n+1) ≫ objD X n = 0（任意维）。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "R-obs-entropy",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "自项不可见 ⇒ 读数零信息 ⇒ 自项熵 ln2 不减（二类信息论内核）",
+    "statement": "H2(1/2,1/2)=ln2 ∧ reading_blind ∧ posterior=prior"
+   },
+   "H": {
+    "assumptions": [
+     "二点先验",
+     "常似然",
+     "自项不可见"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "二点先验(1/2,1/2)+常似然+自项不可见：后验=先验、读数盲、自项熵 ln2 不减",
+    "scope_outside": "一般 ω_self/Φ 与连续/高维先验未定义，不外推"
+   },
+   "lean_forms": [
+    {
+     "theorem": "obs_entropy_relation",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 218,
+     "P": "H2 (1 / 2) (1 / 2) = Real.log 2 ∧ obsReading ⟨0, ωe, 0, φe⟩ t = obsReading ⟨1, ωe, 0, φe⟩ t ∧ (1 / 2 * L) / (1 / 2 * L + 1 / 2 * L) = 1 / 2",
+     "H": {
+      "binders": "(ωe φe t : ℝ) (L : ℝ) (hL : L ≠ 0)",
+      "hypotheses": [
+       {
+        "name": "hL",
+        "type": "L ≠ 0"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "H2_half_ln2",
+       "obs_self_posterior_eq_prior",
+       "reading_blind_to_self"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.log"
+      ]
+     },
+     "C": "H2 (1 / 2) (1 / 2) = Real.log 2 ∧ obsReading ⟨0, ωe, 0, φe⟩ t = obsReading ⟨1, ωe, 0, φe⟩ t ∧ (1 / 2 * L) / (1 / 2 * L + 1 / 2 * L) = 1 / 2"
+    }
+   ],
+   "boundary": "一般 ω_self/Φ 与连续/高维先验未定义，不外推",
+   "falsification": {
+    "condition": "找自项不可见但读数减少自项熵的反例（toy 内已证不存在）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "ωs∈{0,1}、同一 ωe,φe：读数相同 → 后验=先验=1/2，自项熵 ln2 不减。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_definition",
+    "detail": "一般 ω_self/Φ 未定义，toy 仅二点",
+    "discharge_path": "补一般 Φ 定义→一般化"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "R-ln2-bridge",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "均匀二点共同模型：边缘读数熵=量子约化熵=ln2（读数熵层面；一般投影损失=熵见 U3/REJ）",
+    "statement": "H2 λ₁ λ₂ = marginal_entropy ∧ = ln2 (given λ=1/2)"
+   },
+   "H": {
+    "assumptions": [
+     "Bell 约化 ρ_A=I/2(外部输入)",
+     "二点谱"
+    ],
+    "scope_regime": "conditional",
+    "scope_domain": "均匀二点共同模型（Bell 约化 ρ_A=I/2 作外部输入）：边缘读数熵=约化熵=ln2（仅读数熵层面）",
+    "scope_outside": "一般投影损失=熵 不成立（经典信息损失=0 反例已证，见 REJ-loss-entropy-general）"
+   },
+   "lean_forms": [
+    {
+     "theorem": "bridge_reduced_reading",
+     "file": "bridge_20261218/BridgeLn2.lean",
+     "line": 71,
+     "P": "H2 p₁ p₂ = marginal_entropy ∧ H2 p₁ p₂ = Real.log 2",
+     "H": {
+      "binders": "(p₁ p₂ : ℝ) (h₁ : p₁ = 1/2) (h₂ : p₂ = 1/2)",
+      "hypotheses": [
+       {
+        "name": "h₁",
+        "type": "p₁ = 1/2"
+       },
+       {
+        "name": "h₂",
+        "type": "p₂ = 1/2"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "exact",
+       "subst"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [
+       "H2_half_ln2",
+       "marginal_entropy_ln2"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.log"
+      ]
+     },
+     "C": "H2 p₁ p₂ = marginal_entropy ∧ H2 p₁ p₂ = Real.log 2"
+    }
+   ],
+   "boundary": "一般投影损失=熵 不成立（经典信息损失=0 反例已证，见 REJ-loss-entropy-general）",
+   "falsification": {
+    "condition": "共同模型下两读数不等（已证相等）；但一般投影损失=熵可被经典信息损失=0 反例推翻",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "Bell 约化 ρ_A=I/2（对角 1/2,1/2）：H2=ln2=读数熵。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "声称已缩到陈述覆盖（读数熵=ln2）；一般投影损失=熵的解释层另立 U3/REJ-loss-entropy-general",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "U1-omega-self",
+   "status": "proven",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 ω_self=观测者自身推动/时间/自耦合项（切/维度已有定义；ω_self 自项对象待定义），外部光只给相对读数",
+    "statement": "H_self/(ℏN)=ω_self ∧ 自项不可见（toy）；一般 −g(k,u_s) 待 GR"
+   },
+   "H": {
+    "assumptions": [
+     "待定义观测者自模型"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "有限维自模型自项本征频率 H_self=ℏω_self·N：ω_self 有定义、自项不可见（toy 已验明）",
+    "scope_outside": "一般相对论 ω_self=−g(k,u_s) 需 GR 四速形式化；Φ 自判一般定义仍缺"
+   },
+   "lean_forms": [
+    {
+     "theorem": "u1_omega_self_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 441,
+     "P": "H_self m / (m.hbar * m.N) = m.ω_self ∧ extReading m t = extReading ⟨ωs₂, m.ω_ext, m.hbar, m.N⟩ t",
+     "H": {
+      "binders": "(m : SelfModel) (hh : m.hbar ≠ 0) (hN : m.N ≠ 0) (ωs₂ t : ℝ)",
+      "hypotheses": [
+       {
+        "name": "hh",
+        "type": "m.hbar ≠ 0"
+       },
+       {
+        "name": "hN",
+        "type": "m.N ≠ 0"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "omega_self_is_self_frequency",
+       "self_term_invisible"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "H_self m / (m.hbar * m.N) = m.ω_self ∧ extReading m t = extReading ⟨ωs₂, m.ω_ext, m.hbar, m.N⟩ t"
+    }
+   ],
+   "boundary": "一般相对论 ω_self=−g(k,u_s) 需 GR 四速形式化；Φ 自判一般定义仍缺",
+   "falsification": {
+    "condition": "模型内自身项可被外部读数直接确定且与定义冲突；或某观测改变自身项而不变读数",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "SelfModel：H_self=ℏ·ω_self·N；ω_s=0 与 ω_s=1 外部读数相同。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "toy 已验明（ω_self=自项本征频率+自项不可见）；一般 ω_self=−g(k,u_s) 四速需 GR 形式化；Φ 自判映射仍待定义",
+    "discharge_path": "补 GR 四速形式化→一般 ω_self；补 Φ 定义"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "U2-type2-to-type1",
+   "status": "proven",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我猜 二类(丢自身推动频率)→错认外部为自身→一类(错参考系读高维只得影子)",
+    "statement": "一般蕴含（Φ/H/R/错认显式）+ 一般 ℝⁿ 投影非单射 + 错认算子 n 维一般化（misrecognize 替换自身/非单射/不可恢复）"
+   },
+   "H": {
+    "assumptions": [
+     "待定义 ω_self/Φ/H/错认算子"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）",
+    "scope_outside": "无穷维 Hilbert、误差率/收敛速度定量未做"
+   },
+   "lean_forms": [
+    {
+     "theorem": "u2_general_implication",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 593,
+     "P": "(phiMis s₁ e = phiMis s₂ e) ∧ (∃ x y : highDim, x ≠ y ∧ readR (misState x e) = readR (misState y e))",
+     "H": {
+      "binders": "(s₁ s₂ e : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "rw",
+       "refine",
+       "obtain"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [
+       "misrecognition_readR",
+       "type1_readR_noninjective",
+       "type2_mis_loses_self"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "(phiMis s₁ e = phiMis s₂ e) ∧ (∃ x y : highDim, x ≠ y ∧ readR (misState x e) = readR (misState y e))"
+    },
+    {
+     "theorem": "misrecognize_operator_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 1260,
+     "P": "(misrecognize n s e x s = e) ∧ (∀ i, i ≠ s → misrecognize n s e x i = x i) ∧ (let x₁ := fun i => if i = s then a else 0 let x₂ := fun i => if i = s then b else 0 x₁ ≠ x₂ ∧ misrecognize n s e x₁ = misrecognize n s e x₂)",
+     "H": {
+      "binders": "(n : ℕ) (s : Fin n) (e a b : ℝ) (hab : a ≠ b) (x : Fin n → ℝ)",
+      "hypotheses": [
+       {
+        "name": "hab",
+        "type": "a ≠ b"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "finn",
+       "nat",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "misrecognize_noninjective",
+       "misrecognize_other",
+       "misrecognize_replaces_self"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "(misrecognize n s e x s = e) ∧ (∀ i, i ≠ s → misrecognize n s e x i = x i) ∧ (let x₁ := fun i => if i = s then a else 0 let x₂ := fun i => if i = s then b else 0 x₁ ≠ x₂ ∧ misrecognize n s e x₁ = misrecognize n s e x₂)"
+    }
+   ],
+   "boundary": "无穷维 Hilbert、误差率/收敛速度定量未做",
+   "falsification": {
+    "condition": "找满足模型的系统：自判丢自身项后仍完全恢复高维状态(无反例/误差)；或二类不导致读数变化",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "phiMis s e = e（不依赖 s）；readR(0,0)=readR(0,1)=0 而 (0,0)≠(0,1)（非单射）。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "一般结构蕴含 + 一般 ℝⁿ 投影 + 错认算子 n 维已编译；无穷维 Hilbert/误差率/收敛速度待",
+    "discharge_path": "无穷维 Hilbert 一般化/收敛速度定量"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "U3-loss-entropy-area",
+   "status": "blocked",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "投影损失=读数熵（toy：均匀二点=ln2；含损失泛函分界、纠缠熵投影损失依据、退相干熵增ln2、RT面积律接口）。不再声称『一般投影损失=纠缠熵=面积』——该一般无条件等式已被反例证伪，归 U3-general-equation / REJ-loss-entropy-general。",
+    "statement": "损失泛函分界 + 纠缠熵投影损失依据（纯态全局熵0）+ 一般密度矩阵/偏迹 toy + RT 面积律接口 + 非对角 Density2 退相干→熵增ln2（均为 toy 或接口级；一般无条件等式不在此声称内）"
+   },
+   "H": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/RT全息假设"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式",
+    "scope_outside": "一般无条件等式（投影损失=纠缠熵=面积）已被反例证伪（归 U3-general-equation/REJ-loss-entropy-general）；一般 n×n 偏迹与 RT 全等未证"
+   },
+   "boundary": "一般无条件等式（投影损失=纠缠熵=面积）已被反例证伪（归 U3-general-equation/REJ-loss-entropy-general）；一般 n×n 偏迹与 RT 全等未证",
+   "falsification": {
+    "condition": "在保留的 toy 半侧内找反例：均匀二点读数熵≠ln2；纯态纠缠熵依据/退相干熵增 ln2 不成立；或 RT 面积律接口在 AdS/CFT 计算失败（RT 是外部提案）",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "真重蒸馏 R-20261218-02（票据 RT-20261218-01）收窄后：保留已验证半侧（损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干）；一般无条件等式已归 U3-general-equation（falsified）。余：一般 n×n 偏迹 Mathlib 缺 + RT 全等（提案）。",
+    "discharge_path": "补一般密度矩阵/偏迹形式化 + RT 全息面积（提案非已证）；一般等式不在本契约声称内。"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "U6-coupling-gravity",
+   "status": "blocked",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 一次耦合=引力，因为信息交换；引力=连接",
+    "statement": "信息交换半侧已证 I=2ln2>0；引力侧未形式化"
+   },
+   "H": {
+    "assumptions": [
+     "待定义耦合/信息交换(信道/模H)",
+     "引力侧度规/连接"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "信息交换半侧：Bell 纯态 I(A:B)=2ln2>0（toy 已证）",
+    "scope_outside": "引力侧度规/连接未定义；ER=EPR/RT 为 proposed/suggest，不作前提"
+   },
+   "boundary": "引力侧度规/连接未定义；ER=EPR/RT 为 proposed/suggest，不作前提",
+   "falsification": {
+    "condition": "构造满足定义但无引力效应/信息不交换；或全息计算与对应不符",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "external_conjecture",
+    "detail": "ER=EPR/RT 是 suggest/proposed 非已证；引力侧度规/信道未定义",
+    "discharge_path": "补引力侧定义；ER=EPR/RT 不能当证明胶水(PROOF_ROUTE:61)"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "H1-cut-samefreq",
+   "status": "open",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 切=同频（切=面切有定义；同频的一般性待验，初等层 phase_lock_iff 已证）",
+    "statement": "锁相⟺同频已证(初等层)；「任意切=同频」未形式化"
+   },
+   "H": {
+    "assumptions": [
+     "切的操作定义待钉"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "初等层 phase_lock_iff（线性相位锁相⟺同频）已证；「任意切=同频」一般性待验",
+    "scope_outside": "一般切的操作定义未钉；耦合层 Kuramoto 是另一层"
+   },
+   "boundary": "一般切的操作定义未钉；耦合层 Kuramoto 是另一层",
+   "falsification": {
+    "condition": "找到切分但不同频的反例即推翻",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_definition",
+    "detail": "切=面切已有定义（MR8）；「任意切=同频」的一般性待验（初等层已证，耦合层 Kuramoto 另一假设）",
+    "discharge_path": "定义一般切→证或找反例"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "REJ-proof-1plus1",
+   "status": "falsified",
+   "kind": "rejected",
+   "P": {
+    "claim": "证明=定义内推导=复杂的1+1（任何定理含黎曼/P=NP都只是定义）",
+    "statement": "无"
+   },
+   "H": {
+    "assumptions": [],
+    "scope_regime": "withdrawn",
+    "scope_domain": "撤回的声称：无（已被判不可证伪）",
+    "scope_outside": "不作为定理/前提引用；仅留审计记录"
+   },
+   "boundary": "不作为定理/前提引用；仅留审计记录",
+   "falsification": {
+    "condition": "",
+    "refutable": false
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "coverage_gap",
+    "detail": "无证伪条件=重言式命名；已撤(UNIFIED-CALIBER/1 internal_lossless)",
+    "discharge_path": "拒收：不可证伪的声称不是好契约"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "REJ-p-equals-np",
+   "status": "falsified",
+   "kind": "rejected",
+   "P": {
+    "claim": "P=NP（命题直接推导，证明只是定义展开）",
+    "statement": "无"
+   },
+   "H": {
+    "assumptions": [],
+    "scope_regime": "withdrawn",
+    "scope_domain": "撤回的声称：P=NP 直接推导（无）",
+    "scope_outside": "不作为定理/前提引用；仅留审计记录"
+   },
+   "boundary": "不作为定理/前提引用；仅留审计记录",
+   "falsification": {
+    "condition": "",
+    "refutable": false
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "coverage_gap",
+    "detail": "无证伪条件+无证明框架；已撤 AI 幻觉",
+    "discharge_path": "拒收：不可证伪"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "REJ-loss-entropy-general",
+   "status": "falsified",
+   "kind": "rejected",
+   "P": {
+    "claim": "投影损失=纠缠熵（一般无条件等式，作定理）",
+    "statement": "MR11 仅 −ln(1/2)=ln2，不含投影/熵泛函"
+   },
+   "H": {
+    "assumptions": [],
+    "scope_regime": "withdrawn",
+    "scope_domain": "被证伪的一般无条件等式『投影损失=纠缠熵』；反例：经典完全关联信息损失=0≠ln2",
+    "scope_outside": "不得作一般定理引用；缩到读数熵定义见 R-ln2-bridge"
+   },
+   "boundary": "不得作一般定理引用；缩到读数熵定义见 R-ln2-bridge",
+   "falsification": {
+    "condition": "经典对全局信息损失=0≠ln2（BridgeLn2 已证反例）",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": {
+    "text": "经典完全关联对：joint(t,t)=joint(f,f)=1/2，其余 0；边缘=1/2。则 joint_entropy=ln2，marginal_entropy=ln2，classical_info_loss=joint_entropy−marginal_entropy=0≠ln2。→ 一般无条件等式「投影损失=纠缠熵」被反例。Lean: BridgeLn2.loss_not_reading_entropy。",
+    "lean": "BridgeLn2.lean:loss_not_reading_entropy",
+    "source": "curated-from-BridgeLn2"
+   },
+   "blocker": {
+    "kind": "coverage_gap",
+    "detail": "声称超出陈述覆盖；README:56 已撤回",
+    "discharge_path": "缩声称到读数熵定义 或 补损失泛函(U3)"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "YU-cut-orthant",
+   "status": "proven",
+   "kind": "theorem",
+   "P": {
+    "claim": "切=数学面切（轴切/超平面切）：n 轴→2ⁿ 开卦限，两两不交，非零点恰属一个；维度=轴数=切次数（有定义，无损原型）",
+    "statement": "card(Fin n→Bool)=2^n ∧ Disjoint(orthant s)(orthant t) ∧ covers(hx)"
+   },
+   "H": {
+    "assumptions": [
+     "ℝⁿ 坐标轴",
+     "开卦限 sign(x)",
+     "xᵢ≠0",
+     "维度=轴数（面切次数）"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℝⁿ 坐标轴、开卦限 sign(x)、xᵢ≠0：n 轴→2ⁿ 开卦限两两不交且覆盖；维度=轴数=切次数（定义层）",
+    "scope_outside": "物理/本体论解释不在形式定理内"
+   },
+   "lean_forms": [
+    {
+     "theorem": "axis_cut_doubles",
+     "file": "lean_audit/MutualReference8.lean",
+     "line": 23,
+     "P": "Fintype.card (Fin n → Bool) = 2 ^ n",
+     "H": {
+      "binders": "(n : ℕ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "bool",
+       "finn",
+       "nat"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "rw"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": [
+       "Fintype",
+       "Fintype.",
+       "Fintype.card"
+      ]
+     },
+     "C": "Fintype.card (Fin n → Bool) = 2 ^ n"
+    },
+    {
+     "theorem": "orthant_disjoint",
+     "file": "lean_audit/MutualReference8.lean",
+     "line": 28,
+     "P": "Disjoint (orthant n s) (orthant n t)",
+     "H": {
+      "binders": "{n : ℕ} (s t : Fin n → Bool) (h : s ≠ t)",
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "s ≠ t"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "bool",
+       "finn",
+       "nat"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "linarith",
+       "exact",
+       "rw",
+       "apply",
+       "cases",
+       "rcases",
+       "intro",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": []
+     },
+     "C": "Disjoint (orthant n s) (orthant n t)"
+    },
+    {
+     "theorem": "orthant_covers",
+     "file": "lean_audit/MutualReference8.lean",
+     "line": 52,
+     "P": "∃ s : Fin n → Bool, x ∈ orthant n s",
+     "H": {
+      "binders": "{n : ℕ} (x : Fin n → ℝ) (hx : ∀ i, x i ≠ 0)",
+      "hypotheses": [
+       {
+        "name": "hx",
+        "type": "∀ i, x i ≠ 0"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "bool",
+       "finn",
+       "nat",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "refine",
+       "intro",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": []
+     },
+     "C": "∃ s : Fin n → Bool, x ∈ orthant n s"
+    }
+   ],
+   "boundary": "物理/本体论解释不在形式定理内",
+   "falsification": {
+    "condition": "假设内找点同属两卦限或非零点不属任一（已证不存在）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "n=2：Fin 2→Bool 4 个卦限；x=(1,−1) 属符号 (+,−) 的卦限。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "YU-lossy-approx",
+   "status": "proven",
+   "kind": "theorem",
+   "P": {
+    "claim": "精度递推/割圆是有损逼近：弦<弧，差距恒正（不等式层面；「一类错误=无穷逼近」解释层见 YU-type1-interpret）",
+    "statement": "2sin(π/2^n) < 2π/2^n ∧ 0 < 差"
+   },
+   "H": {
+    "assumptions": [
+     "θ→θ/2 自变量减半",
+     "Real.sin_lt"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "θ→θ/2 二分：2sin(π/2^n) < 2π/2^n 且差恒正（弦<弧，不等式层）",
+    "scope_outside": "「一类错误=区间」解释层不在内（另见 YU-type1-interpret）"
+   },
+   "lean_forms": [
+    {
+     "theorem": "chord_less_than_arc",
+     "file": "lean_audit/MutualReference9.lean",
+     "line": 22,
+     "P": "2 * Real.sin (Real.pi / (2 ^ n : ℝ)) < 2 * Real.pi / (2 ^ n : ℝ)",
+     "H": {
+      "binders": "(n : ℕ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "nat",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "exact",
+       "norm_num",
+       "apply",
+       "positivity",
+       "ring_nf",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": [
+       "Real.",
+       "Real.pi",
+       "Real.sin"
+      ]
+     },
+     "C": "2 * Real.sin (Real.pi / (2 ^ n : ℝ)) < 2 * Real.pi / (2 ^ n : ℝ)"
+    },
+    {
+     "theorem": "chord_arc_gap_positive",
+     "file": "lean_audit/MutualReference9.lean",
+     "line": 36,
+     "P": "0 < 2 * Real.pi / (2 ^ n : ℝ) - 2 * Real.sin (Real.pi / (2 ^ n : ℝ))",
+     "H": {
+      "binders": "(n : ℕ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "nat",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "linarith"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [
+       "chord_less_than_arc"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.pi",
+       "Real.sin"
+      ]
+     },
+     "C": "0 < 2 * Real.pi / (2 ^ n : ℝ) - 2 * Real.sin (Real.pi / (2 ^ n : ℝ))"
+    }
+   ],
+   "boundary": "「一类错误=区间」解释层不在内（另见 YU-type1-interpret）",
+   "falsification": {
+    "condition": "找弦≥弧的反例（已证不存在）；但「一类=区间」标签超出陈述",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "n=2：2sin(π/4)=√2 < 2π/4≈1.5708。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "声称已缩到弦弧不等式（MR9 覆盖）；一类错误解释层另立假设契约",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "YU-recover-relative",
+   "status": "proven",
+   "kind": "theorem",
+   "P": {
+    "claim": "投影丢相对，补回相对差 D 可完全重建（正切耦合恢复精确）",
+    "statement": "lift(proj x)(rel x)=x ∧ L∘R≠id"
+   },
+   "H": {
+    "assumptions": [
+     "ℚ² 均值投影",
+     "相对差 rel=y−x"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℚ² 均值投影 proj=(x+y)/2、相对差 rel=y−x：lift(proj)(rel)=id，补差可完全重建",
+    "scope_outside": "一般维度/一般线性投影未形式化"
+   },
+   "lean_forms": [
+    {
+     "theorem": "couple_reconstructs",
+     "file": "lean_audit/CouplingLift.lean",
+     "line": 26,
+     "P": "lift (proj (a, b)) (rel (a, b)) = (a, b)",
+     "H": {
+      "binders": "(a b : ℚ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "rat"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "unfold",
+       "ring_nf"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": []
+     },
+     "C": "lift (proj (a, b)) (rel (a, b)) = (a, b)"
+    },
+    {
+     "theorem": "L_PD",
+     "file": "lean_audit/V2_ReDerivation.lean",
+     "line": 34,
+     "P": "L (P p) (D p) = p",
+     "H": {
+      "binders": "(p : ℚ × ℚ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "rat"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "ring",
+       "ext"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": []
+     },
+     "C": "L (P p) (D p) = p"
+    }
+   ],
+   "boundary": "一般维度/一般线性投影未形式化",
+   "falsification": {
+    "condition": "找补差后仍不可重建的反例（已证可重建）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "(a,b)=(1,2)：proj=3/2, rel=1 → lift(3/2,1)=(1,2)（couple_reconstructs）。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "YU-causal-chain",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "二类(自判丢ω_self)→错认ω_ext为自身→一类(错参考系读高维只得影子)——因果序，非统计",
+    "statement": "mis_hides_drift_and_loses_self（模型内蕴含）"
+   },
+   "H": {
+    "assumptions": [
+     "线性相位",
+     "自项不可见(构造性)",
+     "Φ_mis=频率替换",
+     "读数=外部相位"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性相位 + 自项不可见 + Φ_mis=频率替换 + 读数=外部相位的 toy 因果序（mis_hides_drift_and_loses_self）",
+    "scope_outside": "一般 ω_self/Φ/高维 H 未定义；不作统计因果推断"
+   },
+   "lean_forms": [
+    {
+     "theorem": "mis_hides_drift_and_loses_self",
+     "file": "bridge_20261218/BridgeObserver.lean",
+     "line": 63,
+     "P": "(∀ t, misRel s t = s.φe - s.φs) ∧ (∃ t, trueRel s t ≠ s.φe - s.φs) ∧ (∃ s₁ s₂ : ObsState, s₁ ≠ s₂ ∧ ∀ t, reading s₁ t = reading s₂ t)",
+     "H": {
+      "binders": "(s : ObsState) (h : s.ωe ≠ s.ωs)",
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "s.ωe ≠ s.ωs"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": []
+     },
+     "R": {
+      "tactics": [
+       "linarith",
+       "rw",
+       "refine",
+       "use",
+       "apply",
+       "intro"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [
+       "misRel_no_drift",
+       "reading_noninjective",
+       "trueRel_drift"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "(∀ t, misRel s t = s.φe - s.φs) ∧ (∃ t, trueRel s t ≠ s.φe - s.φs) ∧ (∃ s₁ s₂ : ObsState, s₁ ≠ s₂ ∧ ∀ t, reading s₁ t = reading s₂ t)"
+    },
+    {
+     "theorem": "obs_entropy_relation",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 218,
+     "P": "H2 (1 / 2) (1 / 2) = Real.log 2 ∧ obsReading ⟨0, ωe, 0, φe⟩ t = obsReading ⟨1, ωe, 0, φe⟩ t ∧ (1 / 2 * L) / (1 / 2 * L + 1 / 2 * L) = 1 / 2",
+     "H": {
+      "binders": "(ωe φe t : ℝ) (L : ℝ) (hL : L ≠ 0)",
+      "hypotheses": [
+       {
+        "name": "hL",
+        "type": "L ≠ 0"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "H2_half_ln2",
+       "obs_self_posterior_eq_prior",
+       "reading_blind_to_self"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.log"
+      ]
+     },
+     "C": "H2 (1 / 2) (1 / 2) = Real.log 2 ∧ obsReading ⟨0, ωe, 0, φe⟩ t = obsReading ⟨1, ωe, 0, φe⟩ t ∧ (1 / 2 * L) / (1 / 2 * L + 1 / 2 * L) = 1 / 2"
+    }
+   ],
+   "boundary": "一般 ω_self/Φ/高维 H 未定义；不作统计因果推断",
+   "falsification": {
+    "condition": "找自判丢自身项后仍完全恢复高维状态的系统；或二类不导致读数变化",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "ObsState ωs=0,ωe=1,φs=0,φe=0：misRel≡0（无漂移）而 trueRel=t≠0；读数对 ωs 不敏感。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_definition",
+    "detail": "toy 已证；一般 ω_self/Φ/高维H/错认算子未定义",
+    "discharge_path": "补一般定义→一般化（U1/U2）"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "YU-spacetime-default",
+   "status": "proven",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 时空一体；空间=默认耦合形式，默认又是投影；投影磨损",
+    "statement": "空间=默认耦合（耦合图→距离→投影）+ 时间=耦合频率（H 生成时间，频率=谱隙，同频⟺同谱隙）"
+   },
+   "H": {
+    "assumptions": [
+     "待定义耦合H/g/空间graph-metric/磨损量"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "空间=默认耦合（耦合图→距离→投影非单射）+ 时间=耦合频率（H 生成、谱隙）toy 已编译",
+    "scope_outside": "一般度规/曲率/GR 与耦合动力学待；RT/Jacobson 仅条件性提及"
+   },
+   "lean_forms": [
+    {
+     "theorem": "space_default_coupling_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 874,
+     "P": "(couplingDist n (fun _ _ => c) i j = 1 / (1 + c)) ∧ (∃ g₁ g₂ : Fin n → Fin n → ℝ, g₁ ≠ g₂ ∧ spaceProj n k (le_of_lt hk) g₁ = spaceProj n k (le_of_lt hk) g₂)",
+     "H": {
+      "binders": "(n k : ℕ) (hk : k < n) (c : ℝ) (i j : Fin n)",
+      "hypotheses": [
+       {
+        "name": "hk",
+        "type": "k < n"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "finn",
+       "nat",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "default_coupling_uniform",
+       "spaceProj_noninjective"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "(couplingDist n (fun _ _ => c) i j = 1 / (1 + c)) ∧ (∃ g₁ g₂ : Fin n → Fin n → ℝ, g₁ ≠ g₂ ∧ spaceProj n k (le_of_lt hk) g₁ = spaceProj n k (le_of_lt hk) g₂)"
+    }
+   ],
+   "boundary": "一般度规/曲率/GR 与耦合动力学待；RT/Jacobson 仅条件性提及",
+   "falsification": {
+    "condition": "模型内频率与时间不能对应(量纲/守恒)；耦合图改变但空间读数不变",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "n=2,k=1,c=1：couplingDist=1/(1+1)=1/2（均匀耦合→均匀距离）；g₁≡0 与 g₂(1,1)=1 的 spaceProj n 1 读数相同而 g₁≠g₂（投影非单射）；couplingFreq E₀=0,E₁=2,ħ=1 → 2（谱隙），timePhase t=1 → 2。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "空间=默认耦合 toy 已编译（耦合图→距离→投影非单射）；一般度规/曲率/GR Mathlib 缺；耦合→时空动力学待",
+    "discharge_path": "补一般度规/GR 形式化/耦合动力学"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "EXT-hilbert",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "Hilbert 正交投影 ↔ 正交切/读法、投影丢相对（外部标准接元语）",
+    "statement": "P²=P/勾股/最小/直和"
+   },
+   "H": {
+    "assumptions": [
+     "完备内积空间",
+     "闭子空间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "完备内积空间+闭子空间：正交投影定理（P²=P、勾股、最小性、直和）与元语投影对接",
+    "scope_outside": "非完备/非闭/非凸不适用"
+   },
+   "lean_forms": [
+    {
+     "theorem": "hilbert_pythagoras",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 338,
+     "P": "‖y‖^2 = ‖(U.starProjection y : E)‖^2 + ‖y - (U.starProjection y : E)‖^2",
+     "H": {
+      "binders": "{E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] (U : Submodule ℝ E) [U.HasOrthogonalProjection] (y : E)",
+      "hypotheses": [],
+      "typeclasses": [
+       "NormedAddCommGroup E",
+       "InnerProductSpace ℝ E",
+       "CompleteSpace E",
+       "U.HasOrthogonalProjection"
+      ],
+      "model_tags": [
+       "hilbert",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "rw",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": [
+       "CompleteSpace",
+       "HasOrthogonalProjection",
+       "InnerProductSpace",
+       "NormedAddCommGroup"
+      ]
+     },
+     "C": "‖y‖^2 = ‖(U.starProjection y : E)‖^2 + ‖y - (U.starProjection y : E)‖^2"
+    }
+   ],
+   "boundary": "非完备/非闭/非凸不适用",
+   "falsification": {
+    "condition": "非完备/非闭/非正交不满足假设（边界）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "E=ℝ²，U=x 轴，y=(3,4)：‖y‖²=‖(3,0)‖²+‖(0,4)‖²。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "none",
+    "detail": "",
+    "discharge_path": ""
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "EXT-lorentz",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "Lorentz/Poincaré ↔ 相对频率、Doppler、惯性参考系",
+    "statement": "boost 保 s²；Doppler exp；速度合成 tanh"
+   },
+   "H": {
+    "assumptions": [
+     "平直闵氏",
+     "惯性系",
+     "c 不变"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "平直闵氏、惯性系、c 不变：1+1 boost 保 s²、Doppler exp、速度合成 tanh",
+    "scope_outside": "3+1 维 boost 与非惯性 Φ 未形式化；曲率不在假设内"
+   },
+   "lean_forms": [
+    {
+     "theorem": "accel_exp",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 101,
+     "P": "accelReading a τ ω₀ = ω₀ * Real.exp (-(a * τ))",
+     "H": {
+      "binders": "(a τ ω₀ : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "ring",
+       "rw",
+       "calc",
+       "unfold"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": [
+       "Real.",
+       "Real.exp"
+      ]
+     },
+     "C": "accelReading a τ ω₀ = ω₀ * Real.exp (-(a * τ))"
+    },
+    {
+     "theorem": "lorentz_boost_preserves_minkowski",
+     "file": "lean_audit/MutualReference7.lean",
+     "line": 37,
+     "P": "minkowski_sq (lorentz_t u t x) (lorentz_x u t x) = minkowski_sq t x",
+     "H": {
+      "binders": "(u t x : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "ring",
+       "rw",
+       "unfold"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [
+       "lorentz_sq_diff"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "minkowski_sq (lorentz_t u t x) (lorentz_x u t x) = minkowski_sq t x"
+    },
+    {
+     "theorem": "compose_tanh",
+     "file": "lean_audit/MutualReference.lean",
+     "line": 41,
+     "P": "compose (Real.tanh u) (Real.tanh v) = Real.tanh (u + v)",
+     "H": {
+      "binders": "(u v : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "rw",
+       "unfold"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [
+       "tanh_add_real"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.tanh"
+      ]
+     },
+     "C": "compose (Real.tanh u) (Real.tanh v) = Real.tanh (u + v)"
+    }
+   ],
+   "boundary": "3+1 维 boost 与非惯性 Φ 未形式化；曲率不在假设内",
+   "falsification": {
+    "condition": "假设内不守恒/因子≠e^{-u}（已证）；3+1/曲率不在假设",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "u=1,t=1,x=0：minkowski_sq 保持；accel_exp(a=1,τ=1,ω₀=1)=e^{−1}；compose_tanh 合成。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "3+1 维/非惯性 Φ 未形式化",
+    "discharge_path": "补 3+1 boost/非惯性自判"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "EXT-kuramoto",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "Kuramoto/同步 ↔ 同频、锁相（注意：耦合层≠自由线性相位层）",
+    "statement": "平均场恒等式 ∧ 锁相充要 |ω|≤Kr⟺∃θ ω=Kr·sinθ（有限N）"
+   },
+   "H": {
+    "assumptions": [
+     "弱耦合近全同极限环",
+     "相位约化",
+     "全连接正弦"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "弱耦合近全同极限环、相位约化、全连接正弦、有限 N：平均场恒等式+锁相必要条件",
+    "scope_outside": "N→∞ 自洽方程/K_c/相变稳定性待；强耦合/噪声超出相位约化"
+   },
+   "lean_forms": [
+    {
+     "theorem": "kuramoto_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 475,
+     "P": "(∑ j, Real.sin (θ j - θ i) = (∑ j, Real.sin (θ j)) * Real.cos (θ i) - (∑ j, Real.cos (θ j)) * Real.sin (θ i)) ∧ (|ω| ≤ Kr ↔ ∃ θx : ℝ, ω = Kr * Real.sin θx)",
+     "H": {
+      "binders": "(N : ℕ) (θ : Fin (N + 1) → ℝ) (i : Fin (N + 1)) (ω Kr : ℝ) (hKr : 0 < Kr)",
+      "hypotheses": [
+       {
+        "name": "hKr",
+        "type": "0 < Kr"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "finn",
+       "nat",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "exact",
+       "constructor",
+       "refine",
+       "intro"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [
+       "kuramoto_locking_condition",
+       "kuramoto_locking_necessary",
+       "kuramoto_mean_field_identity"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.cos",
+       "Real.sin"
+      ]
+     },
+     "C": "(∑ j, Real.sin (θ j - θ i) = (∑ j, Real.sin (θ j)) * Real.cos (θ i) - (∑ j, Real.cos (θ j)) * Real.sin (θ i)) ∧ (|ω| ≤ Kr ↔ ∃ θx : ℝ, ω = Kr * Real.sin θx)"
+    }
+   ],
+   "boundary": "N→∞ 自洽方程/K_c/相变稳定性待；强耦合/噪声超出相位约化",
+   "falsification": {
+    "condition": "强耦合/大频差/噪声超出相位约化（边界）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "N+1 振子平均场恒等式；|ω|≤Kr ⟺ ω=Kr·sinθx（正例 ω=0→θx=0）。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "有限N平均场+单振子锁相已验明；N→∞ 自洽方程/K_c=2/[πg(0)]/相变稳定性待形式化",
+    "discharge_path": "补 N→∞ 自洽/K_c/稳定性"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "EXT-landauer-jaynes",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "Landauer/Jaynes/Gibbs ↔ 信息—能量—温度、零点能",
+    "statement": "Gibbs 细致平衡+β=0熵=ln2 ∧ Landauer 等温步 Q≥kBTln2（假设显式）"
+   },
+   "H": {
+    "assumptions": [
+     "平衡MaxEnt",
+     "热库T",
+     "擦除逻辑不可逆"
+    ],
+    "scope_regime": "conditional",
+    "scope_domain": "平衡 MaxEnt+热库 T+逻辑不可逆擦除：Gibbs 细致平衡、β=0 熵=ln2、等温步 Q≥kBTln2（Bennett 熵补偿为外部输入）",
+    "scope_outside": "非平衡/非广延/可逆绕过下界不适用；ΔS_env≥kln2 未 Lean 内证"
+   },
+   "lean_forms": [
+    {
+     "theorem": "landauer_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 515,
+     "P": "k * T * Real.log 2 ≤ Q ∧ 0 < k * T * Real.log 2",
+     "H": {
+      "binders": "(T k ΔS_env Q : ℝ) (hT : 0 < T) (hk : 0 < k) (hS : k * Real.log 2 ≤ ΔS_env) (hQ : Q = T * ΔS_env)",
+      "hypotheses": [
+       {
+        "name": "hT",
+        "type": "0 < T"
+       },
+       {
+        "name": "hk",
+        "type": "0 < k"
+       },
+       {
+        "name": "hS",
+        "type": "k * Real.log 2 ≤ ΔS_env"
+       },
+       {
+        "name": "hQ",
+        "type": "Q = T * ΔS_env"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "landauer_bound",
+       "landauer_bound_positive"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.log"
+      ]
+     },
+     "C": "k * T * Real.log 2 ≤ Q ∧ 0 < k * T * Real.log 2"
+    },
+    {
+     "theorem": "gibbs_detailed_balance",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 150,
+     "P": "(gibbsP β E₀ E₁).2 / (gibbsP β E₀ E₁).1 = Real.exp (-β * (E₁ - E₀))",
+     "H": {
+      "binders": "(β E₀ E₁ : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "simp",
+       "ring",
+       "linarith",
+       "field_simp",
+       "rw",
+       "have"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": [
+       "Real.",
+       "Real.exp"
+      ]
+     },
+     "C": "(gibbsP β E₀ E₁).2 / (gibbsP β E₀ E₁).1 = Real.exp (-β * (E₁ - E₀))"
+    }
+   ],
+   "boundary": "非平衡/非广延/可逆绕过下界不适用；ΔS_env≥kln2 未 Lean 内证",
+   "falsification": {
+    "condition": "可逆计算/无热库绕过下界（边界）；非平衡不适用",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "T>0,k>0,ΔS_env=k·ln2,Q=T·ΔS_env：Q≥kTln2 取等。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "等温步已编译；ΔS_env≥kln2（Bennett 熵补偿）是外部输入未 Lean 内证；非平衡/可逆绕过下界",
+    "discharge_path": "补 Bennett 熵补偿形式化（逻辑不可逆→环境熵增）"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "EXT-unruh",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "Unruh/Rindler ↔ 观测者自判、频率—温度（加速观测者读数依赖参考系）",
+    "statement": "加速读数 exp(−aτ) 运动学接口已证；温度 T=aℏ/2πckB 未形式化"
+   },
+   "H": {
+    "assumptions": [
+     "QFT Minkowski",
+     "匀加速Rindler楔",
+     "Bogoliubov"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "仅运动学接口已证：加速读数 exp(−aτ)、固有时（finite toy）",
+    "scope_outside": "Unruh 温度 T=aℏ/2πckB 需 QFT/Bogoliubov，未形式化；非 QFT 不适用"
+   },
+   "lean_forms": [
+    {
+     "theorem": "accel_exp",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 101,
+     "P": "accelReading a τ ω₀ = ω₀ * Real.exp (-(a * τ))",
+     "H": {
+      "binders": "(a τ ω₀ : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "ring",
+       "rw",
+       "calc",
+       "unfold"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": [
+       "Real.",
+       "Real.exp"
+      ]
+     },
+     "C": "accelReading a τ ω₀ = ω₀ * Real.exp (-(a * τ))"
+    },
+    {
+     "theorem": "worldline_proper_time",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 392,
+     "P": "worldlineX a τ ^ 2 - worldlineT a τ ^ 2 = 1 / a ^ 2",
+     "H": {
+      "binders": "(a τ : ℝ) (ha : a ≠ 0)",
+      "hypotheses": [
+       {
+        "name": "ha",
+        "type": "a ≠ 0"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [
+       "field_simp",
+       "rw",
+       "calc",
+       "unfold"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [],
+      "mathlib_hits": []
+     },
+     "C": "worldlineX a τ ^ 2 - worldlineT a τ ^ 2 = 1 / a ^ 2"
+    }
+   ],
+   "boundary": "Unruh 温度 T=aℏ/2πckB 需 QFT/Bogoliubov，未形式化；非 QFT 不适用",
+   "falsification": {
+    "condition": "非匀加速/非QFT不适用；探测器不进热谱（假设内）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "worldline_proper_time：x²−t²=1/a²（双曲世界线）；accel_exp toy。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "Unruh 温度需 QFT/ℏ/kB/Bogoliubov，Mathlib 缺；toy 只运动学",
+    "discharge_path": "补 QFT 形式化（大工程）"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "EXT-bell-vn",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "Bell/von Neumann ↔ 最小二分=1bit、投影磨损",
+    "statement": "ρ_A=I/2 内证（bellRhoA 偏迹计算）∧ 约化熵=ln2"
+   },
+   "H": {
+    "assumptions": [
+     "密度矩阵Trρ=1",
+     "偏迹",
+     "量子公设"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "2×2 对角 toy：偏迹计算 ρ_A=I/2、约化熵=ln2（纯态 S(AB)=0 为外部输入）",
+    "scope_outside": "一般密度矩阵/偏迹/量子公设 Mathlib 缺；一般投影损失=熵有反例"
+   },
+   "lean_forms": [
+    {
+     "theorem": "bell_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 551,
+     "P": "(bellRhoA true true = 1 / 2 ∧ bellRhoA false false = 1 / 2 ∧ bellRhoA true false = 0 ∧ bellRhoA false true = 0) ∧ H2 (bellRhoA true true) (bellRhoA false false) = Real.log 2",
+     "H": {
+      "binders": "",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "bellRhoA_is_half_I",
+       "bell_reduced_entropy_ln2"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.log"
+      ]
+     },
+     "C": "(bellRhoA true true = 1 / 2 ∧ bellRhoA false false = 1 / 2 ∧ bellRhoA true false = 0 ∧ bellRhoA false true = 0) ∧ H2 (bellRhoA true true) (bellRhoA false false) = Real.log 2"
+    }
+   ],
+   "boundary": "一般密度矩阵/偏迹/量子公设 Mathlib 缺；一般投影损失=熵有反例",
+   "falsification": {
+    "condition": "无模型定义则不成立；一般投影损失=熵有反例",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "bellRhoA diag(1/2,1/2,0,0) → 熵 H2=ln2。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "2×2 对角 toy 偏迹已内证 ρ_A=I/2；一般密度矩阵/偏迹/量子公设 Mathlib 缺；纯态 S(AB)=0 外部事实",
+    "discharge_path": "补一般密度矩阵/偏迹形式化"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "EXT-photoelectric",
+   "status": "open",
+   "kind": "relation",
+   "P": {
+    "claim": "光电 ↔ 频率→能量→量子（E=hν 锚点）",
+    "statement": "Kmax=hν−W 阈值；未 Lean（物理假设非数学定理）"
+   },
+   "H": {
+    "assumptions": [
+     "光量子",
+     "逸出功W",
+     "单色/材料"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "单色光、单电子、逸出功 W：Kmax=hν−W 阈值（物理假设，未 Lean）",
+    "scope_outside": "多光子强场/非单电子/能带需修正；引力桥需中间假设"
+   },
+   "boundary": "多光子强场/非单电子/能带需修正；引力桥需中间假设",
+   "falsification": {
+    "condition": "多光子强场/非单电子/能带需修；假设内不符阈值",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_definition",
+    "detail": "与引力桥需观测者/红移/Unruh 中间假设；光电本身物理假设",
+    "discharge_path": "补阈值 toy；引力桥需中间假设"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "EXT-parity",
+   "status": "open",
+   "kind": "relation",
+   "P": {
+    "claim": "弱宇称 ↔ 离散对称/手性/自旋—动量（Z2 符号结构接切）",
+    "statement": "Z2 符号结构=orthant Bool 已证；弱 P 破坏物理未 Lean"
+   },
+   "H": {
+    "assumptions": [
+     "弱β衰变",
+     "极化核",
+     "V−A(后续)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "Z2 Bool 符号结构（MutualReference8）已 Lean；弱相互作用 P 破缺为物理实验事实未 Lean",
+    "scope_outside": "V−A 是 F-G 1958 后续；引力手性耦合无已证桥"
+   },
+   "boundary": "V−A 是 F-G 1958 后续；引力手性耦合无已证桥",
+   "falsification": {
+    "condition": "非弱过程/未极化不对称零；GR 无 P 破缺则桥断",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "external_conjecture",
+    "detail": "引力手性耦合无已证桥；V−A 是 F-G 1958 后续非 Lee-Yang/Wu 原文",
+    "discharge_path": "引力侧 P 破缺模型/实验"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "EXT-gr",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "GR 连接/曲率 ↔ 广义参考系、空间=默认耦合候选",
+    "statement": "平坦极限测地线=惯性已证；一般曲率/tetrad/EFE Mathlib 缺"
+   },
+   "H": {
+    "assumptions": [
+     "Lorentz流形",
+     "Levi-Civita",
+     "EFE",
+     "局部tetrad"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "Lorentz 流形/Levi-Civita/EFE/局部 tetrad 为一般框架；Lean 仅证平坦极限测地线=惯性直线",
+    "scope_outside": "一般曲率/tetrad/EFE Mathlib 缺；弱场/强场实验偏离/奇点经典失效"
+   },
+   "lean_forms": [
+    {
+     "theorem": "lorentz_gr_relation",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 241,
+     "P": "geodesicAccel 0 v 0 = 0 ∧ geodesicAccel 0 v a = a",
+     "H": {
+      "binders": "(v a : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "geodesic_flat_limit",
+       "geodesic_local_inertial"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "geodesicAccel 0 v 0 = 0 ∧ geodesicAccel 0 v a = a"
+    }
+   ],
+   "boundary": "一般曲率/tetrad/EFE Mathlib 缺；弱场/强场实验偏离/奇点经典失效",
+   "falsification": {
+    "condition": "弱场/强场实验对 EFE 偏离；奇点经典失效",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "Γ=0（平坦）：geodesicAccel 0 v a = a；曲率 R≠0 时 geodesicCurved R v a ≠ a。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "GR 一般曲率/tetrad/EFE Mathlib 未形式化；toy 仅平坦极限",
+    "discharge_path": "补 GR 形式化（大工程）"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "EXT-rt-erepr-jacobson",
+   "status": "blocked",
+   "kind": "relation",
+   "P": {
+    "claim": "RT/ER=EPR/Jacobson ↔ 纠缠熵—面积/引力—熵平衡（仅候选猜想）",
+    "statement": "未 Lean；原文 proposed/suggest/conditional"
+   },
+   "H": {
+    "assumptions": [
+     "AdS/CFT",
+     "全息",
+     "半经典",
+     "MVEH(假设)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "候选：AdS/CFT+全息+半经典+MVEH 假设下的 RT/ER=EPR/Jacobson 对应（原文 proposed/suggest/conditional）",
+    "scope_outside": "未 Lean、未成定理；不能当已证前提"
+   },
+   "boundary": "未 Lean、未成定理；不能当已证前提",
+   "falsification": {
+    "condition": "AdS/CFT 计算与预言冲突；非全息/有限N/高曲率需修",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "external_conjecture",
+    "detail": "RT proposed；ER=EPR suggest（§6 自认不证明）；Jacobson 非共形 conjecture assumed——不能当已证前提",
+    "discharge_path": "待原文升级为定理或补全息形式化；当前仅启发"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "YU-type1-interpret",
+   "status": "blocked",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 一类错误（误报）=高维投影/影子/区间，无穷逼近但永不到（解释层，挂在弦弧不等式上）",
+    "statement": "弦弧不等式已证（MR9）；一类错误解释层未形式化"
+   },
+   "H": {
+    "assumptions": [
+     "待定义一类错误/高维H/错认算子/误差率"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已证内核仅弦弧不等式（MR9）；「一类错误=高维投影/影子/区间」解释层未形式化",
+    "scope_outside": "一类错误/高维 H/错认算子/误差率定义缺"
+   },
+   "boundary": "一类错误/高维 H/错认算子/误差率定义缺",
+   "falsification": {
+    "condition": "找错参考系读数能完全恢复高维状态（无反例/误差）的系统；或一类不导致读数偏差",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_definition",
+    "detail": "一类错误/高维H/错认算子未定义；弦弧不等式是真内核但非一类错误定理",
+    "discharge_path": "补一类错误定义→与二类链(U2)连接→形式化"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "U3-general-equation",
+   "status": "falsified",
+   "kind": "rejected",
+   "P": {
+    "claim": "我以为 投影损失=纠缠熵=面积（一般无条件等式，位置假设）",
+    "statement": "toy 读数熵=ln2 已证；一般等式有反例（经典信息损失=0≠ln2）"
+   },
+   "H": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/共同模型",
+     "全息需 RT(提案)"
+    ],
+    "scope_regime": "withdrawn",
+    "scope_domain": "被证伪的一般无条件等式『投影损失=纠缠熵=面积』（原 blocked 位置假设）；反例：经典信息损失=0≠读数熵 ln2（BridgeLn2）",
+    "scope_outside": "不得作一般定理引用；缩到读数熵定义见 R-ln2-bridge；全息 RT 未证"
+   },
+   "boundary": "不得作一般定理引用；缩到读数熵定义见 R-ln2-bridge；全息 RT 未证",
+   "falsification": {
+    "condition": "同模型熵与投影量不等/不等比例（BridgeLn2 经典信息损失=0 反例已证）；RT AdS/CFT 计算失败",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": {
+    "text": "同 REJ-loss-entropy-general：经典完全关联对使 classical_info_loss=0 而 marginal_entropy=ln2；定义(B) 信息损失下一般无条件等式被反例（BridgeLn2.loss_not_reading_entropy，exit 0）。",
+    "lean": "BridgeLn2.lean:loss_not_reading_entropy",
+    "source": "curated-from-BridgeLn2"
+   },
+   "blocker": {
+    "kind": "coverage_gap",
+    "detail": "真重蒸馏改判 R-20261218-01：原 blocked/coverage_gap；触发=BridgeLn2 loss_not_reading_entropy 反例（经典信息损失 0 ≠ 读数熵 ln2）。一般无条件等式（定义 B 信息损失下）被证伪。",
+    "discharge_path": "已改判 falsified；保留为撤回记录；缩声称到读数熵定义见 R-ln2-bridge。"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "HEB-struct-coupling",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "启发=结构耦合：两结构共享子结构 S（部分原理相似），相似点=耦合点，耦合映射 f:A→S/g:B→S，重组=纤维积{(a,b):f(a)=g(b)}，重组保持共享结构",
+    "statement": "纤维积 + 函子两律 + 相似点检测（similarCoupling 共享不变量→耦合非空→蕴含结构耦合，Z2 实例）"
+   },
+   "H": {
+    "assumptions": [
+     "两结构 A,B",
+     "共享子结构 S",
+     "耦合映射 f,g",
+     "重组沿 S 约束"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "任意类型 A,B,S 的集合层纤维积结构耦合 + 函子两律（保恒等/保合成/自然性）+ 相似点检测（Z2 实例）",
+    "scope_outside": "自动结构匹配算法/一般相似点检测待；非形式化的「启发」类比不作证明"
+   },
+   "lean_forms": [
+    {
+     "theorem": "coupling_functorial_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 808,
+     "P": "∃ ab2 : structCoupling A2 B2 S2 f2 g2, ab2.val.1 = hA ab.val.1 ∧ ab2.val.2 = hB ab.val.2",
+     "H": {
+      "binders": "(A B S A2 B2 S2 : Type) (f : A → S) (g : B → S) (f2 : A2 → S2) (g2 : B2 → S2) (hA : A → A2) (hB : B → B2) (hS : S → S2) (hf : ∀ a, f2 (hA a) = hS (f a)) (hg : ∀ b, g2 (hB b) = hS (g b)) (ab : structCoupling A B S f g)",
+      "hypotheses": [
+       {
+        "name": "hA",
+        "type": "A → A2"
+       },
+       {
+        "name": "hB",
+        "type": "B → B2"
+       },
+       {
+        "name": "hS",
+        "type": "S → S2"
+       },
+       {
+        "name": "hf",
+        "type": "∀ a, f2 (hA a) = hS (f a)"
+       },
+       {
+        "name": "hg",
+        "type": "∀ b, g2 (hB b) = hS (g b)"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": []
+     },
+     "R": {
+      "tactics": [
+       "exact",
+       "refine"
+      ],
+      "proof_style": "tactic",
+      "lemmas_used": [
+       "coupling_naturality"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "∃ ab2 : structCoupling A2 B2 S2 f2 g2, ab2.val.1 = hA ab.val.1 ∧ ab2.val.2 = hB ab.val.2"
+    },
+    {
+     "theorem": "struct_coupling_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 772,
+     "P": "(f ab.val.1 = g ab.val.2) ∧ (∃ ab2 : structCoupling ℝ (ℝ × ℝ) ℝ phaseToReading projToReading, ab2.val.1 = ω ∧ ab2.val.2 = x)",
+     "H": {
+      "binders": "(A B S : Type) (f : A → S) (g : B → S) (ab : structCoupling A B S f g) (ω : ℝ) (x : ℝ × ℝ) (h : phaseToReading ω = projToReading x)",
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "phaseToReading ω = projToReading x"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "coupling_preserves_shared",
+       "same_freq_is_struct_coupling"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "(f ab.val.1 = g ab.val.2) ∧ (∃ ab2 : structCoupling ℝ (ℝ × ℝ) ℝ phaseToReading projToReading, ab2.val.1 = ω ∧ ab2.val.2 = x)"
+    }
+   ],
+   "boundary": "自动结构匹配算法/一般相似点检测待；非形式化的「启发」类比不作证明",
+   "falsification": {
+    "condition": "找重组态耦合点不一致（f(a)≠g(b)）的反例（纤维积定义已排除）；或共享子结构不存在则耦合无定义",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "Z2 共享 Bool：structCoupling Bool Bool Bool z2QM z2DEC 的见证 (true,true)。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "Type 级纤维积+函子两律+相似点检测（共享不变量）已编译；自动找共同不变量（结构匹配算法）待",
+    "discharge_path": "补重组算子/函子性/相似点检测"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "YU-three-sides-shared",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "三侧面（QM/DEC/相对论）共享具体子结构：Z2 符号 + 投影非单射 + 平移不变群作用（结构耦合交集模型，非全同构）",
+    "statement": "z2_shared_struct（Bool 耦合）+ projection_shared_noninjective + group_action_shared（relDiff_shift）"
+   },
+   "H": {
+    "assumptions": [
+     "三侧面各自模型",
+     "共享子结构 S",
+     "结构耦合映射"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "具体共享点：Z2（Bool 耦合）、投影非单射、平移不变群作用 relDiff_shift",
+    "scope_outside": "全同构 G7（保运算映射 φ 双向互译）开放，不声称"
+   },
+   "lean_forms": [
+    {
+     "theorem": "three_sides_shared_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 948,
+     "P": "(∃ ab : structCoupling Bool Bool Bool z2QM z2DEC, ab.val.1 = true ∧ ab.val.2 = true) ∧ (∃ x y : highDim, x ≠ y ∧ readR x = readR y) ∧ ((ω₁ + g) - (ω₂ + g) = ω₁ - ω₂)",
+     "H": {
+      "binders": "(ω₁ ω₂ g : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "bool",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "group_action_shared",
+       "projection_shared_noninjective",
+       "z2_shared_struct"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "(∃ ab : structCoupling Bool Bool Bool z2QM z2DEC, ab.val.1 = true ∧ ab.val.2 = true) ∧ (∃ x y : highDim, x ≠ y ∧ readR x = readR y) ∧ ((ω₁ + g) - (ω₂ + g) = ω₁ - ω₂)"
+    }
+   ],
+   "boundary": "全同构 G7（保运算映射 φ 双向互译）开放，不声称",
+   "falsification": {
+    "condition": "找某侧面无 Z2/投影/平移不变结构（反例）；全同构需找保运算映射不存在反例",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "z2 见证 (true,true)；readR(0,0)=readR(0,1)=0；relDiff_shift 取 ω₁=2,ω₂=1,g=5 → 1=1。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "具体共享点已编译（Z2/投影/群作用）；全同构 G7（保运算映射 φ 双方定理互译）未证，不声称",
+    "discharge_path": "补全同构映射 φ 或证不存在（G7）"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "YU-emergence",
+   "status": "proven",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 连续=离散涌现（4 由 3 生）；具体线性实例已证，一般涌现 G8 开放",
+    "statement": "discrete_to_continuous + emergence_linear_instance + discrete_translation_emergence（线性实例）"
+   },
+   "H": {
+    "assumptions": [
+     "离散结构序列",
+     "极限/余极限",
+     "线性相位 toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性/有限维离散相位→连续的涌现实例（discrete_to_continuous 等）",
+    "scope_outside": "一般涌现 G8（非线性/无穷维/相变）与「4由3生」生成映射未证"
+   },
+   "lean_forms": [
+    {
+     "theorem": "emergence_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 982,
+     "P": "(discretePhase ω (t / n) n = ω * t) ∧ (x + n * g = x + (n : ℝ) * g)",
+     "H": {
+      "binders": "(ω t : ℝ) (n : ℕ) (hn : n ≠ 0) (x g : ℝ)",
+      "hypotheses": [
+       {
+        "name": "hn",
+        "type": "n ≠ 0"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "nat",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "discrete_translation_emergence",
+       "emergence_linear_instance"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "(discretePhase ω (t / n) n = ω * t) ∧ (x + n * g = x + (n : ℝ) * g)"
+    }
+   ],
+   "boundary": "一般涌现 G8（非线性/无穷维/相变）与「4由3生」生成映射未证",
+   "falsification": {
+    "condition": "找离散序列极限不产生连续结构的反例；或 4 由 3 生的生成映射不存在",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "discretePhase ω (t/n) n = ω·t（线性实例）。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "线性/有限维涌现实例已编译；一般涌现 G8（非线性/无穷维/相变）+「4由3生」生成映射未证",
+    "discharge_path": "补一般涌现极限/余极限形式化 + 3/4 结构生成映射"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "HYP-one-infinity",
+   "status": "open",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 1=狭义相对论全耦合（同频平凡底/无限基座，Δω=0 无区分）；涌现的同频连续=数论 1+1=2（第一切生二分）",
+    "statement": "锚点已证：fullCoupling Δω=0 + 1轴→2卦限 + 1+1=2 + 切分=加法 + 收缩根1；生成等价解释层待验"
+   },
+   "H": {
+    "assumptions": [
+     "1=全耦合平凡底",
+     "第一切=跳步±1/补配对+1",
+     "涌现同频连续=1+1=2 生成等价（待验）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点已证：fullCoupling Δω=0、1 轴→2 卦限、1+1=2、切分=加法、收缩根 1",
+    "scope_outside": "「1=无限基座」「涌现=1+1=2」的一般生成映射未定义待验"
+   },
+   "boundary": "「1=无限基座」「涌现=1+1=2」的一般生成映射未定义待验",
+   "falsification": {
+    "condition": "找全耦合平凡底≠1 的反例；或第一切不产生 2；或涌现连续与 1+1=2 无生成对应（生成映射不存在）",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_definition",
+    "detail": "锚点已编译（全耦合/第一切/1+1=2/收缩根）；「1=无限基座」「涌现=1+1=2 生成等价」的一般生成映射未定义",
+    "discharge_path": "定义 1→无限基座/涌现→1+1=2 的生成映射，证等价或找反例"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "HYP-general-to-special",
+   "status": "open",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 无限耦合广义（递推）回到 1 狭义（平凡底）；可证收缩结构（2ⁿ→1，1 吸引子），一般任意态→1 是 Collatz 型猜想未证",
+    "statement": "可证：2ⁿ→1 + 1吸引子 + 2ⁿ乘法封闭 + 奇数3/5/7→1（具体特例）；一般 general_contraction_conjecture 是 Prop 假设未证；有限范围推进（2026-12-18）：1≤n<10000 全部在 <501 步内到 1（CollatzFinite.lean native_decide exit 0，最大步数 261@6171 为数值）；一般任意态→1 仍未证"
+   },
+   "H": {
+    "assumptions": [
+     "收缩映射 contractStep/collatzStep",
+     "1=狭义平凡底吸引子",
+     "一般任意态→1（猜想）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1",
+    "scope_outside": "一般任意态→1 为 Collatz 型猜想（数学未证），只立 Prop"
+   },
+   "boundary": "一般任意态→1 为 Collatz 型猜想（数学未证），只立 Prop",
+   "falsification": {
+    "condition": "找一个 n>0 迭代 collatzStep 不到 1（发散或非1循环）即推翻一般猜想",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "可证收缩结构已编译（2的幂+1循环+2ⁿ乘法封闭）；一般任意态→1 是 Collatz 猜想数学未证，不写成已证",
+    "discharge_path": "一般猜想需数学证明（Collatz 级难度）或找反例；当前仅可证特例"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "HYP-gr-sr-cut",
+   "status": "open",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 GR=SR 的切分形式观测；观测点通过耦合看外部、丢自身双向频率（二类）→投影相对（一类）；广义切分无限时回狭义 1",
+    "statement": "锚点+观测函子（完整两律）已证：GR局部=SR + 投影丢自身 + 2ⁿ→1 + cutObservation函子（非单射/平坦保SR/结构耦合/保恒等/保合成）+ 耦合信息传递I=2ln2>0"
+   },
+   "H": {
+    "assumptions": [
+     "GR 局部惯性=SR（EEP）",
+     "观测丢自身项（二类）",
+     "无限切分收缩回 1（收缩根）",
+     "一般等价待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点+cutObservation 函子（保恒等/保合成/非单射/平坦保 SR）已证；耦合信息 I=2ln2>0",
+    "scope_outside": "一般 GR 曲率张量（Mathlib 缺）+ 无限广义回狭义一般（Collatz 级）未证"
+   },
+   "boundary": "一般 GR 曲率张量（Mathlib 缺）+ 无限广义回狭义一般（Collatz 级）未证",
+   "falsification": {
+    "condition": "找 GR 局部非 SR 的反例（曲率不可消）；或观测不丢自身项；或无限广义切分不回狭义（发散/非1循环）",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "耦合/信息传递/观测函子（完整两律）已验明；余：一般 GR 曲率张量形式化（Mathlib 缺）+ 无限广义回狭义一般（Collatz 级）",
+    "discharge_path": "补一般 GR 曲率形式化 + 一般收缩（Collatz 级）"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "HYP-gr-dec-topology",
+   "status": "open",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 GR 曲率↔DEC/拓扑等价（阿余旧研究假设）；关联有依据（Regge 曲率=缺陷角，∂²=0 拓扑恒等式共存单纯复形），全等价待验",
+    "statement": "关联已证（Regge 缺陷角+∂²=0共存）+ Regge 作用量 toy（Σ A·δ 离散 Einstein-Hilbert：平坦0/线性/正性）；全等价 GR=DEC（连续极限→EFE）待验"
+   },
+   "H": {
+    "assumptions": [
+     "Regge 离散化（曲率=缺陷角）",
+     "DEC ∂²=0 拓扑恒等式",
+     "单纯复形共存",
+     "全等价 GR=DEC 拓扑待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "关联已证：Regge 缺陷角、∂²=0 共存、Regge 作用量 toy（ΣA·δ 平坦 0/线性/正性）",
+    "scope_outside": "全等价 GR=DEC（Regge 变分→EFE 连续极限）待验；一般 Regge 形式化缺"
+   },
+   "boundary": "全等价 GR=DEC（Regge 变分→EFE 连续极限）待验；一般 Regge 形式化缺",
+   "falsification": {
+    "condition": "找 Regge 离散曲率连续极限不收敛到 GR 曲率的反例；或 ∂²=0 与缺陷角不共存的单纯复形",
+    "refutable": true
+   },
+   "positive_example": null,
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "关联+Regge作用量结构已编译；全等价 GR=DEC（Regge 变分→EFE 连续极限）待验，一般 Regge 形式化 Mathlib 缺",
+    "discharge_path": "补 Regge 作用量/连续极限形式化 + 证 GR=DEC 等价或找反例"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "REL-circle-method-closure",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "割圆术精度递推=二类错误叠加→一类错误无限接近但不等价；自身一次推动≥1次耦合；耦合频率递推→维度可递推→相对时间回狭义自身/外部时间",
+    "statement": "割圆闭环 + 收敛速率 + 单弦差夹逼≤1/8 + 周长亏比率≤1/4：E_n 1/2精确 + chordArcGap界 + singleChordGap夹逼 + perimeterDeficit=2ⁿ·弦弧差/立方界/比率1/4"
+   },
+   "H": {
+    "assumptions": [
+     "割圆弦代弧（投影有损）",
+     "精度递推 E_n=θ0/2^{n+1}",
+     "自身推动≥耦合",
+     "耦合递推→维度→相对时间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率",
+    "scope_outside": "精确渐近极限（sin 五阶）、面积亏、无穷维 Hilbert 待"
+   },
+   "lean_forms": [
+    {
+     "theorem": "circle_method_closure_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 1687,
+     "P": "(0 < precisionError θ0 n) ∧ (precisionError θ0 (n + 1) = precisionError θ0 n / 2) ∧ (precisionError θ0 (n + 1) < precisionError θ0 n) ∧ (Fintype.card (Fin (n + 1) → Bool) = 2 * Fintype.card (Fin n → Bool)) ∧ ((ω_ext * t) - (ω_self * t) = (ω_ext - ω_self) * t)",
+     "H": {
+      "binders": "(θ0 : ℝ) (hθ : 0 < θ0) (n : ℕ) (ω_self ω_ext t : ℝ)",
+      "hypotheses": [
+       {
+        "name": "hθ",
+        "type": "0 < θ0"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "bool",
+       "finn",
+       "nat",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "coupling_recursion_dimension",
+       "precisionError_approaches_but_never_zero",
+       "precisionError_halving",
+       "precisionError_positive",
+       "relative_time_back_to_sr"
+      ],
+      "mathlib_hits": [
+       "Fintype",
+       "Fintype.",
+       "Fintype.card"
+      ]
+     },
+     "C": "(0 < precisionError θ0 n) ∧ (precisionError θ0 (n + 1) = precisionError θ0 n / 2) ∧ (precisionError θ0 (n + 1) < precisionError θ0 n) ∧ (Fintype.card (Fin (n + 1) → Bool) = 2 * Fintype.card (Fin n → Bool)) ∧ ((ω_ext * t) - (ω_self * t) = (ω_ext - ω_self) * t)"
+    }
+   ],
+   "boundary": "精确渐近极限（sin 五阶）、面积亏、无穷维 Hilbert 待",
+   "falsification": {
+    "condition": "找精度递推误差=0（等价）的反例；或自身推动不产生耦合；或耦合递推不增维度",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "precisionError θ0 n = θ0/2^{n+1}：E_{n+1}=E_n/2，E_n>0 递减→0（NL-04/05）。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "割圆闭环+收敛速率+单弦差≤1/8+周长亏≤1/4 上界已编译；余精确渐近极限（sin五阶）+ 面积亏 + 无穷维",
+    "discharge_path": "补一般收敛速率/无穷维 Hilbert"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "INT-projection-loss-unified",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：投影损失统一链（S2投影+S3观测者+S5熵+割圆+纠缠熵 子模型参考→共享读数熵结构耦合→分层结论→整合即证伪）",
+    "statement": "unifiedProjectionLoss 各实例一致=ln2（S5/纠缠/退相干）+ 正性 + 证伪分界（≠经典信息损失0）"
+   },
+   "H": {
+    "assumptions": [
+     "子模型已证（参考依据）",
+     "共享结构：投影丢信息→读数熵增",
+     "均匀二点实例"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "均匀二点实例的统一读数熵=ln2（S5/纠缠/退相干）且≠经典信息损失 0",
+    "scope_outside": "一般投影损失泛函/非均匀/无穷维待"
+   },
+   "lean_forms": [
+    {
+     "theorem": "big_model_integration_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 1939,
+     "P": "(unifiedProjectionLoss (1/2) (1/2) = Real.log 2) ∧ (unifiedProjectionLoss (bellRhoA true true) (bellRhoA false false) = Real.log 2) ∧ (0 < unifiedProjectionLoss (1/2) (1/2)) ∧ (unifiedProjectionLoss (1/2) (1/2) ≠ loss_info (H2 (1/2) (1/2)) (H2 (1/2) (1/2)))",
+     "H": {
+      "binders": "",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "accel_exp",
+       "coupling_recursion_dimension",
+       "phase_lock_iff",
+       "relative_time_back_to_sr",
+       "unified_loss_positive",
+       "unify_S5_entropy",
+       "unify_entanglement",
+       "unify_falsification_check"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.log"
+      ]
+     },
+     "C": "(unifiedProjectionLoss (1/2) (1/2) = Real.log 2) ∧ (unifiedProjectionLoss (bellRhoA true true) (bellRhoA false false) = Real.log 2) ∧ (0 < unifiedProjectionLoss (1/2) (1/2)) ∧ (unifiedProjectionLoss (1/2) (1/2) ≠ loss_info (H2 (1/2) (1/2)) (H2 (1/2) (1/2)))"
+    }
+   ],
+   "boundary": "一般投影损失泛函/非均匀/无穷维待",
+   "falsification": {
+    "condition": "找某子模型投影损失≠统一读数熵的反例；或经典信息损失=读数熵（覆盖分界消失）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "均匀二点 (1/2,1/2)：unifiedProjectionLoss=ln2 ∧ loss_info=0。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "均匀二点实例统一已整合；一般投影损失泛函/非均匀/无穷维待",
+    "discharge_path": "补一般投影损失泛函 + 非均匀实例"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "INT-time-freq-dimension",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：时间/频率/维度统一链（S1相位+S4加速+时间耦合频率+维度递推+相对时间回狭义 子模型参考→共享相对时间结构→分层结论规范不变量→整合即证伪）",
+    "statement": "unifiedRelativeTime=Δω·t=相位差 + 规范不变（平移不变）+ 同频零 + 证伪分界（≠绝对时间）"
+   },
+   "H": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：耦合频率差→相对时间",
+     "线性相位 toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性相位 toy：相对时间 Δω·t、平移规范不变、同频零漂移",
+    "scope_outside": "一般耦合 H/无穷维未形式化；绝对时间不可读是分界"
+   },
+   "lean_forms": [
+    {
+     "theorem": "time_chain_integration_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 1995,
+     "P": "(unifiedRelativeTime ω_self ω_ext t = (ω_ext * t) - (ω_self * t)) ∧ (unifiedRelativeTime (ω_self + g) (ω_ext + g) t = unifiedRelativeTime ω_self ω_ext t) ∧ (unifiedRelativeTime ω_self ω_self t = 0) ∧ ((ω_ext + g) * t ≠ ω_ext * t)",
+     "H": {
+      "binders": "(ω_self ω_ext g t : ℝ) (hg : g ≠ 0) (ht : t ≠ 0)",
+      "hypotheses": [
+       {
+        "name": "hg",
+        "type": "g ≠ 0"
+       },
+       {
+        "name": "ht",
+        "type": "t ≠ 0"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "projN_noninjective",
+       "reading_captures_external",
+       "u2_general_implication",
+       "unify_relative_time_gauge",
+       "unify_relative_time_phase",
+       "unify_same_freq_zero_time",
+       "unify_time_falsification_check"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "(unifiedRelativeTime ω_self ω_ext t = (ω_ext * t) - (ω_self * t)) ∧ (unifiedRelativeTime (ω_self + g) (ω_ext + g) t = unifiedRelativeTime ω_self ω_ext t) ∧ (unifiedRelativeTime ω_self ω_self t = 0) ∧ ((ω_ext + g) * t ≠ ω_ext * t)"
+    }
+   ],
+   "boundary": "一般耦合 H/无穷维未形式化；绝对时间不可读是分界",
+   "falsification": {
+    "condition": "找相对时间随平移变的反例；或绝对时间=相对时间（分界消失）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "ω_self=1, ω_ext=3, t=1 → unifiedRelativeTime=2；+g=5 仍 2；ω 同 → 0。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "线性相位整合已编译（规范不变量分层结论）；一般耦合 H/无穷维待",
+    "discharge_path": "补一般耦合 H/无穷维"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "INT-observation-theory",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：观察论统一链（S3观测者+Φ自判+错认算子+投影+二类一类 子模型参考→共享投影丢自身结构→分层结论观察论统一→整合即证伪）",
+    "statement": "unifiedObservation=外部（丢自身）+ 非单射（一类不可恢复）+ 错认=外部当自身 + 证伪分界（捕获外部≠恢复自身）"
+   },
+   "H": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：观测=投影丢自身项",
+     "ℝ toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "ℝ toy：统一观测=外部（丢自身）、非单射、错认=外部当自身、证伪分界",
+    "scope_outside": "一般 n 维/无穷维 Hilbert 未证；捕获外部≠恢复自身"
+   },
+   "lean_forms": [
+    {
+     "theorem": "observation_chain_integration_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 2055,
+     "P": "(unifiedObservation external self₁ = external) ∧ (unifiedObservation external self₁ = unifiedObservation external self₂) ∧ ((external, self₁) ≠ (external, self₂)) ∧ (phiMisGeneral external = unifiedObservation external self₁)",
+     "H": {
+      "binders": "(external self₁ self₂ : ℝ) (h : self₁ ≠ self₂)",
+      "hypotheses": [
+       {
+        "name": "h",
+        "type": "self₁ ≠ self₂"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "curvature_zero_is_sr",
+       "cutObservation_flat_identity",
+       "dec_d_squared",
+       "flat_zero_deficit",
+       "reggeAction_flat_zero",
+       "unify_misrecognition",
+       "unify_observation_loses_self",
+       "unify_observation_noninjective"
+      ],
+      "mathlib_hits": []
+     },
+     "C": "(unifiedObservation external self₁ = external) ∧ (unifiedObservation external self₁ = unifiedObservation external self₂) ∧ ((external, self₁) ≠ (external, self₂)) ∧ (phiMisGeneral external = unifiedObservation external self₁)"
+    }
+   ],
+   "boundary": "一般 n 维/无穷维 Hilbert 未证；捕获外部≠恢复自身",
+   "falsification": {
+    "condition": "找观测能恢复自身项的反例；或观测不丢自身（分界消失）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "external=5, self₁=1, self₂=2 → unifiedObservation 都 =5，而 (5,1)≠(5,2)。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "ℝ toy 观察论整合已编译；一般 n 维/无穷维 Hilbert 待",
+    "discharge_path": "补一般 n 维/无穷维观测"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "INT-gr-sr-dec",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：GR/SR/DEC 统一链（曲率+切分观测+Regge缺陷角+∂²=0 子模型参考→共享平坦零结构→分层结论GR平坦极限=SR→整合即证伪全等价待验）",
+    "statement": "平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR；全等价 GR=DEC 是猜想"
+   },
+   "H": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：曲率=离散缺陷=单纯复形",
+     "toy 曲率/缺陷"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR（toy）",
+    "scope_outside": "全等价 GR=DEC 是猜想待验；一般曲率张量缺"
+   },
+   "lean_forms": [
+    {
+     "theorem": "gr_chain_integration_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 2103,
+     "P": "(geodesicCurved 0 v a = a) ∧ (deficitAngle (2 * Real.pi) = 0) ∧ (reggeAction n area (fun _ => 0) = 0) ∧ (geodesicCurved R v a ≠ a) ∧ (deficitAngle dihedralSum ≠ 0)",
+     "H": {
+      "binders": "(R v a : ℝ) (hR : R ≠ 0) (hv : v ≠ 0) (dihedralSum : ℝ) (hd : dihedralSum ≠ 2 * Real.pi) (n : ℕ) (area : Fin n → ℝ)",
+      "hypotheses": [
+       {
+        "name": "hR",
+        "type": "R ≠ 0"
+       },
+       {
+        "name": "hv",
+        "type": "v ≠ 0"
+       },
+       {
+        "name": "hd",
+        "type": "dihedralSum ≠ 2 * Real.pi"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "finn",
+       "nat",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "coupling_recursion_dimension",
+       "curvature_nonzero_deficit",
+       "curvature_nonzero_tidal",
+       "first_cut_one_to_two",
+       "iterate_contract_power_two",
+       "one_is_attractor",
+       "precisionError_halving",
+       "unify_flat_zero_action",
+       "unify_flat_zero_curvature",
+       "unify_flat_zero_deficit"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.pi"
+      ]
+     },
+     "C": "(geodesicCurved 0 v a = a) ∧ (deficitAngle (2 * Real.pi) = 0) ∧ (reggeAction n area (fun _ => 0) = 0) ∧ (geodesicCurved R v a ≠ a) ∧ (deficitAngle dihedralSum ≠ 0)"
+    }
+   ],
+   "boundary": "全等价 GR=DEC 是猜想待验；一般曲率张量缺",
+   "falsification": {
+    "condition": "找平坦极限≠SR 的反例；或曲率非零但缺陷0（对应断裂）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "R≠0,v≠0 ⇒ geodesicCurved≠a；dihedralSum≠2π ⇒ deficit≠0；平坦时曲率0/缺陷0/作用量0=SR。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "external_conjecture",
+    "detail": "平坦极限/曲率-缺陷对应已整合；GR=DEC 全等价（Regge 连续极限→EFE）是外部猜想待验",
+    "discharge_path": "补 Regge 连续极限→EFE 证明或反例"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "INT-number-coupling-contraction",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：数论/耦合/收缩统一链（1+1=2+维度递推+收缩根+割圆 子模型参考→共享切/收缩循环结构→分层结论循环→整合即证伪一般Collatz待验）",
+    "statement": "切生维度（1→2→2ⁿ）+ 收缩回1（2ⁿ→1）+ 1吸引子 + 割圆减半 + 奇数3/5/7→1；一般任意态收缩=Collatz猜想"
+   },
+   "H": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：正向切生维度+反向收缩回1",
+     "2的幂循环"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "切生维度 1→2→2ⁿ、收缩回 1（2ⁿ→1）、1 吸引子、割圆减半、奇数 3/5/7→1",
+    "scope_outside": "一般任意态收缩=Collatz 猜想未证；不声称一般循环"
+   },
+   "lean_forms": [
+    {
+     "theorem": "number_chain_integration_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 2150,
+     "P": "(Fintype.card (Fin 1 → Bool) = 2) ∧ (Fintype.card (Fin (n + 1) → Bool) = 2 * Fintype.card (Fin n → Bool)) ∧ (Nat.iterate contractStep n ((2 : ℕ) ^ n) = 1) ∧ (Nat.iterate collatzStep 3 1 = 1) ∧ (precisionError θ0 (n + 1) = precisionError θ0 n / 2)",
+     "H": {
+      "binders": "(θ0 : ℝ) (hθ : 0 < θ0) (n : ℕ)",
+      "hypotheses": [
+       {
+        "name": "hθ",
+        "type": "0 < θ0"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "bool",
+       "finn",
+       "nat",
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "bell_reduced_entropy_ln2",
+       "first_cut_one_to_two",
+       "gibbs_detailed_balance",
+       "gibbs_zero_beta_entropy",
+       "landauer_isothermal_step",
+       "one_is_attractor",
+       "precisionError_halving",
+       "unify_contraction_halves",
+       "unify_cut_doubles"
+      ],
+      "mathlib_hits": [
+       "Fintype",
+       "Fintype.",
+       "Fintype.card",
+       "Nat.",
+       "Nat.iterate"
+      ]
+     },
+     "C": "(Fintype.card (Fin 1 → Bool) = 2) ∧ (Fintype.card (Fin (n + 1) → Bool) = 2 * Fintype.card (Fin n → Bool)) ∧ (Nat.iterate contractStep n ((2 : ℕ) ^ n) = 1) ∧ (Nat.iterate collatzStep 3 1 = 1) ∧ (precisionError θ0 (n + 1) = precisionError θ0 n / 2)"
+    }
+   ],
+   "boundary": "一般任意态收缩=Collatz 猜想未证；不声称一般循环",
+   "falsification": {
+    "condition": "找2ⁿ收缩不回1的反例；或一般态收缩反例（Collatz反例）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "n=2：2² 迭代 contractStep 2 次→1；precisionError θ0 (n+1)=θ0/2^{n+1}（割圆减半）。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "external_conjecture",
+    "detail": "2的幂循环+奇数特例已整合；一般任意态→1=Collatz猜想数学未证",
+    "discharge_path": "一般 Collatz 证明或反例"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "INT-thermo-info-entropy",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：热力学/信息/熵统一链（Landauer+Jaynes+Bell+退相干 子模型参考→共享熵泛函连接信息-能量-温度→分层结论→整合即证伪等温/平衡假设）",
+    "statement": "熵统一ln2（Gibbs β=0/Bell约化/最大混合）+ 信息-能量连接（Landauer Q≥kBTln2）+ 正性；等温/平衡假设显式"
+   },
+   "H": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：熵泛函H=−Σp ln p",
+     "均匀二点/平衡/等温"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "均匀二点/平衡/等温：熵统一 ln2（Gibbs β=0/Bell 约化/最大混合）+ Landauer Q≥kBTln2",
+    "scope_outside": "非平衡/非广延/一般态待；等温/平衡假设不可去"
+   },
+   "lean_forms": [
+    {
+     "theorem": "thermo_chain_integration_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 2202,
+     "P": "(gibbsEntropy 0 E₀ E₁ = Real.log 2) ∧ (bellReducedEntropy = Real.log 2) ∧ (H2 (1/2) (1/2) = Real.log 2) ∧ (0 < k * T * Real.log 2)",
+     "H": {
+      "binders": "(E₀ E₁ T k : ℝ) (hT : 0 < T) (hk : 0 < k)",
+      "hypotheses": [
+       {
+        "name": "hT",
+        "type": "0 < T"
+       },
+       {
+        "name": "hk",
+        "type": "0 < k"
+       }
+      ],
+      "typeclasses": [],
+      "model_tags": [
+       "real"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "landauer_bound_positive",
+       "unify_bell_entropy",
+       "unify_gibbs_entropy",
+       "unify_maxmixed_entropy"
+      ],
+      "mathlib_hits": [
+       "Real.",
+       "Real.log"
+      ]
+     },
+     "C": "(gibbsEntropy 0 E₀ E₁ = Real.log 2) ∧ (bellReducedEntropy = Real.log 2) ∧ (H2 (1/2) (1/2) = Real.log 2) ∧ (0 < k * T * Real.log 2)"
+    }
+   ],
+   "boundary": "非平衡/非广延/一般态待；等温/平衡假设不可去",
+   "falsification": {
+    "condition": "找均匀二点熵≠ln2反例；或Landauer下界无等温仍成立（假设可去）",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "β=0：gibbsEntropy=ln2；Bell 约化=ln2；H2(1/2,1/2)=ln2；k,T>0 ⇒ 0<kTln2。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "missing_formalization",
+    "detail": "均匀二点/平衡/等温整合已编译；非平衡/非广延/一般态待",
+    "discharge_path": "补非平衡/非广延/一般态"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  },
+  {
+   "id": "INT-three-sides",
+   "status": "proven",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：三侧面统一链（QM/DEC/相对论 子模型参考→共享切=读法结构Z2/投影/群作用→分层结论共享点→整合即证伪全同构G7待验）",
+    "statement": "三侧面共享Z2/投影/群作用 + ∂²=0（DEC）+ Lorentz保s²（自包含）；全同构G7开放"
+   },
+   "H": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：Z2/投影非单射/群作用",
+     "具体共享点（非全同构）"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "三侧面具体共享点：Z2、投影非单射、群作用、∂²=0、Lorentz 保 s²",
+    "scope_outside": "全同构 G7 开放；不声称三侧面全同构"
+   },
+   "lean_forms": [
+    {
+     "theorem": "three_sides_integration_verified",
+     "file": "bridge_20261218/MetaModel.lean",
+     "line": 2254,
+     "P": "(∃ ab : structCoupling Bool Bool Bool z2QM z2DEC, ab.val.1 = true ∧ ab.val.2 = true) ∧ (∃ x2 y2 : highDim, x2 ≠ y2 ∧ readR x2 = readR y2) ∧ ((ω₁ + g) - (ω₂ + g) = ω₁ - ω₂) ∧ (AlternatingFaceMapComplex.objD X (n + 1) ≫ AlternatingFaceMapComplex.objD X n = 0) ∧ (minkowskiSq (lorentzT u t x) (lorentzX u t x) = minkowskiSq t x)",
+     "H": {
+      "binders": "(X : SimplicialObject (ModuleCat ℚ)) (n : ℕ) (ω₁ ω₂ g u t x : ℝ)",
+      "hypotheses": [],
+      "typeclasses": [],
+      "model_tags": [
+       "bool",
+       "complex",
+       "nat",
+       "rat",
+       "real",
+       "simplicial"
+      ]
+     },
+     "R": {
+      "tactics": [],
+      "proof_style": "term",
+      "lemmas_used": [
+       "dec_d_squared",
+       "lorentz_preserves_minkowski",
+       "unify_three_sides_group",
+       "unify_three_sides_projection",
+       "unify_three_sides_z2"
+      ],
+      "mathlib_hits": [
+       "AlternatingFaceMapComplex.",
+       "Complex."
+      ]
+     },
+     "C": "(∃ ab : structCoupling Bool Bool Bool z2QM z2DEC, ab.val.1 = true ∧ ab.val.2 = true) ∧ (∃ x2 y2 : highDim, x2 ≠ y2 ∧ readR x2 = readR y2) ∧ ((ω₁ + g) - (ω₂ + g) = ω₁ - ω₂) ∧ (AlternatingFaceMapComplex.objD X (n + 1) ≫ AlternatingFaceMapComplex.objD X n = 0) ∧ (minkowskiSq (lorentzT u t x) (lorentzX u t x) = minkowskiSq t x)"
+    }
+   ],
+   "boundary": "全同构 G7 开放；不声称三侧面全同构",
+   "falsification": {
+    "condition": "找某侧面无Z2/投影/群作用结构的反例；或全同构映射不存在反例",
+    "refutable": true
+   },
+   "positive_example": {
+    "text": "z2 见证 (true,true)、readR(0,0)=readR(0,1)、Lorentz 保 s²、∂²=0 同时成立。",
+    "source": "curated"
+   },
+   "counterexample": null,
+   "blocker": {
+    "kind": "external_conjecture",
+    "detail": "具体共享点已整合（Z2/投影/群作用/∂²=0/Lorentz）；全同构G7（保运算映射双方互译）开放",
+    "discharge_path": "补全同构映射φ或证不存在（G7）"
+   },
+   "rules_from_lean": "形式化参考：见 lean_forms[*].R（tactics/lemmas）。推导本体的规则 R 需人读复核。"
+  }
+ ]
+}

@@ -138,3 +138,11 @@ coupling_refs[]       耦合边 id 列表（指向 audit/contract/coupling/*.jso
 - `lean_shape_index.json`（**SHAPE/1**）：启发式 Lean 陈述形状索引（不是语义等价）：每条 theorem/lemma 记 `binders / hypotheses / conclusion / conclusion_shape / typeclasses / mathlib_hits / project_constants / model_tags`。
 - `query.py` 新形状筛选：`--shape / --model / --mathlib / --const / --hyp / --like`；候选相似只是线索，升级为耦合边仍需联合声明 Lean exit 0。
 - 旧硬规则里固定的数目（32 proven）不再写死：校验器以实际 status 计算。
+
+### 口径修订（2026-12-18，阿余）：推导记录为主体；Lean / 权威为参考
+
+- **推导记录是主体**：命题 P / 假设 H / 规则·步骤 D（每步依据+中间式）/ 结论 C / 边界 R / 证伪 F / 正反例。见 `DERIVATION_RECORD_形式_20261218.md`。
+- **Lean 产物不降级**：它是**一次形式化推导的参考**——把它的命题（theorem 结论）、假设（binders/hypotheses/typeclasses）、规则（Lean 推理规则 + tactics/引理）、结论写清；同时写明它只覆盖推导的哪几步。
+- **权威同样是参考（高价值）**：按同一四段式登记原文的命题/假设/规则/结论 + 坐标 + 级别；引用要带原文自己的假设。
+- **硬门修订**：原「proven 必须 theorem_annotation.lean_exit=0」取消；proven 的硬门改为推导记录骨架非空（claim / assumptions / statement / scope.domain / falsification.condition）。Lean exit 0 不再是状态判据，只在参考面里说明。
+- 旧文里的「Lean 是其中一面，非唯一依赖」（CONTRACT/2）继续有效；「Lean 事后验证」的旧表述改为「Lean 作为形式化参考」。

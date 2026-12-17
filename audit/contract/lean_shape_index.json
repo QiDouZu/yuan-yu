@@ -2,8 +2,8 @@
  "schema": "SHAPE/1",
  "date": "2026-12-18",
  "note": "Lean 陈述形状索引（启发式：正则抽 binders/conclusion/typeclasses/常量/形状标签）。不是语义等价、不做类型检查；仅用于筛选与候选相似；候选耦合仍需联合声明 exit 0。",
- "files": 87,
- "total": 545,
+ "files": 88,
+ "total": 547,
  "vocab": {
   "conclusion_shape": [
    "iff",
@@ -407,6 +407,53 @@
     "misRel",
     "reading",
     "trueRel"
+   ],
+   "model_tags": []
+  },
+  {
+   "name": "collatz_range_10000",
+   "kind": "theorem",
+   "file": "bridge_20261218/CollatzFinite.lean",
+   "line": 18,
+   "binders": "",
+   "hypotheses": [],
+   "conclusion": "∀ m : Fin 9999, ∃ k : Fin 501, Nat.iterate collatzStep k.val (m.val + 1) = 1",
+   "conclusion_shape": [
+    "eq",
+    "exists",
+    "forall"
+   ],
+   "typeclasses": [],
+   "mathlib_hits": [
+    "Nat.",
+    "Nat.iterate"
+   ],
+   "project_constants": [
+    "collatzStep",
+    "k"
+   ],
+   "model_tags": [
+    "finn",
+    "nat"
+   ]
+  },
+  {
+   "name": "collatz_list_all_true",
+   "kind": "theorem",
+   "file": "bridge_20261218/CollatzFinite.lean",
+   "line": 26,
+   "binders": "",
+   "hypotheses": [],
+   "conclusion": "(List.range 9999).all (fun m => collatzOk (m + 1)) = true",
+   "conclusion_shape": [
+    "eq"
+   ],
+   "typeclasses": [],
+   "mathlib_hits": [
+    "List."
+   ],
+   "project_constants": [
+    "collatzOk"
    ],
    "model_tags": []
   },

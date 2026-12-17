@@ -18,9 +18,10 @@ def main():
     sha = hashlib.sha256(open(sc, 'rb').read()).hexdigest()
     for e in entries:
         if not e.get('name'): fails.append(e.get('id', '?') + ' name 空')
-        if not e.get('urls'): fails.append(e.get('id', '?') + ' 无 URL')
+        if not e.get('urls') and e.get('url_status') != 'missing': fails.append(e.get('id', '?') + ' 无 URL 且非 missing')
         for u in e.get('urls', []):
             if not u.startswith('http'): fails.append(e['id'] + ' URL 非 http')
+        if not e.get('urls') and not e.get('match_keys'): fails.append(e['id'] + ' 无 url 又无 match_keys')
         if e.get('local_anchor', {}).get('sha256') != sha: fails.append(e['id'] + ' local_anchor sha 不符')
         if e.get('original_sha256') is not None: fails.append(e['id'] + ' original_sha256 应为 null（未校验原件）')
         if e.get('sha256_status') != 'not_local_unverified': fails.append(e['id'] + ' sha256_status')

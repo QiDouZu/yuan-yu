@@ -46,6 +46,7 @@ def main():
     ap.add_argument('--chain'); ap.add_argument('--chains', action='store_true')
     ap.add_argument('--explain')
     ap.add_argument('--tickets', action='store_true'); ap.add_argument('--candidates', action='store_true')
+    ap.add_argument('--derivation'); ap.add_argument('--derivations', action='store_true'); ap.add_argument('--lean-form')
     a = ap.parse_args()
     contracts = load('contracts.json')['contracts']; byid = {c['id']: c for c in contracts}
     crit = load('criteria.json'); cards = {c['id']: c for c in crit['cards']}
@@ -53,6 +54,48 @@ def main():
 
     def as_json(x):
         print(json.dumps(x, ensure_ascii=False, indent=1)); return 0
+
+    if a.derivations or a.derivation or a.lean_form:
+        dr = load('derivation_records.json'); recs = {r['id']: r for r in dr['records']}
+        if a.lean_form:
+            lf = load('lean_forms.json'); e = next((x for x in lf['entries'] if x['name'] == a.lean_form), None)
+            if not e: print('无此 lean form: ' + a.lean_form); return 1
+            if a.json: return as_json(e)
+            print('== LEAN FORM %s (%s) %s:%s ==' % (e['name'], e.get('kind'), e['file'], e['line']))
+            print('P 结论:', e['P']['conclusion'][:300])
+            print('H 假设: binders=%s | hyps=%s | typeclasses=%s | model_tags=%s' % (e['H'].get('binders'), e['H'].get('hypotheses'), e['H'].get('typeclasses'), e['H'].get('model_tags')))
+            r = e.get('R') or {}
+            print('R 规则: style=%s tactics=%s lemmas_used=%s mathlib_hits=%s' % (r.get('proof_style'), r.get('tactics'), r.get('lemmas_used'), r.get('mathlib_hits')))
+            print('C 结论:', str(e.get('C'))[:200])
+            return 0
+        if a.derivations:
+            if a.json: return as_json(dr)
+            print('DERIVATIONS/1: %d 条记录（proven %d 含 lean_forms）' % (len(recs), sum(1 for r in recs.values() if r.get('lean_forms'))))
+            for r in recs.values():
+                n = len(r.get('lean_forms') or [])
+                print('%-26s %-9s lean_forms=%d' % (r['id'], r['status'], n))
+            return 0
+        r = recs.get(a.derivation)
+        if not r: print('无此 id: ' + a.derivation); return 1
+        if a.json: return as_json(r)
+        print('== DERIVATION %s [%s/%s] ==' % (r['id'], r['kind'], r['status']))
+        print('P 命题:', r['P']['claim'])
+        print('  statement:', str(r['P'].get('statement'))[:300])
+        print('H 假设:', ' ; '.join(r['H'].get('assumptions') or []))
+        print('  scope: %s | %s' % (r['H'].get('scope_regime'), str(r['H'].get('scope_domain'))[:200]))
+        for t in r.get('lean_forms') or []:
+            rr = t.get('R') or {}
+            print('L 形式化参考 [%s] %s:%s' % (t['theorem'], t.get('file'), t.get('line')))
+            print('   P:', str(t.get('P'))[:260])
+            print('   H:', json.dumps(t.get('H'), ensure_ascii=False)[:260])
+            print('   R: style=%s tactics=%s lemmas_used=%s' % (rr.get('proof_style'), rr.get('tactics'), rr.get('lemmas_used')))
+            print('   C:', str(t.get('C'))[:200])
+        print('边界:', str(r.get('boundary'))[:200])
+        pe = r.get('positive_example') or {}; ce = r.get('counterexample') or {}
+        if pe.get('text'): print('正例:', pe['text'][:220])
+        if ce.get('text'): print('反例:', ce['text'][:220])
+        print('证伪:', str((r.get('falsification') or {}).get('condition',''))[:200])
+        return 0
 
     if a.tickets:
         tk = load('redrill_tickets.json')

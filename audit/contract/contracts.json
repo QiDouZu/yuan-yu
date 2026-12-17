@@ -3652,7 +3652,7 @@
     "一般任意态→1（猜想）"
    ],
    "theorem_annotation": {
-    "statement": "可证：2ⁿ→1 + 1吸引子 + 2ⁿ乘法封闭 + 奇数3/5/7→1（具体特例）；一般 general_contraction_conjecture 是 Prop 假设未证",
+    "statement": "可证：2ⁿ→1 + 1吸引子 + 2ⁿ乘法封闭 + 奇数3/5/7→1（具体特例）；一般 general_contraction_conjecture 是 Prop 假设未证；有限范围推进（2026-12-18）：1≤n<10000 全部在 <501 步内到 1（CollatzFinite.lean native_decide exit 0，最大步数 261@6171 为数值）；一般任意态→1 仍未证",
     "lean_file": "MetaModel.lean:contraction_structure_verified/contraction_closed_under_power_two",
     "lean_exit": 0,
     "proof_obligation": "可证收缩 exit 0；一般猜想（Collatz）数学未证，不写成定理"
@@ -3674,7 +3674,9 @@
     "MetaModel.lean:contractStep/power_two_contracts/iterate_contract_power_two/collatzStep/one_is_attractor/contraction_structure_verified/general_contraction_conjecture",
     "Collatz 猜想数学未证",
     "MetaModel.lean:halve_power_two_mul/contraction_closed_under_power_two（收缩2ⁿ乘法封闭，107 定理）",
-    "MetaModel.lean:three_contracts/five_contracts/seven_contracts/odd_contraction_instances（奇数3/5/7收缩特例，121 定理）"
+    "MetaModel.lean:three_contracts/five_contracts/seven_contracts/odd_contraction_instances（奇数3/5/7收缩特例，121 定理）",
+    "bridge_20261218/CollatzFinite.lean:collatz_range_10000（有限范围推进：∀m:Fin 9999, ∃k:Fin 501, iterate collatzStep k (m+1) = 1；native_decide exit 0）",
+    "bridge_20261218/CollatzFinite.lean:collatz_list_all_true（List.range 9999 all collatzOk(m+1)=true；native_decide exit 0）"
    ],
    "parents": [
     "HYP-one-infinity",
@@ -3750,11 +3752,25 @@
      3,
      4,
      5,
-     6
+     6,
+     7,
+     8
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "collatz_progress": {
+    "date": "2026-12-18",
+    "file": "bridge_20261218/CollatzFinite.lean",
+    "theorem": "collatz_range_10000",
+    "range": "1 ≤ n < 10000",
+    "bound": "∃ k < 501",
+    "proof": "native_decide (trusted compiler evaluation)",
+    "exit": 0,
+    "status_after": "open (unchanged) — 有限范围不等于一般猜想",
+    "numeric_max_steps": 261,
+    "numeric_argmax": 6171
+   }
   },
   {
    "id": "HYP-gr-sr-cut",

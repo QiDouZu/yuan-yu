@@ -13,20 +13,20 @@
   "internal_derivation"
  ],
  "totals": {
-  "evidence_strings": 201,
+  "evidence_strings": 203,
   "contracts": 49,
   "by_primary": {
    "internal_derivation": 75,
    "authority": 35,
    "mathlib": 4,
-   "lean_local": 49,
+   "lean_local": 51,
    "lean_module": 4,
    "external_conjecture": 9,
    "internal_hypothesis": 15,
    "audit_record": 10
   },
   "by_kind_any": {
-   "lean_local": 49,
+   "lean_local": 51,
    "lean_module": 8,
    "mathlib": 6,
    "authority": 42,
@@ -35,9 +35,9 @@
    "audit_record": 10,
    "internal_derivation": 84
   },
-  "atoms_resolved": 249,
+  "atoms_resolved": 251,
   "atoms_by_decl_kind": {
-   "theorem": 189,
+   "theorem": 191,
    "def": 58,
    "structure": 2
   },
@@ -4358,6 +4358,64 @@
    }
   },
   {
+   "ref_id": "HYP-general-to-special#7",
+   "contract": "HYP-general-to-special",
+   "idx": 7,
+   "text": "bridge_20261218/CollatzFinite.lean:collatz_range_10000（有限范围推进：∀m:Fin 9999, ∃k:Fin 501, iterate collatzStep k (m+1) = 1；native_decide exit 0）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "collatz_range_10000",
+     "file": "CollatzFinite.lean",
+     "line": 18,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "收缩映射 contractStep/collatzStep",
+     "1=狭义平凡底吸引子",
+     "一般任意态→1（猜想）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1"
+   }
+  },
+  {
+   "ref_id": "HYP-general-to-special#8",
+   "contract": "HYP-general-to-special",
+   "idx": 8,
+   "text": "bridge_20261218/CollatzFinite.lean:collatz_list_all_true（List.range 9999 all collatzOk(m+1)=true；native_decide exit 0）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "collatz_list_all_true",
+     "file": "CollatzFinite.lean",
+     "line": 26,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "收缩映射 contractStep/collatzStep",
+     "1=狭义平凡底吸引子",
+     "一般任意态→1（猜想）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1"
+   }
+  },
+  {
    "ref_id": "HYP-gr-sr-cut#0",
    "contract": "HYP-gr-sr-cut",
    "idx": 0,
@@ -7277,6 +7335,24 @@
    "line": 1218,
    "decl_kind": "theorem",
    "ref_id": "HYP-general-to-special#6",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "collatz_range_10000",
+   "file": "CollatzFinite.lean",
+   "line": 18,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#7",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "collatz_list_all_true",
+   "file": "CollatzFinite.lean",
+   "line": 26,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#8",
    "contract": "HYP-general-to-special",
    "contract_status": "open"
   },
