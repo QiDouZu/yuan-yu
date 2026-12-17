@@ -892,16 +892,19 @@
       "unresolved": []
      },
      {
-      "file": null,
-      "names": [],
-      "lines": [],
-      "unresolved": [
-       "V2:34"
-      ]
+      "file": "lean_audit/V2_ReDerivation.lean",
+      "names": [
+       "L_PD"
+      ],
+      "lines": [
+       34
+      ],
+      "unresolved": []
      }
     ],
     "theorem_names": [
-     "couple_reconstructs"
+     "couple_reconstructs",
+     "L_PD"
     ]
    },
    "S": {

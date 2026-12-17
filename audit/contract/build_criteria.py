@@ -29,6 +29,7 @@ SHORT = {
     'BridgeLn2.lean': 'bridge_20261218/BridgeLn2.lean',
     'BridgeAccel.lean': 'bridge_20261218/BridgeAccel.lean',
     'BridgeObserver.lean': 'bridge_20261218/BridgeObserver.lean',
+    'V2': 'lean_audit/V2_ReDerivation.lean',
 }
 
 def resolve_file(tok):

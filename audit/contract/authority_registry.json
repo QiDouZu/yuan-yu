@@ -1,0 +1,376 @@
+{
+ "schema": "AUTHORITY/1",
+ "date": "2026-12-18",
+ "note": "L4 authority 面注册表：来源=SOURCES 证据索引表格；每条含 URL/级别/坐标/match_keys；local_anchor=本地 SOURCES 文件 sha256；original_sha256=null（原文不在本地，未校验原件）。",
+ "count": 19,
+ "entries": [
+  {
+   "id": "AUTH-01",
+   "name": "Einstein 1905 SR",
+   "urls": [
+    "https://www.fourmilab.ch/etexts/einstein/specrel/www/"
+   ],
+   "level": "子代理实测+lead抽查",
+   "coords": "引言/§1/§3/§5/§7；lead 实测 rapidity/tanh/cosh/sinh/hyperbolic 全 0 命中（87384字符）；1923 Methuen 英译，非德文原扫描",
+   "section": "经典/相对论侧（authority-classical）",
+   "match_keys": [
+    "Einstein"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-02",
+   "name": "Carroll GR 讲义",
+   "urls": [
+    "https://ar5iv.labs.arxiv.org/html/gr-qc/9712019"
+   ],
+   "level": "子代理实测",
+   "coords": "§1 Eqs.1.18-1.21（双曲 boost 现代表示）；§3 连接3.21/曲率3.67/测地偏离3.113/tetrad3.114-3.119；§4 EEP/红移4.5-4.6；EEP→弯曲是 plausibility 非 prove",
+   "section": "经典/相对论侧（authority-classical）",
+   "match_keys": [
+    "Carroll"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-03",
+   "name": "Einstein 1905 光量子",
+   "urls": [
+    "https://personal.lse.ac.uk/robert49/teaching/ph232/pdf/einstein-lightquantum.pdf"
+   ],
+   "level": "子代理实测",
+   "coords": "AJP 1965 英译；§4-6 熵类推得量子 Rβν/N；§8 单电子全吸收是附加假设（否则只得不等式）；Kmax=hν−W 现代记号",
+   "section": "经典/相对论侧（authority-classical）",
+   "match_keys": [
+    "Einstein"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-04",
+   "name": "Millikan 1916",
+   "urls": [
+    "https://journals.aps.org/pr/pdf/10.1103/PhysRev.7.355"
+   ],
+   "level": "子代理实测",
+   "coords": "p.356 ½mv²=Ve=hν−p；p.374 Na 偏离<.01V；p.390 h 精度~0.5%；OCR 指数损坏，只取可读数字",
+   "section": "经典/相对论侧（authority-classical）",
+   "match_keys": [
+    "Millikan"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-05",
+   "name": "Lee-Yang 1956",
+   "urls": [
+    "https://journals.aps.org/pr/pdf/10.1103/PhysRev.104.254"
+   ],
+   "level": "子代理实测",
+   "coords": "p.254 θ-τ 谜「not to be taken seriously」；p.255 赝标量 p·σ/取向核 I(θ)∝1+αcosθ；是提问+suggested experiments，非证明",
+   "section": "经典/相对论侧（authority-classical）",
+   "match_keys": [
+    "Lee-Yang"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-06",
+   "name": "Wu 1957",
+   "urls": [
+    "https://journals.aps.org/pr/pdf/10.1103/PhysRev.105.1413"
+   ],
+   "level": "子代理实测",
+   "coords": "p.1413-1414 极化 Co60 β 不对称 α<0；unequivocal proof 判据成立；未测引力 P",
+   "section": "经典/相对论侧（authority-classical）",
+   "match_keys": [
+    "Wu"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-07",
+   "name": "Feynman-Gell-Mann 1958",
+   "urls": [
+    "https://journals.aps.org/pr/abstract/10.1103/PhysRev.109.193"
+   ],
+   "level": "子代理实测",
+   "coords": "V−A 是后续理论化，非 Lee-Yang/Wu 原文结论",
+   "section": "经典/相对论侧（authority-classical）",
+   "match_keys": [
+    "F-G",
+    "Feynman"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-08",
+   "name": "Kuramoto（经 Strogatz 2000）",
+   "urls": [
+    "https://web.mit.edu/~jadbabai/www/ESE680/Strogatz_Kuramoto.pdf"
+   ],
+   "level": "子代理实测",
+   "coords": "§3.1 弱耦合近全同相位约化；Eq.3.1-3.3 序参量/平均场；§4 锁相",
+   "section": "经典/相对论侧（authority-classical）",
+   "match_keys": [
+    "Kuramoto",
+    "Strogatz"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-09",
+   "name": "Landauer（经 Bennett 2003）",
+   "urls": [
+    "https://ar5iv.labs.arxiv.org/html/physics/0210005"
+   ],
+   "level": "子代理实测+lead抽查",
+   "coords": "正确 ID physics/0210005v2（lead 给错 0210058 已纠）；review+argued；结论是熵补偿 k ln2，kT ln2 是作者反驳的反对意见；Q≥kBTln2 未由综述逐式证明；1961 原文未抓",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "Landauer",
+    "Bennett"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-10",
+   "name": "Jaynes 1957",
+   "urls": [
+    "https://journals.aps.org/pr/abstract/10.1103/PhysRev.106.620",
+    "https://files.batistalab.com/teaching/attachments/chem584/Jaynes.pdf"
+   ],
+   "level": "子代理实测",
+   "coords": "proposed reinterpretation+约束变分；Eq.2-10/3-1 β=1/kT；§5 温度需热库定义；官方 bayes.wustl 纯扫描，用 OCR 重印；Eq.2-4 OCR 损坏",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "Jaynes"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-11",
+   "name": "Unruh（经 Crispino 2008）",
+   "urls": [
+    "https://ar5iv.labs.arxiv.org/html/0710.5373"
+   ],
+   "level": "子代理实测",
+   "coords": "QFT derived result 非 conjecture；§II.A Bogoliubov；§II.C Eq.2.60/2.68-2.78 热谱 T=a/2π（自然单位）；§II.H T=ℏa/2πc；不依赖 detector；1976 原文未抓",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "Unruh",
+    "Crispino"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-12",
+   "name": "Bell 1964",
+   "urls": [
+    "https://inters.org/files/bell1964.pdf"
+   ],
+   "level": "子代理实测",
+   "coords": "proved 条件性 no-go；Eq.15",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "Bell"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-13",
+   "name": "CHSH 1969",
+   "urls": [
+    "http://www.sophphx.caltech.edu/Adv_Lab/References/CHCSPhysRevLett.23.880.pdf"
+   ],
+   "level": "子代理实测+lead抽查",
+   "coords": "lead 实测标题「Proposed Experiment to Test Local Hidden-Variable Theories」PRL 23,880；",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "CHSH"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-14",
+   "name": "Horodecki 综述",
+   "urls": [
+    "https://ar5iv.labs.arxiv.org/html/quant-ph/0702225"
+   ],
+   "level": "子代理实测",
+   "coords": "§IV.A Eq.15-18 CHSH/Tsirelson 2√2；§V.A Eq.28 S=−Trρlogρ",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "Horodecki"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-15",
+   "name": "Nielsen-Chuang",
+   "urls": [
+    "https://sites.math.rutgers.edu/~zeilberg/EM25/QCaQI.pdf"
+   ],
+   "level": "子代理实测",
+   "coords": "§2.4.3 Eq.2.177-2.191 偏迹/Bell 约化 I/2；§11.3 Eq.11.39-40 S=−trρlogρ；**底 2**（1 bit），自然对数则 ln2",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "N&C",
+    "Nielsen"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-16",
+   "name": "RT 2006",
+   "urls": [
+    "https://ar5iv.labs.arxiv.org/html/hep-th/0603001"
+   ],
+   "level": "子代理实测+lead抽查abs",
+   "coords": "proposed+argued；Eq.1.5 面积律提案；§II AdS3/CFT2 精确核对 Eq.2.5；§III AdS5×S5 vs 自由 N=4 系数~3/2 非精确；非一般 QFT 定理",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "RT",
+    "Ryu-Takayanagi"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-17",
+   "name": "ER=EPR 2013",
+   "urls": [
+    "https://ar5iv.labs.arxiv.org/html/1306.0533"
+   ],
+   "level": "子代理实测+lead抽查abs",
+   "coords": "suggest/conjecture/speculate；§2.1 热场双态已有解；§3.2 Eq.3.1 猜想；§6「we do not claim to prove」；非已证",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "ER=EPR"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-18",
+   "name": "Jacobson 2016",
+   "urls": [
+    "https://ar5iv.labs.arxiv.org/html/1505.04753"
+   ],
+   "level": "子代理实测+lead抽查abs",
+   "coords": "hypothesis+conditional；§IV Eq.21 非共形「conjecture—and we shall assume」；§V Eq.24-27 共形一阶驻值⟺EFE；§VI 有限变分/非共形保留",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "Jacobson"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  },
+  {
+   "id": "AUTH-19",
+   "name": "Lorentz 不变性实验证据",
+   "urls": [
+    "https://arxiv.org/abs/gr-qc/0502097"
+   ],
+   "level": "lead实测",
+   "coords": "Mattingly《Modern tests of Lorentz invariance》综述；terrestrial+astrophysical 约束；假设环的衍生权威；具体实验原文未逐篇抓",
+   "section": "热/量子/引力侧（authority-quantum）",
+   "match_keys": [
+    "Mattingly"
+   ],
+   "local_anchor": {
+    "file": "bridge_20261218/SOURCES_证据索引_20261218.md",
+    "sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+   },
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified"
+  }
+ ]
+}

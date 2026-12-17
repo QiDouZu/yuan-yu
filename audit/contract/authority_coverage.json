@@ -1,0 +1,120 @@
+{
+ "schema": "AUTHORITY_COVERAGE/1",
+ "date": "2026-12-18",
+ "registry": "audit/contract/authority_registry.json",
+ "authority_refs": 42,
+ "matched_refs": 29,
+ "unmatched_refs": [
+  "S2-proj#1 :: Arnold R5",
+  "S5-entropy-max#1 :: Cover-Thomas",
+  "R-obs-entropy#0 :: Cover-Thomas DPI R2",
+  "YU-cut-orthant#2 :: Bourbaki Ch.4-6/Orlik-Terao",
+  "YU-lossy-approx#2 :: Archimedes/Real.sin_lt",
+  "EXT-hilbert#1 :: Arnold R5",
+  "EXT-unruh#3 :: Mashhoon locality",
+  "EXT-bell-vn#2 :: Preskill Eq.5.216",
+  "EXT-gr#2 :: Wald/MTW",
+  "HYP-gr-dec-topology#1 :: Regge 1961；综述 arXiv:1812.06193（Regge 离散化爱因斯坦理论）",
+  "HYP-gr-dec-topology#4 :: MetaModel.lean:reggeAction/reggeAction_flat_zero/reggeAction_additive/reggeActio",
+  "REL-circle-method-closure#3 :: Archimedes 割圆术；Mathlib Real.sin_lt",
+  "INT-gr-sr-dec#3 :: Regge arXiv:1812.06193"
+ ],
+ "matched": {
+  "S1-phase#1": [
+   "AUTH-08"
+  ],
+  "S4-accel#3": [
+   "AUTH-01",
+   "AUTH-03"
+  ],
+  "S5-entropy-max#0": [
+   "AUTH-10"
+  ],
+  "S6-thermo#2": [
+   "AUTH-10"
+  ],
+  "S6-thermo#3": [
+   "AUTH-09",
+   "AUTH-10"
+  ],
+  "R-obs-entropy#1": [
+   "AUTH-15"
+  ],
+  "R-ln2-bridge#0": [
+   "AUTH-15"
+  ],
+  "U1-omega-self#2": [
+   "AUTH-02"
+  ],
+  "U3-loss-entropy-area#5": [
+   "AUTH-12",
+   "AUTH-15"
+  ],
+  "YU-spacetime-default#2": [
+   "AUTH-02"
+  ],
+  "EXT-lorentz#1": [
+   "AUTH-01",
+   "AUTH-03"
+  ],
+  "EXT-lorentz#2": [
+   "AUTH-02"
+  ],
+  "EXT-lorentz#3": [
+   "AUTH-19"
+  ],
+  "EXT-kuramoto#1": [
+   "AUTH-08"
+  ],
+  "EXT-kuramoto#3": [
+   "AUTH-08"
+  ],
+  "EXT-landauer-jaynes#1": [
+   "AUTH-09"
+  ],
+  "EXT-landauer-jaynes#2": [
+   "AUTH-10"
+  ],
+  "EXT-landauer-jaynes#4": [
+   "AUTH-09"
+  ],
+  "EXT-unruh#1": [
+   "AUTH-11"
+  ],
+  "EXT-bell-vn#1": [
+   "AUTH-15"
+  ],
+  "EXT-bell-vn#4": [
+   "AUTH-12",
+   "AUTH-15"
+  ],
+  "EXT-photoelectric#1": [
+   "AUTH-01",
+   "AUTH-03"
+  ],
+  "EXT-photoelectric#2": [
+   "AUTH-04"
+  ],
+  "EXT-parity#1": [
+   "AUTH-05"
+  ],
+  "EXT-parity#2": [
+   "AUTH-06"
+  ],
+  "EXT-parity#3": [
+   "AUTH-07"
+  ],
+  "EXT-gr#1": [
+   "AUTH-02"
+  ],
+  "HYP-gr-sr-cut#1": [
+   "AUTH-02"
+  ],
+  "INT-thermo-info-entropy#2": [
+   "AUTH-09",
+   "AUTH-10",
+   "AUTH-12"
+  ]
+ },
+ "local_index_sha256": "abc5eddde4351a21367ad0d523d09280c64736e54100981336d2a5602861c48a"
+}

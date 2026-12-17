@@ -468,7 +468,8 @@
    "scope_regime": "exact",
    "has_criteria_card": true,
    "theorem_names": [
-    "couple_reconstructs"
+    "couple_reconstructs",
+    "L_PD"
    ],
    "lean_raw": "CouplingLift.lean:26 / V2:34",
    "coupling_refs": [],

@@ -97,7 +97,7 @@
 已落地（实测，详见 [框架层 v0 说明](audit/contract/README_框架层_v0_20261218.md)）：
 
 - **P1 语料层**：`contracts.json` 升 CONTRACT/3；49/49 有 corpus_class / scope（regime+domain+outside）/ provenance（origins+anchor+indices）；覆盖矩阵 `COVERAGE_语料层覆盖矩阵_20261218.{md,json}`。
-- **P2 判据层**：34/34 proven 成卡（P/H/R/F/L/S 六件套全非空）；L 面 45 个定理名引用逐个按名命中（40 唯一名）；依赖图 126 条 proven→proven 边 + 20 条外部引用。
+- **P2 判据层**：34/34 proven 成卡（P/H/R/F/L/S 六件套全非空）；L 面 **46 个定理名引用逐个按名命中（41 唯一名）**；依赖图 126 条 proven→proven 边 + 20 条外部引用。V2:34 已解析为 lean_audit/V2_ReDerivation.lean:34 theorem L_PD，criteria 的 unresolved refs = 0。
 - **P3→L1 耦合**：7 条 INT 链全部有耦合登记（7 个文件 / **19 条边**：**13 substantive + 6 definitional**）。观察论链 5 条（CPL-OBS-01..05）：01/02/03 经 L1 一般 Hilbert 见证升级为 substantive，04/05 原样；另六链 14 条（只登记 proven 端点之间的边）。联合定理 `observation_chain_integration_verified` exit 0；一般 Hilbert 联合陈述 `obsProj_chain_general`（ObservationGeneral.lean:90）exit 0。
 - **P4 透明框架 v0**：`framework.json` 49 节点 / 196 边 / 19 耦合边 / 悬空引用 0；`query.py` 可按 id / 定理名 / 语料类 / 状态 / 依赖闭包查询，并可按 Lean 形状/模型/Mathlib/常量/假设筛选与 --like 相似候选；判据层孤儿 0。
 - **P5 重蒸馏演练**：REJ-loss-entropy-general（falsified）桌面演练（触发→影响面仅自身→维持 falsified→留痕），不改任何 status；见 [reevidence_drill_20261218.md](audit/contract/reevidence_drill_20261218.md)。
@@ -107,7 +107,8 @@
 - **L3 版本锚已落地**：`version_ledger.json` 首条 `v3.0.3-framework-R-L2`（2026-12-17T15:36:44Z，counts 49/34/34/201/227，9 个 artifact sha256）；`stamp_version.py --version ... --note ...` 只追加。
 - **S2-proj 覆盖复核已补证**：原 claim 里的「最小性」由 `lean_audit/MutualReference6.lean:orthogonal_cut_loss_minimal`（‖y−starProjection y‖ ≤ ‖y−x‖）承载；「斜投影放大范数」由 `lean_audit/V3_IntermediateLinks.lean:skewProj_expands_norm2`（Q(x,y)=(x+2y,0)，‖(0,1)‖²=1→4）承载；两文件 recompile 日志 exit 0。已追加进 S2-proj 的 evidence（references.json 原子 +2），claim 未改。
 - **L1 耦合强化已落地**：新增 [bridge_20261218/ObservationGeneral.lean](bridge_20261218/ObservationGeneral.lean)（compile exit 0 · 16853 ms；8 theorem + 2 def）：观测一般化为实 Hilbert 空间到闭子空间 U 的正交投影 `obsProj U x := U.starProjection x`；`obsProj_eq_zero_of_mem_orthogonal` / `obsProj_add_mem_orthogonal`（自项不可见）/ `obsProj_self_decomp` / `obsProj_self_loss_ne_zero` / `obsProj_noninjective` / `misEstimate` / `misEstimate_fixes_reading` / `misEstimate_wrong` / `obsProj_chain_general`。CPL-OBS-01/02/03 的 witness 换成这些一般维定理（旧 toy 见证留 `witness_toy_previous`）；另六条 INT 链新增耦合文件（投影 2 边、时间 3、GR 2、数论 1、热力学 3、三侧面 3）。**未动 MetaModel.lean（仍 225 定理）与 lean_audit 279 基线；新文件单独计、不混入旧数字。**
-- 未做：L4（authority sha / experiment 面）；`V2:34` 仍非 Lean 文件（references 的 atoms 只解析 .lean: 形式）；层 S 形状索引是启发式语法索引（不是语义等价）；无真实状态翻转演练；open/blocked 假设节点（HYP-one-infinity / HYP-general-to-special / HYP-gr-sr-cut / U3-loss-entropy-area）不作耦合端点——端点必须 proven，故这些链只连了 proven 那部分。
+- **L4（authority 面，半落地）**：新增 [authority_registry.json](audit/contract/authority_registry.json)（AUTHORITY/1，19 条权威：Einstein/Carroll/Millikan/Lee-Yang/Wu/F-G/Kuramoto/Strogatz/Landauer/Bennett/Jaynes/Unruh/Crispino/Bell/CHSH/Horodecki/N&C/RT/ER=EPR/Jacobson/Mattingly；每条 URL + 级别 + 坐标 + match_keys + **本地 SOURCES 文件 sha256 锚**）；[authority_coverage.json](audit/contract/authority_coverage.json)：authority-flagged 引用 42 条，匹配到注册表 29，**13 条未匹配**（如 Arnold、Cover-Thomas、Preskill、Mashhoon、Wald/MTW、Bourbaki、Archimedes、Regge——引用里有、SOURCES 索引没单列，如实列缺口）。**original_sha256 = null / sha256_status = not_local_unverified**：原文不在本地，未校验原件 sha。
+- **还没做**：experiment 面仍空（0 契约带 experiment face；audit/nl_test_numeric.json 的数值测试未登记进任何契约）；13 条 authority 引用未入注册表；层 S 形状索引是启发式语法索引（不是语义等价）；无真实状态翻转演练；open/blocked 假设节点不作耦合端点——端点必须 proven，故这些链只连了 proven 那部分。
 
 原计划表（P1–P6）保留如下：
 
