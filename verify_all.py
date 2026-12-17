@@ -58,7 +58,7 @@ for line in open(man, encoding="utf-8").read().splitlines():
     h, rel = line.split("  ", 1)
     entries[rel] = h
 disk = []
-SKIP_DIRS = {".git", "__pycache__", ".lake"}
+SKIP_DIRS = {".git", "__pycache__", ".lake", "workbench"}  # workbench 不属于发布树（2026-12-18 清理误推）
 for dirpath, dirnames, filenames in os.walk(ROOT):
     dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
     for fn in sorted(filenames):

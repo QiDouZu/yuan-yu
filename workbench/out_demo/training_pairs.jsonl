@@ -1,1 +1,0 @@
-{"question": "用 Python 写一个函数 add(a,b) 返回两数之和。", "answer": "def add(a, b):\n    return a + b", "meta": {"task_type": "code", "teacher": "teacher_code", "source_episode": "ep_ea17474c2b", "verified_by": "verifier:code:teacher_code", "ts": "2026-12-17T22:53:37"}}

@@ -28,7 +28,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SKIP_DIRS = {".git", "__pycache__", ".lake"}
+SKIP_DIRS = {".git", "__pycache__", ".lake", "workbench"}  # workbench: 另一会话的临时工作区，不属于元语仓库（2026-12-18 清理误推）
 SKIP_SUFFIX = (".pyc", ".pyo")
 DEFAULT_MSG = "元语 v3：同步本地与远端（本轮据 META 推导卷 §14 调整元数据/README 下一步/上传器）"
 

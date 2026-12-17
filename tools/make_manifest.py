@@ -6,7 +6,7 @@ Excludes .git, __pycache__, *.pyc, and sha256sum.txt itself.
 import hashlib, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {".git", "__pycache__", ".lake"}
+SKIP_DIRS = {".git", "__pycache__", ".lake", "workbench"}  # workbench 不属于发布树（2026-12-18 清理误推）
 SKIP_SUFFIX = (".pyc", ".pyo")
 lines = []
 for dirpath, dirnames, filenames in os.walk(ROOT):
