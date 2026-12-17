@@ -1,0 +1,1066 @@
+{
+ "schema": "COVERAGE/1",
+ "date": "2026-12-18",
+ "total": 47,
+ "filled": {
+  "corpus_class": 47,
+  "scope": 47,
+  "provenance": 47,
+  "coupling_refs_nonempty": 0
+ },
+ "by_corpus_class": {
+  "research_note": 41,
+  "authority": 22,
+  "lean_proof": 43,
+  "hypothesis": 14,
+  "conjecture": 5,
+  "retraction_record": 3
+ },
+ "by_regime": {
+  "exact": 10,
+  "toy": 20,
+  "conditional": 2,
+  "candidate": 12,
+  "withdrawn": 3
+ },
+ "rows": [
+  {
+   "id": "S1-phase",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "exact",
+   "domain": "ℝ 上自由线性相位 θᵢ=ωᵢt+φᵢ，无耦合（phase_lock_iff）",
+   "outside": "耦合振子、非线性相位、量子相位不在此定理内",
+   "origins": [
+    "research",
+    "authority",
+    "lean"
+   ],
+   "anchor": "MR4:46",
+   "n_evidence": 2,
+   "coupling_refs": []
+  },
+  {
+   "id": "S2-proj",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "authority",
+    "lean_proof",
+    "research_note"
+   ],
+   "regime": "exact",
+   "domain": "Hilbert 完备内积空间 + 闭子空间（HasOrthogonalProjection）：勾股/最小性；附 ℝⁿ 坐标投影非单射",
+   "outside": "非完备/非闭子空间不适用；斜投影只作对比，不满足正交勾股",
+   "origins": [
+    "authority",
+    "lean",
+    "research"
+   ],
+   "anchor": "MR2/6",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "S3-observer",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "Observer 模型（ωs,ωe,φs,φe∈ℝ）：读数=外部相位 ωe·t+φe，自项不可见为构造性假设",
+   "outside": "一般 ω_self/Φ 定义不在此；非构造性/真实观测者需另证",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "PROOF_ROUTE §5",
+   "n_evidence": 2,
+   "coupling_refs": []
+  },
+  {
+   "id": "S5-entropy-max",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "exact",
+   "domain": "二点分布 p∈(0,1)，自然对数 Shannon 熵 H(p,1−p)≤ln2，p=1/2 取等",
+   "outside": "多点/连续分布的最大熵不在此定理内",
+   "origins": [
+    "authority",
+    "lean"
+   ],
+   "anchor": "Jaynes R3 MaxEnt",
+   "n_evidence": 2,
+   "coupling_refs": []
+  },
+  {
+   "id": "S7-dec",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "lean_proof",
+    "research_note"
+   ],
+   "regime": "exact",
+   "domain": "任意维单纯对象（Mathlib SimplicialObject，ModuleCat ℚ）：∂²=0",
+   "outside": "一般 QFT/曲率/物理解释层不在形式定理内",
+   "origins": [
+    "lean",
+    "research"
+   ],
+   "anchor": "NcellHomology:24",
+   "n_evidence": 2,
+   "coupling_refs": []
+  },
+  {
+   "id": "R-obs-entropy",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_definition",
+   "corpus_class": [
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "二点先验(1/2,1/2)+常似然+自项不可见：后验=先验、读数盲、自项熵 ln2 不减",
+   "outside": "一般 ω_self/Φ 与连续/高维先验未定义，不外推",
+   "origins": [
+    "authority",
+    "lean"
+   ],
+   "anchor": "Cover-Thomas DPI R2",
+   "n_evidence": 2,
+   "coupling_refs": []
+  },
+  {
+   "id": "R-ln2-bridge",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "conditional",
+   "domain": "均匀二点共同模型（Bell 约化 ρ_A=I/2 作外部输入）：边缘读数熵=约化熵=ln2（仅读数熵层面）",
+   "outside": "一般投影损失=熵 不成立（经典信息损失=0 反例已证，见 REJ-loss-entropy-general）",
+   "origins": [
+    "authority",
+    "lean"
+   ],
+   "anchor": "N&C §2.4.3",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "U1-omega-self",
+   "kind": "hypothesis",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "有限维自模型自项本征频率 H_self=ℏω_self·N：ω_self 有定义、自项不可见（toy 已验明）",
+   "outside": "一般相对论 ω_self=−g(k,u_s) 需 GR 四速形式化；Φ 自判一般定义仍缺",
+   "origins": [
+    "hypothesis",
+    "research",
+    "authority",
+    "lean"
+   ],
+   "anchor": "总账 U1:45",
+   "n_evidence": 5,
+   "coupling_refs": []
+  },
+  {
+   "id": "U2-type2-to-type1",
+   "kind": "hypothesis",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）",
+   "outside": "无穷维 Hilbert、误差率/收敛速度定量未做",
+   "origins": [
+    "hypothesis",
+    "research",
+    "lean"
+   ],
+   "anchor": "总账 U2:46",
+   "n_evidence": 8,
+   "coupling_refs": []
+  },
+  {
+   "id": "U3-loss-entropy-area",
+   "kind": "hypothesis",
+   "status": "blocked",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "conjecture",
+    "lean_proof"
+   ],
+   "regime": "candidate",
+   "domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待",
+   "outside": "一般 n×n 偏迹（Mathlib 缺）；RT 全等 S_A=Area/4G 为提案，未证",
+   "origins": [
+    "hypothesis",
+    "research",
+    "conjecture",
+    "lean"
+   ],
+   "anchor": "总账 U3:47",
+   "n_evidence": 9,
+   "coupling_refs": []
+  },
+  {
+   "id": "U6-coupling-gravity",
+   "kind": "hypothesis",
+   "status": "blocked",
+   "blocker": "external_conjecture",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "conjecture",
+    "lean_proof"
+   ],
+   "regime": "candidate",
+   "domain": "信息交换半侧：Bell 纯态 I(A:B)=2ln2>0（toy 已证）",
+   "outside": "引力侧度规/连接未定义；ER=EPR/RT 为 proposed/suggest，不作前提",
+   "origins": [
+    "hypothesis",
+    "research",
+    "conjecture",
+    "lean"
+   ],
+   "anchor": "总账 U6:50",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "H1-cut-samefreq",
+   "kind": "hypothesis",
+   "status": "open",
+   "blocker": "missing_definition",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "candidate",
+   "domain": "初等层 phase_lock_iff（线性相位锁相⟺同频）已证；「任意切=同频」一般性待验",
+   "outside": "一般切的操作定义未钉；耦合层 Kuramoto 是另一层",
+   "origins": [
+    "hypothesis",
+    "research",
+    "lean"
+   ],
+   "anchor": "unified_caliber H1",
+   "n_evidence": 2,
+   "coupling_refs": []
+  },
+  {
+   "id": "REJ-proof-1plus1",
+   "kind": "rejected",
+   "status": "falsified",
+   "blocker": "coverage_gap",
+   "corpus_class": [
+    "retraction_record"
+   ],
+   "regime": "withdrawn",
+   "domain": "撤回的声称：无（已被判不可证伪）",
+   "outside": "不作为定理/前提引用；仅留审计记录",
+   "origins": [
+    "retraction"
+   ],
+   "anchor": "unified_caliber retracted",
+   "n_evidence": 2,
+   "coupling_refs": []
+  },
+  {
+   "id": "REJ-p-equals-np",
+   "kind": "rejected",
+   "status": "falsified",
+   "blocker": "coverage_gap",
+   "corpus_class": [
+    "retraction_record"
+   ],
+   "regime": "withdrawn",
+   "domain": "撤回的声称：P=NP 直接推导（无）",
+   "outside": "不作为定理/前提引用；仅留审计记录",
+   "origins": [
+    "retraction"
+   ],
+   "anchor": "unified_caliber retracted",
+   "n_evidence": 2,
+   "coupling_refs": []
+  },
+  {
+   "id": "REJ-loss-entropy-general",
+   "kind": "rejected",
+   "status": "falsified",
+   "blocker": "coverage_gap",
+   "corpus_class": [
+    "retraction_record",
+    "lean_proof"
+   ],
+   "regime": "withdrawn",
+   "domain": "被证伪的一般无条件等式『投影损失=纠缠熵』；反例：经典完全关联信息损失=0≠ln2",
+   "outside": "不得作一般定理引用；缩到读数熵定义见 R-ln2-bridge",
+   "origins": [
+    "retraction",
+    "lean"
+   ],
+   "anchor": "README:56",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-cut-orthant",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "exact",
+   "domain": "ℝⁿ 坐标轴、开卦限 sign(x)、xᵢ≠0：n 轴→2ⁿ 开卦限两两不交且覆盖；维度=轴数=切次数（定义层）",
+   "outside": "物理/本体论解释不在形式定理内",
+   "origins": [
+    "research",
+    "authority",
+    "lean"
+   ],
+   "anchor": "DERIVATION §2.1",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-lossy-approx",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "exact",
+   "domain": "θ→θ/2 二分：2sin(π/2^n) < 2π/2^n 且差恒正（弦<弧，不等式层）",
+   "outside": "「一类错误=区间」解释层不在内（另见 YU-type1-interpret）",
+   "origins": [
+    "research",
+    "authority",
+    "lean"
+   ],
+   "anchor": "DERIVATION §2.4/thread §4",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-recover-relative",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "exact",
+   "domain": "ℚ² 均值投影 proj=(x+y)/2、相对差 rel=y−x：lift(proj)(rel)=id，补差可完全重建",
+   "outside": "一般维度/一般线性投影未形式化",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "DERIVATION §2.4",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-causal-chain",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_definition",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "线性相位 + 自项不可见 + Φ_mis=频率替换 + 读数=外部相位的 toy 因果序（mis_hides_drift_and_loses_self）",
+   "outside": "一般 ω_self/Φ/高维 H 未定义；不作统计因果推断",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "CAUSAL §0/§3（钉死因果序）",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-spacetime-default",
+   "kind": "hypothesis",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "authority",
+    "conjecture",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "空间=默认耦合（耦合图→距离→投影非单射）+ 时间=耦合频率（H 生成、谱隙）toy 已编译",
+   "outside": "一般度规/曲率/GR 与耦合动力学待；RT/Jacobson 仅条件性提及",
+   "origins": [
+    "hypothesis",
+    "research",
+    "authority",
+    "conjecture",
+    "lean"
+   ],
+   "anchor": "thread §8",
+   "n_evidence": 6,
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-hilbert",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "authority",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "exact",
+   "domain": "完备内积空间+闭子空间：正交投影定理（P²=P、勾股、最小性、直和）与元语投影对接",
+   "outside": "非完备/非闭/非凸不适用",
+   "origins": [
+    "authority",
+    "research",
+    "lean"
+   ],
+   "anchor": "thread §10 Hilbert行",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-lorentz",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "authority",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "平直闵氏、惯性系、c 不变：1+1 boost 保 s²、Doppler exp、速度合成 tanh",
+   "outside": "3+1 维 boost 与非惯性 Φ 未形式化；曲率不在假设内",
+   "origins": [
+    "authority",
+    "research",
+    "lean"
+   ],
+   "anchor": "thread §10 Lorentz行",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-kuramoto",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "authority",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "弱耦合近全同极限环、相位约化、全连接正弦、有限 N：平均场恒等式+锁相必要条件",
+   "outside": "N→∞ 自洽方程/K_c/相变稳定性待；强耦合/噪声超出相位约化",
+   "origins": [
+    "authority",
+    "research",
+    "lean"
+   ],
+   "anchor": "thread §10 Kuramoto行",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-landauer-jaynes",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "authority",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "conditional",
+   "domain": "平衡 MaxEnt+热库 T+逻辑不可逆擦除：Gibbs 细致平衡、β=0 熵=ln2、等温步 Q≥kBTln2（Bennett 熵补偿为外部输入）",
+   "outside": "非平衡/非广延/可逆绕过下界不适用；ΔS_env≥kln2 未 Lean 内证",
+   "origins": [
+    "authority",
+    "research",
+    "lean"
+   ],
+   "anchor": "thread §10 Landauer行",
+   "n_evidence": 5,
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-unruh",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "authority",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "仅运动学接口已证：加速读数 exp(−aτ)、固有时（finite toy）",
+   "outside": "Unruh 温度 T=aℏ/2πckB 需 QFT/Bogoliubov，未形式化；非 QFT 不适用",
+   "origins": [
+    "authority",
+    "research",
+    "lean"
+   ],
+   "anchor": "thread §10 Unruh行",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-bell-vn",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "authority",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "2×2 对角 toy：偏迹计算 ρ_A=I/2、约化熵=ln2（纯态 S(AB)=0 为外部输入）",
+   "outside": "一般密度矩阵/偏迹/量子公设 Mathlib 缺；一般投影损失=熵有反例",
+   "origins": [
+    "authority",
+    "research",
+    "lean"
+   ],
+   "anchor": "thread §10 Bell行",
+   "n_evidence": 6,
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-photoelectric",
+   "kind": "relation",
+   "status": "open",
+   "blocker": "missing_definition",
+   "corpus_class": [
+    "authority",
+    "research_note"
+   ],
+   "regime": "candidate",
+   "domain": "单色光、单电子、逸出功 W：Kmax=hν−W 阈值（物理假设，未 Lean）",
+   "outside": "多光子强场/非单电子/能带需修正；引力桥需中间假设",
+   "origins": [
+    "authority",
+    "research"
+   ],
+   "anchor": "thread §10 光电行",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-parity",
+   "kind": "relation",
+   "status": "open",
+   "blocker": "external_conjecture",
+   "corpus_class": [
+    "authority",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "candidate",
+   "domain": "Z2 Bool 符号结构（MutualReference8）已 Lean；弱相互作用 P 破缺为物理实验事实未 Lean",
+   "outside": "V−A 是 F-G 1958 后续；引力手性耦合无已证桥",
+   "origins": [
+    "authority",
+    "research",
+    "lean"
+   ],
+   "anchor": "thread §10 宇称行",
+   "n_evidence": 5,
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-gr",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "authority",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "Lorentz 流形/Levi-Civita/EFE/局部 tetrad 为一般框架；Lean 仅证平坦极限测地线=惯性直线",
+   "outside": "一般曲率/tetrad/EFE Mathlib 缺；弱场/强场实验偏离/奇点经典失效",
+   "origins": [
+    "authority",
+    "research",
+    "lean"
+   ],
+   "anchor": "thread §10 GR行",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-rt-erepr-jacobson",
+   "kind": "relation",
+   "status": "blocked",
+   "blocker": "external_conjecture",
+   "corpus_class": [
+    "conjecture",
+    "authority",
+    "research_note"
+   ],
+   "regime": "candidate",
+   "domain": "候选：AdS/CFT+全息+半经典+MVEH 假设下的 RT/ER=EPR/Jacobson 对应（原文 proposed/suggest/conditional）",
+   "outside": "未 Lean、未成定理；不能当已证前提",
+   "origins": [
+    "conjecture",
+    "authority",
+    "research"
+   ],
+   "anchor": "thread §10 RT行",
+   "n_evidence": 5,
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-type1-interpret",
+   "kind": "hypothesis",
+   "status": "blocked",
+   "blocker": "missing_definition",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "candidate",
+   "domain": "已证内核仅弦弧不等式（MR9）；「一类错误=高维投影/影子/区间」解释层未形式化",
+   "outside": "一类错误/高维 H/错认算子/误差率定义缺",
+   "origins": [
+    "hypothesis",
+    "research",
+    "lean"
+   ],
+   "anchor": "DERIVATION §0/§2.4",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "U3-general-equation",
+   "kind": "hypothesis",
+   "status": "blocked",
+   "blocker": "coverage_gap",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "conjecture",
+    "lean_proof"
+   ],
+   "regime": "candidate",
+   "domain": "toy 读数熵=ln2 已证；一般无条件等式有反例（经典信息损失 0≠ln2，BridgeLn2）",
+   "outside": "需先钉损失定义（读数熵 vs 信息损失）并补共同模型；RT 非已证",
+   "origins": [
+    "hypothesis",
+    "research",
+    "conjecture",
+    "lean"
+   ],
+   "anchor": "总账 U3:47",
+   "n_evidence": 5,
+   "coupling_refs": []
+  },
+  {
+   "id": "HEB-struct-coupling",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "exact",
+   "domain": "任意类型 A,B,S 的集合层纤维积结构耦合 + 函子两律（保恒等/保合成/自然性）+ 相似点检测（Z2 实例）",
+   "outside": "自动结构匹配算法/一般相似点检测待；非形式化的「启发」类比不作证明",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "阿余口径：启发=结构耦合，相似点耦合→连接→重组",
+   "n_evidence": 6,
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-three-sides-shared",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "具体共享点：Z2（Bool 耦合）、投影非单射、平移不变群作用 relDiff_shift",
+   "outside": "全同构 G7（保运算映射 φ 双向互译）开放，不声称",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "DERIVATION §2-4",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-emergence",
+   "kind": "hypothesis",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "线性/有限维离散相位→连续的涌现实例（discrete_to_continuous 等）",
+   "outside": "一般涌现 G8（非线性/无穷维/相变）与「4由3生」生成映射未证",
+   "origins": [
+    "hypothesis",
+    "research",
+    "lean"
+   ],
+   "anchor": "thread §5（连续=离散涌现）",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "HYP-one-infinity",
+   "kind": "hypothesis",
+   "status": "open",
+   "blocker": "missing_definition",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "candidate",
+   "domain": "锚点已证：fullCoupling Δω=0、1 轴→2 卦限、1+1=2、切分=加法、收缩根 1",
+   "outside": "「1=无限基座」「涌现=1+1=2」的一般生成映射未定义待验",
+   "origins": [
+    "hypothesis",
+    "research",
+    "lean"
+   ],
+   "anchor": "阿余假设（数论接元语）",
+   "n_evidence": 5,
+   "coupling_refs": []
+  },
+  {
+   "id": "HYP-general-to-special",
+   "kind": "hypothesis",
+   "status": "open",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "candidate",
+   "domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1",
+   "outside": "一般任意态→1 为 Collatz 型猜想（数学未证），只立 Prop",
+   "origins": [
+    "hypothesis",
+    "research",
+    "lean"
+   ],
+   "anchor": "阿余：广义回到1狭义猜想结构",
+   "n_evidence": 7,
+   "coupling_refs": []
+  },
+  {
+   "id": "HYP-gr-sr-cut",
+   "kind": "hypothesis",
+   "status": "open",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "candidate",
+   "domain": "锚点+cutObservation 函子（保恒等/保合成/非单射/平坦保 SR）已证；耦合信息 I=2ln2>0",
+   "outside": "一般 GR 曲率张量（Mathlib 缺）+ 无限广义回狭义一般（Collatz 级）未证",
+   "origins": [
+    "hypothesis",
+    "research",
+    "authority",
+    "lean"
+   ],
+   "anchor": "阿余猜想（GR/SR 切分观测+无限回狭义）",
+   "n_evidence": 7,
+   "coupling_refs": []
+  },
+  {
+   "id": "HYP-gr-dec-topology",
+   "kind": "hypothesis",
+   "status": "open",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "candidate",
+   "domain": "关联已证：Regge 缺陷角、∂²=0 共存、Regge 作用量 toy（ΣA·δ 平坦 0/线性/正性）",
+   "outside": "全等价 GR=DEC（Regge 变分→EFE 连续极限）待验；一般 Regge 形式化缺",
+   "origins": [
+    "hypothesis",
+    "research",
+    "authority",
+    "lean"
+   ],
+   "anchor": "阿余旧研究假设（MR7 借相对论表述 DEC 拓扑/NcellHomology 切=∂/元语全貌四底层）",
+   "n_evidence": 5,
+   "coupling_refs": []
+  },
+  {
+   "id": "REL-circle-method-closure",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "hypothesis",
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "exact",
+   "domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率",
+   "outside": "精确渐近极限（sin 五阶）、面积亏、无穷维 Hilbert 待",
+   "origins": [
+    "hypothesis",
+    "research",
+    "lean"
+   ],
+   "anchor": "阿余割圆术根源（DERIVATION §3/thread §4/MR9 弦<弧差距恒正）",
+   "n_evidence": 8,
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-projection-loss-unified",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "均匀二点实例的统一读数熵=ln2（S5/纠缠/退相干）且≠经典信息损失 0",
+   "outside": "一般投影损失泛函/非均匀/无穷维待",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "阿余大模型逻辑（小模型参考→整合即证伪→分层推理）",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-time-freq-dimension",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "线性相位 toy：相对时间 Δω·t、平移规范不变、同频零漂移",
+   "outside": "一般耦合 H/无穷维未形式化；绝对时间不可读是分界",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "阿余大模型逻辑（整合即证伪分层推理）",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-observation-theory",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "ℝ toy：统一观测=外部（丢自身）、非单射、错认=外部当自身、证伪分界",
+   "outside": "一般 n 维/无穷维 Hilbert 未证；捕获外部≠恢复自身",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "阿余大模型逻辑（整合即证伪分层推理）",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-gr-sr-dec",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "external_conjecture",
+   "corpus_class": [
+    "research_note",
+    "lean_proof",
+    "authority"
+   ],
+   "regime": "toy",
+   "domain": "平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR（toy）",
+   "outside": "全等价 GR=DEC 是猜想待验；一般曲率张量缺",
+   "origins": [
+    "research",
+    "lean",
+    "authority"
+   ],
+   "anchor": "阿余大模型逻辑（整合即证伪）",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-number-coupling-contraction",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "external_conjecture",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "切生维度 1→2→2ⁿ、收缩回 1（2ⁿ→1）、1 吸引子、割圆减半、奇数 3/5/7→1",
+   "outside": "一般任意态收缩=Collatz 猜想未证；不声称一般循环",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "阿余大模型逻辑（整合即证伪）",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-thermo-info-entropy",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "missing_formalization",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "均匀二点/平衡/等温：熵统一 ln2（Gibbs β=0/Bell 约化/最大混合）+ Landauer Q≥kBTln2",
+   "outside": "非平衡/非广延/一般态待；等温/平衡假设不可去",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "阿余大模型逻辑（整合即证伪）",
+   "n_evidence": 3,
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-three-sides",
+   "kind": "relation",
+   "status": "proven",
+   "blocker": "external_conjecture",
+   "corpus_class": [
+    "research_note",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "三侧面具体共享点：Z2、投影非单射、群作用、∂²=0、Lorentz 保 s²",
+   "outside": "全同构 G7 开放；不声称三侧面全同构",
+   "origins": [
+    "research",
+    "lean"
+   ],
+   "anchor": "阿余大模型逻辑（整合即证伪）",
+   "n_evidence": 3,
+   "coupling_refs": []
+  }
+ ],
+ "dangling_references": [
+  {
+   "from": "EXT-lorentz",
+   "to": "S4-accel"
+  },
+  {
+   "from": "EXT-landauer-jaynes",
+   "to": "S6-thermo"
+  },
+  {
+   "from": "EXT-unruh",
+   "to": "S4-accel"
+  },
+  {
+   "from": "EXT-gr",
+   "to": "S4-accel"
+  },
+  {
+   "from": "INT-time-freq-dimension",
+   "to": "S4-accel"
+  },
+  {
+   "from": "INT-time-freq-dimension",
+   "to": "S4-accel"
+  }
+ ],
+ "gaps": [
+  "悬空引用：指向不在 47 条台账内的 S4-accel / S6-thermo（见 dangling_references）；P1 不改状态，只显式登记，待补契约或改引用。",
+  "coupling_refs 初始为空；P3 耦合试点登记后仅试点链相关契约非空，其余 [] 表示「未登记耦合边」不是 missing。"
+ ]
+}

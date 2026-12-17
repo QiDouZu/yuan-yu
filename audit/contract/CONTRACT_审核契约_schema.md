@@ -61,3 +61,73 @@ completion: { completable, paths[] }  可补全性 + 补全路径
 - Lean 兑现：能形式化的用 Lean exit 0 兑现证明义务；不能的标 blocked=missing_formalization，不伪造。
 - 实验/反例兑现：证伪条件可由实验/数值反例兑现（falsified 状态）。
 - 全透明可审计：每契约有证据坐标+拦截+状态；校验器强制规则；存储外置（契约台账），推导内置（Lean）。
+
+---
+
+## CONTRACT/3 · 语料层 / 判据层（2026-12-18 · P1 + P2 落地）
+
+> 落地文件：`corpus_annotations_v3.json`（人工标注源）→ `build_corpus_layer.py` 合并进 `contracts.json`（schema=CONTRACT/3）→ `COVERAGE_语料层覆盖矩阵_20261218.{md,json}`。
+> 纪律：P1 纯登记——不改 status / theorem_annotation / blocker / falsification / evidence / parents / connects；不改 Lean 源。
+
+### 每条契约新增 4 字段
+
+```
+corpus_class[]        语料类（可多值，受控词表）：这条契约的根据来自哪类语料
+  research_note       内部研究推导/文档（DERIVATION、thread、CAUSAL、PROOF_ROUTE、总账、MR*、number_theory_discrete…）
+  authority           外部权威教材/论文/标准事实（Einstein、Carroll、Arnold、N&C、Strogatz、Jaynes、Cover-Thomas、Preskill、Bennett、Regge、Bourbaki…）
+  lean_proof          本地 Lean/Mathlib 机检产物（MetaModel.lean、Bridge*.lean、CouplingLift、MutualReference*、Mathlib 定理）
+  hypothesis          阿余提出的假设/猜想/口径（尚未成外部定理）
+  conjecture          外部未证猜想/提案（RT、ER=EPR、Jacobson、未证 Collatz…）
+  experiment          实验/观测数据（当前台账暂无独立实验面，保留类目）
+  retraction_record   撤回/复核/审计记录（RECHECK、unified_caliber retracted）
+
+scope                 { regime, domain, outside }  使用范围
+  regime: exact       在所列假设内已证的一般陈述（exit 0 或标准定理）
+          toy         有限维/低维具体模型实例已证，一般化未做
+          conditional 有外部输入或额外条件时已证（如 Bell 约化态输入、等温假设）
+          candidate   锚点/半侧已证或待验，整体仍 blocked/open，不冒充已证
+          withdrawn   撤回/被证伪，不作定理引用
+  domain              在什么对象/假设内成立（必填）
+  outside             不在什么范围成立 / 不能外推到哪（必填）
+
+provenance            { origins[], anchor, evidence_indices[], note }  来源
+  origins[]           受控词表：authority | research | hypothesis | lean | conjecture | retraction | experiment
+  anchor              首要坐标 = evidence[0]（必填）
+  evidence_indices[]  指向本契约 evidence[] 的下标（必须都在范围内）
+
+coupling_refs[]       耦合边 id 列表（指向 audit/contract/coupling/*.json 的 edges[].id）
+                      未登记 = []（不是 missing）；登记后须双向一致：边两端契约的 coupling_refs 都含该边 id
+```
+
+### 判据卡（P2 · 由 proven 契约派生，不新增状态）
+
+```
+判据 = proven 条目 + 六件套（P 命题 / H 假设 / R 范围 / F 证伪 / L Lean 坐标 / S 来源）
+  P { claim, statement }
+  H assumptions[]
+  R { regime, domain, outside }           ← 取 CONTRACT/3 的 scope
+  F { condition, refutable }               ← 取 falsification
+  L { file, theorems, exit, raw }          ← 取 theorem_annotation.lean_file / lean_exit
+  S { corpus_class[], origins[], anchor, evidence[] }
+派生文件：audit/contract/criteria.json（机读）+ audit/contract/CRITERIA_判据卡索引_20261218.md（人读）
+硬规则：proven 32 条六件套任一为空 = FAIL；非 proven 不生成判据卡（列 blocked/open/rejected，不冒充）。
+```
+
+### 耦合记录（P3 · 试点链）
+
+```
+文件：audit/contract/coupling/<chain_id>.json（schema=COUPLING/1）
+字段：chain, joint_theorem {file,name,line,exit}, edges[]
+边：{ id, from, to, type, shared_object, statement, witness {file,name,line,exit}, boundary, falsification, status }
+  type ∈ same_object | same_axiom_special_case | shared_intersection_model | analogy_only
+  status ∈ proven | blocked；两端的契约必须 status=proven（判据卡存在）
+  见证定理必须在该 Lean 文件里按名检索命中（theorem/lemma <name>），exit=0 取日志/实测
+  双向登记：两端契约 coupling_refs 含该边 id
+```
+
+### 校验器 v3（validate_contracts.py）强制项
+
+- 旧硬规则全部保留（可证伪必填、拦截显式、状态凭证据、面状态合法…）。
+- 新增：schema 必须 CONTRACT/3；每条契约 corpus_class 非空且词表内；scope.regime 词表内且 domain/outside 非空；provenance.origins 词表内且 anchor 非空、evidence_indices 在范围内且非空；coupling_refs 为 list 且每个 id 在耦合文件中存在并双向一致。
+- 新增：耦合文件逐边校验（端点 proven、type 合法、见证定理在 Lean 源中按名命中、boundary/falsification 非空）。
+- 悬空引用（parents/connects 指向不存在的契约 id）目前只报 WARN（已知 S4-accel/S6-thermo 缺契约），不掩盖。
