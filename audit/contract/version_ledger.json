@@ -145,6 +145,36 @@
     "audit/contract/coupling/INT-three-sides.json": "5eed71aaa42377a0361a39ddfc0983f96395898ed1c2ebf973658a603d53539c",
     "audit/contract/coupling/INT-time-freq-dimension.json": "ca21c5421d997b978e33c9c99b842cacddf528cd3c359b70117750c68c9ee28b"
    }
+  },
+  {
+   "version": "v3.0.8-framework-EXPLAIN",
+   "time": "2026-12-17T16:11:32Z",
+   "actor": "阿深 (DSH agent)",
+   "note": "解释层 EXPLAIN/1：49 条 假设模型(Lean binders/hyps/tc)+推导(proof block tactic)+正例 34/34+反例 2+不可证伪拒收 2；query --explain",
+   "counts": {
+    "contracts": 49,
+    "proven": 34,
+    "criteria_cards": 34,
+    "refs": 201,
+    "ref_atoms": 249
+   },
+   "artifacts": {
+    "audit/contract/contracts.json": "d6a8214fc73d2a3549e53906e874c0bc5c37e276ffba16d3afb303fd2822561f",
+    "audit/contract/criteria.json": "81ac4c7f9b682f134deaa096917368b2d6673cad3c2924cb1d9016e14e9a8c74",
+    "audit/contract/framework.json": "90b339a854c9a35c86ae5b3b41f6eb9caf93e29d9db264d3323025e7eb54c7cf",
+    "audit/contract/lean_shape_index.json": "9983f4dc3994eebee201296f428e662972541a1c18ae5ae373af4620c66b06a5",
+    "audit/contract/references.json": "278213272371e03940143db612a608977ba15821bee4892758be24a3ffc6481b",
+    "audit/contract/reasoning.json": "b5a9ac0416d7cba11109a3ad57ce3e467dd787e5b48f8f5ff62c60e4baad290c",
+    "audit/contract/corpus_annotations_v3.json": "8440f16a92784257b51c981e3fa932f3b015a66b7d381a9654bb35c6a5e1d871",
+    "bridge_20261218/logs/MetaModel.lean.log": "6dd36edbe90208b45f10ca84431776d0dd87738562e39080683eed0fbb76af1b",
+    "audit/contract/coupling/INT-gr-sr-dec.json": "eef96d49c67761072448674bb9533555cd0494e9349b3db146da45daf96a392a",
+    "audit/contract/coupling/INT-number-coupling-contraction.json": "dd6b7c2fd8e0a8d41960c35a021e163cc14fca1068b3a05df13c0f31c120c808",
+    "audit/contract/coupling/INT-observation-theory.json": "5ff98ef107582e4ea37ea5bc222129b03f4597edbc2f21c05af395ad692b66f2",
+    "audit/contract/coupling/INT-projection-loss-unified.json": "2c9301458143ac94b1d0eae658a31af19acb73162cd30d2e3ebe58e7868908c2",
+    "audit/contract/coupling/INT-thermo-info-entropy.json": "5aedc964c9ae69d8e9232165a006575be937c16ff0f672265ae78b5899456344",
+    "audit/contract/coupling/INT-three-sides.json": "5eed71aaa42377a0361a39ddfc0983f96395898ed1c2ebf973658a603d53539c",
+    "audit/contract/coupling/INT-time-freq-dimension.json": "ca21c5421d997b978e33c9c99b842cacddf528cd3c359b70117750c68c9ee28b"
+   }
   }
  ]
 }

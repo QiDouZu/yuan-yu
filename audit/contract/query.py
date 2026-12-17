@@ -44,6 +44,7 @@ def main():
     ap.add_argument('--limit', type=int, default=25)
     ap.add_argument('--ref-kind'); ap.add_argument('--refs-of'); ap.add_argument('--ref-summary', action='store_true'); ap.add_argument('--unresolved-refs', action='store_true'); ap.add_argument('--ref-atom')
     ap.add_argument('--chain'); ap.add_argument('--chains', action='store_true')
+    ap.add_argument('--explain')
     a = ap.parse_args()
     contracts = load('contracts.json')['contracts']; byid = {c['id']: c for c in contracts}
     crit = load('criteria.json'); cards = {c['id']: c for c in crit['cards']}
@@ -51,6 +52,37 @@ def main():
 
     def as_json(x):
         print(json.dumps(x, ensure_ascii=False, indent=1)); return 0
+
+    if a.explain:
+        ex = load('explanations.json'); entries = {e['id']: e for e in ex['entries']}
+        e = entries.get(a.explain)
+        if not e: print('无此 id: ' + a.explain); return 1
+        if a.json: return as_json(e)
+        print('== EXPLAIN %s [%s / %s] ==' % (e['id'], e['kind'], e['status']))
+        print('claim:', e['claim'])
+        am = e['assumption_model']
+        print('假设模型 (H / R):')
+        print('  assumptions: ' + (' ; '.join(am.get('assumptions') or []) or '(无)'))
+        print('  regime=%s | domain=%s' % (am.get('regime'), am.get('domain')))
+        print('  outside=%s' % am.get('outside'))
+        for l in am.get('lean', []):
+            print('  Lean[%s] %s:%s' % (l['theorem'], l['file'], l['line']))
+            print('    binders: ' + str(l.get('binders',''))[:240])
+            print('    hyps: %s | typeclasses: %s | model_tags: %s' % (l.get('hypotheses'), l.get('typeclasses'), l.get('model_tags')))
+        print('推导过程 (L):')
+        for p in e['derivation'].get('proofs', []):
+            print('  %s  [%s:%s-%s]  style=%s' % (p['theorem'], p['file'], p['start_line'], p['end_line'], p.get('proof_style')))
+            print('    tactics: %s' % (','.join(p.get('tactics') or []) or '(term proof)'))
+            print('    lemmas_used: %s' % (','.join(p.get('lemmas_used') or [])[:240] or '-'))
+        if e.get('proof_explanation'): print('证明说明:', e['proof_explanation'])
+        if e.get('refutation_explanation'): print('证伪说明:', e['refutation_explanation'])
+        print('正例:', (e.get('positive_example') or {}).get('text', '(无)'))
+        ce = e.get('counterexample')
+        print('反例:', ce['text'] if ce else '(无)')
+        print('分界:', e.get('boundary',''))
+        print('blocker:', e.get('blocker',{}).get('kind'), '—', str(e.get('blocker',{}).get('detail',''))[:200])
+        if e.get('gaps'): print('gaps:', e['gaps'])
+        return 0
 
     if a.chain or a.chains:
         rs = load('reasoning.json')
