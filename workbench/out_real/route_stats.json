@@ -1,11 +1,11 @@
 {
  "code": {
   "teacher_base": {
-   "n": 5,
-   "student_ok": 3,
+   "n": 14,
+   "student_ok": 12,
    "teacher_ok": 0,
    "gaps": {
-    "student_passed": 3,
+    "student_passed": 12,
     "student_and_teacher_failed": 2
    }
   }

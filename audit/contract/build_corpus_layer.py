@@ -110,9 +110,8 @@ def main():
                    'coupling_refs_nonempty': sum(1 for r in rows if r['coupling_refs'])},
         'by_corpus_class': counts, 'by_regime': reg,
         'rows': rows, 'dangling_references': dangling,
-        'gaps': [
-            '悬空引用：指向不在 47 条台账内的 S4-accel / S6-thermo（见 dangling_references）；P1 不改状态，只显式登记，待补契约或改引用。',
-            'coupling_refs 初始为空；P3 耦合试点登记后仅试点链相关契约非空，其余 [] 表示「未登记耦合边」不是 missing。',
+        'gaps': (['悬空引用：%d 条，见 dangling_references；P1 不改状态，只显式登记。' % len(dangling)] if dangling else []) + [
+            'coupling_refs 为空 = 未登记耦合边（不是 missing）；P3 试点只登记了 INT-observation-theory 链相关的边。',
         ],
     }
     with open(os.path.join(HERE, 'COVERAGE_语料层覆盖矩阵_20261218.json'), 'w', encoding='utf-8', newline='\n') as f:
@@ -136,7 +135,7 @@ def main():
     md.append('')
     md.append('范围 regime 分布：' + '，'.join('%s=%d' % (k, v) for k, v in sorted(reg.items(), key=lambda x: -x[1])))
     md.append('')
-    md.append('## 47 条逐条覆盖')
+    md.append('## %d 条逐条覆盖' % len(rows))
     md.append('')
     md.append('| id | kind | status | blocker | corpus_class | regime | scope.domain（节选） | origins | coupling_refs |')
     md.append('|---|---|---|---|---|---|---|---|---|')

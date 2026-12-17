@@ -23,6 +23,7 @@ import json
 import os
 import shutil
 import subprocess
+import time
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,12 +46,20 @@ def gh(args, payload=None, binary=False):
     data = None
     if payload is not None:
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    p = subprocess.run([exe] + args, input=data, capture_output=True)
-    if p.returncode != 0:
+    last = None
+    for attempt in range(3):
+        p = subprocess.run([exe] + args, input=data, capture_output=True)
+        if p.returncode == 0:
+            return p.stdout if binary else p.stdout.decode("utf-8", "replace")
         err = p.stderr.decode("utf-8", "replace").strip()
         out = p.stdout.decode("utf-8", "replace").strip()
-        raise SystemExit("gh api 失败（exit %d）：%s\n%s" % (p.returncode, " ".join(args[:3]), (err or out)[:1500]))
-    return p.stdout if binary else p.stdout.decode("utf-8", "replace")
+        last = (p.returncode, err or out)
+        low = (err + " " + out).lower()
+        if attempt < 2 and ("timeout" in low or "tls" in low or "connection" in low or "502" in low or "503" in low):
+            time.sleep(2 + attempt * 2)
+            continue
+        break
+    raise SystemExit("gh api 失败（exit %d）：%s\n%s" % (last[0], " ".join(args[:3]), last[1][:1500]))
 
 
 def local_files():
@@ -127,13 +136,18 @@ def main():
         print("dry-run：未写入。加 --apply 才提交。")
         return 0
 
-    # 1) blobs
+    # 1) tree 条目直接内联内容（省掉逐文件 POST blobs；网络差时少几十次往返）
     entries = []
     for rel in added + changed:
-        content = base64.b64encode(open(os.path.join(ROOT, rel.replace("/", os.sep)), "rb").read()).decode("ascii")
-        sha = json.loads(gh(["api", "--method", "POST", "repos/%s/git/blobs" % a.repo, "--input", "-"],
-                            {"content": content, "encoding": "base64"}))["sha"]
-        entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": sha})
+        raw = open(os.path.join(ROOT, rel.replace("/", os.sep)), "rb").read()
+        try:
+            content = raw.decode("utf-8")
+            entries.append({"path": rel, "mode": "100644", "type": "blob", "content": content})
+        except UnicodeDecodeError:
+            content = base64.b64encode(raw).decode("ascii")
+            sha = json.loads(gh(["api", "--method", "POST", "repos/%s/git/blobs" % a.repo, "--input", "-"],
+                                {"content": content, "encoding": "base64"}))["sha"]
+            entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": sha})
     for rel in deleted:
         entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": None})
 

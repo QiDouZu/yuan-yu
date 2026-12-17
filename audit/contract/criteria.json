@@ -3,7 +3,7 @@
  "date": "2026-12-18",
  "source": "audit/contract/contracts.json (CONTRACT/3)",
  "definition": "判据 = proven 条目 + 六件套 (P 命题 / H 假设 / R 范围 / F 证伪 / L Lean 坐标 / S 来源)",
- "total_proven": 32,
+ "total_proven": 34,
  "non_proven_not_carded": {
   "blocked": 5,
   "open": 7,
@@ -197,6 +197,68 @@
    ]
   },
   {
+   "id": "S4-accel",
+   "kind": "theorem",
+   "P": {
+    "claim": "匀固有加速 a、光like、瞬时共动：加速读数 = boost 读数 = ω₀exp(−aτ)",
+    "statement": "accelReading a τ ω₀ = ω₀ * Real.exp (-(a * τ))",
+    "proof_obligation": "Lean 编译 exit 0 + 陈述覆盖"
+   },
+   "H": [
+    "匀固有加速 a（光like 轨迹，瞬时共动系）",
+    "读数 = boostW(aτ) ω₀ ω₀（boost 快度 u=aτ）",
+    "ℝ toy（1+1 维）"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "ℝ toy（1+1 维）：匀固有加速 a、光like、瞬时共动；accelReading a τ ω₀ = ω₀·exp(−aτ)（boostW(aτ) 经 Real.cosh_sub_sinh）",
+    "outside": "Unruh 温度需 QFT，不在内；一般 3+1 加速/曲率未形式化；Mashhoon locality 限短波列"
+   },
+   "F": {
+    "condition": "找满足匀固有加速光like瞬时共动假设而 accelReading a τ ω₀ ≠ ω₀·exp(−aτ) 的反例（Lean 已证不存在，用 Real.cosh_sub_sinh）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:accel_exp",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "accel_exp"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "accel_exp"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "authority",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "authority",
+     "lean"
+    ],
+    "anchor": "META §1 S4 加速行",
+    "evidence": [
+     "META §1 S4 加速行",
+     "MetaModel.lean:boostW/accelReading/accel_exp",
+     "MR7:37 / V4:61",
+     "Einstein §7 Doppler（锚点）"
+    ]
+   },
+   "depends_on": [],
+   "connects": [],
+   "coupling_refs": []
+  },
+  {
    "id": "S5-entropy-max",
    "kind": "theorem",
    "P": {
@@ -247,6 +309,70 @@
     "evidence": [
      "Jaynes R3 MaxEnt",
      "Cover-Thomas"
+    ]
+   },
+   "depends_on": [],
+   "connects": [],
+   "coupling_refs": []
+  },
+  {
+   "id": "S6-thermo",
+   "kind": "theorem",
+   "P": {
+    "claim": "二能级 Gibbs 分布（β=1/kT）：细致平衡 p₁/p₀=exp(−β(E₁−E₀))；β=0 时熵=ln2",
+    "statement": "(gibbsP β E₀ E₁).2 / (gibbsP β E₀ E₁).1 = Real.exp (-β * (E₁ - E₀)) ∧ gibbsEntropy 0 E₀ E₁ = Real.log 2",
+    "proof_obligation": "Lean 编译 exit 0 + 陈述覆盖"
+   },
+   "H": [
+    "二能级 E₀,E₁∈ℝ",
+    "Gibbs 分布 gibbsP ∝ exp(−βE)",
+    "β=1/kT（k_B=1 单位）"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "二能级 E₀,E₁∈ℝ，Gibbs 分布 gibbsP∝exp(−βE)（β=1/kT，k_B=1 单位）：细致平衡与 β=0 熵 ln2",
+    "outside": "非平衡/非广延/多能级一般化不在内；Landauer 等温步另见 EXT-landauer-jaynes；Bennett 熵补偿是外部输入"
+   },
+   "F": {
+    "condition": "找满足二能级 Gibbs 定义而 p₁/p₀ ≠ exp(−β(E₁−E₀)) 的反例（Lean 已证不存在）；或 β=0 熵 ≠ ln2 的反例（Lean 已证不存在）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:gibbs_detailed_balance/gibbs_zero_beta_entropy",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "gibbs_detailed_balance",
+       "gibbs_zero_beta_entropy"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "gibbs_detailed_balance",
+     "gibbs_zero_beta_entropy"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "authority",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "authority",
+     "lean"
+    ],
+    "anchor": "META §1 S6 热力学行",
+    "evidence": [
+     "META §1 S6 热力学行",
+     "MetaModel.lean:gibbsP/gibbsEntropy/gibbs_detailed_balance/gibbs_zero_beta_entropy",
+     "Jaynes §3 Eq.3.1/3.3（R3）",
+     "Bennett 熵补偿 k ln2（外部输入，另见 EXT-landauer-jaynes）"
     ]
    },
    "depends_on": [],
@@ -2254,7 +2380,9 @@
    "S1-phase",
    "S2-proj",
    "S3-observer",
+   "S4-accel",
    "S5-entropy-max",
+   "S6-thermo",
    "S7-dec",
    "U1-omega-self",
    "U2-type2-to-type1",
@@ -2364,6 +2492,11 @@
    },
    {
     "from": "EXT-lorentz",
+    "to": "S4-accel",
+    "kind": "depends_on"
+   },
+   {
+    "from": "EXT-lorentz",
     "to": "YU-spacetime-default",
     "kind": "connects"
    },
@@ -2379,6 +2512,11 @@
    },
    {
     "from": "EXT-landauer-jaynes",
+    "to": "S6-thermo",
+    "kind": "depends_on"
+   },
+   {
+    "from": "EXT-landauer-jaynes",
     "to": "S5-entropy-max",
     "kind": "depends_on"
    },
@@ -2386,6 +2524,11 @@
     "from": "EXT-landauer-jaynes",
     "to": "YU-spacetime-default",
     "kind": "connects"
+   },
+   {
+    "from": "EXT-unruh",
+    "to": "S4-accel",
+    "kind": "depends_on"
    },
    {
     "from": "EXT-unruh",
@@ -2410,6 +2553,11 @@
    {
     "from": "EXT-bell-vn",
     "to": "R-ln2-bridge",
+    "kind": "depends_on"
+   },
+   {
+    "from": "EXT-gr",
+    "to": "S4-accel",
     "kind": "depends_on"
    },
    {
@@ -2624,6 +2772,11 @@
    },
    {
     "from": "INT-time-freq-dimension",
+    "to": "S4-accel",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-time-freq-dimension",
     "to": "YU-spacetime-default",
     "kind": "depends_on"
    },
@@ -2640,6 +2793,11 @@
    {
     "from": "INT-time-freq-dimension",
     "to": "S1-phase",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "S4-accel",
     "kind": "connects"
    },
    {
@@ -2882,12 +3040,6 @@
     "reason": "not_proven_or_self"
    },
    {
-    "from": "EXT-lorentz",
-    "to": "S4-accel",
-    "kind": "depends_on",
-    "reason": "missing_contract"
-   },
-   {
     "from": "EXT-kuramoto",
     "to": "H1-cut-samefreq",
     "kind": "connects",
@@ -2895,21 +3047,9 @@
    },
    {
     "from": "EXT-landauer-jaynes",
-    "to": "S6-thermo",
-    "kind": "depends_on",
-    "reason": "missing_contract"
-   },
-   {
-    "from": "EXT-landauer-jaynes",
     "to": "U3-loss-entropy-area",
     "kind": "connects",
     "reason": "not_proven_or_self"
-   },
-   {
-    "from": "EXT-unruh",
-    "to": "S4-accel",
-    "kind": "depends_on",
-    "reason": "missing_contract"
    },
    {
     "from": "EXT-bell-vn",
@@ -2922,12 +3062,6 @@
     "to": "U6-coupling-gravity",
     "kind": "connects",
     "reason": "not_proven_or_self"
-   },
-   {
-    "from": "EXT-gr",
-    "to": "S4-accel",
-    "kind": "depends_on",
-    "reason": "missing_contract"
    },
    {
     "from": "REL-circle-method-closure",
@@ -2946,18 +3080,6 @@
     "to": "U3-loss-entropy-area",
     "kind": "connects",
     "reason": "not_proven_or_self"
-   },
-   {
-    "from": "INT-time-freq-dimension",
-    "to": "S4-accel",
-    "kind": "depends_on",
-    "reason": "missing_contract"
-   },
-   {
-    "from": "INT-time-freq-dimension",
-    "to": "S4-accel",
-    "kind": "connects",
-    "reason": "missing_contract"
    },
    {
     "from": "INT-time-freq-dimension",

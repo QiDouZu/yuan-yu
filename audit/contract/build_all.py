@@ -13,7 +13,7 @@
 """
 import os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-steps = ['build_corpus_layer.py', 'build_coupling.py', 'build_criteria.py', 'build_framework.py', 'validate_contracts.py', 'validate_framework.py']
+steps = ['build_corpus_layer.py', 'build_coupling.py', 'build_criteria.py', 'build_framework.py', 'build_shape_index.py', 'validate_contracts.py', 'validate_framework.py']
 rc = 0
 for s in steps:
     print('==== ' + s + ' ====')

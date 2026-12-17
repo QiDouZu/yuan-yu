@@ -131,3 +131,10 @@ coupling_refs[]       耦合边 id 列表（指向 audit/contract/coupling/*.jso
 - 新增：schema 必须 CONTRACT/3；每条契约 corpus_class 非空且词表内；scope.regime 词表内且 domain/outside 非空；provenance.origins 词表内且 anchor 非空、evidence_indices 在范围内且非空；coupling_refs 为 list 且每个 id 在耦合文件中存在并双向一致。
 - 新增：耦合文件逐边校验（端点 proven、type 合法、见证定理在 Lean 源中按名命中、boundary/falsification 非空）。
 - 悬空引用（parents/connects 指向不存在的契约 id）目前只报 WARN（已知 S4-accel/S6-thermo 缺契约），不掩盖。
+
+### CONTRACT/3.1 · L0 更新 + 层 S 形状索引（2026-12-18 晚）
+
+- 契约台账补 2 条：`S4-accel`（MetaModel.lean:accel_exp）、`S6-thermo`（MetaModel.lean:gibbs_detailed_balance/gibbs_zero_beta_entropy）；**49 条 / proven 34**；悬空引用 0。
+- `lean_shape_index.json`（**SHAPE/1**）：启发式 Lean 陈述形状索引（不是语义等价）：每条 theorem/lemma 记 `binders / hypotheses / conclusion / conclusion_shape / typeclasses / mathlib_hits / project_constants / model_tags`。
+- `query.py` 新形状筛选：`--shape / --model / --mathlib / --const / --hyp / --like`；候选相似只是线索，升级为耦合边仍需联合声明 Lean exit 0。
+- 旧硬规则里固定的数目（32 proven）不再写死：校验器以实际 status 计算。

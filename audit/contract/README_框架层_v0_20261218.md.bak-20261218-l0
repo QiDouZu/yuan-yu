@@ -1,0 +1,83 @@
+# 框架层 v0 落地说明（P1–P4 · 2026-12-18）
+
+> 依据 PLAN_透明框架_条件与规划_20261218.md §4 与 META_大模型推导卷_20261218.md §14。
+> 一句话：把「语料层 → 判据层 → 耦合试点 → 透明框架 v0」做成可机读、可查询、可校验的四层；P5 另见重蒸馏演练记录。
+
+## 产物
+
+| 层 | 文件 | 内容 |
+|---|---|---|
+| P1 语料层 | `audit/contract/corpus_annotations_v3.json` | 47 条契约的人工标注源（语料类 / 范围 / 来源 origins） |
+| P1 语料层 | `audit/contract/build_corpus_layer.py` | 标注源 → contracts.json（CONTRACT/3），并生成覆盖矩阵 |
+| P1 语料层 | `audit/contract/contracts.json` | schema=CONTRACT/3；47 条每条新增 corpus_class / scope / provenance / coupling_refs |
+| P1 语料层 | `audit/contract/COVERAGE_语料层覆盖矩阵_20261218.md`（+ .json） | 47 条逐条覆盖 + 分布 + 缺口显式登记 |
+| P2 判据层 | `audit/contract/build_criteria.py` | proven → 六件套判据卡 + 依赖图 |
+| P2 判据层 | `audit/contract/criteria.json` | CRITERIA/1：32 张卡（P/H/R/F/L/S）+ dependency_graph |
+| P2 判据层 | `audit/contract/CRITERIA_判据卡索引_20261218.md` | 人读索引 |
+| P3 耦合试点 | `audit/contract/coupling/INT-observation-theory.json` | COUPLING/1：观察论链 5 条耦合边 + 联合定理 + 见证强度 |
+| P3 耦合试点 | `audit/contract/build_coupling.py` | 把边登记回契约 coupling_refs（双向：from / to / chain） |
+| P4 透明框架 v0 | `audit/contract/build_framework.py` | nodes + edges 机读图（FRAMEWORK/1） |
+| P4 透明框架 v0 | `audit/contract/framework.json` | 47 节点 / 190 边 / 5 耦合边 / 6 悬空引用 |
+| P4 透明框架 v0 | `audit/contract/query.py` | 指回查询 CLI：--id / --theorem / --corpus-class / --status / --refs |
+| 校验 | `audit/contract/validate_contracts.py`（v3） | 旧规则 + 语料层/耦合记录校验 |
+| 校验 | `audit/contract/validate_framework.py` | 判据六件套 / 定理名按名命中 / 无孤儿 / 耦合边双向一致 |
+| 一键 | `audit/contract/build_all.py` | P1→P2→P3→P4→两校验 全链重建（幂等） |
+
+## 实测结果（本轮 · exit 0）
+
+- `python audit/contract/build_all.py` → **BUILD_ALL PASS**。
+- `validate_contracts.py`：schema CONTRACT/3；47 条；proven 32 / blocked 5 / open 7 / falsified 3；**FAILS: 0，VALIDATION PASS**；只余 6 条 WARN（悬空引用，见下）。
+- `validate_framework.py`：criteria cards 32/32；framework 47 nodes / 190 edges / 5 coupling edges；**FAILS: 0，FRAMEWORK VALIDATION PASS**。
+- 语料层覆盖：corpus_class 47/47，scope 47/47，provenance 47/47，coupling_refs 非空 6/47（试点链相关：5 个端点 + 整合链本身）。
+- 判据卡六件套：32/32 全非空；L 面解析出 42 个定理名引用（39 个唯一名），逐个在源文件按名命中；唯一未解析引用是 `V2:34`（不是 Lean 文件，原样保留）。
+- 指回抽查 12/12 通过（下表）；判据层孤儿 0。
+- Lean 实测：`compile_meta.py` 重跑 **MetaModel.lean exit=0（56812 ms）**；日志已刷新到 `bridge_20261218/logs/MetaModel.lean.log`。
+
+抽样指回（每行：节点 → P 的 Lean 定理 / S 的 anchor / R 的 regime）：
+
+| 节点 | 指回 | 定理名 | S.anchor | R.regime |
+|---|---|---|---|---|
+| S1-phase | ✓ | phase_lock_iff | MR4:46 | exact |
+| S2-proj | ✓ | hilbert_pythagoras | MR2/6 | exact |
+| S3-observer | ✓ | reading_captures_external | PROOF_ROUTE §5 | toy |
+| R-ln2-bridge | ✓ | bridge_reduced_reading | N&C §2.4.3 | conditional |
+| U2-type2-to-type1 | ✓ | u2_general_implication | 总账 U2:46 | toy |
+| EXT-hilbert | ✓ | hilbert_pythagoras | thread §10 Hilbert行 | exact |
+| EXT-lorentz | ✓ | accel_exp | thread §10 Lorentz行 | toy |
+| EXT-kuramoto | ✓ | kuramoto_verified | thread §10 Kuramoto行 | toy |
+| EXT-bell-vn | ✓ | bell_verified | thread §10 Bell行 | toy |
+| HEB-struct-coupling | ✓ | coupling_functorial_verified | 阿余口径：启发=结构耦合，相似点耦合→连接→重组 | exact |
+| INT-observation-theory | ✓ | observation_chain_integration_verified | 阿余大模型逻辑（整合即证伪分层推理） | toy |
+| YU-emergence | ✓ | emergence_verified | thread §5（连续=离散涌现） | toy |
+
+## 字段怎么读（例：S1-phase）
+
+```json
+corpus_class: [research_note, authority, lean_proof]
+scope: { regime: exact, domain: ℝ 上自由线性相位 θᵢ=ωᵢt+φᵢ，无耦合, outside: 耦合振子/非线性/量子相位不在内 }
+provenance: { origins: [research, authority, lean], anchor: MR4:46, evidence_indices: [0,1] }
+coupling_refs: []
+```
+
+- `corpus_class` = 这条契约的根据来自哪类语料（受控词表 7 类）。
+- `scope.regime` = exact / toy / conditional / candidate / withdrawn 五档；`domain` 是在什么内成立，`outside` 是明确不能外推到哪。
+- `provenance` = origins 类目 + 首要坐标 anchor（=evidence[0]）+ evidence 下标。
+- `coupling_refs` = 已登记的耦合边 id；空 = 未登记（不是 missing）。
+- 判据卡 = proven + 六件套；非 proven 不成卡。
+
+## 发现 / 未完成（如实登记）
+
+1. **悬空引用 6 处（既有台账缺陷，本轮未改状态）**：`EXT-lorentz→S4-accel`、`EXT-landauer-jaynes→S6-thermo`、`EXT-unrh→S4-accel`、`EXT-gr→S4-accel`、`INT-time-freq-dimension→S4-accel`（parents+connects）。S4-accel / S6-thermo 在 META §1 是已装子模型、MetaModel 有 accel_exp / gibbs_detailed_balance 等定理，但不在 47 条契约台账里。补两条会使 47→49、proven 32→34，牵动 README/META/PLAN 的 headline 数字，所以只登记为 WARN，待阿余点头再补（或改引用）。
+2. **耦合试点诚实结论**：5 条边见证强度 = 3 条 definitional（CPL-OBS-01/02/03，由 unifiedObservation / phiMisGeneral 的定义展开即得） + 2 条 substantive（CPL-OBS-04 u2_general_implication、CPL-OBS-05 BridgeObserver.mis_hides_drift_and_loses_self）。**试点证明登记/检验机制能跑通、联合定理 observation_chain_integration_verified exit 0，不是新增强定理**。要变强：把 unifiedObservation 从「定义为 external」换成一般投影/一般观测者结构（n 维 Hilbert）。
+3. **V2:34 不是 Lean 文件**：YU-recover-relative 的 lean_file 写 `CouplingLift.lean:26 / V2:34`；CouplingLift.lean:26 解析为 `couple_reconstructs`，V2:34 未解析，原样留在 L.raw（不算命中）。
+4. **S2-proj 的 claim 与 statement 词面不完全覆盖**：claim 写「正交投影勾股/最小性；斜投影丢相对放大范数」，而卡的 statement 是 `‖y‖²=‖Py‖²+‖y−Py‖²`（hilbert_pythagoras）。「最小性」「斜投影」是否另有 Lean 见证未在 theorem_annotation 里列——列作待复核的覆盖缺口候选，本轮不改。
+5. P5 重蒸馏演练只做桌面演练（falsified 案例维持原判，不改任何 status）；没制造假的状态变更。见 `audit/contract/reevidence_drill_20261218.md`。
+
+## 下一步需要框架层再加什么（建议）
+
+- **P5 已演练**；若要做真实状态翻转，先补 S4/S6 契约或挑一条 blocked 契约收窄 R。
+- **版本层**：每次入框架/重蒸馏记 sha256 + 日期 + 变更摘要（现有 sha256sum.txt/manifest 只是文件级，不是判据级版本）。
+- **推理层**：把七条 INT 链的「分层推理」也登记为可查询记录（现只有耦合边，推理步骤还没有机读 schema）。
+- **学习层（P6 远）**：带标注语料（corpus_class/scope）接透明学生学习/推理；指标待定。
+- **证据面扩展**：experiment 面当前为空；authority 面只有文字坐标、没有 sha 校验。
+

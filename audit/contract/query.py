@@ -1,15 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""query.py — 透明框架指回查询（读 framework.json / criteria.json / contracts.json）
+"""query.py — 透明框架指回查询（v2：契约/判据 + Lean 形状筛选）
 
-用法：
-  python audit/contract/query.py                      # 总览
-  python audit/contract/query.py --id S3-observer      # 节点 + 判据卡 + 耦合边
-  python audit/contract/query.py --theorem accel_exp   # 按 Lean 定理名查
+契约/判据查询：
+  python audit/contract/query.py                       # 总览
+  python audit/contract/query.py --id S3-observer       # 节点 + 判据卡 + 耦合边
+  python audit/contract/query.py --theorem accel_exp    # 判据卡里按 Lean 定理名查（精确）
   python audit/contract/query.py --corpus-class authority
   python audit/contract/query.py --status blocked
-  python audit/contract/query.py --refs INT-observation-theory   # 依赖闭包（反向）
-  python audit/contract/query.py --json ...            # 机读输出
+  python audit/contract/query.py --refs INT-observation-theory   # 反向依赖闭包
+
+Lean 形状筛选（读 lean_shape_index.json，启发式语法索引，不是语义等价）：
+  --shape iff,eq            结论形状同时含这些标签（可选：iff/and/exists/forall/implies/ineq/eq/mem/other）
+  --model real              模型形式标签（real/rat/nat/bool/finn/simplicial/hilbert/complex/measure）
+  --mathlib Real.exp        文本命中该 Mathlib 名（在 mathlib_hits 或陈述文本中）
+  --const structCoupling    陈述里出现的项目常量（函数/结构名）
+  --hyp hKr                 假设名或其类型含该子串
+  --like phase_lock_iff     按特征（形状/模型/类型类/常量/Mathlib 命中）重叠度找相似定理（候选，不是已证等价）
+  --limit 20                形状查询最多显示条数
+所有查询可加 --json 机读输出；形状查询可与 --model/--shape/--mathlib/--const/--hyp 组合。
 """
 import argparse, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,10 +26,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def load(name):
     return json.load(open(os.path.join(HERE, name), encoding='utf-8'))
 
+def features(e):
+    f = set()
+    for x in e.get('conclusion_shape', []): f.add('s:' + x)
+    for x in e.get('model_tags', []): f.add('m:' + x)
+    for x in e.get('typeclasses', []): f.add('t:' + x)
+    for x in e.get('mathlib_hits', []): f.add('l:' + x)
+    for x in e.get('project_constants', []): f.add('c:' + x)
+    return f
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--id'); ap.add_argument('--theorem'); ap.add_argument('--corpus-class')
     ap.add_argument('--status'); ap.add_argument('--refs'); ap.add_argument('--json', action='store_true')
+    ap.add_argument('--shape'); ap.add_argument('--model'); ap.add_argument('--mathlib')
+    ap.add_argument('--const'); ap.add_argument('--hyp'); ap.add_argument('--like')
+    ap.add_argument('--limit', type=int, default=25)
     a = ap.parse_args()
     contracts = load('contracts.json')['contracts']; byid = {c['id']: c for c in contracts}
     crit = load('criteria.json'); cards = {c['id']: c for c in crit['cards']}
@@ -29,13 +50,79 @@ def main():
     def as_json(x):
         print(json.dumps(x, ensure_ascii=False, indent=1)); return 0
 
+    shape_mode = any([a.shape, a.model, a.mathlib, a.const, a.hyp, a.like])
+    if shape_mode:
+        idx = load('lean_shape_index.json')
+        entries = idx['entries']
+        name2contracts = {}
+        for cid, card in cards.items():
+            for nm in card['L']['theorem_names']:
+                name2contracts.setdefault(nm, []).append(cid)
+        hits = []
+        base_feats = None
+        base_name = None
+        if a.like:
+            base = next((e for e in entries if e['name'] == a.like), None)
+            if not base: print('无此定理: ' + a.like); return 1
+            base_feats = features(base); base_name = base['name']
+        for e in entries:
+            if a.shape:
+                need = [x.strip() for x in a.shape.split(',') if x.strip()]
+                if not all(x in e['conclusion_shape'] for x in need): continue
+            if a.model:
+                need = [x.strip() for x in a.model.split(',') if x.strip()]
+                if not all(x in e['model_tags'] for x in need): continue
+            if a.mathlib:
+                hay = e.get('mathlib_hits', []) + [e.get('binders',''), e.get('conclusion','')]
+                if not any(a.mathlib.lower() in str(h).lower() for h in hay): continue
+            if a.const and not any(a.const.lower() in x.lower() for x in e.get('project_constants', [])): continue
+            if a.hyp:
+                hs = e.get('hypotheses', [])
+                if not any(a.hyp.lower() in (h.get('name','') + ' ' + h.get('type','')).lower() for h in hs): continue
+            item = dict(e)
+            if base_feats is not None and e['name'] != base_name:
+                fe = features(e)
+                inter = fe & base_feats
+                union = fe | base_feats
+                if not inter: continue
+                item['_score'] = round(len(inter) / len(union), 3)
+                item['_shared'] = sorted(inter)
+            hits.append(item)
+        if base_feats is not None:
+            hits.sort(key=lambda x: (-x.get('_score', 1.0), x['name']))
+        else:
+            hits.sort(key=lambda x: (x['file'], x['line']))
+        shown = hits[:a.limit]
+        if a.json:
+            out = []
+            for e in shown:
+                d = {k: e[k] for k in ('name','kind','file','line','binders','conclusion','conclusion_shape','model_tags','typeclasses','mathlib_hits','project_constants','hypotheses')}
+                if '_score' in e: d['score'] = e['_score']; d['shared_features'] = e['_shared']
+                d['contracts'] = name2contracts.get(e['name'], [])
+                out.append(d)
+            return as_json({'index': 'lean_shape_index.json (SHAPE/1 heuristic)', 'hits': len(hits), 'shown': len(shown), 'entries': out})
+        print('shape index: %d theorem/lemma (heuristic syntax index; candidates only, not semantic equality)' % len(entries))
+        print('shape hits: %d (showing %d)' % (len(hits), len(shown)))
+        for e in shown:
+            line = '%s  [%s:%d]  shape=%s model=%s' % (e['name'], e['file'], e['line'], ','.join(e['conclusion_shape']), ','.join(e['model_tags']) or '-')
+            if '_score' in e: line += '  score=%.2f shared=%s' % (e['_score'], ','.join(e['_shared']))
+            cs_ = name2contracts.get(e['name'], [])
+            if cs_: line += '  → ' + ','.join(cs_)
+            print(line)
+            if a.like or a.hyp or a.mathlib or a.const or a.shape or a.model:
+                pass
+        if a.like:
+            print('note: --like is feature-overlap (shape tags/model tags/constants/mathlib hits), a CANDIDATE list only; equivalence/coupling needs a Lean witness.')
+        return 0
+
     if not any([a.id, a.theorem, a.corpus_class, a.status, a.refs]):
         s = {'nodes': len(nodes), 'cards': len(cards), 'edges': len(fw['edges']), 'coupling_edges': len(cedges),
              'by_status': fw['counts']['by_status'], 'dangling': len(fw['dangling_refs'])}
         if a.json: return as_json(s)
         print('透明框架 v0 · %d 节点 / %d 判据卡 / %d 边 / %d 耦合边' % (len(nodes), len(cards), len(fw['edges']), len(cedges)))
         print('状态:', fw['counts']['by_status'], ' 悬空引用:', len(fw['dangling_refs']))
-        print('可用查询: --id / --theorem / --corpus-class / --status / --refs')
+        print('契约查询: --id / --theorem / --corpus-class / --status / --refs')
+        print('形状筛选: --shape / --model / --mathlib / --const / --hyp / --like')
         return 0
 
     if a.theorem:
@@ -54,7 +141,6 @@ def main():
         print('status=%s → %d 条' % (a.status, len(hits))); print('\n'.join(hits)); return 0
 
     if a.refs:
-        # 反向依赖闭包：谁（直接/间接）引用了这个 id
         rev = {}
         for c in contracts:
             for p in (c.get('parents') or []) + (c.get('connects') or []):
@@ -69,8 +155,7 @@ def main():
 
     cid = a.id
     if cid not in byid: print('无此 id: ' + cid); return 1
-    card = cards.get(cid)
-    node = nodes[cid]
+    card = cards.get(cid); node = nodes[cid]
     info = {'node': node, 'contract': byid[cid], 'criteria_card': card,
             'coupling_edges': [ce for ce in cedges if cid in (ce['from'], ce['to'], ce['chain'])]}
     if a.json: return as_json(info)

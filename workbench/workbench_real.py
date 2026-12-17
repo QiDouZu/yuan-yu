@@ -64,7 +64,7 @@ def main():
     tdir = os.path.join(SANDBOX_DIR, 'tasks', tid)
     spec = open(os.path.join(tdir, 'spec.md'), encoding='utf-8').read()[:1500]
     base_q = '请解答代码沙箱任务 ' + tid + '。只输出 Python 代码块。\n\n' + spec
-    hits = search_rules(base_q, k=2)
+    hits = search_rules(base_q, k=1)
     rule_ctx = ''
     if hits:
         lines = []

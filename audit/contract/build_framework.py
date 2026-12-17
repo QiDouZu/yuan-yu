@@ -48,7 +48,7 @@ def main():
                            'status': e['status'], 'chain': cf['chain']})
     fw = {
         'schema': 'FRAMEWORK/1', 'date': DATE,
-        'note': '透明框架 v0：节点=契约（47），边=契约台账 parents/connects + 耦合记录；判据卡见 criteria.json。只读派生，不改任何状态。',
+        'note': '透明框架 v0：节点=契约（%d），边=契约台账 parents/connects + 耦合记录；判据卡见 criteria.json。只读派生，不改任何状态。' % len(nodes),
         'counts': {'nodes': len(nodes), 'cards': len(cards), 'edges': len(edges), 'dangling': len(dangling), 'coupling_edges': len(cedges),
                    'by_status': {s: sum(1 for n in nodes if n['status'] == s) for s in ('proven', 'blocked', 'open', 'falsified')}},
         'nodes': nodes, 'edges': edges, 'dangling_refs': dangling, 'coupling_edges': cedges,

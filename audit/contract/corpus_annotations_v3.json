@@ -802,6 +802,40 @@
     "research",
     "lean"
    ]
+  },
+  "S4-accel": {
+   "corpus_class": [
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "scope": {
+    "regime": "toy",
+    "domain": "ℝ toy（1+1 维）：匀固有加速 a、光like、瞬时共动；accelReading a τ ω₀ = ω₀·exp(−aτ)（boostW(aτ) 经 Real.cosh_sub_sinh）",
+    "outside": "Unruh 温度需 QFT，不在内；一般 3+1 加速/曲率未形式化；Mashhoon locality 限短波列"
+   },
+   "origins": [
+    "research",
+    "authority",
+    "lean"
+   ]
+  },
+  "S6-thermo": {
+   "corpus_class": [
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "scope": {
+    "regime": "exact",
+    "domain": "二能级 E₀,E₁∈ℝ，Gibbs 分布 gibbsP∝exp(−βE)（β=1/kT，k_B=1 单位）：细致平衡与 β=0 熵 ln2",
+    "outside": "非平衡/非广延/多能级一般化不在内；Landauer 等温步另见 EXT-landauer-jaynes；Bennett 熵补偿是外部输入"
+   },
+   "origins": [
+    "research",
+    "authority",
+    "lean"
+   ]
   }
  }
 }

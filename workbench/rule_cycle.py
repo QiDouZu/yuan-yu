@@ -68,7 +68,7 @@ def digest():
                     'rule': '任务 ' + tid + ((' 的函数签名 ' + sig) if sig else '') + '：学生与本地无 LoRA 基座教师都未通过沙箱时，升级到外部教师或人工（escalate_or_human），不把错误答案记为已验证解答。',
                     'action': 'escalate_or_human', 'evidence_episodes': ev, 'verified_by': 'sandbox:grade.run_task', 'status': 'candidate',
                     'hint': '', 'created_at': now(), 'asked_by': 'workbench digest (候阿余/教师判对错)'})
-                existing.add(rid); new.append(new[-1])
+                existing.add(rid)
         if fail_teacher_pass:
             rid = 'rule_' + re.sub(r'[^A-Za-z0-9_]', '_', tid) + '_distill_pair'
             if rid not in existing:

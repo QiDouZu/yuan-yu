@@ -1,24 +1,24 @@
 {
  "schema": "COVERAGE/1",
  "date": "2026-12-18",
- "total": 47,
+ "total": 49,
  "filled": {
-  "corpus_class": 47,
-  "scope": 47,
-  "provenance": 47,
+  "corpus_class": 49,
+  "scope": 49,
+  "provenance": 49,
   "coupling_refs_nonempty": 6
  },
  "by_corpus_class": {
-  "research_note": 41,
-  "authority": 22,
-  "lean_proof": 43,
+  "research_note": 43,
+  "authority": 24,
+  "lean_proof": 45,
   "hypothesis": 14,
   "conjecture": 5,
   "retraction_record": 3
  },
  "by_regime": {
-  "exact": 10,
-  "toy": 20,
+  "exact": 11,
+  "toy": 21,
   "conditional": 2,
   "candidate": 12,
   "withdrawn": 3
@@ -97,6 +97,28 @@
    ]
   },
   {
+   "id": "S4-accel",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "toy",
+   "domain": "ℝ toy（1+1 维）：匀固有加速 a、光like、瞬时共动；accelReading a τ ω₀ = ω₀·exp(−aτ)（boostW(aτ) 经 Real.cosh_sub_sinh）",
+   "outside": "Unruh 温度需 QFT，不在内；一般 3+1 加速/曲率未形式化；Mashhoon locality 限短波列",
+   "origins": [
+    "research",
+    "authority",
+    "lean"
+   ],
+   "anchor": "META §1 S4 加速行",
+   "n_evidence": 4,
+   "coupling_refs": []
+  },
+  {
    "id": "S5-entropy-max",
    "kind": "theorem",
    "status": "proven",
@@ -114,6 +136,28 @@
    ],
    "anchor": "Jaynes R3 MaxEnt",
    "n_evidence": 2,
+   "coupling_refs": []
+  },
+  {
+   "id": "S6-thermo",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "corpus_class": [
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "regime": "exact",
+   "domain": "二能级 E₀,E₁∈ℝ，Gibbs 分布 gibbsP∝exp(−βE)（β=1/kT，k_B=1 单位）：细致平衡与 β=0 熵 ln2",
+   "outside": "非平衡/非广延/多能级一般化不在内；Landauer 等温步另见 EXT-landauer-jaynes；Bennett 熵补偿是外部输入",
+   "origins": [
+    "research",
+    "authority",
+    "lean"
+   ],
+   "anchor": "META §1 S6 热力学行",
+   "n_evidence": 4,
    "coupling_refs": []
   },
   {
@@ -1054,34 +1098,8 @@
    "coupling_refs": []
   }
  ],
- "dangling_references": [
-  {
-   "from": "EXT-lorentz",
-   "to": "S4-accel"
-  },
-  {
-   "from": "EXT-landauer-jaynes",
-   "to": "S6-thermo"
-  },
-  {
-   "from": "EXT-unruh",
-   "to": "S4-accel"
-  },
-  {
-   "from": "EXT-gr",
-   "to": "S4-accel"
-  },
-  {
-   "from": "INT-time-freq-dimension",
-   "to": "S4-accel"
-  },
-  {
-   "from": "INT-time-freq-dimension",
-   "to": "S4-accel"
-  }
- ],
+ "dangling_references": [],
  "gaps": [
-  "悬空引用：指向不在 47 条台账内的 S4-accel / S6-thermo（见 dangling_references）；P1 不改状态，只显式登记，待补契约或改引用。",
-  "coupling_refs 初始为空；P3 耦合试点登记后仅试点链相关契约非空，其余 [] 表示「未登记耦合边」不是 missing。"
+  "coupling_refs 为空 = 未登记耦合边（不是 missing）；P3 试点只登记了 INT-observation-theory 链相关的边。"
  ]
 }

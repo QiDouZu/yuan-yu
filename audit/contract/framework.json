@@ -1,15 +1,15 @@
 {
  "schema": "FRAMEWORK/1",
  "date": "2026-12-18",
- "note": "透明框架 v0：节点=契约（47），边=契约台账 parents/connects + 耦合记录；判据卡见 criteria.json。只读派生，不改任何状态。",
+ "note": "透明框架 v0：节点=契约（49），边=契约台账 parents/connects + 耦合记录；判据卡见 criteria.json。只读派生，不改任何状态。",
  "counts": {
-  "nodes": 47,
-  "cards": 32,
-  "edges": 190,
-  "dangling": 6,
+  "nodes": 49,
+  "cards": 34,
+  "edges": 196,
+  "dangling": 0,
   "coupling_edges": 5,
   "by_status": {
-   "proven": 32,
+   "proven": 34,
    "blocked": 5,
    "open": 7,
    "falsified": 3
@@ -87,6 +87,27 @@
    "connects": []
   },
   {
+   "id": "S4-accel",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "claim": "匀固有加速 a、光like、瞬时共动：加速读数 = boost 读数 = ω₀exp(−aτ)",
+   "corpus_class": [
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "scope_regime": "toy",
+   "has_criteria_card": true,
+   "theorem_names": [
+    "accel_exp"
+   ],
+   "lean_raw": "MetaModel.lean:accel_exp",
+   "coupling_refs": [],
+   "parents": [],
+   "connects": []
+  },
+  {
    "id": "S5-entropy-max",
    "kind": "theorem",
    "status": "proven",
@@ -102,6 +123,28 @@
     "binEntropy_max"
    ],
    "lean_raw": "MetaModel.lean:binEntropy_max",
+   "coupling_refs": [],
+   "parents": [],
+   "connects": []
+  },
+  {
+   "id": "S6-thermo",
+   "kind": "theorem",
+   "status": "proven",
+   "blocker": "none",
+   "claim": "二能级 Gibbs 分布（β=1/kT）：细致平衡 p₁/p₀=exp(−β(E₁−E₀))；β=0 时熵=ln2",
+   "corpus_class": [
+    "research_note",
+    "authority",
+    "lean_proof"
+   ],
+   "scope_regime": "exact",
+   "has_criteria_card": true,
+   "theorem_names": [
+    "gibbs_detailed_balance",
+    "gibbs_zero_beta_entropy"
+   ],
+   "lean_raw": "MetaModel.lean:gibbs_detailed_balance/gibbs_zero_beta_entropy",
    "coupling_refs": [],
    "parents": [],
    "connects": []
@@ -1406,6 +1449,12 @@
   },
   {
    "from": "EXT-lorentz",
+   "to": "S4-accel",
+   "kind": "parents",
+   "target_status": "proven"
+  },
+  {
+   "from": "EXT-lorentz",
    "to": "YU-spacetime-default",
    "kind": "connects",
    "target_status": "proven"
@@ -1430,6 +1479,12 @@
   },
   {
    "from": "EXT-landauer-jaynes",
+   "to": "S6-thermo",
+   "kind": "parents",
+   "target_status": "proven"
+  },
+  {
+   "from": "EXT-landauer-jaynes",
    "to": "S5-entropy-max",
    "kind": "parents",
    "target_status": "proven"
@@ -1444,6 +1499,12 @@
    "from": "EXT-landauer-jaynes",
    "to": "YU-spacetime-default",
    "kind": "connects",
+   "target_status": "proven"
+  },
+  {
+   "from": "EXT-unruh",
+   "to": "S4-accel",
+   "kind": "parents",
    "target_status": "proven"
   },
   {
@@ -1511,6 +1572,12 @@
    "to": "U6-coupling-gravity",
    "kind": "connects",
    "target_status": "blocked"
+  },
+  {
+   "from": "EXT-gr",
+   "to": "S4-accel",
+   "kind": "parents",
+   "target_status": "proven"
   },
   {
    "from": "EXT-gr",
@@ -2036,6 +2103,12 @@
   },
   {
    "from": "INT-time-freq-dimension",
+   "to": "S4-accel",
+   "kind": "parents",
+   "target_status": "proven"
+  },
+  {
+   "from": "INT-time-freq-dimension",
    "to": "YU-spacetime-default",
    "kind": "parents",
    "target_status": "proven"
@@ -2055,6 +2128,12 @@
   {
    "from": "INT-time-freq-dimension",
    "to": "S1-phase",
+   "kind": "connects",
+   "target_status": "proven"
+  },
+  {
+   "from": "INT-time-freq-dimension",
+   "to": "S4-accel",
    "kind": "connects",
    "target_status": "proven"
   },
@@ -2395,38 +2474,7 @@
    "target_status": "proven"
   }
  ],
- "dangling_refs": [
-  {
-   "from": "EXT-lorentz",
-   "to": "S4-accel",
-   "kind": "parents"
-  },
-  {
-   "from": "EXT-landauer-jaynes",
-   "to": "S6-thermo",
-   "kind": "parents"
-  },
-  {
-   "from": "EXT-unruh",
-   "to": "S4-accel",
-   "kind": "parents"
-  },
-  {
-   "from": "EXT-gr",
-   "to": "S4-accel",
-   "kind": "parents"
-  },
-  {
-   "from": "INT-time-freq-dimension",
-   "to": "S4-accel",
-   "kind": "parents"
-  },
-  {
-   "from": "INT-time-freq-dimension",
-   "to": "S4-accel",
-   "kind": "connects"
-  }
- ],
+ "dangling_refs": [],
  "coupling_edges": [
   {
    "id": "CPL-OBS-01",

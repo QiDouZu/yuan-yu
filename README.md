@@ -17,12 +17,13 @@
 |---|---|
 | [bridge_20261218/META_大模型推导卷_20261218.md](bridge_20261218/META_大模型推导卷_20261218.md) | **总入口**：§0–§14 推导骨架、逐环权威证据、Lean 坐标、诚实分界、余 frontier |
 | [bridge_20261218/MetaModel.lean](bridge_20261218/MetaModel.lean) | **大模型本体**：225 定理，exit 0，0 sorry/admit/axiom，0 顶层 rfl；自包含 |
-| [audit/contract/contracts.json](audit/contract/contracts.json) | **契约台账 47 条**（proven 32 / blocked 5 / open 7 / falsified 3） |
+| [audit/contract/contracts.json](audit/contract/contracts.json) | **契约台账 49 条**（proven 34 / blocked 5 / open 7 / falsified 3）；已补 S4-accel / S6-thermo，悬空引用 0 |
 | [audit/contract/validate_contracts.py](audit/contract/validate_contracts.py) · [CONTRACT_审核契约_schema.md](audit/contract/CONTRACT_审核契约_schema.md) | 契约校验器（FAILS: 0）与 schema：可证伪必填、拦截显式、状态凭证据 |
 | [audit/contract/README_框架层_v0_20261218.md](audit/contract/README_框架层_v0_20261218.md) | **框架层 v0（P1–P4 已落地）**：语料层 CONTRACT/3 → 判据卡 → 耦合试点 → framework.json + query.py；实测与缺口 |
 | [audit/contract/criteria.json](audit/contract/criteria.json) · [CRITERIA_判据卡索引_20261218.md](audit/contract/CRITERIA_判据卡索引_20261218.md) | **判据层**：proven 32 条六件套判据卡（P/H/R/F/L/S）+ 依赖图 |
-| [audit/contract/framework.json](audit/contract/framework.json) · [query.py](audit/contract/query.py) | **透明框架 v0**：47 节点 / 190 边 / 5 耦合边；查询 `--id/--theorem/--corpus-class/--status/--refs` |
-| [audit/contract/COVERAGE_语料层覆盖矩阵_20261218.md](audit/contract/COVERAGE_语料层覆盖矩阵_20261218.md) | **语料层覆盖矩阵**：47/47 有 corpus_class+scope+provenance；缺口显式登记 |
+| [audit/contract/framework.json](audit/contract/framework.json) · [query.py](audit/contract/query.py) | **透明框架 v0**：49 节点 / 196 边 / 5 耦合边；查询 `--id/--theorem/--corpus-class/--status/--refs`；**形状筛选** `--shape/--model/--mathlib/--const/--hyp/--like`（读 lean_shape_index.json） |
+| [audit/contract/lean_shape_index.json](audit/contract/lean_shape_index.json) | **层 S · Lean 陈述形状索引**（SHAPE/1）：85 个 .lean 文件 / 536 条 theorem/lemma 的 binders、假设、结论形状、类型类、Mathlib 命中、项目常量、模型标签（启发式，仅筛选/候选） |
+| [audit/contract/COVERAGE_语料层覆盖矩阵_20261218.md](audit/contract/COVERAGE_语料层覆盖矩阵_20261218.md) | **语料层覆盖矩阵**：49/49 有 corpus_class+scope+provenance；缺口显式登记 |
 | [bridge_20261218/BRIDGE_验明与连接_20261218.md](bridge_20261218/BRIDGE_验明与连接_20261218.md) | 权威验明：假设背景 / 推导过程 / 得到什么 / 得不到什么 |
 | [bridge_20261218/SOURCES_证据索引_20261218.md](bridge_20261218/SOURCES_证据索引_20261218.md) | 证据索引：逐环坐标 |
 | [PLAN_透明框架_条件与规划_20261218.md](PLAN_透明框架_条件与规划_20261218.md) | **条件与规划（草案 v0.1）**：准入硬门、判据六件套、耦合准入、重蒸馏规程、P0–P6 |
@@ -91,13 +92,13 @@
 
 已落地（实测，详见 [框架层 v0 说明](audit/contract/README_框架层_v0_20261218.md)）：
 
-- **P1 语料层**：`contracts.json` 升 CONTRACT/3；47/47 有 corpus_class / scope（regime+domain+outside）/ provenance（origins+anchor+indices）；覆盖矩阵 `COVERAGE_语料层覆盖矩阵_20261218.{md,json}`。
-- **P2 判据层**：32/32 proven 成卡（P/H/R/F/L/S 六件套全非空）；L 面 42 个定理名引用逐个按名命中（39 唯一名）；依赖图 120 条 proven→proven 边 + 26 条外部引用。
+- **P1 语料层**：`contracts.json` 升 CONTRACT/3；49/49 有 corpus_class / scope（regime+domain+outside）/ provenance（origins+anchor+indices）；覆盖矩阵 `COVERAGE_语料层覆盖矩阵_20261218.{md,json}`。
+- **P2 判据层**：34/34 proven 成卡（P/H/R/F/L/S 六件套全非空）；L 面 45 个定理名引用逐个按名命中（40 唯一名）；依赖图 126 条 proven→proven 边 + 20 条外部引用。
 - **P3 耦合试点**：INT-observation-theory 链 5 条边（CPL-OBS-01..05）登记，联合定理 `observation_chain_integration_verified` exit 0；见证强度诚实标注 2 substantive + 3 definitional。
-- **P4 透明框架 v0**：`framework.json` 47 节点 / 190 边 / 5 耦合边；`query.py` 可按 id / 定理名 / 语料类 / 状态 / 依赖闭包查询；抽查 12/12 节点指回通过，判据层孤儿 0。
+- **P4 透明框架 v0**：`framework.json` 49 节点 / 196 边 / 5 耦合边 / 悬空引用 0；`query.py` 可按 id / 定理名 / 语料类 / 状态 / 依赖闭包查询，并可按 Lean 形状/模型/Mathlib/常量/假设筛选与 --like 相似候选；判据层孤儿 0。
 - **P5 重蒸馏演练**：REJ-loss-entropy-general（falsified）桌面演练（触发→影响面仅自身→维持 falsified→留痕），不改任何 status；见 [reevidence_drill_20261218.md](audit/contract/reevidence_drill_20261218.md)。
-- 校验：`validate_contracts.py` v3 FAILS 0（余 6 条 WARN 悬空引用）；`validate_framework.py` PASS；`build_all.py` 一键重建 PASS。Lean 本轮重跑 `compile_meta.py` → MetaModel.lean exit 0（56812 ms）。
-- 未做：悬空引用 S4-accel / S6-thermo 未补（47→49 会动 headline 数字，待点头）；耦合见证 3/5 为定义展开级；`V2:34` 未解析；无真实状态翻转演练。
+- 校验：`validate_contracts.py` v3 FAILS 0、**WARN 0（悬空引用已清零）**；`validate_framework.py` PASS；`build_all.py` 一键重建 PASS（含 build_shape_index）。Lean 本轮重跑 `compile_meta.py` → MetaModel.lean exit 0（56812 ms）。
+- 未做：**L0 已补** S4-accel / S6-thermo（47→49 / proven 32→34，悬空 6→0）；耦合见证 3/5 仍为定义展开级（L1 未做）；`V2:34` 未解析；无真实状态翻转演练；层 S 形状索引是启发式语法索引（不是语义等价），--like 只给候选。
 
 原计划表（P1–P6）保留如下：
 
