@@ -1,0 +1,91 @@
+{
+ "S_vs_teacher": 0.9706666666666667,
+ "M0_vs_S": 0.932,
+ "M0_vs_teacher": 0.9213333333333333,
+ "eval_n": 1500,
+ "n_sensor_features": 93,
+ "self_distill_chain": {
+  "M0": {
+   "vs_S": 0.932,
+   "vs_teacher": 0.9213333333333333
+  },
+  "M1": {
+   "vs_prev_M": 0.9873333333333333,
+   "vs_teacher": 0.9206666666666666
+  },
+  "M2": {
+   "vs_prev_M": 0.9866666666666667,
+   "vs_teacher": 0.9146666666666666
+  }
+ },
+ "replacement_curve": [
+  {
+   "alpha": 0.0,
+   "blackbox_weight_share": 1.0,
+   "vs_teacher": 0.9706666666666667,
+   "vs_S": 1.0
+  },
+  {
+   "alpha": 0.25,
+   "blackbox_weight_share": 0.75,
+   "vs_teacher": 0.9626666666666667,
+   "vs_S": 0.9826666666666667
+  },
+  {
+   "alpha": 0.5,
+   "blackbox_weight_share": 0.5,
+   "vs_teacher": 0.9486666666666667,
+   "vs_S": 0.9633333333333334
+  },
+  {
+   "alpha": 0.75,
+   "blackbox_weight_share": 0.25,
+   "vs_teacher": 0.9346666666666666,
+   "vs_S": 0.9466666666666667
+  },
+  {
+   "alpha": 1.0,
+   "blackbox_weight_share": 0.0,
+   "vs_teacher": 0.9213333333333333,
+   "vs_S": 0.932
+  }
+ ],
+ "slime_prune": [
+  {
+   "keep_frac": 1.0,
+   "nonzero_edges": 372,
+   "total_edges": 372,
+   "vs_teacher": 0.9213333333333333,
+   "vs_S": 0.932
+  },
+  {
+   "keep_frac": 0.75,
+   "nonzero_edges": 279,
+   "total_edges": 372,
+   "vs_teacher": 0.912,
+   "vs_S": 0.9213333333333333
+  },
+  {
+   "keep_frac": 0.5,
+   "nonzero_edges": 186,
+   "total_edges": 372,
+   "vs_teacher": 0.8913333333333333,
+   "vs_S": 0.8946666666666667
+  },
+  {
+   "keep_frac": 0.25,
+   "nonzero_edges": 93,
+   "total_edges": 372,
+   "vs_teacher": 0.6593333333333333,
+   "vs_S": 0.656
+  },
+  {
+   "keep_frac": 0.1,
+   "nonzero_edges": 38,
+   "total_edges": 372,
+   "vs_teacher": 0.33066666666666666,
+   "vs_S": 0.32466666666666666
+  }
+ ],
+ "elapsed_s": 1.9
+}

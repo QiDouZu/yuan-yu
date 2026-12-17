@@ -1,0 +1,75 @@
+{
+ "note": "五态为可选落地标注（toy），不是已证结构结论",
+ "ledger": [
+  {
+   "step": 0,
+   "sigma": [
+    -0.8978,
+    0.4492,
+    0.2364
+   ],
+   "R_s": 32,
+   "A": 2,
+   "theta": "7 thresholds/dim + 12 AND pairs",
+   "phi": "c8568e67aca7c9b4",
+   "K1": "926be013447afe4436535ad1d0106eb8",
+   "prev": "GENESIS"
+  },
+  {
+   "step": 1,
+   "sigma": [
+    -0.5871,
+    0.1858,
+    -0.2872
+   ],
+   "R_s": 20,
+   "A": 0,
+   "theta": "7 thresholds/dim + 12 AND pairs",
+   "phi": "c8568e67aca7c9b4",
+   "K1": "6130f4ca810aeffa2c3d1625ffd59ad9",
+   "prev": "926be013447afe4436535ad1d0106eb8"
+  },
+  {
+   "step": 2,
+   "sigma": [
+    0.4119,
+    0.8606,
+    -0.1713
+   ],
+   "R_s": 55,
+   "A": 3,
+   "theta": "7 thresholds/dim + 12 AND pairs",
+   "phi": "c8568e67aca7c9b4",
+   "K1": "8a3dd1eb2b5db9ff85b71eb6e4f50e71",
+   "prev": "6130f4ca810aeffa2c3d1625ffd59ad9"
+  },
+  {
+   "step": 3,
+   "sigma": [
+    -0.8351,
+    -0.3475,
+    -0.3776
+   ],
+   "R_s": 10,
+   "A": 1,
+   "theta": "7 thresholds/dim + 12 AND pairs",
+   "phi": "c8568e67aca7c9b4",
+   "K1": "44443b4f8cd80a3dd3e82aa054cc615d",
+   "prev": "8a3dd1eb2b5db9ff85b71eb6e4f50e71"
+  },
+  {
+   "step": 4,
+   "sigma": [
+    -0.0571,
+    -0.1531,
+    0.1749
+   ],
+   "R_s": 33,
+   "A": 2,
+   "theta": "7 thresholds/dim + 12 AND pairs",
+   "phi": "c8568e67aca7c9b4",
+   "K1": "b05d8d915f04a88bcbaee67165f6a7c4",
+   "prev": "44443b4f8cd80a3dd3e82aa054cc615d"
+  }
+ ]
+}

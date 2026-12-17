@@ -1,0 +1,44 @@
+# 透明迷宫 M0 电导（权重）—— 每条边可读
+
+特征数 93，类 4；电导 D[特征, 类]。
+
+- IF `x1 > 0.5` THEN 向 class 0 电导 -6.0752
+- IF `(x1 > 0.125) AND (x2 > 0.375)` THEN 向 class 1 电导 -5.5825
+- IF `(x1 > -0.125) AND (x3 > -0.375)` THEN 向 class 0 电导 -4.4768
+- IF `x1 > 0.25` THEN 向 class 0 电导 -4.3901
+- IF `x3 > -0.25` THEN 向 class 1 电导 -4.3111
+- IF `x3 > 0.875` THEN 向 class 0 电导 -3.9376
+- IF `(x2 > -0.375) AND (x3 > -0.125)` THEN 向 class 1 电导 -3.8998
+- IF `(x1 > 0.125) AND (x2 > 0.375)` THEN 向 class 2 电导 +3.7538
+- IF `(x1 > 0.125) AND (x3 > -0.125)` THEN 向 class 0 电导 -3.7484
+- IF `x1 > 0.875` THEN 向 class 2 电导 -3.7077
+- IF `x1 > 0.25` THEN 向 class 3 电导 +3.6460
+- IF `x3 > -0.375` THEN 向 class 3 电导 -3.6042
+- IF `(x1 > 0.375) AND (x3 > -0.375)` THEN 向 class 0 电导 -3.5952
+- IF `x3 > 0.25` THEN 向 class 0 电导 -3.5285
+- IF `x1 > 0.25` THEN 向 class 2 电导 -3.4884
+- IF `x1 > 0.5` THEN 向 class 3 电导 +3.4614
+- IF `x3 > -0.125` THEN 向 class 0 电导 +3.4447
+- IF `x3 > 0` THEN 向 class 0 电导 -3.4355
+- IF `x3 > -0.375` THEN 向 class 0 电导 +3.4220
+- IF `(x2 > 0.375) AND (x3 > -0.375)` THEN 向 class 1 电导 -3.2439
+- IF `x3 > -0.25` THEN 向 class 2 电导 +3.2061
+- IF `x1 > 0.875` THEN 向 class 3 电导 +3.1762
+- IF `x3 > -0.875` THEN 向 class 3 电导 +3.0825
+- IF `(x1 > 0.375) AND (x2 > 0.375)` THEN 向 class 1 电导 +3.0361
+- IF `x2 > -0.375` THEN 向 class 1 电导 +3.0016
+- IF `(x1 > -0.125) AND (x2 > -0.375)` THEN 向 class 0 电导 +2.9225
+- IF `x2 > 0.25` THEN 向 class 2 电导 +2.9080
+- IF `x1 > 0.5` THEN 向 class 2 电导 -2.8836
+- IF `x2 > 0.375` THEN 向 class 2 电导 -2.7816
+- IF `x2 > -0.125` THEN 向 class 2 电导 -2.7715
+- IF `x1 > -0.75` THEN 向 class 2 电导 +2.6844
+- IF `x3 > 0.125` THEN 向 class 2 电导 +2.6654
+- IF `x3 > 0.125` THEN 向 class 1 电导 -2.6255
+- IF `x2 > -0.125` THEN 向 class 1 电导 +2.5866
+- IF `(x1 > -0.375) AND (x3 > -0.125)` THEN 向 class 0 电导 -2.5799
+- IF `x3 > 0` THEN 向 class 2 电导 +2.5729
+- IF `(x1 > -0.375) AND (x3 > -0.375)` THEN 向 class 0 电导 -2.5672
+- IF `x3 > -0.875` THEN 向 class 2 电导 -2.5657
+- IF `x3 > 0.125` THEN 向 class 3 电导 -2.5483
+- IF `x1 > -0.375` THEN 向 class 2 电导 -2.5436
