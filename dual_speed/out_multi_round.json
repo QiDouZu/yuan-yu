@@ -1,0 +1,98 @@
+{
+ "n_tasks": 4,
+ "first_round_passed": 3,
+ "final_passed": 3,
+ "tasks": [
+  {
+   "task": "T0001",
+   "rounds": [
+    {
+     "round": 1,
+     "ok": true,
+     "status": "ok",
+     "tests_run": 8,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef as_frac(x):\n    return x if isinstance(x, Fraction) else Fraction(x)\n\ndef dot(u, v):\n    return sum(",
+     "answer_chars": 207
+    }
+   ],
+   "first_round_ok": true,
+   "final_ok": true,
+   "rounds_used": 1
+  },
+  {
+   "task": "T0004",
+   "rounds": [
+    {
+     "round": 1,
+     "ok": false,
+     "status": "test_fail",
+     "tests_run": 8,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef kappa(mu, L):\n    if any(x == 0 for x in [mu, L]):\n        raise ZeroDivisionError(\"divisor must be ",
+     "answer_chars": 198
+    },
+    {
+     "round": 2,
+     "ok": false,
+     "status": "test_fail",
+     "tests_run": 8,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef kappa(mu, L):\n    if any(x == 0 for x in [mu, L]):\n        raise ZeroDivisionError(\"divisor must be ",
+     "answer_chars": 198
+    },
+    {
+     "round": 3,
+     "ok": false,
+     "status": "test_fail",
+     "tests_run": 8,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef kappa(mu, L):\n    if any(x == 0 for x in [mu, L]):\n        raise ZeroDivisionError(\"divisor must be ",
+     "answer_chars": 198
+    }
+   ],
+   "first_round_ok": false,
+   "final_ok": false,
+   "rounds_used": 3
+  },
+  {
+   "task": "T0006",
+   "rounds": [
+    {
+     "round": 1,
+     "ok": true,
+     "status": "ok",
+     "tests_run": 8,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\ndef n_functions(m, n):\n    return n ** m\n",
+     "answer_chars": 65
+    }
+   ],
+   "first_round_ok": true,
+   "final_ok": true,
+   "rounds_used": 1
+  },
+  {
+   "task": "T0010",
+   "rounds": [
+    {
+     "round": 1,
+     "ok": true,
+     "status": "ok",
+     "tests_run": 8,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\ndef gcd_int(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n",
+     "answer_chars": 93
+    }
+   ],
+   "first_round_ok": true,
+   "final_ok": true,
+   "rounds_used": 1
+  }
+ ],
+ "loaded_from": "D:\\大肥鱼工作区\\蒸馏\\dsh-meta-matrix\\qwen_lora\\qwen_lora.pt",
+ "loaded_keys": 392,
+ "rounds_max": 3,
+ "elapsed_s": 21.7,
+ "note": "teacher==student weights in this run; only the loop (failure digest -> re-ask) is tested; sandbox hidden tests are the verifier"
+}

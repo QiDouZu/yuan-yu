@@ -1,0 +1,133 @@
+{
+ "n_tasks": 5,
+ "first_round_passed": 3,
+ "final_passed": 3,
+ "tasks": [
+  {
+   "task": "T0003",
+   "rounds": [
+    {
+     "round": 1,
+     "ok": false,
+     "status": "test_fail",
+     "tests_run": 8,
+     "failures": 2,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef as_frac(x):\n    return x if isinstance(x, Fraction) else Fraction(x)\n\ndef gd_step(x, L, grad):\n    i",
+     "answer_chars": 293
+    },
+    {
+     "round": 2,
+     "ok": false,
+     "status": "test_fail",
+     "tests_run": 8,
+     "failures": 2,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef as_frac(x):\n    return x if isinstance(x, Fraction) else Fraction(x)\n\ndef gd_step(x, L, grad):\n    i",
+     "answer_chars": 293
+    },
+    {
+     "round": 3,
+     "ok": false,
+     "status": "test_fail",
+     "tests_run": 8,
+     "failures": 2,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef as_frac(x):\n    return x if isinstance(x, Fraction) else Fraction(x)\n\ndef gd_step(x, L, grad):\n    i",
+     "answer_chars": 293
+    }
+   ],
+   "first_round_ok": false,
+   "final_ok": false,
+   "rounds_used": 3
+  },
+  {
+   "task": "T0007",
+   "rounds": [
+    {
+     "round": 1,
+     "ok": true,
+     "status": "ok",
+     "tests_run": 8,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom math import comb\n\ndef simplex_faces(n, k):\n    return comb(n + 1, k + 1)\n",
+     "answer_chars": 102
+    }
+   ],
+   "first_round_ok": true,
+   "final_ok": true,
+   "rounds_used": 1
+  },
+  {
+   "task": "T0009",
+   "rounds": [
+    {
+     "round": 1,
+     "ok": true,
+     "status": "ok",
+     "tests_run": 7,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\ndef comp_edges(n, edges):\n    m = len(edges)\n    tot = n * (n - 1) // 2\n    return tot - m\n",
+     "answer_chars": 115
+    }
+   ],
+   "first_round_ok": true,
+   "final_ok": true,
+   "rounds_used": 1
+  },
+  {
+   "task": "T0011",
+   "rounds": [
+    {
+     "round": 1,
+     "ok": true,
+     "status": "ok",
+     "tests_run": 8,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef as_frac(x):\n    return x if isinstance(x, Fraction) else Fraction(x)\n\ndef matmul(A, B):\n    n, m, p ",
+     "answer_chars": 561
+    }
+   ],
+   "first_round_ok": true,
+   "final_ok": true,
+   "rounds_used": 1
+  },
+  {
+   "task": "T0008",
+   "rounds": [
+    {
+     "round": 1,
+     "ok": false,
+     "status": "test_fail",
+     "tests_run": 0,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef as_frac(x):\n    return x if isinstance(x, Fraction) else Fraction(x)\n\ndef matmul(A, B):\n    n, m, p ",
+     "answer_chars": 298
+    },
+    {
+     "round": 2,
+     "ok": false,
+     "status": "test_fail",
+     "tests_run": 0,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef as_frac(x):\n    return x if isinstance(x, Fraction) else Fraction(x)\n\ndef matmul(A, B):\n    n, m, p ",
+     "answer_chars": 298
+    },
+    {
+     "round": 3,
+     "ok": false,
+     "status": "test_fail",
+     "tests_run": 0,
+     "failures": 0,
+     "code_head": "# -*- coding: utf-8 -*-\nfrom fractions import Fraction\n\ndef as_frac(x):\n    return x if isinstance(x, Fraction) else Fraction(x)\n\ndef matmul(A, B):\n    n, m, p ",
+     "answer_chars": 298
+    }
+   ],
+   "first_round_ok": false,
+   "final_ok": false,
+   "rounds_used": 3
+  }
+ ],
+ "loaded_from": "D:\\大肥鱼工作区\\蒸馏\\dsh-meta-matrix\\qwen_lora\\qwen_lora.pt",
+ "loaded_keys": 392,
+ "rounds_max": 3,
+ "elapsed_s": 61.4,
+ "note": "teacher==student weights in this run; only the loop (failure digest -> re-ask) is tested; sandbox hidden tests are the verifier"
+}
