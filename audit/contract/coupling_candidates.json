@@ -1,19 +1,45 @@
 {
- "schema": "CANDIDATE/1",
+ "schema": "CANDIDATE/2",
  "date": "2026-12-18",
- "note": "候选耦合提案（只提案；来自形状索引的特征 Jaccard 相似，不是证明/不是已登记耦合）。排除既有 parents/connects 与已登记耦合边、同名定理、纯通用 Mathlib 重叠。",
- "count": 37,
- "thresholds": {
-  "specific_shared_min": 1,
-  "or_shared_shape_tags_min": 3
+ "note": "候选耦合提案（只提案；近似结构三维：model_conditions/derivation_process/location + shape_similarity 辅助）。不是证明、不是已登记耦合。升级须 Lean 见证 exit 0。",
+ "weights": {
+  "model_conditions": 0.4,
+  "derivation_process": 0.3,
+  "location": 0.3
  },
+ "count": 37,
  "candidates": [
   {
    "from": "EXT-bell-vn",
    "to": "INT-projection-loss-unified",
    "theorem_from": "bell_verified",
    "theorem_to": "big_model_integration_verified",
-   "score": 0.7,
+   "shape_similarity": 0.7,
+   "structural_score": 0.7,
+   "dims": {
+    "model_conditions": {
+     "score": 1.0,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 1,
+     "n_to": 1
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 551,
+     "line_to": 1939
+    }
+   },
    "shared_features": [
     "c:H2",
     "c:bellRhoA",
@@ -29,77 +55,176 @@
    ],
    "candidate_id": "CC-001",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "R-ln2-bridge",
-   "to": "YU-causal-chain",
-   "theorem_from": "bridge_reduced_reading",
-   "theorem_to": "obs_entropy_relation",
-   "score": 0.667,
+   "from": "U2-type2-to-type1",
+   "to": "YU-spacetime-default",
+   "theorem_from": "misrecognize_operator_verified",
+   "theorem_to": "space_default_coupling_verified",
+   "shape_similarity": 0.5,
+   "structural_score": 0.54,
+   "dims": {
+    "model_conditions": {
+     "score": 0.6,
+     "shared": [
+      "m:finn",
+      "m:nat",
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 4
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 1260,
+     "line_to": 874
+    }
+   },
    "shared_features": [
-    "c:H2",
-    "l:Real.",
-    "l:Real.log",
+    "m:finn",
+    "m:nat",
     "m:real",
     "s:and",
-    "s:eq"
+    "s:eq",
+    "s:implies"
    ],
-   "specific_shared": [
-    "c:H2"
-   ],
+   "specific_shared": [],
    "candidate_id": "CC-002",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "R-obs-entropy",
-   "to": "EXT-bell-vn",
-   "theorem_from": "obs_entropy_relation",
-   "theorem_to": "bell_verified",
-   "score": 0.667,
+   "from": "YU-spacetime-default",
+   "to": "EXT-kuramoto",
+   "theorem_from": "space_default_coupling_verified",
+   "theorem_to": "kuramoto_verified",
+   "shape_similarity": 0.4,
+   "structural_score": 0.54,
+   "dims": {
+    "model_conditions": {
+     "score": 0.6,
+     "shared": [
+      "m:finn",
+      "m:nat",
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 4
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "tactic"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 874,
+     "line_to": 475
+    }
+   },
    "shared_features": [
-    "c:H2",
-    "l:Real.",
-    "l:Real.log",
+    "m:finn",
+    "m:nat",
     "m:real",
     "s:and",
-    "s:eq"
+    "s:eq",
+    "s:exists"
    ],
-   "specific_shared": [
-    "c:H2"
-   ],
+   "specific_shared": [],
    "candidate_id": "CC-003",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "S1-phase",
+   "to": "S3-observer",
+   "theorem_from": "phase_lock_iff",
+   "theorem_to": "reading_captures_external",
+   "shape_similarity": 0.333,
+   "structural_score": 0.514,
+   "dims": {
+    "model_conditions": {
+     "score": 0.0,
+     "shared": [],
+     "n_from": 0,
+     "n_to": 0
+    },
+    "derivation_process": {
+     "score": 0.714,
+     "shared": [
+      "tac:constructor",
+      "tac:have",
+      "tac:intro",
+      "tac:linarith",
+      "tac:simp"
+     ],
+     "style_from": "tactic",
+     "style_to": "tactic"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 41,
+     "line_to": 82
+    }
+   },
+   "shared_features": [
+    "s:eq",
+    "s:forall",
+    "s:iff"
+   ],
+   "specific_shared": [],
+   "candidate_id": "CC-004",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "R-obs-entropy",
-   "to": "R-ln2-bridge",
-   "theorem_from": "obs_entropy_relation",
-   "theorem_to": "bridge_reduced_reading",
-   "score": 0.667,
-   "shared_features": [
-    "c:H2",
-    "l:Real.",
-    "l:Real.log",
-    "m:real",
-    "s:and",
-    "s:eq"
-   ],
-   "specific_shared": [
-    "c:H2"
-   ],
-   "candidate_id": "CC-004",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "YU-causal-chain",
    "to": "EXT-bell-vn",
    "theorem_from": "obs_entropy_relation",
    "theorem_to": "bell_verified",
-   "score": 0.667,
+   "shape_similarity": 0.667,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 2,
+     "n_to": 1
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 218,
+     "line_to": 551
+    }
+   },
    "shared_features": [
     "c:H2",
     "l:Real.",
@@ -113,14 +238,39 @@
    ],
    "candidate_id": "CC-005",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "R-ln2-bridge",
-   "to": "INT-projection-loss-unified",
-   "theorem_from": "bridge_reduced_reading",
-   "theorem_to": "big_model_integration_verified",
-   "score": 0.545,
+   "from": "YU-causal-chain",
+   "to": "EXT-bell-vn",
+   "theorem_from": "obs_entropy_relation",
+   "theorem_to": "bell_verified",
+   "shape_similarity": 0.667,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 2,
+     "n_to": 1
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 218,
+     "line_to": 551
+    }
+   },
    "shared_features": [
     "c:H2",
     "l:Real.",
@@ -134,14 +284,39 @@
    ],
    "candidate_id": "CC-006",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "R-ln2-bridge",
-   "to": "INT-thermo-info-entropy",
-   "theorem_from": "bridge_reduced_reading",
-   "theorem_to": "thermo_chain_integration_verified",
-   "score": 0.545,
+   "from": "R-obs-entropy",
+   "to": "INT-projection-loss-unified",
+   "theorem_from": "obs_entropy_relation",
+   "theorem_to": "big_model_integration_verified",
+   "shape_similarity": 0.5,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 2,
+     "n_to": 1
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 218,
+     "line_to": 1939
+    }
+   },
    "shared_features": [
     "c:H2",
     "l:Real.",
@@ -155,35 +330,86 @@
    ],
    "candidate_id": "CC-007",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "R-obs-entropy",
-   "to": "INT-projection-loss-unified",
-   "theorem_from": "obs_entropy_relation",
-   "theorem_to": "big_model_integration_verified",
-   "score": 0.5,
+   "from": "U2-type2-to-type1",
+   "to": "YU-three-sides-shared",
+   "theorem_from": "u2_general_implication",
+   "theorem_to": "three_sides_shared_verified",
+   "shape_similarity": 0.5,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 1,
+     "n_to": 2
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 593,
+     "line_to": 948
+    }
+   },
    "shared_features": [
-    "c:H2",
-    "l:Real.",
-    "l:Real.log",
+    "c:highDim",
+    "c:readR",
     "m:real",
     "s:and",
-    "s:eq"
+    "s:eq",
+    "s:exists"
    ],
    "specific_shared": [
-    "c:H2"
+    "c:highDim",
+    "c:readR"
    ],
    "candidate_id": "CC-008",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "R-obs-entropy",
-   "to": "INT-thermo-info-entropy",
+   "from": "YU-causal-chain",
+   "to": "INT-projection-loss-unified",
    "theorem_from": "obs_entropy_relation",
-   "theorem_to": "thermo_chain_integration_verified",
-   "score": 0.5,
+   "theorem_to": "big_model_integration_verified",
+   "shape_similarity": 0.5,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 2,
+     "n_to": 1
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 218,
+     "line_to": 1939
+    }
+   },
    "shared_features": [
     "c:H2",
     "l:Real.",
@@ -197,14 +423,265 @@
    ],
    "candidate_id": "CC-009",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "YU-spacetime-default",
+   "to": "REL-circle-method-closure",
+   "theorem_from": "space_default_coupling_verified",
+   "theorem_to": "circle_method_closure_verified",
+   "shape_similarity": 0.375,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:finn",
+      "m:nat",
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 5
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 874,
+     "line_to": 1687
+    }
+   },
+   "shared_features": [
+    "m:finn",
+    "m:nat",
+    "m:real",
+    "s:and",
+    "s:eq",
+    "s:implies"
+   ],
+   "specific_shared": [],
+   "candidate_id": "CC-010",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "EXT-kuramoto",
+   "to": "REL-circle-method-closure",
+   "theorem_from": "kuramoto_verified",
+   "theorem_to": "circle_method_closure_verified",
+   "shape_similarity": 0.353,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:finn",
+      "m:nat",
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 5
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 475,
+     "line_to": 1687
+    }
+   },
+   "shared_features": [
+    "m:finn",
+    "m:nat",
+    "m:real",
+    "s:and",
+    "s:eq",
+    "s:ineq"
+   ],
+   "specific_shared": [],
+   "candidate_id": "CC-011",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "U2-type2-to-type1",
+   "to": "INT-number-coupling-contraction",
+   "theorem_from": "misrecognize_operator_verified",
+   "theorem_to": "number_chain_integration_verified",
+   "shape_similarity": 0.353,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:finn",
+      "m:nat",
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 5
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 1260,
+     "line_to": 2150
+    }
+   },
+   "shared_features": [
+    "m:finn",
+    "m:nat",
+    "m:real",
+    "s:and",
+    "s:eq",
+    "s:implies"
+   ],
+   "specific_shared": [],
+   "candidate_id": "CC-012",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "U2-type2-to-type1",
+   "to": "HEB-struct-coupling",
+   "theorem_from": "u2_general_implication",
+   "theorem_to": "struct_coupling_verified",
+   "shape_similarity": 0.333,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 1,
+     "n_to": 2
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 593,
+     "line_to": 772
+    }
+   },
+   "shared_features": [
+    "m:real",
+    "s:and",
+    "s:eq",
+    "s:exists"
+   ],
+   "specific_shared": [],
+   "candidate_id": "CC-013",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "YU-spacetime-default",
+   "to": "INT-number-coupling-contraction",
+   "theorem_from": "space_default_coupling_verified",
+   "theorem_to": "number_chain_integration_verified",
+   "shape_similarity": 0.316,
+   "structural_score": 0.5,
+   "dims": {
+    "model_conditions": {
+     "score": 0.5,
+     "shared": [
+      "m:finn",
+      "m:nat",
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 5
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 874,
+     "line_to": 2150
+    }
+   },
+   "shared_features": [
+    "m:finn",
+    "m:nat",
+    "m:real",
+    "s:and",
+    "s:eq",
+    "s:implies"
+   ],
+   "specific_shared": [],
+   "candidate_id": "CC-014",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "S6-thermo",
    "to": "INT-thermo-info-entropy",
    "theorem_from": "gibbs_zero_beta_entropy",
    "theorem_to": "thermo_chain_integration_verified",
-   "score": 0.5,
+   "shape_similarity": 0.5,
+   "structural_score": 0.433,
+   "dims": {
+    "model_conditions": {
+     "score": 0.333,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 1,
+     "n_to": 3
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 163,
+     "line_to": 2202
+    }
+   },
    "shared_features": [
     "c:gibbsEntropy",
     "l:Real.",
@@ -215,57 +692,85 @@
    "specific_shared": [
     "c:gibbsEntropy"
    ],
-   "candidate_id": "CC-010",
+   "candidate_id": "CC-015",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "U2-type2-to-type1",
-   "to": "YU-spacetime-default",
-   "theorem_from": "misrecognize_operator_verified",
-   "theorem_to": "space_default_coupling_verified",
-   "score": 0.5,
-   "shared_features": [
-    "m:finn",
-    "m:nat",
-    "m:real",
-    "s:and",
-    "s:eq",
-    "s:implies"
-   ],
-   "specific_shared": [],
-   "candidate_id": "CC-011",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "U2-type2-to-type1",
-   "to": "YU-three-sides-shared",
+   "to": "EXT-kuramoto",
    "theorem_from": "u2_general_implication",
-   "theorem_to": "three_sides_shared_verified",
-   "score": 0.5,
+   "theorem_to": "kuramoto_verified",
+   "shape_similarity": 0.267,
+   "structural_score": 0.425,
+   "dims": {
+    "model_conditions": {
+     "score": 0.25,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 1,
+     "n_to": 4
+    },
+    "derivation_process": {
+     "score": 0.083,
+     "shared": [
+      "tac:refine"
+     ],
+     "style_from": "tactic",
+     "style_to": "tactic"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 593,
+     "line_to": 475
+    }
+   },
    "shared_features": [
-    "c:highDim",
-    "c:readR",
     "m:real",
     "s:and",
     "s:eq",
     "s:exists"
    ],
-   "specific_shared": [
-    "c:highDim",
-    "c:readR"
-   ],
-   "candidate_id": "CC-012",
+   "specific_shared": [],
+   "candidate_id": "CC-016",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "YU-causal-chain",
-   "to": "INT-projection-loss-unified",
+   "from": "R-obs-entropy",
+   "to": "INT-thermo-info-entropy",
    "theorem_from": "obs_entropy_relation",
-   "theorem_to": "big_model_integration_verified",
-   "score": 0.5,
+   "theorem_to": "thermo_chain_integration_verified",
+   "shape_similarity": 0.5,
+   "structural_score": 0.4,
+   "dims": {
+    "model_conditions": {
+     "score": 0.25,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 2,
+     "n_to": 3
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 218,
+     "line_to": 2202
+    }
+   },
    "shared_features": [
     "c:H2",
     "l:Real.",
@@ -277,16 +782,41 @@
    "specific_shared": [
     "c:H2"
    ],
-   "candidate_id": "CC-013",
+   "candidate_id": "CC-017",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "YU-causal-chain",
    "to": "INT-thermo-info-entropy",
    "theorem_from": "obs_entropy_relation",
    "theorem_to": "thermo_chain_integration_verified",
-   "score": 0.5,
+   "shape_similarity": 0.5,
+   "structural_score": 0.4,
+   "dims": {
+    "model_conditions": {
+     "score": 0.25,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 2,
+     "n_to": 3
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 218,
+     "line_to": 2202
+    }
+   },
    "shared_features": [
     "c:H2",
     "l:Real.",
@@ -298,109 +828,87 @@
    "specific_shared": [
     "c:H2"
    ],
-   "candidate_id": "CC-014",
+   "candidate_id": "CC-018",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "YU-spacetime-default",
-   "to": "EXT-kuramoto",
-   "theorem_from": "space_default_coupling_verified",
-   "theorem_to": "kuramoto_verified",
-   "score": 0.4,
-   "shared_features": [
-    "m:finn",
-    "m:nat",
-    "m:real",
-    "s:and",
-    "s:eq",
-    "s:exists"
-   ],
-   "specific_shared": [],
-   "candidate_id": "CC-015",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "YU-spacetime-default",
-   "to": "REL-circle-method-closure",
-   "theorem_from": "space_default_coupling_verified",
-   "theorem_to": "circle_method_closure_verified",
-   "score": 0.375,
-   "shared_features": [
-    "m:finn",
-    "m:nat",
-    "m:real",
-    "s:and",
-    "s:eq",
-    "s:implies"
-   ],
-   "specific_shared": [],
-   "candidate_id": "CC-016",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "EXT-kuramoto",
-   "to": "REL-circle-method-closure",
+   "to": "INT-projection-loss-unified",
    "theorem_from": "kuramoto_verified",
-   "theorem_to": "circle_method_closure_verified",
-   "score": 0.353,
+   "theorem_to": "big_model_integration_verified",
+   "shape_similarity": 0.312,
+   "structural_score": 0.4,
+   "dims": {
+    "model_conditions": {
+     "score": 0.25,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 1
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 475,
+     "line_to": 1939
+    }
+   },
    "shared_features": [
-    "m:finn",
-    "m:nat",
+    "l:Real.",
     "m:real",
     "s:and",
     "s:eq",
     "s:ineq"
    ],
    "specific_shared": [],
-   "candidate_id": "CC-017",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "U2-type2-to-type1",
-   "to": "INT-number-coupling-contraction",
-   "theorem_from": "misrecognize_operator_verified",
-   "theorem_to": "number_chain_integration_verified",
-   "score": 0.353,
-   "shared_features": [
-    "m:finn",
-    "m:nat",
-    "m:real",
-    "s:and",
-    "s:eq",
-    "s:implies"
-   ],
-   "specific_shared": [],
-   "candidate_id": "CC-018",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "S1-phase",
-   "to": "S3-observer",
-   "theorem_from": "phase_lock_iff",
-   "theorem_to": "reading_captures_external",
-   "score": 0.333,
-   "shared_features": [
-    "s:eq",
-    "s:forall",
-    "s:iff"
-   ],
-   "specific_shared": [],
    "candidate_id": "CC-019",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "U2-type2-to-type1",
-   "to": "HEB-struct-coupling",
-   "theorem_from": "u2_general_implication",
-   "theorem_to": "struct_coupling_verified",
-   "score": 0.333,
+   "from": "YU-spacetime-default",
+   "to": "INT-three-sides",
+   "theorem_from": "space_default_coupling_verified",
+   "theorem_to": "three_sides_integration_verified",
+   "shape_similarity": 0.208,
+   "structural_score": 0.4,
+   "dims": {
+    "model_conditions": {
+     "score": 0.25,
+     "shared": [
+      "m:nat",
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 6
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 874,
+     "line_to": 2254
+    }
+   },
    "shared_features": [
+    "m:nat",
     "m:real",
     "s:and",
     "s:eq",
@@ -409,91 +917,209 @@
    "specific_shared": [],
    "candidate_id": "CC-020",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "YU-spacetime-default",
-   "to": "INT-number-coupling-contraction",
-   "theorem_from": "space_default_coupling_verified",
-   "theorem_to": "number_chain_integration_verified",
-   "score": 0.316,
-   "shared_features": [
-    "m:finn",
-    "m:nat",
-    "m:real",
-    "s:and",
-    "s:eq",
-    "s:implies"
-   ],
-   "specific_shared": [],
-   "candidate_id": "CC-021",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "EXT-kuramoto",
-   "to": "INT-projection-loss-unified",
-   "theorem_from": "kuramoto_verified",
-   "theorem_to": "big_model_integration_verified",
-   "score": 0.312,
-   "shared_features": [
-    "l:Real.",
-    "m:real",
-    "s:and",
-    "s:eq",
-    "s:ineq"
-   ],
-   "specific_shared": [],
-   "candidate_id": "CC-022",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "EXT-kuramoto",
-   "to": "INT-thermo-info-entropy",
-   "theorem_from": "kuramoto_verified",
-   "theorem_to": "thermo_chain_integration_verified",
-   "score": 0.312,
-   "shared_features": [
-    "l:Real.",
-    "m:real",
-    "s:and",
-    "s:eq",
-    "s:ineq"
-   ],
-   "specific_shared": [],
-   "candidate_id": "CC-023",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "U2-type2-to-type1",
    "to": "INT-three-sides",
-   "theorem_from": "u2_general_implication",
+   "theorem_from": "kuramoto_verified",
    "theorem_to": "three_sides_integration_verified",
-   "score": 0.286,
+   "shape_similarity": 0.2,
+   "structural_score": 0.4,
+   "dims": {
+    "model_conditions": {
+     "score": 0.25,
+     "shared": [
+      "m:nat",
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 6
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 475,
+     "line_to": 2254
+    }
+   },
    "shared_features": [
-    "c:highDim",
-    "c:readR",
+    "m:nat",
     "m:real",
     "s:and",
     "s:eq",
     "s:exists"
    ],
-   "specific_shared": [
-    "c:highDim",
-    "c:readR"
-   ],
-   "candidate_id": "CC-024",
+   "specific_shared": [],
+   "candidate_id": "CC-021",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "YU-spacetime-default",
    "to": "HEB-struct-coupling",
    "theorem_from": "space_default_coupling_verified",
    "theorem_to": "struct_coupling_verified",
-   "score": 0.286,
+   "shape_similarity": 0.286,
+   "structural_score": 0.38,
+   "dims": {
+    "model_conditions": {
+     "score": 0.2,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 2
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 874,
+     "line_to": 772
+    }
+   },
+   "shared_features": [
+    "m:real",
+    "s:and",
+    "s:eq",
+    "s:exists"
+   ],
+   "specific_shared": [],
+   "candidate_id": "CC-022",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "EXT-kuramoto",
+   "to": "HEB-struct-coupling",
+   "theorem_from": "kuramoto_verified",
+   "theorem_to": "struct_coupling_verified",
+   "shape_similarity": 0.267,
+   "structural_score": 0.38,
+   "dims": {
+    "model_conditions": {
+     "score": 0.2,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 2
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 475,
+     "line_to": 772
+    }
+   },
+   "shared_features": [
+    "m:real",
+    "s:and",
+    "s:eq",
+    "s:exists"
+   ],
+   "specific_shared": [],
+   "candidate_id": "CC-023",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "YU-spacetime-default",
+   "to": "YU-three-sides-shared",
+   "theorem_from": "space_default_coupling_verified",
+   "theorem_to": "three_sides_shared_verified",
+   "shape_similarity": 0.25,
+   "structural_score": 0.38,
+   "dims": {
+    "model_conditions": {
+     "score": 0.2,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 2
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 874,
+     "line_to": 948
+    }
+   },
+   "shared_features": [
+    "m:real",
+    "s:and",
+    "s:eq",
+    "s:exists"
+   ],
+   "specific_shared": [],
+   "candidate_id": "CC-024",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "EXT-kuramoto",
+   "to": "YU-three-sides-shared",
+   "theorem_from": "kuramoto_verified",
+   "theorem_to": "three_sides_shared_verified",
+   "shape_similarity": 0.235,
+   "structural_score": 0.38,
+   "dims": {
+    "model_conditions": {
+     "score": 0.2,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 2
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 475,
+     "line_to": 948
+    }
+   },
    "shared_features": [
     "m:real",
     "s:and",
@@ -503,82 +1129,129 @@
    "specific_shared": [],
    "candidate_id": "CC-025",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "EXT-kuramoto",
-   "to": "HEB-struct-coupling",
+   "to": "INT-thermo-info-entropy",
    "theorem_from": "kuramoto_verified",
-   "theorem_to": "struct_coupling_verified",
-   "score": 0.267,
+   "theorem_to": "thermo_chain_integration_verified",
+   "shape_similarity": 0.312,
+   "structural_score": 0.367,
+   "dims": {
+    "model_conditions": {
+     "score": 0.167,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 4,
+     "n_to": 3
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 475,
+     "line_to": 2202
+    }
+   },
    "shared_features": [
+    "l:Real.",
     "m:real",
     "s:and",
     "s:eq",
-    "s:exists"
+    "s:ineq"
    ],
    "specific_shared": [],
    "candidate_id": "CC-026",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "U2-type2-to-type1",
-   "to": "EXT-kuramoto",
+   "to": "INT-three-sides",
    "theorem_from": "u2_general_implication",
-   "theorem_to": "kuramoto_verified",
-   "score": 0.267,
+   "theorem_to": "three_sides_integration_verified",
+   "shape_similarity": 0.286,
+   "structural_score": 0.367,
+   "dims": {
+    "model_conditions": {
+     "score": 0.167,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 1,
+     "n_to": 6
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 593,
+     "line_to": 2254
+    }
+   },
    "shared_features": [
+    "c:highDim",
+    "c:readR",
     "m:real",
     "s:and",
     "s:eq",
     "s:exists"
    ],
-   "specific_shared": [],
+   "specific_shared": [
+    "c:highDim",
+    "c:readR"
+   ],
    "candidate_id": "CC-027",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "YU-spacetime-default",
-   "to": "YU-three-sides-shared",
-   "theorem_from": "space_default_coupling_verified",
-   "theorem_to": "three_sides_shared_verified",
-   "score": 0.25,
-   "shared_features": [
-    "m:real",
-    "s:and",
-    "s:eq",
-    "s:exists"
-   ],
-   "specific_shared": [],
-   "candidate_id": "CC-028",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "EXT-kuramoto",
-   "to": "YU-three-sides-shared",
-   "theorem_from": "kuramoto_verified",
-   "theorem_to": "three_sides_shared_verified",
-   "score": 0.235,
-   "shared_features": [
-    "m:real",
-    "s:and",
-    "s:eq",
-    "s:exists"
-   ],
-   "specific_shared": [],
-   "candidate_id": "CC-029",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "REL-circle-method-closure",
    "to": "INT-thermo-info-entropy",
    "theorem_from": "circle_method_closure_verified",
    "theorem_to": "thermo_chain_integration_verified",
-   "score": 0.222,
+   "shape_similarity": 0.222,
+   "structural_score": 0.357,
+   "dims": {
+    "model_conditions": {
+     "score": 0.143,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 5,
+     "n_to": 3
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 1.0,
+     "same_file": true,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 1687,
+     "line_to": 2202
+    }
+   },
    "shared_features": [
     "m:real",
     "s:and",
@@ -586,52 +1259,230 @@
     "s:ineq"
    ],
    "specific_shared": [],
+   "candidate_id": "CC-028",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "R-ln2-bridge",
+   "to": "YU-causal-chain",
+   "theorem_from": "bridge_reduced_reading",
+   "theorem_to": "obs_entropy_relation",
+   "shape_similarity": 0.667,
+   "structural_score": 0.3,
+   "dims": {
+    "model_conditions": {
+     "score": 0.25,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 3,
+     "n_to": 2
+    },
+    "derivation_process": {
+     "score": 0.167,
+     "shared": [
+      "lem:H2_half_ln2"
+     ],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 0.5,
+     "same_file": false,
+     "file_from": "bridge_20261218/BridgeLn2.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 71,
+     "line_to": 218
+    }
+   },
+   "shared_features": [
+    "c:H2",
+    "l:Real.",
+    "l:Real.log",
+    "m:real",
+    "s:and",
+    "s:eq"
+   ],
+   "specific_shared": [
+    "c:H2"
+   ],
+   "candidate_id": "CC-029",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "R-obs-entropy",
+   "to": "R-ln2-bridge",
+   "theorem_from": "obs_entropy_relation",
+   "theorem_to": "bridge_reduced_reading",
+   "shape_similarity": 0.667,
+   "structural_score": 0.3,
+   "dims": {
+    "model_conditions": {
+     "score": 0.25,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 2,
+     "n_to": 3
+    },
+    "derivation_process": {
+     "score": 0.167,
+     "shared": [
+      "lem:H2_half_ln2"
+     ],
+     "style_from": "term",
+     "style_to": "tactic"
+    },
+    "location": {
+     "score": 0.5,
+     "same_file": false,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "bridge_20261218/BridgeLn2.lean",
+     "line_from": 218,
+     "line_to": 71
+    }
+   },
+   "shared_features": [
+    "c:H2",
+    "l:Real.",
+    "l:Real.log",
+    "m:real",
+    "s:and",
+    "s:eq"
+   ],
+   "specific_shared": [
+    "c:H2"
+   ],
    "candidate_id": "CC-030",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "YU-spacetime-default",
-   "to": "INT-three-sides",
-   "theorem_from": "space_default_coupling_verified",
-   "theorem_to": "three_sides_integration_verified",
-   "score": 0.208,
+   "from": "R-ln2-bridge",
+   "to": "INT-projection-loss-unified",
+   "theorem_from": "bridge_reduced_reading",
+   "theorem_to": "big_model_integration_verified",
+   "shape_similarity": 0.545,
+   "structural_score": 0.283,
+   "dims": {
+    "model_conditions": {
+     "score": 0.333,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 3,
+     "n_to": 1
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 0.5,
+     "same_file": false,
+     "file_from": "bridge_20261218/BridgeLn2.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 71,
+     "line_to": 1939
+    }
+   },
    "shared_features": [
-    "m:nat",
+    "c:H2",
+    "l:Real.",
+    "l:Real.log",
     "m:real",
     "s:and",
-    "s:eq",
-    "s:exists"
+    "s:eq"
    ],
-   "specific_shared": [],
+   "specific_shared": [
+    "c:H2"
+   ],
    "candidate_id": "CC-031",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
-   "from": "EXT-kuramoto",
-   "to": "INT-three-sides",
-   "theorem_from": "kuramoto_verified",
-   "theorem_to": "three_sides_integration_verified",
-   "score": 0.2,
+   "from": "R-ln2-bridge",
+   "to": "INT-thermo-info-entropy",
+   "theorem_from": "bridge_reduced_reading",
+   "theorem_to": "thermo_chain_integration_verified",
+   "shape_similarity": 0.545,
+   "structural_score": 0.23,
+   "dims": {
+    "model_conditions": {
+     "score": 0.2,
+     "shared": [
+      "m:real"
+     ],
+     "n_from": 3,
+     "n_to": 3
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 0.5,
+     "same_file": false,
+     "file_from": "bridge_20261218/BridgeLn2.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 71,
+     "line_to": 2202
+    }
+   },
    "shared_features": [
-    "m:nat",
+    "c:H2",
+    "l:Real.",
+    "l:Real.log",
     "m:real",
     "s:and",
-    "s:eq",
-    "s:exists"
+    "s:eq"
    ],
-   "specific_shared": [],
+   "specific_shared": [
+    "c:H2"
+   ],
    "candidate_id": "CC-032",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "YU-causal-chain",
-   "to": "YU-spacetime-default",
+   "to": "EXT-kuramoto",
    "theorem_from": "mis_hides_drift_and_loses_self",
-   "theorem_to": "space_default_coupling_verified",
-   "score": 0.2,
+   "theorem_to": "kuramoto_verified",
+   "shape_similarity": 0.188,
+   "structural_score": 0.193,
+   "dims": {
+    "model_conditions": {
+     "score": 0.0,
+     "shared": [],
+     "n_from": 1,
+     "n_to": 4
+    },
+    "derivation_process": {
+     "score": 0.143,
+     "shared": [
+      "tac:intro",
+      "tac:refine"
+     ],
+     "style_from": "tactic",
+     "style_to": "tactic"
+    },
+    "location": {
+     "score": 0.5,
+     "same_file": false,
+     "file_from": "bridge_20261218/BridgeObserver.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 63,
+     "line_to": 475
+    }
+   },
    "shared_features": [
     "s:and",
     "s:eq",
@@ -640,14 +1491,37 @@
    "specific_shared": [],
    "candidate_id": "CC-033",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "YU-causal-chain",
-   "to": "YU-three-sides-shared",
+   "to": "YU-spacetime-default",
    "theorem_from": "mis_hides_drift_and_loses_self",
-   "theorem_to": "three_sides_shared_verified",
-   "score": 0.2,
+   "theorem_to": "space_default_coupling_verified",
+   "shape_similarity": 0.2,
+   "structural_score": 0.15,
+   "dims": {
+    "model_conditions": {
+     "score": 0.0,
+     "shared": [],
+     "n_from": 1,
+     "n_to": 4
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 0.5,
+     "same_file": false,
+     "file_from": "bridge_20261218/BridgeObserver.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 63,
+     "line_to": 874
+    }
+   },
    "shared_features": [
     "s:and",
     "s:eq",
@@ -656,14 +1530,37 @@
    "specific_shared": [],
    "candidate_id": "CC-034",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "YU-causal-chain",
-   "to": "EXT-kuramoto",
+   "to": "YU-three-sides-shared",
    "theorem_from": "mis_hides_drift_and_loses_self",
-   "theorem_to": "kuramoto_verified",
-   "score": 0.188,
+   "theorem_to": "three_sides_shared_verified",
+   "shape_similarity": 0.2,
+   "structural_score": 0.15,
+   "dims": {
+    "model_conditions": {
+     "score": 0.0,
+     "shared": [],
+     "n_from": 1,
+     "n_to": 2
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 0.5,
+     "same_file": false,
+     "file_from": "bridge_20261218/BridgeObserver.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 63,
+     "line_to": 948
+    }
+   },
    "shared_features": [
     "s:and",
     "s:eq",
@@ -672,14 +1569,76 @@
    "specific_shared": [],
    "candidate_id": "CC-035",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+  },
+  {
+   "from": "YU-causal-chain",
+   "to": "INT-three-sides",
+   "theorem_from": "mis_hides_drift_and_loses_self",
+   "theorem_to": "three_sides_integration_verified",
+   "shape_similarity": 0.125,
+   "structural_score": 0.15,
+   "dims": {
+    "model_conditions": {
+     "score": 0.0,
+     "shared": [],
+     "n_from": 1,
+     "n_to": 6
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "tactic",
+     "style_to": "term"
+    },
+    "location": {
+     "score": 0.5,
+     "same_file": false,
+     "file_from": "bridge_20261218/BridgeObserver.lean",
+     "file_to": "bridge_20261218/MetaModel.lean",
+     "line_from": 63,
+     "line_to": 2254
+    }
+   },
+   "shared_features": [
+    "s:and",
+    "s:eq",
+    "s:exists"
+   ],
+   "specific_shared": [],
+   "candidate_id": "CC-036",
+   "status": "candidate",
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   },
   {
    "from": "R-obs-entropy",
    "to": "YU-recover-relative",
    "theorem_from": "obs_entropy_relation",
    "theorem_to": "L_PD",
-   "score": 0.167,
+   "shape_similarity": 0.167,
+   "structural_score": 0.0,
+   "dims": {
+    "model_conditions": {
+     "score": 0.0,
+     "shared": [],
+     "n_from": 2,
+     "n_to": 1
+    },
+    "derivation_process": {
+     "score": 0.0,
+     "shared": [],
+     "style_from": "term",
+     "style_to": "tactic"
+    },
+    "location": {
+     "score": 0.0,
+     "same_file": false,
+     "file_from": "bridge_20261218/MetaModel.lean",
+     "file_to": "lean_audit/V2_ReDerivation.lean",
+     "line_from": 218,
+     "line_to": 34
+    }
+   },
    "shared_features": [
     "c:L",
     "s:eq"
@@ -687,25 +1646,9 @@
    "specific_shared": [
     "c:L"
    ],
-   "candidate_id": "CC-036",
-   "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
-  },
-  {
-   "from": "YU-causal-chain",
-   "to": "INT-three-sides",
-   "theorem_from": "mis_hides_drift_and_loses_self",
-   "theorem_to": "three_sides_integration_verified",
-   "score": 0.125,
-   "shared_features": [
-    "s:and",
-    "s:eq",
-    "s:exists"
-   ],
-   "specific_shared": [],
    "candidate_id": "CC-037",
    "status": "candidate",
-   "next_step": "若形似成立：补一条 exit 0 的联合见证定理，再写入 audit/contract/coupling/<chain>.json；否则关闭。"
+   "next_step": "若近似结构成立：补一条 exit 0 的联合见证定理（同假设模型条件/同推导/同定位可作线索），再写入 audit/contract/coupling/<chain>.json；否则关闭。"
   }
  ]
 }

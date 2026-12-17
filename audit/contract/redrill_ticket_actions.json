@@ -1,0 +1,17 @@
+{
+ "schema": "TICKET_ACTIONS/1",
+ "date": "2026-12-18",
+ "actions": [
+  {
+   "ticket_id": "RT-20261218-01",
+   "contract": "U3-loss-entropy-area",
+   "disposition": "resolved_by_drill",
+   "drill_id": "R-20261218-02",
+   "action": "narrowed_claim",
+   "before_status": "blocked",
+   "after_status": "blocked",
+   "summary": "收窄 claim：投影损失=读数熵（toy；均匀二点=ln2；含损失泛函分界/纠缠熵投影损失依据/退相干熵增ln2/RT面积律接口）；不再声称一般无条件等式（归已 falsified 的 U3-general-equation / REJ-loss-entropy-general）。blocker 仍 missing_formalization（一般 n×n 偏迹 Mathlib 缺、RT 全等提案）。",
+   "date": "2026-12-18"
+  }
+ ]
+}

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 LEDGER = os.path.join(HERE, 'version_ledger.json')
 ARTIFACTS = ['audit/contract/contracts.json', 'audit/contract/criteria.json', 'audit/contract/framework.json',
-             'audit/contract/lean_shape_index.json', 'audit/contract/references.json', 'audit/contract/reasoning.json', 'audit/contract/explanations.json', 'audit/contract/experiment_registry.json', 'audit/contract/authority_registry.json', 'audit/contract/redrill_tickets.json', 'audit/contract/coupling_candidates.json',
+             'audit/contract/lean_shape_index.json', 'audit/contract/references.json', 'audit/contract/reasoning.json', 'audit/contract/explanations.json', 'audit/contract/experiment_registry.json', 'audit/contract/authority_registry.json', 'audit/contract/redrill_tickets.json', 'audit/contract/redrill_ticket_actions.json', 'audit/contract/coupling_candidates.json',
              'audit/contract/corpus_annotations_v3.json', 'bridge_20261218/logs/MetaModel.lean.log']
 
 def main():

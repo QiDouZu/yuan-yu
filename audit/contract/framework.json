@@ -289,14 +289,13 @@
    "kind": "hypothesis",
    "status": "blocked",
    "blocker": "missing_formalization",
-   "claim": "我以为 投影损失=纠缠熵=面积（位置假设；toy 读数熵已证，一般等式见 U3-general-equation 有反例）",
+   "claim": "投影损失=读数熵（toy：均匀二点=ln2；含损失泛函分界、纠缠熵投影损失依据、退相干熵增ln2、RT面积律接口）。不再声称『一般投影损失=纠缠熵=面积』——该一般无条件等式已被反例证伪，归 U3-general-equation / REJ-loss-entropy-general。",
    "corpus_class": [
     "hypothesis",
     "research_note",
-    "conjecture",
     "lean_proof"
    ],
-   "scope_regime": "candidate",
+   "scope_regime": "toy",
    "has_criteria_card": false,
    "theorem_names": [],
    "lean_raw": null,

@@ -19,6 +19,7 @@ def main():
     for c in data['contracts']:
         if c['status'] not in ('blocked', 'open'): continue
         n_open += 1
+        if c.get('ticket_resolution'): continue  # 已由重蒸馏处置（记录在 ticket_resolution）不再出票
         fields = {'claim': c.get('claim', ''), 'statement': c.get('theorem_annotation', {}).get('statement', ''),
                   'blocker.detail': c.get('blocker', {}).get('detail', ''), 'scope.domain': c.get('scope', {}).get('domain', '')}
         hits = []

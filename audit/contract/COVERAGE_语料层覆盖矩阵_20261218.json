@@ -13,14 +13,14 @@
   "authority": 24,
   "lean_proof": 45,
   "hypothesis": 13,
-  "conjecture": 4,
+  "conjecture": 3,
   "retraction_record": 4
  },
  "by_regime": {
   "exact": 11,
-  "toy": 21,
+  "toy": 22,
   "conditional": 2,
-  "candidate": 11,
+  "candidate": 10,
   "withdrawn": 4
  },
  "rows": [
@@ -297,12 +297,11 @@
    "corpus_class": [
     "hypothesis",
     "research_note",
-    "conjecture",
     "lean_proof"
    ],
-   "regime": "candidate",
-   "domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待",
-   "outside": "一般 n×n 偏迹（Mathlib 缺）；RT 全等 S_A=Area/4G 为提案，未证",
+   "regime": "toy",
+   "domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式",
+   "outside": "一般无条件等式（投影损失=纠缠熵=面积）已被反例证伪（归 U3-general-equation/REJ-loss-entropy-general）；一般 n×n 偏迹与 RT 全等未证",
    "origins": [
     "hypothesis",
     "research",

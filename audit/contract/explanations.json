@@ -828,14 +828,14 @@
    "id": "U3-loss-entropy-area",
    "kind": "hypothesis",
    "status": "blocked",
-   "claim": "我以为 投影损失=纠缠熵=面积（位置假设；toy 读数熵已证，一般等式见 U3-general-equation 有反例）",
+   "claim": "投影损失=读数熵（toy：均匀二点=ln2；含损失泛函分界、纠缠熵投影损失依据、退相干熵增ln2、RT面积律接口）。不再声称『一般投影损失=纠缠熵=面积』——该一般无条件等式已被反例证伪，归 U3-general-equation / REJ-loss-entropy-general。",
    "assumption_model": {
     "assumptions": [
      "待定义损失泛函/熵/偏迹/RT全息假设"
     ],
-    "regime": "candidate",
-    "domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待",
-    "outside": "一般 n×n 偏迹（Mathlib 缺）；RT 全等 S_A=Area/4G 为提案，未证",
+    "regime": "toy",
+    "domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式",
+    "outside": "一般无条件等式（投影损失=纠缠熵=面积）已被反例证伪（归 U3-general-equation/REJ-loss-entropy-general）；一般 n×n 偏迹与 RT 全等未证",
     "lean": []
    },
    "derivation": {
@@ -846,11 +846,11 @@
    "refutation_explanation": null,
    "positive_example": null,
    "counterexample": null,
-   "boundary": "一般 n×n 偏迹（Mathlib 缺）；RT 全等 S_A=Area/4G 为提案，未证",
+   "boundary": "一般无条件等式（投影损失=纠缠熵=面积）已被反例证伪（归 U3-general-equation/REJ-loss-entropy-general）；一般 n×n 偏迹与 RT 全等未证",
    "blocker": {
     "kind": "missing_formalization",
-    "detail": "纠缠熵=投影损失依据 + 密度矩阵/偏迹 + 面积律 + 非对角退相干已编译；余一般 n×n 算符偏迹 Mathlib 缺 + RT 全等价（提案）",
-    "discharge_path": "补一般密度矩阵/偏迹形式化 + RT 全息面积（提案非已证）"
+    "detail": "真重蒸馏 R-20261218-02（票据 RT-20261218-01）收窄后：保留已验证半侧（损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干）；一般无条件等式已归 U3-general-equation（falsified）。余：一般 n×n 偏迹 Mathlib 缺 + RT 全等（提案）。",
+    "discharge_path": "补一般密度矩阵/偏迹形式化 + RT 全息面积（提案非已证）；一般等式不在本契约声称内。"
    },
    "gaps": []
   },

@@ -20,7 +20,7 @@ def main():
         if not c: fails.append(t['ticket_id'] + ' 指向不存在契约'); continue
         if c['status'] not in ('blocked', 'open'): fails.append(t['ticket_id'] + ' 目标状态已不是 blocked/open: ' + c['status'])
         if not t.get('signal'): fails.append(t['ticket_id'] + ' signal 空')
-    if cc.get('schema') != 'CANDIDATE/1': fails.append('candidate schema')
+    if cc.get('schema') != 'CANDIDATE/2': fails.append('candidate schema')
     if cc.get('count') != len(cc.get('candidates', [])): fails.append('candidate count')
     rel = set()
     for c in data['contracts']:
@@ -32,8 +32,14 @@ def main():
         if x.get('status') != 'candidate': fails.append(x['candidate_id'] + ' status 必须 candidate')
         if byid.get(x['from'], {}).get('status') != 'proven' or byid.get(x['to'], {}).get('status') != 'proven': fails.append(x['candidate_id'] + ' 端点非 proven')
         if (x['from'] + '|' + x['to']) in rel: fails.append(x['candidate_id'] + ' 与已有关系重复')
-        if not (0 <= x.get('score', -1) <= 1): fails.append(x['candidate_id'] + ' score 越界')
+        if not (0 <= x.get('shape_similarity', -1) <= 1): fails.append(x['candidate_id'] + ' shape_similarity 越界')
         if not x.get('shared_features'): fails.append(x['candidate_id'] + ' shared_features 空')
+        dims = x.get('dims') or {}
+        for k in ('model_conditions', 'derivation_process', 'location'):
+            if k not in dims: fails.append(x['candidate_id'] + ' dims 缺 ' + k); continue
+            sc = dims[k].get('score')
+            if not (isinstance(sc, (int, float)) and 0 <= sc <= 1): fails.append(x['candidate_id'] + ' dims.' + k + '.score 越界')
+        if not (0 <= x.get('structural_score', -1) <= 1): fails.append(x['candidate_id'] + ' structural_score 越界')
     print('tickets=%d | candidates=%d' % (len(tk.get('tickets', [])), len(cc.get('candidates', []))))
     print('FAILS:', len(fails))
     for f in fails[:20]: print('  ', f)

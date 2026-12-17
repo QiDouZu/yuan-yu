@@ -1152,8 +1152,8 @@
     "assumptions": [
      "待定义损失泛函/熵/偏迹/RT全息假设"
     ],
-    "scope_regime": "candidate",
-    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+    "scope_regime": "toy",
+    "scope_domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式"
    }
   },
   {
@@ -1172,8 +1172,8 @@
     "assumptions": [
      "待定义损失泛函/熵/偏迹/RT全息假设"
     ],
-    "scope_regime": "candidate",
-    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+    "scope_regime": "toy",
+    "scope_domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式"
    }
   },
   {
@@ -1192,8 +1192,8 @@
     "assumptions": [
      "待定义损失泛函/熵/偏迹/RT全息假设"
     ],
-    "scope_regime": "candidate",
-    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+    "scope_regime": "toy",
+    "scope_domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式"
    }
   },
   {
@@ -1212,8 +1212,8 @@
     "assumptions": [
      "待定义损失泛函/熵/偏迹/RT全息假设"
     ],
-    "scope_regime": "candidate",
-    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+    "scope_regime": "toy",
+    "scope_domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式"
    }
   },
   {
@@ -1275,8 +1275,8 @@
     "assumptions": [
      "待定义损失泛函/熵/偏迹/RT全息假设"
     ],
-    "scope_regime": "candidate",
-    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+    "scope_regime": "toy",
+    "scope_domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式"
    }
   },
   {
@@ -1334,8 +1334,8 @@
     "assumptions": [
      "待定义损失泛函/熵/偏迹/RT全息假设"
     ],
-    "scope_regime": "candidate",
-    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+    "scope_regime": "toy",
+    "scope_domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式"
    }
   },
   {
@@ -1397,8 +1397,8 @@
     "assumptions": [
      "待定义损失泛函/熵/偏迹/RT全息假设"
     ],
-    "scope_regime": "candidate",
-    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+    "scope_regime": "toy",
+    "scope_domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式"
    }
   },
   {
@@ -1449,8 +1449,8 @@
     "assumptions": [
      "待定义损失泛函/熵/偏迹/RT全息假设"
     ],
-    "scope_regime": "candidate",
-    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+    "scope_regime": "toy",
+    "scope_domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式"
    }
   },
   {
@@ -1512,8 +1512,8 @@
     "assumptions": [
      "待定义损失泛函/熵/偏迹/RT全息假设"
     ],
-    "scope_regime": "candidate",
-    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+    "scope_regime": "toy",
+    "scope_domain": "收窄后（R-20261218-02）：已验证的 toy/接口半侧——损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；不含一般无条件等式"
    }
   },
   {
