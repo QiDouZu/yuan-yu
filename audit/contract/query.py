@@ -42,6 +42,8 @@ def main():
     ap.add_argument('--shape'); ap.add_argument('--model'); ap.add_argument('--mathlib')
     ap.add_argument('--const'); ap.add_argument('--hyp'); ap.add_argument('--like')
     ap.add_argument('--limit', type=int, default=25)
+    ap.add_argument('--ref-kind'); ap.add_argument('--refs-of'); ap.add_argument('--ref-summary', action='store_true'); ap.add_argument('--unresolved-refs', action='store_true'); ap.add_argument('--ref-atom')
+    ap.add_argument('--chain'); ap.add_argument('--chains', action='store_true')
     a = ap.parse_args()
     contracts = load('contracts.json')['contracts']; byid = {c['id']: c for c in contracts}
     crit = load('criteria.json'); cards = {c['id']: c for c in crit['cards']}
@@ -49,6 +51,49 @@ def main():
 
     def as_json(x):
         print(json.dumps(x, ensure_ascii=False, indent=1)); return 0
+
+    if a.chain or a.chains:
+        rs = load('reasoning.json')
+        if a.chains:
+            if a.json: return as_json(rs)
+            print('REASONING/1: %d chains' % len(rs['chains']))
+            for ch in rs['chains']:
+                print('%s | %s | status=%s | coupling=%s(%d)' % (ch['id'], ch['short'], ch['status'], ch['coupling_status'], len(ch['coupling_edges'])))
+            return 0
+        ch = next((x for x in rs['chains'] if x['id'] == a.chain), None)
+        if not ch: print('无此 chain: ' + a.chain); return 1
+        if a.json: return as_json(ch)
+        print('== REASONING %s · %s · status=%s ==' % (ch['id'], ch['short'], ch['status']))
+        for s in ch['steps']:
+            print('[%d] %s' % (s['step'], s['label']))
+            print('    ' + str(s.get('text','')))
+            if s['kind'] == 'layered_conclusion':
+                print('    Lean: %s (exit %s) names=%s' % (s['lean'].get('file'), s['lean'].get('exit'), ','.join(s['lean'].get('theorem_names') or [])))
+            if s['kind'] == 'falsification_boundary':
+                print('    falsification: ' + str(s.get('falsification_condition',''))[:200])
+                print('    blocker: %s — %s' % (s.get('blocker',{}).get('kind'), str(s.get('blocker',{}).get('detail',''))[:160]))
+        print('coupling: %s -> %s' % (ch['coupling_status'], ','.join(ch['coupling_edges']) or 'none'))
+        return 0
+
+    if a.ref_summary or a.ref_kind or a.refs_of or a.unresolved_refs or a.ref_atom:
+        rf = load('references.json'); refs = rf['refs']; t = rf['totals']
+        if not any([a.ref_kind, a.refs_of, a.unresolved_refs, a.ref_atom]):
+            if a.json: return as_json(t)
+            print('REFERENCES/1: evidence strings=%d, atoms=%d (theorem=%d def=%d structure=%d), unresolved tokens=%d' % (t['evidence_strings'], t['atoms_resolved'], t['atoms_by_decl_kind'].get('theorem',0), t['atoms_by_decl_kind'].get('def',0), t['atoms_by_decl_kind'].get('structure',0), t['unresolved_tokens']))
+            print('primary kinds:', t['by_primary'])
+            print('any kinds:', t['by_kind_any'])
+            return 0
+        hits = refs
+        if a.ref_kind: hits = [r for r in hits if a.ref_kind in r['kinds']]
+        if a.refs_of: hits = [r for r in hits if r['contract'] == a.refs_of]
+        if a.unresolved_refs: hits = [r for r in hits if r['unresolved_tokens']]
+        if a.ref_atom: hits = [r for r in hits if any(x['name'] == a.ref_atom for x in r['atoms'])]
+        if a.json: return as_json(hits)
+        print('refs hit: %d' % len(hits))
+        for r in hits[:a.limit * 20 if a.limit else 500]:
+            ats = ','.join(x['name'] + ':' + x['decl_kind'] for x in r['atoms'])
+            print('%s [%s] %s | atoms=%s%s' % (r['ref_id'], r['primary'], r['text'][:110], ats or '-', (' | unresolved=' + ','.join(r['unresolved_tokens'])) if r['unresolved_tokens'] else ''))
+        return 0
 
     shape_mode = any([a.shape, a.model, a.mathlib, a.const, a.hyp, a.like])
     if shape_mode:

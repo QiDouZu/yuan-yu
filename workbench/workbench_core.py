@@ -80,7 +80,7 @@ class Workbench:
         try:
             ok=bool(v(question, answer)); return ok, 'verifier:'+task_type
         except Exception as e: return False, 'verifier_error:'+str(e)[:120]
-    def ask(self, question, task_type=None):
+    def ask(self, question, task_type=None, expected_ok=None, extra=None):
         tt=task_type or classify(question)
         student=self.slots.get('student')
         s_ans = student.ask(question) if student else None
@@ -103,6 +103,12 @@ class Workbench:
             'teacher_slot':teacher.name if teacher else None,'teacher_answer':t_ans,'teacher_ok':t_ok,'teacher_verified_by':t_by,
             'gap':gap,'verified_answer':verified_answer,'verified_by':verified_by,
             'recommendation':('distill_pair' if gap=='student_failed_teacher_passed' else ('serve_student' if gap=='student_passed' else 'escalate_or_human'))}
+        if expected_ok is not None:
+            ep['expected_ok'] = expected_ok
+            ep['actual_ok'] = 1.0 if (s_ok or t_ok) else 0.0
+            ep['contrast_E'] = abs(float(expected_ok) - ep['actual_ok'])
+        if extra:
+            ep.update(extra)
         self.store.append_episode(ep)
         self.store.update_route_stats(tt, route_to or 'none', gap)
         if gap=='student_failed_teacher_passed':

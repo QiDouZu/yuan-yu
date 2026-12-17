@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from workbench_core import Slot, Router, EpisodeStore, Workbench, retrieve, classify
 from rule_cycle import search as search_rules
+from memory_organ import ingest_all as mem_ingest, set_active_topic, settle, retrieve_by_terminal
 
 PY = r'D:\大肥鱼工作区\研究\cuda_env_20261212\venv\Scripts\python.exe'
 BRIDGE = r'D:\大肥鱼工作区\研究\DSH插件_二次消化_20261215\dsh-meta-matrix\qwen_bridge.py'
@@ -72,9 +73,26 @@ def main():
             r = h['rule']
             lines.append('- ' + r['rule'] + (('\n  参考已验证解答：\n' + r['hint']) if r.get('hint') else ''))
         rule_ctx = '\n\n【已审核条例补充（本地事后消化 → 阿余判对错 → 检索命中）】\n' + '\n'.join(lines)
-    q = base_q + rule_ctx
-    ep = wb.ask(q)
-    ep['rules_used'] = [{'id': h['rule']['id'], 'score': h['score'], 'action': h['rule']['action']} for h in hits]
+    mem_hits = retrieve_by_terminal(base_q, top=1)
+    mem_ctx = ''
+    if mem_hits:
+        h = mem_hits[0]
+        term = h.get('terminal') or {}; peak = h.get('peak') or {}
+        mem_ctx = '\n\n【记忆检索（终=最近入口 → 峰=对比最大）】\n终: ' + (term.get('condition') or '')[:240] + '\n峰: E=' + str(peak.get('E')) + ' ' + (peak.get('condition') or '')[:240]
+    q = base_q + rule_ctx + mem_ctx
+    if hits:
+        act = hits[0]['rule'].get('action')
+        expected_ok = 1.0 if act == 'serve_student' else (0.0 if act in ('escalate_or_human', 'distill_pair') else 0.5)
+    else:
+        expected_ok = 0.5
+    rules_used = [{'id': h['rule']['id'], 'score': h['score'], 'action': h['rule']['action']} for h in hits]
+    set_active_topic('task:' + tid, 0.5, 1.0)  # 当前话题偏置（相对，不改静态权重）
+    ep = wb.ask(q, expected_ok=expected_ok, extra={'rules_used': rules_used})
+    ep['rules_used'] = rules_used
+    ep['memory_used'] = [{'topic': h.get('topic'), 'terminal': (h.get('terminal') or {}).get('id'), 'peak': (h.get('peak') or {}).get('id')} for h in mem_hits]
+    mem_res = mem_ingest()
+    settle()  # 整理后清空 active 偏向，分数恢复静态 base_weight
+    ep['memory_entries'] = mem_res[1] if isinstance(mem_res, tuple) else mem_res
     if '--json' in sys.argv:
         print(json.dumps(ep, ensure_ascii=False)); return
     print(json.dumps({'id': ep['id'], 'task_type': ep['task_type'], 'route_to': ep['route_to'], 'student_ok': ep['student_ok'], 'teacher_slot': ep['teacher_slot'], 'teacher_ok': ep['teacher_ok'], 'gap': ep['gap'], 'recommendation': ep['recommendation'], 'verified_by': ep['verified_by'], 'teacher_answer_head': (ep['teacher_answer'] or '')[:160]}, ensure_ascii=False, indent=1))

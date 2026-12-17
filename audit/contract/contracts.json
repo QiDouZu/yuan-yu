@@ -107,7 +107,9 @@
     "MR2/6",
     "Arnold R5",
     "Mathlib starProjection",
-    "MetaModel.lean:projN_noninjective（一般 ℝⁿ 投影非单射，深化）"
+    "MetaModel.lean:projN_noninjective（一般 ℝⁿ 投影非单射，深化）",
+    "lean_audit/MutualReference6.lean:orthogonal_cut_loss_minimal（最小性：‖y−starProjection y‖ ≤ ‖y−x‖ 对任意 x∈U）",
+    "lean_audit/V3_IntermediateLinks.lean:skewProj_expands_norm2（斜投影 Q(x,y)=(x+2y,0)：幂等但非正交，把 ‖(0,1)‖²=1 放大到 4）"
    ],
    "parents": [],
    "faces": [
@@ -153,7 +155,9 @@
      0,
      1,
      2,
-     3
+     3,
+     4,
+     5
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },

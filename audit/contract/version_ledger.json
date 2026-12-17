@@ -1,0 +1,30 @@
+{
+ "schema": "VERSION/1",
+ "note": "判据级版本锚：每次入框架/重蒸馏/重建在此追加一条；只追加不改旧条目。哈希=文件字节 sha256。",
+ "entries": [
+  {
+   "version": "v3.0.3-framework-R-L2",
+   "time": "2026-12-17T15:37:31Z",
+   "actor": "阿深 (DSH agent)",
+   "note": "层 R 引用记录（201 条/227 原子）+ L2 推理谱系（7 链）+ S2-proj 补证（MR6 最小性、V3 斜投影放大范数）+ 形状索引 536 条",
+   "counts": {
+    "contracts": 49,
+    "proven": 34,
+    "criteria_cards": 34,
+    "refs": 201,
+    "ref_atoms": 227
+   },
+   "artifacts": {
+    "audit/contract/contracts.json": "84d94ccc756c4ac31875a8ad2745c0c7b03555934a766b0f88614f8db4fb7561",
+    "audit/contract/criteria.json": "861a95ea88c1521353a0656df159b17e08bdce3fc25b4a8343fae6011cdd52e1",
+    "audit/contract/framework.json": "b371cc8ccc85beeade1256fcbd772a60bd5dbe02f5db55654c0b7e656bce8668",
+    "audit/contract/lean_shape_index.json": "ab5ca65a6c14fadc0b8ee2449a4c1a150f967251eb74f9cbf772d6dace132234",
+    "audit/contract/references.json": "f50c66278c018b8728b60ae795720d104054396f8031da0828a5e210fbbb8618",
+    "audit/contract/reasoning.json": "350f824f44470f88462e077c1e6e77511bcd72933a22fa02931a588b88e5e225",
+    "audit/contract/corpus_annotations_v3.json": "eb5e92e4840352ea1a0582334569f288e5db69dd1a41aa81cacda3d7376668e5",
+    "bridge_20261218/logs/MetaModel.lean.log": "6dd36edbe90208b45f10ca84431776d0dd87738562e39080683eed0fbb76af1b",
+    "audit/contract/coupling/INT-observation-theory.json": "e6fbe5ca2492476ba38bc02ae68b15e9f0c60f21548fde8ab4fd137d2ca84e9b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,7891 @@
+{
+ "schema": "REFERENCES/1",
+ "date": "2026-12-18",
+ "note": "层 R 引用记录：evidence 自由文本 → 类型化引用 + Lean 声明原子。启发式分类（primary 按优先级取一，kinds 保留复数线索）；未解析 token 原样保留；条件取契约级 assumptions+scope（对外部权威原文条件不自动成立）。不改 contracts.json。",
+ "kind_vocab": [
+  "lean_local",
+  "lean_module",
+  "mathlib",
+  "authority",
+  "external_conjecture",
+  "internal_hypothesis",
+  "audit_record",
+  "internal_derivation"
+ ],
+ "totals": {
+  "evidence_strings": 201,
+  "contracts": 49,
+  "by_primary": {
+   "internal_derivation": 75,
+   "authority": 35,
+   "mathlib": 4,
+   "lean_local": 49,
+   "lean_module": 4,
+   "external_conjecture": 9,
+   "internal_hypothesis": 15,
+   "audit_record": 10
+  },
+  "by_kind_any": {
+   "lean_local": 49,
+   "lean_module": 8,
+   "mathlib": 6,
+   "authority": 42,
+   "external_conjecture": 10,
+   "internal_hypothesis": 15,
+   "audit_record": 10,
+   "internal_derivation": 84
+  },
+  "atoms_resolved": 227,
+  "atoms_by_decl_kind": {
+   "theorem": 168,
+   "def": 57,
+   "structure": 2
+  },
+  "unresolved_tokens": 22,
+  "atoms_in_proven_contracts": 151
+ },
+ "refs": [
+  {
+   "ref_id": "S1-phase#0",
+   "contract": "S1-phase",
+   "idx": 0,
+   "text": "MR4:46",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "θᵢ=ωᵢt+φᵢ",
+     "无耦合",
+     "ℝ"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℝ 上自由线性相位 θᵢ=ωᵢt+φᵢ，无耦合（phase_lock_iff）"
+   }
+  },
+  {
+   "ref_id": "S1-phase#1",
+   "contract": "S1-phase",
+   "idx": 1,
+   "text": "Strogatz 初等层",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "θᵢ=ωᵢt+φᵢ",
+     "无耦合",
+     "ℝ"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℝ 上自由线性相位 θᵢ=ωᵢt+φᵢ，无耦合（phase_lock_iff）"
+   }
+  },
+  {
+   "ref_id": "S2-proj#0",
+   "contract": "S2-proj",
+   "idx": 0,
+   "text": "MR2/6",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Hilbert 完备",
+     "闭子空间 HasOrthogonalProjection"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "Hilbert 完备内积空间 + 闭子空间（HasOrthogonalProjection）：勾股/最小性；附 ℝⁿ 坐标投影非单射"
+   }
+  },
+  {
+   "ref_id": "S2-proj#1",
+   "contract": "S2-proj",
+   "idx": 1,
+   "text": "Arnold R5",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Hilbert 完备",
+     "闭子空间 HasOrthogonalProjection"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "Hilbert 完备内积空间 + 闭子空间（HasOrthogonalProjection）：勾股/最小性；附 ℝⁿ 坐标投影非单射"
+   }
+  },
+  {
+   "ref_id": "S2-proj#2",
+   "contract": "S2-proj",
+   "idx": 2,
+   "text": "Mathlib starProjection",
+   "kinds": [
+    "mathlib"
+   ],
+   "primary": "mathlib",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Hilbert 完备",
+     "闭子空间 HasOrthogonalProjection"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "Hilbert 完备内积空间 + 闭子空间（HasOrthogonalProjection）：勾股/最小性；附 ℝⁿ 坐标投影非单射"
+   }
+  },
+  {
+   "ref_id": "S2-proj#3",
+   "contract": "S2-proj",
+   "idx": 3,
+   "text": "MetaModel.lean:projN_noninjective（一般 ℝⁿ 投影非单射，深化）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "projN_noninjective",
+     "file": "MetaModel.lean",
+     "line": 615,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Hilbert 完备",
+     "闭子空间 HasOrthogonalProjection"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "Hilbert 完备内积空间 + 闭子空间（HasOrthogonalProjection）：勾股/最小性；附 ℝⁿ 坐标投影非单射"
+   }
+  },
+  {
+   "ref_id": "S2-proj#4",
+   "contract": "S2-proj",
+   "idx": 4,
+   "text": "lean_audit/MutualReference6.lean:orthogonal_cut_loss_minimal（最小性：‖y−starProjection y‖ ≤ ‖y−x‖ 对任意 x∈U）",
+   "kinds": [
+    "lean_local",
+    "lean_module"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "orthogonal_cut_loss_minimal",
+     "file": "MutualReference6.lean",
+     "line": 28,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Hilbert 完备",
+     "闭子空间 HasOrthogonalProjection"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "Hilbert 完备内积空间 + 闭子空间（HasOrthogonalProjection）：勾股/最小性；附 ℝⁿ 坐标投影非单射"
+   }
+  },
+  {
+   "ref_id": "S2-proj#5",
+   "contract": "S2-proj",
+   "idx": 5,
+   "text": "lean_audit/V3_IntermediateLinks.lean:skewProj_expands_norm2（斜投影 Q(x,y)=(x+2y,0)：幂等但非正交，把 ‖(0,1)‖²=1 放大到 4）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "skewProj_expands_norm2",
+     "file": "V3_IntermediateLinks.lean",
+     "line": 58,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Hilbert 完备",
+     "闭子空间 HasOrthogonalProjection"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "Hilbert 完备内积空间 + 闭子空间（HasOrthogonalProjection）：勾股/最小性；附 ℝⁿ 坐标投影非单射"
+   }
+  },
+  {
+   "ref_id": "S3-observer#0",
+   "contract": "S3-observer",
+   "idx": 0,
+   "text": "PROOF_ROUTE §5",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "自项不可见(构造性)",
+     "读数=外部相位"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "Observer 模型（ωs,ωe,φs,φe∈ℝ）：读数=外部相位 ωe·t+φe，自项不可见为构造性假设"
+   }
+  },
+  {
+   "ref_id": "S3-observer#1",
+   "contract": "S3-observer",
+   "idx": 1,
+   "text": "CAUSAL",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "自项不可见(构造性)",
+     "读数=外部相位"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "Observer 模型（ωs,ωe,φs,φe∈ℝ）：读数=外部相位 ωe·t+φe，自项不可见为构造性假设"
+   }
+  },
+  {
+   "ref_id": "S4-accel#0",
+   "contract": "S4-accel",
+   "idx": 0,
+   "text": "META §1 S4 加速行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "匀固有加速 a（光like 轨迹，瞬时共动系）",
+     "读数 = boostW(aτ) ω₀ ω₀（boost 快度 u=aτ）",
+     "ℝ toy（1+1 维）"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "ℝ toy（1+1 维）：匀固有加速 a、光like、瞬时共动；accelReading a τ ω₀ = ω₀·exp(−aτ)（boostW(aτ) 经 Real.cosh_sub_sinh）"
+   }
+  },
+  {
+   "ref_id": "S4-accel#1",
+   "contract": "S4-accel",
+   "idx": 1,
+   "text": "MetaModel.lean:boostW/accelReading/accel_exp",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "boostW",
+     "file": "MetaModel.lean",
+     "line": 97,
+     "decl_kind": "def"
+    },
+    {
+     "name": "accelReading",
+     "file": "MetaModel.lean",
+     "line": 98,
+     "decl_kind": "def"
+    },
+    {
+     "name": "accel_exp",
+     "file": "MetaModel.lean",
+     "line": 101,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "匀固有加速 a（光like 轨迹，瞬时共动系）",
+     "读数 = boostW(aτ) ω₀ ω₀（boost 快度 u=aτ）",
+     "ℝ toy（1+1 维）"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "ℝ toy（1+1 维）：匀固有加速 a、光like、瞬时共动；accelReading a τ ω₀ = ω₀·exp(−aτ)（boostW(aτ) 经 Real.cosh_sub_sinh）"
+   }
+  },
+  {
+   "ref_id": "S4-accel#2",
+   "contract": "S4-accel",
+   "idx": 2,
+   "text": "MR7:37 / V4:61",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "匀固有加速 a（光like 轨迹，瞬时共动系）",
+     "读数 = boostW(aτ) ω₀ ω₀（boost 快度 u=aτ）",
+     "ℝ toy（1+1 维）"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "ℝ toy（1+1 维）：匀固有加速 a、光like、瞬时共动；accelReading a τ ω₀ = ω₀·exp(−aτ)（boostW(aτ) 经 Real.cosh_sub_sinh）"
+   }
+  },
+  {
+   "ref_id": "S4-accel#3",
+   "contract": "S4-accel",
+   "idx": 3,
+   "text": "Einstein §7 Doppler（锚点）",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "匀固有加速 a（光like 轨迹，瞬时共动系）",
+     "读数 = boostW(aτ) ω₀ ω₀（boost 快度 u=aτ）",
+     "ℝ toy（1+1 维）"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "ℝ toy（1+1 维）：匀固有加速 a、光like、瞬时共动；accelReading a τ ω₀ = ω₀·exp(−aτ)（boostW(aτ) 经 Real.cosh_sub_sinh）"
+   }
+  },
+  {
+   "ref_id": "S5-entropy-max#0",
+   "contract": "S5-entropy-max",
+   "idx": 0,
+   "text": "Jaynes R3 MaxEnt",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "0<p<1",
+     "Shannon 自然对数"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "二点分布 p∈(0,1)，自然对数 Shannon 熵 H(p,1−p)≤ln2，p=1/2 取等"
+   }
+  },
+  {
+   "ref_id": "S5-entropy-max#1",
+   "contract": "S5-entropy-max",
+   "idx": 1,
+   "text": "Cover-Thomas",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "0<p<1",
+     "Shannon 自然对数"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "二点分布 p∈(0,1)，自然对数 Shannon 熵 H(p,1−p)≤ln2，p=1/2 取等"
+   }
+  },
+  {
+   "ref_id": "S6-thermo#0",
+   "contract": "S6-thermo",
+   "idx": 0,
+   "text": "META §1 S6 热力学行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "二能级 E₀,E₁∈ℝ",
+     "Gibbs 分布 gibbsP ∝ exp(−βE)",
+     "β=1/kT（k_B=1 单位）"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "二能级 E₀,E₁∈ℝ，Gibbs 分布 gibbsP∝exp(−βE)（β=1/kT，k_B=1 单位）：细致平衡与 β=0 熵 ln2"
+   }
+  },
+  {
+   "ref_id": "S6-thermo#1",
+   "contract": "S6-thermo",
+   "idx": 1,
+   "text": "MetaModel.lean:gibbsP/gibbsEntropy/gibbs_detailed_balance/gibbs_zero_beta_entropy",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "gibbsP",
+     "file": "MetaModel.lean",
+     "line": 142,
+     "decl_kind": "def"
+    },
+    {
+     "name": "gibbsEntropy",
+     "file": "MetaModel.lean",
+     "line": 146,
+     "decl_kind": "def"
+    },
+    {
+     "name": "gibbs_detailed_balance",
+     "file": "MetaModel.lean",
+     "line": 150,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "gibbs_zero_beta_entropy",
+     "file": "MetaModel.lean",
+     "line": 163,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "二能级 E₀,E₁∈ℝ",
+     "Gibbs 分布 gibbsP ∝ exp(−βE)",
+     "β=1/kT（k_B=1 单位）"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "二能级 E₀,E₁∈ℝ，Gibbs 分布 gibbsP∝exp(−βE)（β=1/kT，k_B=1 单位）：细致平衡与 β=0 熵 ln2"
+   }
+  },
+  {
+   "ref_id": "S6-thermo#2",
+   "contract": "S6-thermo",
+   "idx": 2,
+   "text": "Jaynes §3 Eq.3.1/3.3（R3）",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "二能级 E₀,E₁∈ℝ",
+     "Gibbs 分布 gibbsP ∝ exp(−βE)",
+     "β=1/kT（k_B=1 单位）"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "二能级 E₀,E₁∈ℝ，Gibbs 分布 gibbsP∝exp(−βE)（β=1/kT，k_B=1 单位）：细致平衡与 β=0 熵 ln2"
+   }
+  },
+  {
+   "ref_id": "S6-thermo#3",
+   "contract": "S6-thermo",
+   "idx": 3,
+   "text": "Bennett 熵补偿 k ln2（外部输入，另见 EXT-landauer-jaynes）",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "二能级 E₀,E₁∈ℝ",
+     "Gibbs 分布 gibbsP ∝ exp(−βE)",
+     "β=1/kT（k_B=1 单位）"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "二能级 E₀,E₁∈ℝ，Gibbs 分布 gibbsP∝exp(−βE)（β=1/kT，k_B=1 单位）：细致平衡与 β=0 熵 ln2"
+   }
+  },
+  {
+   "ref_id": "S7-dec#0",
+   "contract": "S7-dec",
+   "idx": 0,
+   "text": "NcellHomology:24",
+   "kinds": [
+    "lean_module"
+   ],
+   "primary": "lean_module",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "SimplicialObject (ModuleCat ℚ)"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "任意维单纯对象（Mathlib SimplicialObject，ModuleCat ℚ）：∂²=0"
+   }
+  },
+  {
+   "ref_id": "S7-dec#1",
+   "contract": "S7-dec",
+   "idx": 1,
+   "text": "Mathlib AlternatingFaceMapComplex.d_squared",
+   "kinds": [
+    "mathlib"
+   ],
+   "primary": "mathlib",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "SimplicialObject (ModuleCat ℚ)"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "任意维单纯对象（Mathlib SimplicialObject，ModuleCat ℚ）：∂²=0"
+   }
+  },
+  {
+   "ref_id": "R-obs-entropy#0",
+   "contract": "R-obs-entropy",
+   "idx": 0,
+   "text": "Cover-Thomas DPI R2",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "二点先验",
+     "常似然",
+     "自项不可见"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "二点先验(1/2,1/2)+常似然+自项不可见：后验=先验、读数盲、自项熵 ln2 不减"
+   }
+  },
+  {
+   "ref_id": "R-obs-entropy#1",
+   "contract": "R-obs-entropy",
+   "idx": 1,
+   "text": "N&C",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "二点先验",
+     "常似然",
+     "自项不可见"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "二点先验(1/2,1/2)+常似然+自项不可见：后验=先验、读数盲、自项熵 ln2 不减"
+   }
+  },
+  {
+   "ref_id": "R-ln2-bridge#0",
+   "contract": "R-ln2-bridge",
+   "idx": 0,
+   "text": "N&C §2.4.3",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Bell 约化 ρ_A=I/2(外部输入)",
+     "二点谱"
+    ],
+    "scope_regime": "conditional",
+    "scope_domain": "均匀二点共同模型（Bell 约化 ρ_A=I/2 作外部输入）：边缘读数熵=约化熵=ln2（仅读数熵层面）"
+   }
+  },
+  {
+   "ref_id": "R-ln2-bridge#1",
+   "contract": "R-ln2-bridge",
+   "idx": 1,
+   "text": "BridgeLn2:loss_not_reading_entropy",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Bell 约化 ρ_A=I/2(外部输入)",
+     "二点谱"
+    ],
+    "scope_regime": "conditional",
+    "scope_domain": "均匀二点共同模型（Bell 约化 ρ_A=I/2 作外部输入）：边缘读数熵=约化熵=ln2（仅读数熵层面）"
+   }
+  },
+  {
+   "ref_id": "R-ln2-bridge#2",
+   "contract": "R-ln2-bridge",
+   "idx": 2,
+   "text": "NL-06",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Bell 约化 ρ_A=I/2(外部输入)",
+     "二点谱"
+    ],
+    "scope_regime": "conditional",
+    "scope_domain": "均匀二点共同模型（Bell 约化 ρ_A=I/2 作外部输入）：边缘读数熵=约化熵=ln2（仅读数熵层面）"
+   }
+  },
+  {
+   "ref_id": "U1-omega-self#0",
+   "contract": "U1-omega-self",
+   "idx": 0,
+   "text": "总账 U1:45",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义观测者自模型"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "有限维自模型自项本征频率 H_self=ℏω_self·N：ω_self 有定义、自项不可见（toy 已验明）"
+   }
+  },
+  {
+   "ref_id": "U1-omega-self#1",
+   "contract": "U1-omega-self",
+   "idx": 1,
+   "text": "BRIDGE_三缺项 §1",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义观测者自模型"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "有限维自模型自项本征频率 H_self=ℏω_self·N：ω_self 有定义、自项不可见（toy 已验明）"
+   }
+  },
+  {
+   "ref_id": "U1-omega-self#2",
+   "contract": "U1-omega-self",
+   "idx": 2,
+   "text": "Carroll §4 ω=−g(k,u)",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义观测者自模型"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "有限维自模型自项本征频率 H_self=ℏω_self·N：ω_self 有定义、自项不可见（toy 已验明）"
+   }
+  },
+  {
+   "ref_id": "U1-omega-self#3",
+   "contract": "U1-omega-self",
+   "idx": 3,
+   "text": "MetaModel.lean:omega_self_is_self_frequency/self_term_invisible/self_energy_gap/u1_omega_self_verified（Round1 验明）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "omega_self_is_self_frequency",
+     "file": "MetaModel.lean",
+     "line": 418,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "self_term_invisible",
+     "file": "MetaModel.lean",
+     "line": 427,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "self_energy_gap",
+     "file": "MetaModel.lean",
+     "line": 433,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "u1_omega_self_verified",
+     "file": "MetaModel.lean",
+     "line": 441,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义观测者自模型"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "有限维自模型自项本征频率 H_self=ℏω_self·N：ω_self 有定义、自项不可见（toy 已验明）"
+   }
+  },
+  {
+   "ref_id": "U1-omega-self#4",
+   "contract": "U1-omega-self",
+   "idx": 4,
+   "text": "MetaModel.lean:phiCorrect/phiMisGeneral/phi_mis_error/phi_correct_error/phi_cannot_recover_self/phi_mis_error_nonzero/phi_verified（Φ 自判映射解锁，71 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "phiCorrect",
+     "file": "MetaModel.lean",
+     "line": 702,
+     "decl_kind": "def"
+    },
+    {
+     "name": "phiMisGeneral",
+     "file": "MetaModel.lean",
+     "line": 703,
+     "decl_kind": "def"
+    },
+    {
+     "name": "phi_mis_error",
+     "file": "MetaModel.lean",
+     "line": 707,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "phi_correct_error",
+     "file": "MetaModel.lean",
+     "line": 710,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "phi_cannot_recover_self",
+     "file": "MetaModel.lean",
+     "line": 715,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "phi_mis_error_nonzero",
+     "file": "MetaModel.lean",
+     "line": 721,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "phi_verified",
+     "file": "MetaModel.lean",
+     "line": 728,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义观测者自模型"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "有限维自模型自项本征频率 H_self=ℏω_self·N：ω_self 有定义、自项不可见（toy 已验明）"
+   }
+  },
+  {
+   "ref_id": "U2-type2-to-type1#0",
+   "contract": "U2-type2-to-type1",
+   "idx": 0,
+   "text": "总账 U2:46",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义 ω_self/Φ/H/错认算子"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）"
+   }
+  },
+  {
+   "ref_id": "U2-type2-to-type1#1",
+   "contract": "U2-type2-to-type1",
+   "idx": 1,
+   "text": "CAUSAL:7-18",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义 ω_self/Φ/H/错认算子"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）"
+   }
+  },
+  {
+   "ref_id": "U2-type2-to-type1#2",
+   "contract": "U2-type2-to-type1",
+   "idx": 2,
+   "text": "PROOF_ROUTE §5",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义 ω_self/Φ/H/错认算子"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）"
+   }
+  },
+  {
+   "ref_id": "U2-type2-to-type1#3",
+   "contract": "U2-type2-to-type1",
+   "idx": 3,
+   "text": "BridgeObserver",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义 ω_self/Φ/H/错认算子"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）"
+   }
+  },
+  {
+   "ref_id": "U2-type2-to-type1#4",
+   "contract": "U2-type2-to-type1",
+   "idx": 4,
+   "text": "MetaModel.lean:phiId/phiMis/highDim/readR/misState/type2_mis_loses_self/type1_readR_noninjective/u2_general_implication/mis_error_invisible_to_readR（Round4，PROOF_ROUTE §2 三对象）",
+   "kinds": [
+    "lean_local",
+    "internal_derivation"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "phiId",
+     "file": "MetaModel.lean",
+     "line": 566,
+     "decl_kind": "def"
+    },
+    {
+     "name": "phiMis",
+     "file": "MetaModel.lean",
+     "line": 567,
+     "decl_kind": "def"
+    },
+    {
+     "name": "highDim",
+     "file": "MetaModel.lean",
+     "line": 561,
+     "decl_kind": "def"
+    },
+    {
+     "name": "readR",
+     "file": "MetaModel.lean",
+     "line": 562,
+     "decl_kind": "def"
+    },
+    {
+     "name": "misState",
+     "file": "MetaModel.lean",
+     "line": 584,
+     "decl_kind": "def"
+    },
+    {
+     "name": "type2_mis_loses_self",
+     "file": "MetaModel.lean",
+     "line": 571,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "type1_readR_noninjective",
+     "file": "MetaModel.lean",
+     "line": 576,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "u2_general_implication",
+     "file": "MetaModel.lean",
+     "line": 593,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "mis_error_invisible_to_readR",
+     "file": "MetaModel.lean",
+     "line": 603,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义 ω_self/Φ/H/错认算子"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）"
+   }
+  },
+  {
+   "ref_id": "U2-type2-to-type1#5",
+   "contract": "U2-type2-to-type1",
+   "idx": 5,
+   "text": "MetaModel.lean:projN/projN_noninjective/projN_error_bound/type1_error_invisible_general（深化：一般 ℝⁿ，61 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "projN",
+     "file": "MetaModel.lean",
+     "line": 611,
+     "decl_kind": "def"
+    },
+    {
+     "name": "projN_noninjective",
+     "file": "MetaModel.lean",
+     "line": 615,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "projN_error_bound",
+     "file": "MetaModel.lean",
+     "line": 628,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "type1_error_invisible_general",
+     "file": "MetaModel.lean",
+     "line": 635,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义 ω_self/Φ/H/错认算子"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）"
+   }
+  },
+  {
+   "ref_id": "U2-type2-to-type1#6",
+   "contract": "U2-type2-to-type1",
+   "idx": 6,
+   "text": "MetaModel.lean:phi_verified（Φ 误差结构：错认误差=ω_e−ω_self，异频非零）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "phi_verified",
+     "file": "MetaModel.lean",
+     "line": 728,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义 ω_self/Φ/H/错认算子"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）"
+   }
+  },
+  {
+   "ref_id": "U2-type2-to-type1#7",
+   "contract": "U2-type2-to-type1",
+   "idx": 7,
+   "text": "MetaModel.lean:misrecognize/misrecognize_replaces_self/misrecognize_other/misrecognize_noninjective/misrecognize_operator_verified（错认算子 n 维一般化，125 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "misrecognize",
+     "file": "MetaModel.lean",
+     "line": 1229,
+     "decl_kind": "def"
+    },
+    {
+     "name": "misrecognize_replaces_self",
+     "file": "MetaModel.lean",
+     "line": 1233,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "misrecognize_other",
+     "file": "MetaModel.lean",
+     "line": 1238,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "misrecognize_noninjective",
+     "file": "MetaModel.lean",
+     "line": 1244,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "misrecognize_operator_verified",
+     "file": "MetaModel.lean",
+     "line": 1260,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义 ω_self/Φ/H/错认算子"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）"
+   }
+  },
+  {
+   "ref_id": "U3-loss-entropy-area#0",
+   "contract": "U3-loss-entropy-area",
+   "idx": 0,
+   "text": "总账 U3:47",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/RT全息假设"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+   }
+  },
+  {
+   "ref_id": "U3-loss-entropy-area#1",
+   "contract": "U3-loss-entropy-area",
+   "idx": 1,
+   "text": "BridgeLn2 边界",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/RT全息假设"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+   }
+  },
+  {
+   "ref_id": "U3-loss-entropy-area#2",
+   "contract": "U3-loss-entropy-area",
+   "idx": 2,
+   "text": "RT proposed",
+   "kinds": [
+    "external_conjecture"
+   ],
+   "primary": "external_conjecture",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/RT全息假设"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+   }
+  },
+  {
+   "ref_id": "U3-loss-entropy-area#3",
+   "contract": "U3-loss-entropy-area",
+   "idx": 3,
+   "text": "NL-06",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/RT全息假设"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+   }
+  },
+  {
+   "ref_id": "U3-loss-entropy-area#4",
+   "contract": "U3-loss-entropy-area",
+   "idx": 4,
+   "text": "MetaModel.lean:loss_reading/loss_info/loss_info_correlated_zero/loss_reading_correlated_ln2/loss_definitions_differ/loss_independent_coincide/u3_loss_functional_verified（损失泛函解锁）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "loss_reading",
+     "file": "MetaModel.lean",
+     "line": 654,
+     "decl_kind": "def"
+    },
+    {
+     "name": "loss_info",
+     "file": "MetaModel.lean",
+     "line": 657,
+     "decl_kind": "def"
+    },
+    {
+     "name": "loss_info_correlated_zero",
+     "file": "MetaModel.lean",
+     "line": 660,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "loss_reading_correlated_ln2",
+     "file": "MetaModel.lean",
+     "line": 665,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "loss_definitions_differ",
+     "file": "MetaModel.lean",
+     "line": 671,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "loss_independent_coincide",
+     "file": "MetaModel.lean",
+     "line": 678,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "u3_loss_functional_verified",
+     "file": "MetaModel.lean",
+     "line": 687,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/RT全息假设"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+   }
+  },
+  {
+   "ref_id": "U3-loss-entropy-area#5",
+   "contract": "U3-loss-entropy-area",
+   "idx": 5,
+   "text": "MetaModel.lean:pureStateGlobalEntropy/bellReducedEntropy/entanglementEntropyAsProjectionLoss/entanglement_entropy_is_projection_loss/quantum_vs_classical_projection_loss/entanglement_projection_loss_verified（纠缠熵投影损失依据，129 定理）；N&C §11.3 Thm11.8 纯态熵0；Preskill Eq.5.216",
+   "kinds": [
+    "lean_local",
+    "lean_module",
+    "authority"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "pureStateGlobalEntropy",
+     "file": "MetaModel.lean",
+     "line": 1277,
+     "decl_kind": "def"
+    },
+    {
+     "name": "bellReducedEntropy",
+     "file": "MetaModel.lean",
+     "line": 1280,
+     "decl_kind": "def"
+    },
+    {
+     "name": "entanglementEntropyAsProjectionLoss",
+     "file": "MetaModel.lean",
+     "line": 1287,
+     "decl_kind": "def"
+    },
+    {
+     "name": "entanglement_entropy_is_projection_loss",
+     "file": "MetaModel.lean",
+     "line": 1290,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "quantum_vs_classical_projection_loss",
+     "file": "MetaModel.lean",
+     "line": 1297,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "entanglement_projection_loss_verified",
+     "file": "MetaModel.lean",
+     "line": 1308,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/RT全息假设"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+   }
+  },
+  {
+   "ref_id": "U3-loss-entropy-area#6",
+   "contract": "U3-loss-entropy-area",
+   "idx": 6,
+   "text": "MetaModel.lean:DensityDiag/vnEntropy/partialTraceA/partialTrace_preserves_trace/pure_diagonal_entropy_zero/maximally_mixed_entropy/density_structure_verified（一般密度矩阵偏迹结构，133 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "DensityDiag",
+     "file": "MetaModel.lean",
+     "line": 1322,
+     "decl_kind": "structure"
+    },
+    {
+     "name": "vnEntropy",
+     "file": "MetaModel.lean",
+     "line": 1328,
+     "decl_kind": "def"
+    },
+    {
+     "name": "partialTraceA",
+     "file": "MetaModel.lean",
+     "line": 1332,
+     "decl_kind": "def"
+    },
+    {
+     "name": "partialTrace_preserves_trace",
+     "file": "MetaModel.lean",
+     "line": 1336,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "pure_diagonal_entropy_zero",
+     "file": "MetaModel.lean",
+     "line": 1343,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "maximally_mixed_entropy",
+     "file": "MetaModel.lean",
+     "line": 1358,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "density_structure_verified",
+     "file": "MetaModel.lean",
+     "line": 1372,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/RT全息假设"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+   }
+  },
+  {
+   "ref_id": "U3-loss-entropy-area#7",
+   "contract": "U3-loss-entropy-area",
+   "idx": 7,
+   "text": "MetaModel.lean:areaLawEntropy/areaLaw_positive/areaLaw_monotone/rt_conjecture/area_law_interface_verified（RT面积律接口，136 定理）；RT hep-th/0603001 提案",
+   "kinds": [
+    "lean_local",
+    "external_conjecture"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "areaLawEntropy",
+     "file": "MetaModel.lean",
+     "line": 1385,
+     "decl_kind": "def"
+    },
+    {
+     "name": "areaLaw_positive",
+     "file": "MetaModel.lean",
+     "line": 1388,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "areaLaw_monotone",
+     "file": "MetaModel.lean",
+     "line": 1394,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "rt_conjecture",
+     "file": "MetaModel.lean",
+     "line": 1402,
+     "decl_kind": "def"
+    },
+    {
+     "name": "area_law_interface_verified",
+     "file": "MetaModel.lean",
+     "line": 1408,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/RT全息假设"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+   }
+  },
+  {
+   "ref_id": "U3-loss-entropy-area#8",
+   "contract": "U3-loss-entropy-area",
+   "idx": 8,
+   "text": "MetaModel.lean:Density2/decohere/decoherence_kills_coherence/decoherence_preserves_diagonal/decoherence_idempotent/bell_decoherence_entropy_increase/offdiag_density_verified（非对角退相干，158 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "Density2",
+     "file": "MetaModel.lean",
+     "line": 1590,
+     "decl_kind": "structure"
+    },
+    {
+     "name": "decohere",
+     "file": "MetaModel.lean",
+     "line": 1599,
+     "decl_kind": "def"
+    },
+    {
+     "name": "decoherence_kills_coherence",
+     "file": "MetaModel.lean",
+     "line": 1604,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "decoherence_preserves_diagonal",
+     "file": "MetaModel.lean",
+     "line": 1608,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "decoherence_idempotent",
+     "file": "MetaModel.lean",
+     "line": 1613,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "bell_decoherence_entropy_increase",
+     "file": "MetaModel.lean",
+     "line": 1619,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "offdiag_density_verified",
+     "file": "MetaModel.lean",
+     "line": 1629,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/RT全息假设"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已验证半侧：损失泛函分界、纠缠熵投影损失依据、密度矩阵/偏迹 toy、RT 面积律接口、Density2 退相干；一般 n×n 与 RT 全等价待"
+   }
+  },
+  {
+   "ref_id": "U6-coupling-gravity#0",
+   "contract": "U6-coupling-gravity",
+   "idx": 0,
+   "text": "总账 U6:50",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义耦合/信息交换(信道/模H)",
+     "引力侧度规/连接"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "信息交换半侧：Bell 纯态 I(A:B)=2ln2>0（toy 已证）"
+   }
+  },
+  {
+   "ref_id": "U6-coupling-gravity#1",
+   "contract": "U6-coupling-gravity",
+   "idx": 1,
+   "text": "ER=EPR §6 自认不证明",
+   "kinds": [
+    "external_conjecture"
+   ],
+   "primary": "external_conjecture",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义耦合/信息交换(信道/模H)",
+     "引力侧度规/连接"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "信息交换半侧：Bell 纯态 I(A:B)=2ln2>0（toy 已证）"
+   }
+  },
+  {
+   "ref_id": "U6-coupling-gravity#2",
+   "contract": "U6-coupling-gravity",
+   "idx": 2,
+   "text": "RT proposed",
+   "kinds": [
+    "external_conjecture"
+   ],
+   "primary": "external_conjecture",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义耦合/信息交换(信道/模H)",
+     "引力侧度规/连接"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "信息交换半侧：Bell 纯态 I(A:B)=2ln2>0（toy 已证）"
+   }
+  },
+  {
+   "ref_id": "U6-coupling-gravity#3",
+   "contract": "U6-coupling-gravity",
+   "idx": 3,
+   "text": "coupling_info_exchange",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义耦合/信息交换(信道/模H)",
+     "引力侧度规/连接"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "信息交换半侧：Bell 纯态 I(A:B)=2ln2>0（toy 已证）"
+   }
+  },
+  {
+   "ref_id": "H1-cut-samefreq#0",
+   "contract": "H1-cut-samefreq",
+   "idx": 0,
+   "text": "unified_caliber H1",
+   "kinds": [
+    "internal_hypothesis",
+    "internal_derivation"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "切的操作定义待钉"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "初等层 phase_lock_iff（线性相位锁相⟺同频）已证；「任意切=同频」一般性待验"
+   }
+  },
+  {
+   "ref_id": "H1-cut-samefreq#1",
+   "contract": "H1-cut-samefreq",
+   "idx": 1,
+   "text": "MR4",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "切的操作定义待钉"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "初等层 phase_lock_iff（线性相位锁相⟺同频）已证；「任意切=同频」一般性待验"
+   }
+  },
+  {
+   "ref_id": "REJ-proof-1plus1#0",
+   "contract": "REJ-proof-1plus1",
+   "idx": 0,
+   "text": "unified_caliber retracted",
+   "kinds": [
+    "audit_record",
+    "internal_derivation"
+   ],
+   "primary": "audit_record",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [],
+    "scope_regime": "withdrawn",
+    "scope_domain": "撤回的声称：无（已被判不可证伪）"
+   }
+  },
+  {
+   "ref_id": "REJ-proof-1plus1#1",
+   "contract": "REJ-proof-1plus1",
+   "idx": 1,
+   "text": "RECHECK K8",
+   "kinds": [
+    "audit_record"
+   ],
+   "primary": "audit_record",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [],
+    "scope_regime": "withdrawn",
+    "scope_domain": "撤回的声称：无（已被判不可证伪）"
+   }
+  },
+  {
+   "ref_id": "REJ-p-equals-np#0",
+   "contract": "REJ-p-equals-np",
+   "idx": 0,
+   "text": "unified_caliber retracted",
+   "kinds": [
+    "audit_record",
+    "internal_derivation"
+   ],
+   "primary": "audit_record",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [],
+    "scope_regime": "withdrawn",
+    "scope_domain": "撤回的声称：P=NP 直接推导（无）"
+   }
+  },
+  {
+   "ref_id": "REJ-p-equals-np#1",
+   "contract": "REJ-p-equals-np",
+   "idx": 1,
+   "text": "RECHECK",
+   "kinds": [
+    "audit_record"
+   ],
+   "primary": "audit_record",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [],
+    "scope_regime": "withdrawn",
+    "scope_domain": "撤回的声称：P=NP 直接推导（无）"
+   }
+  },
+  {
+   "ref_id": "REJ-loss-entropy-general#0",
+   "contract": "REJ-loss-entropy-general",
+   "idx": 0,
+   "text": "README:56",
+   "kinds": [
+    "audit_record",
+    "internal_derivation"
+   ],
+   "primary": "audit_record",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [],
+    "scope_regime": "withdrawn",
+    "scope_domain": "被证伪的一般无条件等式『投影损失=纠缠熵』；反例：经典完全关联信息损失=0≠ln2"
+   }
+  },
+  {
+   "ref_id": "REJ-loss-entropy-general#1",
+   "contract": "REJ-loss-entropy-general",
+   "idx": 1,
+   "text": "BridgeLn2:loss_not_reading_entropy",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [],
+    "scope_regime": "withdrawn",
+    "scope_domain": "被证伪的一般无条件等式『投影损失=纠缠熵』；反例：经典完全关联信息损失=0≠ln2"
+   }
+  },
+  {
+   "ref_id": "REJ-loss-entropy-general#2",
+   "contract": "REJ-loss-entropy-general",
+   "idx": 2,
+   "text": "RECHECK K1",
+   "kinds": [
+    "audit_record"
+   ],
+   "primary": "audit_record",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [],
+    "scope_regime": "withdrawn",
+    "scope_domain": "被证伪的一般无条件等式『投影损失=纠缠熵』；反例：经典完全关联信息损失=0≠ln2"
+   }
+  },
+  {
+   "ref_id": "YU-cut-orthant#0",
+   "contract": "YU-cut-orthant",
+   "idx": 0,
+   "text": "DERIVATION §2.1",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "ℝⁿ 坐标轴",
+     "开卦限 sign(x)",
+     "xᵢ≠0",
+     "维度=轴数（面切次数）"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℝⁿ 坐标轴、开卦限 sign(x)、xᵢ≠0：n 轴→2ⁿ 开卦限两两不交且覆盖；维度=轴数=切次数（定义层）"
+   }
+  },
+  {
+   "ref_id": "YU-cut-orthant#1",
+   "contract": "YU-cut-orthant",
+   "idx": 1,
+   "text": "MR8",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "ℝⁿ 坐标轴",
+     "开卦限 sign(x)",
+     "xᵢ≠0",
+     "维度=轴数（面切次数）"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℝⁿ 坐标轴、开卦限 sign(x)、xᵢ≠0：n 轴→2ⁿ 开卦限两两不交且覆盖；维度=轴数=切次数（定义层）"
+   }
+  },
+  {
+   "ref_id": "YU-cut-orthant#2",
+   "contract": "YU-cut-orthant",
+   "idx": 2,
+   "text": "Bourbaki Ch.4-6/Orlik-Terao",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "ℝⁿ 坐标轴",
+     "开卦限 sign(x)",
+     "xᵢ≠0",
+     "维度=轴数（面切次数）"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℝⁿ 坐标轴、开卦限 sign(x)、xᵢ≠0：n 轴→2ⁿ 开卦限两两不交且覆盖；维度=轴数=切次数（定义层）"
+   }
+  },
+  {
+   "ref_id": "YU-lossy-approx#0",
+   "contract": "YU-lossy-approx",
+   "idx": 0,
+   "text": "DERIVATION §2.4/thread §4",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "θ→θ/2 自变量减半",
+     "Real.sin_lt"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "θ→θ/2 二分：2sin(π/2^n) < 2π/2^n 且差恒正（弦<弧，不等式层）"
+   }
+  },
+  {
+   "ref_id": "YU-lossy-approx#1",
+   "contract": "YU-lossy-approx",
+   "idx": 1,
+   "text": "MR9",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "θ→θ/2 自变量减半",
+     "Real.sin_lt"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "θ→θ/2 二分：2sin(π/2^n) < 2π/2^n 且差恒正（弦<弧，不等式层）"
+   }
+  },
+  {
+   "ref_id": "YU-lossy-approx#2",
+   "contract": "YU-lossy-approx",
+   "idx": 2,
+   "text": "Archimedes/Real.sin_lt",
+   "kinds": [
+    "mathlib",
+    "authority"
+   ],
+   "primary": "mathlib",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "θ→θ/2 自变量减半",
+     "Real.sin_lt"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "θ→θ/2 二分：2sin(π/2^n) < 2π/2^n 且差恒正（弦<弧，不等式层）"
+   }
+  },
+  {
+   "ref_id": "YU-lossy-approx#3",
+   "contract": "YU-lossy-approx",
+   "idx": 3,
+   "text": "NL-04",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "θ→θ/2 自变量减半",
+     "Real.sin_lt"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "θ→θ/2 二分：2sin(π/2^n) < 2π/2^n 且差恒正（弦<弧，不等式层）"
+   }
+  },
+  {
+   "ref_id": "YU-recover-relative#0",
+   "contract": "YU-recover-relative",
+   "idx": 0,
+   "text": "DERIVATION §2.4",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "ℚ² 均值投影",
+     "相对差 rel=y−x"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℚ² 均值投影 proj=(x+y)/2、相对差 rel=y−x：lift(proj)(rel)=id，补差可完全重建"
+   }
+  },
+  {
+   "ref_id": "YU-recover-relative#1",
+   "contract": "YU-recover-relative",
+   "idx": 1,
+   "text": "CouplingLift/V2",
+   "kinds": [
+    "lean_module"
+   ],
+   "primary": "lean_module",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "ℚ² 均值投影",
+     "相对差 rel=y−x"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℚ² 均值投影 proj=(x+y)/2、相对差 rel=y−x：lift(proj)(rel)=id，补差可完全重建"
+   }
+  },
+  {
+   "ref_id": "YU-recover-relative#2",
+   "contract": "YU-recover-relative",
+   "idx": 2,
+   "text": "Projection.pi_L/L_pi_ne",
+   "kinds": [
+    "lean_module"
+   ],
+   "primary": "lean_module",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "ℚ² 均值投影",
+     "相对差 rel=y−x"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "ℚ² 均值投影 proj=(x+y)/2、相对差 rel=y−x：lift(proj)(rel)=id，补差可完全重建"
+   }
+  },
+  {
+   "ref_id": "YU-causal-chain#0",
+   "contract": "YU-causal-chain",
+   "idx": 0,
+   "text": "CAUSAL §0/§3（钉死因果序）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "线性相位",
+     "自项不可见(构造性)",
+     "Φ_mis=频率替换",
+     "读数=外部相位"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性相位 + 自项不可见 + Φ_mis=频率替换 + 读数=外部相位的 toy 因果序（mis_hides_drift_and_loses_self）"
+   }
+  },
+  {
+   "ref_id": "YU-causal-chain#1",
+   "contract": "YU-causal-chain",
+   "idx": 1,
+   "text": "thread §7",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "线性相位",
+     "自项不可见(构造性)",
+     "Φ_mis=频率替换",
+     "读数=外部相位"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性相位 + 自项不可见 + Φ_mis=频率替换 + 读数=外部相位的 toy 因果序（mis_hides_drift_and_loses_self）"
+   }
+  },
+  {
+   "ref_id": "YU-causal-chain#2",
+   "contract": "YU-causal-chain",
+   "idx": 2,
+   "text": "DERIVATION §0",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "线性相位",
+     "自项不可见(构造性)",
+     "Φ_mis=频率替换",
+     "读数=外部相位"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性相位 + 自项不可见 + Φ_mis=频率替换 + 读数=外部相位的 toy 因果序（mis_hides_drift_and_loses_self）"
+   }
+  },
+  {
+   "ref_id": "YU-causal-chain#3",
+   "contract": "YU-causal-chain",
+   "idx": 3,
+   "text": "BridgeObserver/MetaModel S3",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "线性相位",
+     "自项不可见(构造性)",
+     "Φ_mis=频率替换",
+     "读数=外部相位"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性相位 + 自项不可见 + Φ_mis=频率替换 + 读数=外部相位的 toy 因果序（mis_hides_drift_and_loses_self）"
+   }
+  },
+  {
+   "ref_id": "YU-spacetime-default#0",
+   "contract": "YU-spacetime-default",
+   "idx": 0,
+   "text": "thread §8",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义耦合H/g/空间graph-metric/磨损量"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "空间=默认耦合（耦合图→距离→投影非单射）+ 时间=耦合频率（H 生成、谱隙）toy 已编译"
+   }
+  },
+  {
+   "ref_id": "YU-spacetime-default#1",
+   "contract": "YU-spacetime-default",
+   "idx": 1,
+   "text": "总账 U5:49",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义耦合H/g/空间graph-metric/磨损量"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "空间=默认耦合（耦合图→距离→投影非单射）+ 时间=耦合频率（H 生成、谱隙）toy 已编译"
+   }
+  },
+  {
+   "ref_id": "YU-spacetime-default#2",
+   "contract": "YU-spacetime-default",
+   "idx": 2,
+   "text": "Carroll §4 (3+1)分解",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义耦合H/g/空间graph-metric/磨损量"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "空间=默认耦合（耦合图→距离→投影非单射）+ 时间=耦合频率（H 生成、谱隙）toy 已编译"
+   }
+  },
+  {
+   "ref_id": "YU-spacetime-default#3",
+   "contract": "YU-spacetime-default",
+   "idx": 3,
+   "text": "RT/Jacobson 条件性",
+   "kinds": [
+    "external_conjecture"
+   ],
+   "primary": "external_conjecture",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义耦合H/g/空间graph-metric/磨损量"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "空间=默认耦合（耦合图→距离→投影非单射）+ 时间=耦合频率（H 生成、谱隙）toy 已编译"
+   }
+  },
+  {
+   "ref_id": "YU-spacetime-default#4",
+   "contract": "YU-spacetime-default",
+   "idx": 4,
+   "text": "MetaModel.lean:couplingDist/default_coupling_uniform/spaceProj/spaceProj_noninjective/space_default_coupling_verified（空间=默认耦合解锁，83 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "couplingDist",
+     "file": "MetaModel.lean",
+     "line": 846,
+     "decl_kind": "def"
+    },
+    {
+     "name": "default_coupling_uniform",
+     "file": "MetaModel.lean",
+     "line": 850,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "spaceProj",
+     "file": "MetaModel.lean",
+     "line": 856,
+     "decl_kind": "def"
+    },
+    {
+     "name": "spaceProj_noninjective",
+     "file": "MetaModel.lean",
+     "line": 860,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "space_default_coupling_verified",
+     "file": "MetaModel.lean",
+     "line": 874,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义耦合H/g/空间graph-metric/磨损量"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "空间=默认耦合（耦合图→距离→投影非单射）+ 时间=耦合频率（H 生成、谱隙）toy 已编译"
+   }
+  },
+  {
+   "ref_id": "YU-spacetime-default#5",
+   "contract": "YU-spacetime-default",
+   "idx": 5,
+   "text": "MetaModel.lean:couplingFreq/timePhase/time_from_coupling_freq/freq_is_spectral_gap/same_freq_iff_same_gap/time_coupling_freq_verified（时间=耦合频率解锁，87 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "couplingFreq",
+     "file": "MetaModel.lean",
+     "line": 884,
+     "decl_kind": "def"
+    },
+    {
+     "name": "timePhase",
+     "file": "MetaModel.lean",
+     "line": 885,
+     "decl_kind": "def"
+    },
+    {
+     "name": "time_from_coupling_freq",
+     "file": "MetaModel.lean",
+     "line": 888,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "freq_is_spectral_gap",
+     "file": "MetaModel.lean",
+     "line": 893,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "same_freq_iff_same_gap",
+     "file": "MetaModel.lean",
+     "line": 899,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "time_coupling_freq_verified",
+     "file": "MetaModel.lean",
+     "line": 909,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义耦合H/g/空间graph-metric/磨损量"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "空间=默认耦合（耦合图→距离→投影非单射）+ 时间=耦合频率（H 生成、谱隙）toy 已编译"
+   }
+  },
+  {
+   "ref_id": "EXT-hilbert#0",
+   "contract": "EXT-hilbert",
+   "idx": 0,
+   "text": "thread §10 Hilbert行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "完备内积空间",
+     "闭子空间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "完备内积空间+闭子空间：正交投影定理（P²=P、勾股、最小性、直和）与元语投影对接"
+   }
+  },
+  {
+   "ref_id": "EXT-hilbert#1",
+   "contract": "EXT-hilbert",
+   "idx": 1,
+   "text": "Arnold R5",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "完备内积空间",
+     "闭子空间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "完备内积空间+闭子空间：正交投影定理（P²=P、勾股、最小性、直和）与元语投影对接"
+   }
+  },
+  {
+   "ref_id": "EXT-hilbert#2",
+   "contract": "EXT-hilbert",
+   "idx": 2,
+   "text": "MR2/6/V3",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "完备内积空间",
+     "闭子空间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "完备内积空间+闭子空间：正交投影定理（P²=P、勾股、最小性、直和）与元语投影对接"
+   }
+  },
+  {
+   "ref_id": "EXT-lorentz#0",
+   "contract": "EXT-lorentz",
+   "idx": 0,
+   "text": "thread §10 Lorentz行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "平直闵氏",
+     "惯性系",
+     "c 不变"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "平直闵氏、惯性系、c 不变：1+1 boost 保 s²、Doppler exp、速度合成 tanh"
+   }
+  },
+  {
+   "ref_id": "EXT-lorentz#1",
+   "contract": "EXT-lorentz",
+   "idx": 1,
+   "text": "Einstein §3/§7",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "平直闵氏",
+     "惯性系",
+     "c 不变"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "平直闵氏、惯性系、c 不变：1+1 boost 保 s²、Doppler exp、速度合成 tanh"
+   }
+  },
+  {
+   "ref_id": "EXT-lorentz#2",
+   "contract": "EXT-lorentz",
+   "idx": 2,
+   "text": "Carroll §1",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "平直闵氏",
+     "惯性系",
+     "c 不变"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "平直闵氏、惯性系、c 不变：1+1 boost 保 s²、Doppler exp、速度合成 tanh"
+   }
+  },
+  {
+   "ref_id": "EXT-lorentz#3",
+   "contract": "EXT-lorentz",
+   "idx": 3,
+   "text": "Mattingly",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "平直闵氏",
+     "惯性系",
+     "c 不变"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "平直闵氏、惯性系、c 不变：1+1 boost 保 s²、Doppler exp、速度合成 tanh"
+   }
+  },
+  {
+   "ref_id": "EXT-kuramoto#0",
+   "contract": "EXT-kuramoto",
+   "idx": 0,
+   "text": "thread §10 Kuramoto行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "弱耦合近全同极限环",
+     "相位约化",
+     "全连接正弦"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "弱耦合近全同极限环、相位约化、全连接正弦、有限 N：平均场恒等式+锁相必要条件"
+   }
+  },
+  {
+   "ref_id": "EXT-kuramoto#1",
+   "contract": "EXT-kuramoto",
+   "idx": 1,
+   "text": "Strogatz §3-4",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "弱耦合近全同极限环",
+     "相位约化",
+     "全连接正弦"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "弱耦合近全同极限环、相位约化、全连接正弦、有限 N：平均场恒等式+锁相必要条件"
+   }
+  },
+  {
+   "ref_id": "EXT-kuramoto#2",
+   "contract": "EXT-kuramoto",
+   "idx": 2,
+   "text": "子代理卡5④.1 两层区分",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "弱耦合近全同极限环",
+     "相位约化",
+     "全连接正弦"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "弱耦合近全同极限环、相位约化、全连接正弦、有限 N：平均场恒等式+锁相必要条件"
+   }
+  },
+  {
+   "ref_id": "EXT-kuramoto#3",
+   "contract": "EXT-kuramoto",
+   "idx": 3,
+   "text": "MetaModel.lean:kuramoto_mean_field_identity/locking_condition/locking_necessary/verified（Round2 验明，Strogatz Eq.3.2-3.3/§4）",
+   "kinds": [
+    "lean_local",
+    "authority"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "kuramoto_mean_field_identity",
+     "file": "MetaModel.lean",
+     "line": 448,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [
+    "locking_condition",
+    "locking_necessary",
+    "verified"
+   ],
+   "conditions_from_contract": {
+    "assumptions": [
+     "弱耦合近全同极限环",
+     "相位约化",
+     "全连接正弦"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "弱耦合近全同极限环、相位约化、全连接正弦、有限 N：平均场恒等式+锁相必要条件"
+   }
+  },
+  {
+   "ref_id": "EXT-landauer-jaynes#0",
+   "contract": "EXT-landauer-jaynes",
+   "idx": 0,
+   "text": "thread §10 Landauer行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "平衡MaxEnt",
+     "热库T",
+     "擦除逻辑不可逆"
+    ],
+    "scope_regime": "conditional",
+    "scope_domain": "平衡 MaxEnt+热库 T+逻辑不可逆擦除：Gibbs 细致平衡、β=0 熵=ln2、等温步 Q≥kBTln2（Bennett 熵补偿为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-landauer-jaynes#1",
+   "contract": "EXT-landauer-jaynes",
+   "idx": 1,
+   "text": "Bennett physics/0210005",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "平衡MaxEnt",
+     "热库T",
+     "擦除逻辑不可逆"
+    ],
+    "scope_regime": "conditional",
+    "scope_domain": "平衡 MaxEnt+热库 T+逻辑不可逆擦除：Gibbs 细致平衡、β=0 熵=ln2、等温步 Q≥kBTln2（Bennett 熵补偿为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-landauer-jaynes#2",
+   "contract": "EXT-landauer-jaynes",
+   "idx": 2,
+   "text": "Jaynes §3 R3",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "平衡MaxEnt",
+     "热库T",
+     "擦除逻辑不可逆"
+    ],
+    "scope_regime": "conditional",
+    "scope_domain": "平衡 MaxEnt+热库 T+逻辑不可逆擦除：Gibbs 细致平衡、β=0 熵=ln2、等温步 Q≥kBTln2（Bennett 熵补偿为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-landauer-jaynes#3",
+   "contract": "EXT-landauer-jaynes",
+   "idx": 3,
+   "text": "子代理卡1/2",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "平衡MaxEnt",
+     "热库T",
+     "擦除逻辑不可逆"
+    ],
+    "scope_regime": "conditional",
+    "scope_domain": "平衡 MaxEnt+热库 T+逻辑不可逆擦除：Gibbs 细致平衡、β=0 熵=ln2、等温步 Q≥kBTln2（Bennett 熵补偿为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-landauer-jaynes#4",
+   "contract": "EXT-landauer-jaynes",
+   "idx": 4,
+   "text": "MetaModel.lean:landauer_isothermal_step/bound/bound_positive/verified（Round3 验明，Bennett 熵补偿+等温步）",
+   "kinds": [
+    "lean_local",
+    "authority"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "landauer_isothermal_step",
+     "file": "MetaModel.lean",
+     "line": 490,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [
+    "bound",
+    "bound_positive",
+    "verified"
+   ],
+   "conditions_from_contract": {
+    "assumptions": [
+     "平衡MaxEnt",
+     "热库T",
+     "擦除逻辑不可逆"
+    ],
+    "scope_regime": "conditional",
+    "scope_domain": "平衡 MaxEnt+热库 T+逻辑不可逆擦除：Gibbs 细致平衡、β=0 熵=ln2、等温步 Q≥kBTln2（Bennett 熵补偿为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-unruh#0",
+   "contract": "EXT-unruh",
+   "idx": 0,
+   "text": "thread §10 Unruh行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "QFT Minkowski",
+     "匀加速Rindler楔",
+     "Bogoliubov"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "仅运动学接口已证：加速读数 exp(−aτ)、固有时（finite toy）"
+   }
+  },
+  {
+   "ref_id": "EXT-unruh#1",
+   "contract": "EXT-unruh",
+   "idx": 1,
+   "text": "Crispino 2008 §II.C/II.H",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "QFT Minkowski",
+     "匀加速Rindler楔",
+     "Bogoliubov"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "仅运动学接口已证：加速读数 exp(−aτ)、固有时（finite toy）"
+   }
+  },
+  {
+   "ref_id": "EXT-unruh#2",
+   "contract": "EXT-unruh",
+   "idx": 2,
+   "text": "子代理卡3",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "QFT Minkowski",
+     "匀加速Rindler楔",
+     "Bogoliubov"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "仅运动学接口已证：加速读数 exp(−aτ)、固有时（finite toy）"
+   }
+  },
+  {
+   "ref_id": "EXT-unruh#3",
+   "contract": "EXT-unruh",
+   "idx": 3,
+   "text": "Mashhoon locality",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "QFT Minkowski",
+     "匀加速Rindler楔",
+     "Bogoliubov"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "仅运动学接口已证：加速读数 exp(−aτ)、固有时（finite toy）"
+   }
+  },
+  {
+   "ref_id": "EXT-bell-vn#0",
+   "contract": "EXT-bell-vn",
+   "idx": 0,
+   "text": "thread §10 Bell行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "密度矩阵Trρ=1",
+     "偏迹",
+     "量子公设"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "2×2 对角 toy：偏迹计算 ρ_A=I/2、约化熵=ln2（纯态 S(AB)=0 为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-bell-vn#1",
+   "contract": "EXT-bell-vn",
+   "idx": 1,
+   "text": "N&C §2.4.3/§11.3",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "密度矩阵Trρ=1",
+     "偏迹",
+     "量子公设"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "2×2 对角 toy：偏迹计算 ρ_A=I/2、约化熵=ln2（纯态 S(AB)=0 为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-bell-vn#2",
+   "contract": "EXT-bell-vn",
+   "idx": 2,
+   "text": "Preskill Eq.5.216",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "密度矩阵Trρ=1",
+     "偏迹",
+     "量子公设"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "2×2 对角 toy：偏迹计算 ρ_A=I/2、约化熵=ln2（纯态 S(AB)=0 为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-bell-vn#3",
+   "contract": "EXT-bell-vn",
+   "idx": 3,
+   "text": "子代理卡4",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "密度矩阵Trρ=1",
+     "偏迹",
+     "量子公设"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "2×2 对角 toy：偏迹计算 ρ_A=I/2、约化熵=ln2（纯态 S(AB)=0 为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-bell-vn#4",
+   "contract": "EXT-bell-vn",
+   "idx": 4,
+   "text": "MetaModel.lean:bellAmp/bellRhoA/bellRhoA_diag/offdiag/is_half_I/bell_reduced_entropy_ln2/bell_verified（Round6 内证，N&C §2.4.3）",
+   "kinds": [
+    "lean_local",
+    "authority"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "bellAmp",
+     "file": "MetaModel.lean",
+     "line": 523,
+     "decl_kind": "def"
+    },
+    {
+     "name": "bellRhoA",
+     "file": "MetaModel.lean",
+     "line": 526,
+     "decl_kind": "def"
+    },
+    {
+     "name": "bellRhoA_diag",
+     "file": "MetaModel.lean",
+     "line": 530,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "bell_reduced_entropy_ln2",
+     "file": "MetaModel.lean",
+     "line": 545,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "bell_verified",
+     "file": "MetaModel.lean",
+     "line": 551,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [
+    "offdiag",
+    "is_half_I"
+   ],
+   "conditions_from_contract": {
+    "assumptions": [
+     "密度矩阵Trρ=1",
+     "偏迹",
+     "量子公设"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "2×2 对角 toy：偏迹计算 ρ_A=I/2、约化熵=ln2（纯态 S(AB)=0 为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-bell-vn#5",
+   "contract": "EXT-bell-vn",
+   "idx": 5,
+   "text": "MetaModel.lean:density_structure_verified（一般密度矩阵/偏迹/熵结构，Bell 是 n=2 实例）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "density_structure_verified",
+     "file": "MetaModel.lean",
+     "line": 1372,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "密度矩阵Trρ=1",
+     "偏迹",
+     "量子公设"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "2×2 对角 toy：偏迹计算 ρ_A=I/2、约化熵=ln2（纯态 S(AB)=0 为外部输入）"
+   }
+  },
+  {
+   "ref_id": "EXT-photoelectric#0",
+   "contract": "EXT-photoelectric",
+   "idx": 0,
+   "text": "thread §10 光电行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "光量子",
+     "逸出功W",
+     "单色/材料"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "单色光、单电子、逸出功 W：Kmax=hν−W 阈值（物理假设，未 Lean）"
+   }
+  },
+  {
+   "ref_id": "EXT-photoelectric#1",
+   "contract": "EXT-photoelectric",
+   "idx": 1,
+   "text": "Einstein 1905 光量子§8",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "光量子",
+     "逸出功W",
+     "单色/材料"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "单色光、单电子、逸出功 W：Kmax=hν−W 阈值（物理假设，未 Lean）"
+   }
+  },
+  {
+   "ref_id": "EXT-photoelectric#2",
+   "contract": "EXT-photoelectric",
+   "idx": 2,
+   "text": "Millikan 1916",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "光量子",
+     "逸出功W",
+     "单色/材料"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "单色光、单电子、逸出功 W：Kmax=hν−W 阈值（物理假设，未 Lean）"
+   }
+  },
+  {
+   "ref_id": "EXT-photoelectric#3",
+   "contract": "EXT-photoelectric",
+   "idx": 3,
+   "text": "子代理卡3",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "光量子",
+     "逸出功W",
+     "单色/材料"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "单色光、单电子、逸出功 W：Kmax=hν−W 阈值（物理假设，未 Lean）"
+   }
+  },
+  {
+   "ref_id": "EXT-parity#0",
+   "contract": "EXT-parity",
+   "idx": 0,
+   "text": "thread §10 宇称行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "弱β衰变",
+     "极化核",
+     "V−A(后续)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "Z2 Bool 符号结构（MutualReference8）已 Lean；弱相互作用 P 破缺为物理实验事实未 Lean"
+   }
+  },
+  {
+   "ref_id": "EXT-parity#1",
+   "contract": "EXT-parity",
+   "idx": 1,
+   "text": "Lee-Yang 1956",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "弱β衰变",
+     "极化核",
+     "V−A(后续)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "Z2 Bool 符号结构（MutualReference8）已 Lean；弱相互作用 P 破缺为物理实验事实未 Lean"
+   }
+  },
+  {
+   "ref_id": "EXT-parity#2",
+   "contract": "EXT-parity",
+   "idx": 2,
+   "text": "Wu 1957",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "弱β衰变",
+     "极化核",
+     "V−A(后续)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "Z2 Bool 符号结构（MutualReference8）已 Lean；弱相互作用 P 破缺为物理实验事实未 Lean"
+   }
+  },
+  {
+   "ref_id": "EXT-parity#3",
+   "contract": "EXT-parity",
+   "idx": 3,
+   "text": "F-G 1958",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "弱β衰变",
+     "极化核",
+     "V−A(后续)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "Z2 Bool 符号结构（MutualReference8）已 Lean；弱相互作用 P 破缺为物理实验事实未 Lean"
+   }
+  },
+  {
+   "ref_id": "EXT-parity#4",
+   "contract": "EXT-parity",
+   "idx": 4,
+   "text": "子代理卡4",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "弱β衰变",
+     "极化核",
+     "V−A(后续)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "Z2 Bool 符号结构（MutualReference8）已 Lean；弱相互作用 P 破缺为物理实验事实未 Lean"
+   }
+  },
+  {
+   "ref_id": "EXT-gr#0",
+   "contract": "EXT-gr",
+   "idx": 0,
+   "text": "thread §10 GR行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Lorentz流形",
+     "Levi-Civita",
+     "EFE",
+     "局部tetrad"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "Lorentz 流形/Levi-Civita/EFE/局部 tetrad 为一般框架；Lean 仅证平坦极限测地线=惯性直线"
+   }
+  },
+  {
+   "ref_id": "EXT-gr#1",
+   "contract": "EXT-gr",
+   "idx": 1,
+   "text": "Carroll §3/§4 R5",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Lorentz流形",
+     "Levi-Civita",
+     "EFE",
+     "局部tetrad"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "Lorentz 流形/Levi-Civita/EFE/局部 tetrad 为一般框架；Lean 仅证平坦极限测地线=惯性直线"
+   }
+  },
+  {
+   "ref_id": "EXT-gr#2",
+   "contract": "EXT-gr",
+   "idx": 2,
+   "text": "Wald/MTW",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Lorentz流形",
+     "Levi-Civita",
+     "EFE",
+     "局部tetrad"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "Lorentz 流形/Levi-Civita/EFE/局部 tetrad 为一般框架；Lean 仅证平坦极限测地线=惯性直线"
+   }
+  },
+  {
+   "ref_id": "EXT-rt-erepr-jacobson#0",
+   "contract": "EXT-rt-erepr-jacobson",
+   "idx": 0,
+   "text": "thread §10 RT行",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "AdS/CFT",
+     "全息",
+     "半经典",
+     "MVEH(假设)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "候选：AdS/CFT+全息+半经典+MVEH 假设下的 RT/ER=EPR/Jacobson 对应（原文 proposed/suggest/conditional）"
+   }
+  },
+  {
+   "ref_id": "EXT-rt-erepr-jacobson#1",
+   "contract": "EXT-rt-erepr-jacobson",
+   "idx": 1,
+   "text": "RT hep-th/0603001",
+   "kinds": [
+    "external_conjecture"
+   ],
+   "primary": "external_conjecture",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "AdS/CFT",
+     "全息",
+     "半经典",
+     "MVEH(假设)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "候选：AdS/CFT+全息+半经典+MVEH 假设下的 RT/ER=EPR/Jacobson 对应（原文 proposed/suggest/conditional）"
+   }
+  },
+  {
+   "ref_id": "EXT-rt-erepr-jacobson#2",
+   "contract": "EXT-rt-erepr-jacobson",
+   "idx": 2,
+   "text": "ER=EPR 1306.0533 §6",
+   "kinds": [
+    "external_conjecture"
+   ],
+   "primary": "external_conjecture",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "AdS/CFT",
+     "全息",
+     "半经典",
+     "MVEH(假设)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "候选：AdS/CFT+全息+半经典+MVEH 假设下的 RT/ER=EPR/Jacobson 对应（原文 proposed/suggest/conditional）"
+   }
+  },
+  {
+   "ref_id": "EXT-rt-erepr-jacobson#3",
+   "contract": "EXT-rt-erepr-jacobson",
+   "idx": 3,
+   "text": "Jacobson 1505.04753 §IV Eq.21",
+   "kinds": [
+    "external_conjecture"
+   ],
+   "primary": "external_conjecture",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "AdS/CFT",
+     "全息",
+     "半经典",
+     "MVEH(假设)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "候选：AdS/CFT+全息+半经典+MVEH 假设下的 RT/ER=EPR/Jacobson 对应（原文 proposed/suggest/conditional）"
+   }
+  },
+  {
+   "ref_id": "EXT-rt-erepr-jacobson#4",
+   "contract": "EXT-rt-erepr-jacobson",
+   "idx": 4,
+   "text": "子代理卡5/6/7",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "AdS/CFT",
+     "全息",
+     "半经典",
+     "MVEH(假设)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "候选：AdS/CFT+全息+半经典+MVEH 假设下的 RT/ER=EPR/Jacobson 对应（原文 proposed/suggest/conditional）"
+   }
+  },
+  {
+   "ref_id": "YU-type1-interpret#0",
+   "contract": "YU-type1-interpret",
+   "idx": 0,
+   "text": "DERIVATION §0/§2.4",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义一类错误/高维H/错认算子/误差率"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已证内核仅弦弧不等式（MR9）；「一类错误=高维投影/影子/区间」解释层未形式化"
+   }
+  },
+  {
+   "ref_id": "YU-type1-interpret#1",
+   "contract": "YU-type1-interpret",
+   "idx": 1,
+   "text": "thread §4/§7",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义一类错误/高维H/错认算子/误差率"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已证内核仅弦弧不等式（MR9）；「一类错误=高维投影/影子/区间」解释层未形式化"
+   }
+  },
+  {
+   "ref_id": "YU-type1-interpret#2",
+   "contract": "YU-type1-interpret",
+   "idx": 2,
+   "text": "MR9",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义一类错误/高维H/错认算子/误差率"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已证内核仅弦弧不等式（MR9）；「一类错误=高维投影/影子/区间」解释层未形式化"
+   }
+  },
+  {
+   "ref_id": "YU-type1-interpret#3",
+   "contract": "YU-type1-interpret",
+   "idx": 3,
+   "text": "RECHECK K2",
+   "kinds": [
+    "audit_record"
+   ],
+   "primary": "audit_record",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义一类错误/高维H/错认算子/误差率"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "已证内核仅弦弧不等式（MR9）；「一类错误=高维投影/影子/区间」解释层未形式化"
+   }
+  },
+  {
+   "ref_id": "U3-general-equation#0",
+   "contract": "U3-general-equation",
+   "idx": 0,
+   "text": "总账 U3:47",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/共同模型",
+     "全息需 RT(提案)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "toy 读数熵=ln2 已证；一般无条件等式有反例（经典信息损失 0≠ln2，BridgeLn2）"
+   }
+  },
+  {
+   "ref_id": "U3-general-equation#1",
+   "contract": "U3-general-equation",
+   "idx": 1,
+   "text": "BridgeLn2 反例",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/共同模型",
+     "全息需 RT(提案)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "toy 读数熵=ln2 已证；一般无条件等式有反例（经典信息损失 0≠ln2，BridgeLn2）"
+   }
+  },
+  {
+   "ref_id": "U3-general-equation#2",
+   "contract": "U3-general-equation",
+   "idx": 2,
+   "text": "RT proposed",
+   "kinds": [
+    "external_conjecture"
+   ],
+   "primary": "external_conjecture",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/共同模型",
+     "全息需 RT(提案)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "toy 读数熵=ln2 已证；一般无条件等式有反例（经典信息损失 0≠ln2，BridgeLn2）"
+   }
+  },
+  {
+   "ref_id": "U3-general-equation#3",
+   "contract": "U3-general-equation",
+   "idx": 3,
+   "text": "NL-06",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/共同模型",
+     "全息需 RT(提案)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "toy 读数熵=ln2 已证；一般无条件等式有反例（经典信息损失 0≠ln2，BridgeLn2）"
+   }
+  },
+  {
+   "ref_id": "U3-general-equation#4",
+   "contract": "U3-general-equation",
+   "idx": 4,
+   "text": "README:56",
+   "kinds": [
+    "audit_record",
+    "internal_derivation"
+   ],
+   "primary": "audit_record",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "待定义损失泛函/熵/偏迹/共同模型",
+     "全息需 RT(提案)"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "toy 读数熵=ln2 已证；一般无条件等式有反例（经典信息损失 0≠ln2，BridgeLn2）"
+   }
+  },
+  {
+   "ref_id": "HEB-struct-coupling#0",
+   "contract": "HEB-struct-coupling",
+   "idx": 0,
+   "text": "阿余口径：启发=结构耦合，相似点耦合→连接→重组",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "两结构 A,B",
+     "共享子结构 S",
+     "耦合映射 f,g",
+     "重组沿 S 约束"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "任意类型 A,B,S 的集合层纤维积结构耦合 + 函子两律（保恒等/保合成/自然性）+ 相似点检测（Z2 实例）"
+   }
+  },
+  {
+   "ref_id": "HEB-struct-coupling#1",
+   "contract": "HEB-struct-coupling",
+   "idx": 1,
+   "text": "MetaModel.lean:structCoupling/coupling_preserves_shared/recombine_projects/same_freq_is_struct_coupling/struct_coupling_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "structCoupling",
+     "file": "MetaModel.lean",
+     "line": 739,
+     "decl_kind": "def"
+    },
+    {
+     "name": "coupling_preserves_shared",
+     "file": "MetaModel.lean",
+     "line": 743,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "recombine_projects",
+     "file": "MetaModel.lean",
+     "line": 751,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "same_freq_is_struct_coupling",
+     "file": "MetaModel.lean",
+     "line": 763,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "struct_coupling_verified",
+     "file": "MetaModel.lean",
+     "line": 772,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "两结构 A,B",
+     "共享子结构 S",
+     "耦合映射 f,g",
+     "重组沿 S 约束"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "任意类型 A,B,S 的集合层纤维积结构耦合 + 函子两律（保恒等/保合成/自然性）+ 相似点检测（Z2 实例）"
+   }
+  },
+  {
+   "ref_id": "HEB-struct-coupling#2",
+   "contract": "HEB-struct-coupling",
+   "idx": 2,
+   "text": "SAME_ASSUMPTIONS_BRIDGE 四分（共享子结构=第3类交集模型）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "两结构 A,B",
+     "共享子结构 S",
+     "耦合映射 f,g",
+     "重组沿 S 约束"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "任意类型 A,B,S 的集合层纤维积结构耦合 + 函子两律（保恒等/保合成/自然性）+ 相似点检测（Z2 实例）"
+   }
+  },
+  {
+   "ref_id": "HEB-struct-coupling#3",
+   "contract": "HEB-struct-coupling",
+   "idx": 3,
+   "text": "MetaModel.lean:coupling_lift/coupling_naturality/coupling_lift_id/coupling_functorial_verified（函子性深化，78 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "coupling_lift",
+     "file": "MetaModel.lean",
+     "line": 780,
+     "decl_kind": "def"
+    },
+    {
+     "name": "coupling_naturality",
+     "file": "MetaModel.lean",
+     "line": 790,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "coupling_lift_id",
+     "file": "MetaModel.lean",
+     "line": 801,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "coupling_functorial_verified",
+     "file": "MetaModel.lean",
+     "line": 808,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "两结构 A,B",
+     "共享子结构 S",
+     "耦合映射 f,g",
+     "重组沿 S 约束"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "任意类型 A,B,S 的集合层纤维积结构耦合 + 函子两律（保恒等/保合成/自然性）+ 相似点检测（Z2 实例）"
+   }
+  },
+  {
+   "ref_id": "HEB-struct-coupling#4",
+   "contract": "HEB-struct-coupling",
+   "idx": 4,
+   "text": "MetaModel.lean:coupling_lift_comp/coupling_functor_laws（函子合成律，80 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "coupling_lift_comp",
+     "file": "MetaModel.lean",
+     "line": 820,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "coupling_functor_laws",
+     "file": "MetaModel.lean",
+     "line": 835,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "两结构 A,B",
+     "共享子结构 S",
+     "耦合映射 f,g",
+     "重组沿 S 约束"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "任意类型 A,B,S 的集合层纤维积结构耦合 + 函子两律（保恒等/保合成/自然性）+ 相似点检测（Z2 实例）"
+   }
+  },
+  {
+   "ref_id": "HEB-struct-coupling#5",
+   "contract": "HEB-struct-coupling",
+   "idx": 5,
+   "text": "MetaModel.lean:similarCoupling/similarCoupling_nonempty/similar_implies_structCoupling/parityQM/parityDEC/z2_similarity_coupling/similarity_detection_verified（相似点检测，140 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "similarCoupling",
+     "file": "MetaModel.lean",
+     "line": 1419,
+     "decl_kind": "def"
+    },
+    {
+     "name": "similarCoupling_nonempty",
+     "file": "MetaModel.lean",
+     "line": 1423,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "similar_implies_structCoupling",
+     "file": "MetaModel.lean",
+     "line": 1430,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "parityQM",
+     "file": "MetaModel.lean",
+     "line": 1438,
+     "decl_kind": "def"
+    },
+    {
+     "name": "parityDEC",
+     "file": "MetaModel.lean",
+     "line": 1439,
+     "decl_kind": "def"
+    },
+    {
+     "name": "z2_similarity_coupling",
+     "file": "MetaModel.lean",
+     "line": 1441,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "similarity_detection_verified",
+     "file": "MetaModel.lean",
+     "line": 1448,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "两结构 A,B",
+     "共享子结构 S",
+     "耦合映射 f,g",
+     "重组沿 S 约束"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "任意类型 A,B,S 的集合层纤维积结构耦合 + 函子两律（保恒等/保合成/自然性）+ 相似点检测（Z2 实例）"
+   }
+  },
+  {
+   "ref_id": "YU-three-sides-shared#0",
+   "contract": "YU-three-sides-shared",
+   "idx": 0,
+   "text": "DERIVATION §2-4",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "三侧面各自模型",
+     "共享子结构 S",
+     "结构耦合映射"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "具体共享点：Z2（Bool 耦合）、投影非单射、平移不变群作用 relDiff_shift"
+   }
+  },
+  {
+   "ref_id": "YU-three-sides-shared#1",
+   "contract": "YU-three-sides-shared",
+   "idx": 1,
+   "text": "thread §5/§10",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "三侧面各自模型",
+     "共享子结构 S",
+     "结构耦合映射"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "具体共享点：Z2（Bool 耦合）、投影非单射、平移不变群作用 relDiff_shift"
+   }
+  },
+  {
+   "ref_id": "YU-three-sides-shared#2",
+   "contract": "YU-three-sides-shared",
+   "idx": 2,
+   "text": "MetaModel.lean:z2_shared_struct/projection_shared_noninjective/group_action_shared/three_sides_shared_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "z2_shared_struct",
+     "file": "MetaModel.lean",
+     "line": 929,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "projection_shared_noninjective",
+     "file": "MetaModel.lean",
+     "line": 935,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "group_action_shared",
+     "file": "MetaModel.lean",
+     "line": 941,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "three_sides_shared_verified",
+     "file": "MetaModel.lean",
+     "line": 948,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "三侧面各自模型",
+     "共享子结构 S",
+     "结构耦合映射"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "具体共享点：Z2（Bool 耦合）、投影非单射、平移不变群作用 relDiff_shift"
+   }
+  },
+  {
+   "ref_id": "YU-three-sides-shared#3",
+   "contract": "YU-three-sides-shared",
+   "idx": 3,
+   "text": "RECHECK G7 三侧面同构开放",
+   "kinds": [
+    "audit_record"
+   ],
+   "primary": "audit_record",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "三侧面各自模型",
+     "共享子结构 S",
+     "结构耦合映射"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "具体共享点：Z2（Bool 耦合）、投影非单射、平移不变群作用 relDiff_shift"
+   }
+  },
+  {
+   "ref_id": "YU-emergence#0",
+   "contract": "YU-emergence",
+   "idx": 0,
+   "text": "thread §5（连续=离散涌现）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "离散结构序列",
+     "极限/余极限",
+     "线性相位 toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性/有限维离散相位→连续的涌现实例（discrete_to_continuous 等）"
+   }
+  },
+  {
+   "ref_id": "YU-emergence#1",
+   "contract": "YU-emergence",
+   "idx": 1,
+   "text": "MetaModel.lean:discretePhase/discrete_to_continuous/emergence_linear_instance/discrete_translation_emergence/emergence_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "discretePhase",
+     "file": "MetaModel.lean",
+     "line": 960,
+     "decl_kind": "def"
+    },
+    {
+     "name": "discrete_to_continuous",
+     "file": "MetaModel.lean",
+     "line": 963,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "emergence_linear_instance",
+     "file": "MetaModel.lean",
+     "line": 969,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "discrete_translation_emergence",
+     "file": "MetaModel.lean",
+     "line": 975,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "emergence_verified",
+     "file": "MetaModel.lean",
+     "line": 982,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "离散结构序列",
+     "极限/余极限",
+     "线性相位 toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性/有限维离散相位→连续的涌现实例（discrete_to_continuous 等）"
+   }
+  },
+  {
+   "ref_id": "YU-emergence#2",
+   "contract": "YU-emergence",
+   "idx": 2,
+   "text": "RECHECK G8 开放",
+   "kinds": [
+    "audit_record"
+   ],
+   "primary": "audit_record",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "离散结构序列",
+     "极限/余极限",
+     "线性相位 toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性/有限维离散相位→连续的涌现实例（discrete_to_continuous 等）"
+   }
+  },
+  {
+   "ref_id": "HYP-one-infinity#0",
+   "contract": "HYP-one-infinity",
+   "idx": 0,
+   "text": "阿余假设（数论接元语）",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "1=全耦合平凡底",
+     "第一切=跳步±1/补配对+1",
+     "涌现同频连续=1+1=2 生成等价（待验）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点已证：fullCoupling Δω=0、1 轴→2 卦限、1+1=2、切分=加法、收缩根 1"
+   }
+  },
+  {
+   "ref_id": "HYP-one-infinity#1",
+   "contract": "HYP-one-infinity",
+   "idx": 1,
+   "text": "number_theory_discrete.json（数论=耦合切分表述/跳步切/收缩根2的幂）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "1=全耦合平凡底",
+     "第一切=跳步±1/补配对+1",
+     "涌现同频连续=1+1=2 生成等价（待验）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点已证：fullCoupling Δω=0、1 轴→2 卦限、1+1=2、切分=加法、收缩根 1"
+   }
+  },
+  {
+   "ref_id": "HYP-one-infinity#2",
+   "contract": "HYP-one-infinity",
+   "idx": 2,
+   "text": "数论原理_六条（切/配对/跳步/补配对/不变量）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "1=全耦合平凡底",
+     "第一切=跳步±1/补配对+1",
+     "涌现同频连续=1+1=2 生成等价（待验）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点已证：fullCoupling Δω=0、1 轴→2 卦限、1+1=2、切分=加法、收缩根 1"
+   }
+  },
+  {
+   "ref_id": "HYP-one-infinity#3",
+   "contract": "HYP-one-infinity",
+   "idx": 3,
+   "text": "MetaModel.lean:fullCoupling/first_cut_one_to_two/one_plus_one_eq_two/first_cut_additive/contraction_root_one/one_infinity_hypothesis_anchors",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "fullCoupling",
+     "file": "MetaModel.lean",
+     "line": 993,
+     "decl_kind": "def"
+    },
+    {
+     "name": "first_cut_one_to_two",
+     "file": "MetaModel.lean",
+     "line": 1000,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "one_plus_one_eq_two",
+     "file": "MetaModel.lean",
+     "line": 1005,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "first_cut_additive",
+     "file": "MetaModel.lean",
+     "line": 1008,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "contraction_root_one",
+     "file": "MetaModel.lean",
+     "line": 1013,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "one_infinity_hypothesis_anchors",
+     "file": "MetaModel.lean",
+     "line": 1019,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "1=全耦合平凡底",
+     "第一切=跳步±1/补配对+1",
+     "涌现同频连续=1+1=2 生成等价（待验）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点已证：fullCoupling Δω=0、1 轴→2 卦限、1+1=2、切分=加法、收缩根 1"
+   }
+  },
+  {
+   "ref_id": "HYP-one-infinity#4",
+   "contract": "HYP-one-infinity",
+   "idx": 4,
+   "text": "AGENTS 口径：惯性参照系同频平凡底无限基座",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "1=全耦合平凡底",
+     "第一切=跳步±1/补配对+1",
+     "涌现同频连续=1+1=2 生成等价（待验）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点已证：fullCoupling Δω=0、1 轴→2 卦限、1+1=2、切分=加法、收缩根 1"
+   }
+  },
+  {
+   "ref_id": "HYP-general-to-special#0",
+   "contract": "HYP-general-to-special",
+   "idx": 0,
+   "text": "阿余：广义回到1狭义猜想结构",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "收缩映射 contractStep/collatzStep",
+     "1=狭义平凡底吸引子",
+     "一般任意态→1（猜想）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1"
+   }
+  },
+  {
+   "ref_id": "HYP-general-to-special#1",
+   "contract": "HYP-general-to-special",
+   "idx": 1,
+   "text": "number_theory_discrete（收缩根2的幂吸引子）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "收缩映射 contractStep/collatzStep",
+     "1=狭义平凡底吸引子",
+     "一般任意态→1（猜想）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1"
+   }
+  },
+  {
+   "ref_id": "HYP-general-to-special#2",
+   "contract": "HYP-general-to-special",
+   "idx": 2,
+   "text": "数论原理六条（不变量=收缩根）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "收缩映射 contractStep/collatzStep",
+     "1=狭义平凡底吸引子",
+     "一般任意态→1（猜想）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1"
+   }
+  },
+  {
+   "ref_id": "HYP-general-to-special#3",
+   "contract": "HYP-general-to-special",
+   "idx": 3,
+   "text": "MetaModel.lean:contractStep/power_two_contracts/iterate_contract_power_two/collatzStep/one_is_attractor/contraction_structure_verified/general_contraction_conjecture",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "contractStep",
+     "file": "MetaModel.lean",
+     "line": 1032,
+     "decl_kind": "def"
+    },
+    {
+     "name": "power_two_contracts",
+     "file": "MetaModel.lean",
+     "line": 1035,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "iterate_contract_power_two",
+     "file": "MetaModel.lean",
+     "line": 1039,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "collatzStep",
+     "file": "MetaModel.lean",
+     "line": 1053,
+     "decl_kind": "def"
+    },
+    {
+     "name": "one_is_attractor",
+     "file": "MetaModel.lean",
+     "line": 1055,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "contraction_structure_verified",
+     "file": "MetaModel.lean",
+     "line": 1060,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "general_contraction_conjecture",
+     "file": "MetaModel.lean",
+     "line": 1067,
+     "decl_kind": "def"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "收缩映射 contractStep/collatzStep",
+     "1=狭义平凡底吸引子",
+     "一般任意态→1（猜想）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1"
+   }
+  },
+  {
+   "ref_id": "HYP-general-to-special#4",
+   "contract": "HYP-general-to-special",
+   "idx": 4,
+   "text": "Collatz 猜想数学未证",
+   "kinds": [
+    "external_conjecture"
+   ],
+   "primary": "external_conjecture",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "收缩映射 contractStep/collatzStep",
+     "1=狭义平凡底吸引子",
+     "一般任意态→1（猜想）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1"
+   }
+  },
+  {
+   "ref_id": "HYP-general-to-special#5",
+   "contract": "HYP-general-to-special",
+   "idx": 5,
+   "text": "MetaModel.lean:halve_power_two_mul/contraction_closed_under_power_two（收缩2ⁿ乘法封闭，107 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "halve_power_two_mul",
+     "file": "MetaModel.lean",
+     "line": 1075,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "contraction_closed_under_power_two",
+     "file": "MetaModel.lean",
+     "line": 1085,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "收缩映射 contractStep/collatzStep",
+     "1=狭义平凡底吸引子",
+     "一般任意态→1（猜想）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1"
+   }
+  },
+  {
+   "ref_id": "HYP-general-to-special#6",
+   "contract": "HYP-general-to-special",
+   "idx": 6,
+   "text": "MetaModel.lean:three_contracts/five_contracts/seven_contracts/odd_contraction_instances（奇数3/5/7收缩特例，121 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "three_contracts",
+     "file": "MetaModel.lean",
+     "line": 1208,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "five_contracts",
+     "file": "MetaModel.lean",
+     "line": 1211,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "seven_contracts",
+     "file": "MetaModel.lean",
+     "line": 1214,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "odd_contraction_instances",
+     "file": "MetaModel.lean",
+     "line": 1218,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "收缩映射 contractStep/collatzStep",
+     "1=狭义平凡底吸引子",
+     "一般任意态→1（猜想）"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "可证特例：2ⁿ→1、1 吸引子、2ⁿ 乘法封闭、奇数 3/5/7→1、1→4→2→1"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-sr-cut#0",
+   "contract": "HYP-gr-sr-cut",
+   "idx": 0,
+   "text": "阿余猜想（GR/SR 切分观测+无限回狭义）",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "GR 局部惯性=SR（EEP）",
+     "观测丢自身项（二类）",
+     "无限切分收缩回 1（收缩根）",
+     "一般等价待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点+cutObservation 函子（保恒等/保合成/非单射/平坦保 SR）已证；耦合信息 I=2ln2>0"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-sr-cut#1",
+   "contract": "HYP-gr-sr-cut",
+   "idx": 1,
+   "text": "Carroll §4 EEP 局部惯性=SR（外部权威）",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "GR 局部惯性=SR（EEP）",
+     "观测丢自身项（二类）",
+     "无限切分收缩回 1（收缩根）",
+     "一般等价待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点+cutObservation 函子（保恒等/保合成/非单射/平坦保 SR）已证；耦合信息 I=2ln2>0"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-sr-cut#2",
+   "contract": "HYP-gr-sr-cut",
+   "idx": 2,
+   "text": "CAUSAL §0 二类源头/一类结果",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "GR 局部惯性=SR（EEP）",
+     "观测丢自身项（二类）",
+     "无限切分收缩回 1（收缩根）",
+     "一般等价待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点+cutObservation 函子（保恒等/保合成/非单射/平坦保 SR）已证；耦合信息 I=2ln2>0"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-sr-cut#3",
+   "contract": "HYP-gr-sr-cut",
+   "idx": 3,
+   "text": "MetaModel.lean:gr_local_inertial_is_sr/bidirectionalFreq/obsProjection/obs_projection_loses_self/infinite_cut_returns_to_one/gr_sr_conjecture_anchors",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "gr_local_inertial_is_sr",
+     "file": "MetaModel.lean",
+     "line": 1103,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "bidirectionalFreq",
+     "file": "MetaModel.lean",
+     "line": 1108,
+     "decl_kind": "def"
+    },
+    {
+     "name": "obsProjection",
+     "file": "MetaModel.lean",
+     "line": 1112,
+     "decl_kind": "def"
+    },
+    {
+     "name": "obs_projection_loses_self",
+     "file": "MetaModel.lean",
+     "line": 1114,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "infinite_cut_returns_to_one",
+     "file": "MetaModel.lean",
+     "line": 1127,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "gr_sr_conjecture_anchors",
+     "file": "MetaModel.lean",
+     "line": 1135,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "GR 局部惯性=SR（EEP）",
+     "观测丢自身项（二类）",
+     "无限切分收缩回 1（收缩根）",
+     "一般等价待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点+cutObservation 函子（保恒等/保合成/非单射/平坦保 SR）已证；耦合信息 I=2ln2>0"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-sr-cut#4",
+   "contract": "HYP-gr-sr-cut",
+   "idx": 4,
+   "text": "HYP-general-to-special 收缩根",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "GR 局部惯性=SR（EEP）",
+     "观测丢自身项（二类）",
+     "无限切分收缩回 1（收缩根）",
+     "一般等价待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点+cutObservation 函子（保恒等/保合成/非单射/平坦保 SR）已证；耦合信息 I=2ln2>0"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-sr-cut#5",
+   "contract": "HYP-gr-sr-cut",
+   "idx": 5,
+   "text": "MetaModel.lean:cutObservation/cutObservation_noninjective/cutObservation_flat_identity/grSrCoupling/cut_observation_functor_verified（切分观测函子，114 定理）；coupling_info_exchange（I=2ln2>0 已证）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "cutObservation",
+     "file": "MetaModel.lean",
+     "line": 1153,
+     "decl_kind": "def"
+    },
+    {
+     "name": "cutObservation_noninjective",
+     "file": "MetaModel.lean",
+     "line": 1156,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "cutObservation_flat_identity",
+     "file": "MetaModel.lean",
+     "line": 1163,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "grSrCoupling",
+     "file": "MetaModel.lean",
+     "line": 1168,
+     "decl_kind": "def"
+    },
+    {
+     "name": "cut_observation_functor_verified",
+     "file": "MetaModel.lean",
+     "line": 1173,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "GR 局部惯性=SR（EEP）",
+     "观测丢自身项（二类）",
+     "无限切分收缩回 1（收缩根）",
+     "一般等价待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点+cutObservation 函子（保恒等/保合成/非单射/平坦保 SR）已证；耦合信息 I=2ln2>0"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-sr-cut#6",
+   "contract": "HYP-gr-sr-cut",
+   "idx": 6,
+   "text": "MetaModel.lean:grMorphism/cutObservation_preserves_id/cutObservation_comp_sr/cut_observation_functor_laws（观测函子两律，117 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "grMorphism",
+     "file": "MetaModel.lean",
+     "line": 1186,
+     "decl_kind": "def"
+    },
+    {
+     "name": "cutObservation_preserves_id",
+     "file": "MetaModel.lean",
+     "line": 1189,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "cutObservation_comp_sr",
+     "file": "MetaModel.lean",
+     "line": 1194,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "cut_observation_functor_laws",
+     "file": "MetaModel.lean",
+     "line": 1200,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "GR 局部惯性=SR（EEP）",
+     "观测丢自身项（二类）",
+     "无限切分收缩回 1（收缩根）",
+     "一般等价待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "锚点+cutObservation 函子（保恒等/保合成/非单射/平坦保 SR）已证；耦合信息 I=2ln2>0"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-dec-topology#0",
+   "contract": "HYP-gr-dec-topology",
+   "idx": 0,
+   "text": "阿余旧研究假设（MR7 借相对论表述 DEC 拓扑/NcellHomology 切=∂/元语全貌四底层）",
+   "kinds": [
+    "lean_module",
+    "internal_hypothesis",
+    "internal_derivation"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Regge 离散化（曲率=缺陷角）",
+     "DEC ∂²=0 拓扑恒等式",
+     "单纯复形共存",
+     "全等价 GR=DEC 拓扑待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "关联已证：Regge 缺陷角、∂²=0 共存、Regge 作用量 toy（ΣA·δ 平坦 0/线性/正性）"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-dec-topology#1",
+   "contract": "HYP-gr-dec-topology",
+   "idx": 1,
+   "text": "Regge 1961；综述 arXiv:1812.06193（Regge 离散化爱因斯坦理论）",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Regge 离散化（曲率=缺陷角）",
+     "DEC ∂²=0 拓扑恒等式",
+     "单纯复形共存",
+     "全等价 GR=DEC 拓扑待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "关联已证：Regge 缺陷角、∂²=0 共存、Regge 作用量 toy（ΣA·δ 平坦 0/线性/正性）"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-dec-topology#2",
+   "contract": "HYP-gr-dec-topology",
+   "idx": 2,
+   "text": "MetaModel.lean:deficitAngle/flat_zero_deficit/curvature_nonzero_deficit/dec_topology_curvature_coexist/gr_curvature_dec_topology_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "deficitAngle",
+     "file": "MetaModel.lean",
+     "line": 1503,
+     "decl_kind": "def"
+    },
+    {
+     "name": "flat_zero_deficit",
+     "file": "MetaModel.lean",
+     "line": 1506,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "curvature_nonzero_deficit",
+     "file": "MetaModel.lean",
+     "line": 1510,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "dec_topology_curvature_coexist",
+     "file": "MetaModel.lean",
+     "line": 1525,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "gr_curvature_dec_topology_verified",
+     "file": "MetaModel.lean",
+     "line": 1535,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Regge 离散化（曲率=缺陷角）",
+     "DEC ∂²=0 拓扑恒等式",
+     "单纯复形共存",
+     "全等价 GR=DEC 拓扑待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "关联已证：Regge 缺陷角、∂²=0 共存、Regge 作用量 toy（ΣA·δ 平坦 0/线性/正性）"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-dec-topology#3",
+   "contract": "HYP-gr-dec-topology",
+   "idx": 3,
+   "text": "NcellHomology:24 ∂²=0 任意维",
+   "kinds": [
+    "lean_module"
+   ],
+   "primary": "lean_module",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Regge 离散化（曲率=缺陷角）",
+     "DEC ∂²=0 拓扑恒等式",
+     "单纯复形共存",
+     "全等价 GR=DEC 拓扑待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "关联已证：Regge 缺陷角、∂²=0 共存、Regge 作用量 toy（ΣA·δ 平坦 0/线性/正性）"
+   }
+  },
+  {
+   "ref_id": "HYP-gr-dec-topology#4",
+   "contract": "HYP-gr-dec-topology",
+   "idx": 4,
+   "text": "MetaModel.lean:reggeAction/reggeAction_flat_zero/reggeAction_additive/reggeAction_positive/regge_action_verified（Regge 作用量 toy，153 定理）",
+   "kinds": [
+    "lean_local",
+    "authority"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "reggeAction",
+     "file": "MetaModel.lean",
+     "line": 1547,
+     "decl_kind": "def"
+    },
+    {
+     "name": "reggeAction_flat_zero",
+     "file": "MetaModel.lean",
+     "line": 1551,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "reggeAction_additive",
+     "file": "MetaModel.lean",
+     "line": 1556,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "reggeAction_positive",
+     "file": "MetaModel.lean",
+     "line": 1566,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "regge_action_verified",
+     "file": "MetaModel.lean",
+     "line": 1576,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "Regge 离散化（曲率=缺陷角）",
+     "DEC ∂²=0 拓扑恒等式",
+     "单纯复形共存",
+     "全等价 GR=DEC 拓扑待验"
+    ],
+    "scope_regime": "candidate",
+    "scope_domain": "关联已证：Regge 缺陷角、∂²=0 共存、Regge 作用量 toy（ΣA·δ 平坦 0/线性/正性）"
+   }
+  },
+  {
+   "ref_id": "REL-circle-method-closure#0",
+   "contract": "REL-circle-method-closure",
+   "idx": 0,
+   "text": "阿余割圆术根源（DERIVATION §3/thread §4/MR9 弦<弧差距恒正）",
+   "kinds": [
+    "internal_hypothesis",
+    "internal_derivation"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "割圆弦代弧（投影有损）",
+     "精度递推 E_n=θ0/2^{n+1}",
+     "自身推动≥耦合",
+     "耦合递推→维度→相对时间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率"
+   }
+  },
+  {
+   "ref_id": "REL-circle-method-closure#1",
+   "contract": "REL-circle-method-closure",
+   "idx": 1,
+   "text": "MetaModel.lean:precisionError/precisionError_positive/halving/approaches_but_never_zero/self_push_implies_coupling/coupling_recursion_dimension/relative_time_back_to_sr/circle_method_closure_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "precisionError",
+     "file": "MetaModel.lean",
+     "line": 1640,
+     "decl_kind": "def"
+    },
+    {
+     "name": "precisionError_positive",
+     "file": "MetaModel.lean",
+     "line": 1643,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "self_push_implies_coupling",
+     "file": "MetaModel.lean",
+     "line": 1668,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "coupling_recursion_dimension",
+     "file": "MetaModel.lean",
+     "line": 1673,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "relative_time_back_to_sr",
+     "file": "MetaModel.lean",
+     "line": 1680,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "circle_method_closure_verified",
+     "file": "MetaModel.lean",
+     "line": 1687,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [
+    "halving",
+    "approaches_but_never_zero"
+   ],
+   "conditions_from_contract": {
+    "assumptions": [
+     "割圆弦代弧（投影有损）",
+     "精度递推 E_n=θ0/2^{n+1}",
+     "自身推动≥耦合",
+     "耦合递推→维度→相对时间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率"
+   }
+  },
+  {
+   "ref_id": "REL-circle-method-closure#2",
+   "contract": "REL-circle-method-closure",
+   "idx": 2,
+   "text": "MR9:chord_less_than_arc/chord_arc_gap_positive",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "割圆弦代弧（投影有损）",
+     "精度递推 E_n=θ0/2^{n+1}",
+     "自身推动≥耦合",
+     "耦合递推→维度→相对时间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率"
+   }
+  },
+  {
+   "ref_id": "REL-circle-method-closure#3",
+   "contract": "REL-circle-method-closure",
+   "idx": 3,
+   "text": "Archimedes 割圆术；Mathlib Real.sin_lt",
+   "kinds": [
+    "mathlib",
+    "authority"
+   ],
+   "primary": "mathlib",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "割圆弦代弧（投影有损）",
+     "精度递推 E_n=θ0/2^{n+1}",
+     "自身推动≥耦合",
+     "耦合递推→维度→相对时间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率"
+   }
+  },
+  {
+   "ref_id": "REL-circle-method-closure#4",
+   "contract": "REL-circle-method-closure",
+   "idx": 4,
+   "text": "MetaModel.lean:precisionError_halving_ratio/precisionError_explicit/precisionError_geometric_bound/chordArcGap/chordArcGap_positive/chordArcGap_bounded_by_arc/convergence_rate_verified（收敛速率，170 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "precisionError_halving_ratio",
+     "file": "MetaModel.lean",
+     "line": 1702,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "precisionError_geometric_bound",
+     "file": "MetaModel.lean",
+     "line": 1709,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "chordArcGap",
+     "file": "MetaModel.lean",
+     "line": 1720,
+     "decl_kind": "def"
+    },
+    {
+     "name": "chordArcGap_positive",
+     "file": "MetaModel.lean",
+     "line": 1723,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "chordArcGap_bounded_by_arc",
+     "file": "MetaModel.lean",
+     "line": 1730,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "convergence_rate_verified",
+     "file": "MetaModel.lean",
+     "line": 1747,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [
+    "precisionError_explicit"
+   ],
+   "conditions_from_contract": {
+    "assumptions": [
+     "割圆弦代弧（投影有损）",
+     "精度递推 E_n=θ0/2^{n+1}",
+     "自身推动≥耦合",
+     "耦合递推→维度→相对时间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率"
+   }
+  },
+  {
+   "ref_id": "REL-circle-method-closure#5",
+   "contract": "REL-circle-method-closure",
+   "idx": 5,
+   "text": "MetaModel.lean:singleChordGap/singleChordGap_nonneg/singleChordGap_cubic_bound/singleChordGap_halving_bound/single_chord_rate_verified（单弦差Taylor界，174 定理）；Mathlib Real.abs_sub_sin_le",
+   "kinds": [
+    "lean_local",
+    "mathlib"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "singleChordGap",
+     "file": "MetaModel.lean",
+     "line": 1760,
+     "decl_kind": "def"
+    },
+    {
+     "name": "singleChordGap_nonneg",
+     "file": "MetaModel.lean",
+     "line": 1763,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "singleChordGap_cubic_bound",
+     "file": "MetaModel.lean",
+     "line": 1769,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "singleChordGap_halving_bound",
+     "file": "MetaModel.lean",
+     "line": 1783,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "single_chord_rate_verified",
+     "file": "MetaModel.lean",
+     "line": 1793,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "割圆弦代弧（投影有损）",
+     "精度递推 E_n=θ0/2^{n+1}",
+     "自身推动≥耦合",
+     "耦合递推→维度→相对时间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率"
+   }
+  },
+  {
+   "ref_id": "REL-circle-method-closure#6",
+   "contract": "REL-circle-method-closure",
+   "idx": 6,
+   "text": "MetaModel.lean:singleChordGap_squeeze/singleChordGap_ratio_upper/singleChordGap_squeeze_zero/singleChordGap_asymptotic_ratio（夹逼比率上界，177 定理）；Mathlib sin_ge_sub_cube/sin_le",
+   "kinds": [
+    "lean_local",
+    "mathlib"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "singleChordGap_squeeze",
+     "file": "MetaModel.lean",
+     "line": 1803,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "singleChordGap_ratio_upper",
+     "file": "MetaModel.lean",
+     "line": 1813,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "singleChordGap_squeeze_zero",
+     "file": "MetaModel.lean",
+     "line": 1821,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "singleChordGap_asymptotic_ratio",
+     "file": "MetaModel.lean",
+     "line": 1828,
+     "decl_kind": "def"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "割圆弦代弧（投影有损）",
+     "精度递推 E_n=θ0/2^{n+1}",
+     "自身推动≥耦合",
+     "耦合递推→维度→相对时间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率"
+   }
+  },
+  {
+   "ref_id": "REL-circle-method-closure#7",
+   "contract": "REL-circle-method-closure",
+   "idx": 7,
+   "text": "MetaModel.lean:perimeterDeficit/perimeterDeficit_eq/nonneg/cubic_bound/ratio_upper/perimeter_deficit_verified（周长亏比率1/4，182 定理）",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "perimeterDeficit",
+     "file": "MetaModel.lean",
+     "line": 1838,
+     "decl_kind": "def"
+    },
+    {
+     "name": "perimeterDeficit_eq",
+     "file": "MetaModel.lean",
+     "line": 1842,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "perimeter_deficit_verified",
+     "file": "MetaModel.lean",
+     "line": 1884,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [
+    "nonneg",
+    "cubic_bound",
+    "ratio_upper"
+   ],
+   "conditions_from_contract": {
+    "assumptions": [
+     "割圆弦代弧（投影有损）",
+     "精度递推 E_n=θ0/2^{n+1}",
+     "自身推动≥耦合",
+     "耦合递推→维度→相对时间"
+    ],
+    "scope_regime": "exact",
+    "scope_domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率"
+   }
+  },
+  {
+   "ref_id": "INT-projection-loss-unified#0",
+   "contract": "INT-projection-loss-unified",
+   "idx": 0,
+   "text": "阿余大模型逻辑（小模型参考→整合即证伪→分层推理）",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考依据）",
+     "共享结构：投影丢信息→读数熵增",
+     "均匀二点实例"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "均匀二点实例的统一读数熵=ln2（S5/纠缠/退相干）且≠经典信息损失 0"
+   }
+  },
+  {
+   "ref_id": "INT-projection-loss-unified#1",
+   "contract": "INT-projection-loss-unified",
+   "idx": 1,
+   "text": "MetaModel.lean:unifiedProjectionLoss/unify_S5_entropy/unify_entanglement/unify_decoherence/unified_loss_positive/unify_falsification_check/big_model_integration_verified",
+   "kinds": [
+    "lean_local",
+    "lean_module"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "unifiedProjectionLoss",
+     "file": "MetaModel.lean",
+     "line": 1904,
+     "decl_kind": "def"
+    },
+    {
+     "name": "unify_S5_entropy",
+     "file": "MetaModel.lean",
+     "line": 1907,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_entanglement",
+     "file": "MetaModel.lean",
+     "line": 1911,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_decoherence",
+     "file": "MetaModel.lean",
+     "line": 1916,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unified_loss_positive",
+     "file": "MetaModel.lean",
+     "line": 1922,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_falsification_check",
+     "file": "MetaModel.lean",
+     "line": 1928,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "big_model_integration_verified",
+     "file": "MetaModel.lean",
+     "line": 1939,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考依据）",
+     "共享结构：投影丢信息→读数熵增",
+     "均匀二点实例"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "均匀二点实例的统一读数熵=ln2（S5/纠缠/退相干）且≠经典信息损失 0"
+   }
+  },
+  {
+   "ref_id": "INT-projection-loss-unified#2",
+   "contract": "INT-projection-loss-unified",
+   "idx": 2,
+   "text": "子模型 S2/S3/S5/割圆/纠缠熵（参考依据）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考依据）",
+     "共享结构：投影丢信息→读数熵增",
+     "均匀二点实例"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "均匀二点实例的统一读数熵=ln2（S5/纠缠/退相干）且≠经典信息损失 0"
+   }
+  },
+  {
+   "ref_id": "INT-time-freq-dimension#0",
+   "contract": "INT-time-freq-dimension",
+   "idx": 0,
+   "text": "阿余大模型逻辑（整合即证伪分层推理）",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：耦合频率差→相对时间",
+     "线性相位 toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性相位 toy：相对时间 Δω·t、平移规范不变、同频零漂移"
+   }
+  },
+  {
+   "ref_id": "INT-time-freq-dimension#1",
+   "contract": "INT-time-freq-dimension",
+   "idx": 1,
+   "text": "MetaModel.lean:unifiedRelativeTime/unify_relative_time_phase/gauge/same_freq_zero/unified_time_gauge_invariant/unify_time_falsification_check/time_chain_integration_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "unifiedRelativeTime",
+     "file": "MetaModel.lean",
+     "line": 1956,
+     "decl_kind": "def"
+    },
+    {
+     "name": "unify_relative_time_phase",
+     "file": "MetaModel.lean",
+     "line": 1959,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unified_time_gauge_invariant",
+     "file": "MetaModel.lean",
+     "line": 1976,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_time_falsification_check",
+     "file": "MetaModel.lean",
+     "line": 1983,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "time_chain_integration_verified",
+     "file": "MetaModel.lean",
+     "line": 1995,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [
+    "gauge",
+    "same_freq_zero"
+   ],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：耦合频率差→相对时间",
+     "线性相位 toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性相位 toy：相对时间 Δω·t、平移规范不变、同频零漂移"
+   }
+  },
+  {
+   "ref_id": "INT-time-freq-dimension#2",
+   "contract": "INT-time-freq-dimension",
+   "idx": 2,
+   "text": "子模型 S1/S4/时间耦合频率/维度递推（参考）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：耦合频率差→相对时间",
+     "线性相位 toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "线性相位 toy：相对时间 Δω·t、平移规范不变、同频零漂移"
+   }
+  },
+  {
+   "ref_id": "INT-observation-theory#0",
+   "contract": "INT-observation-theory",
+   "idx": 0,
+   "text": "阿余大模型逻辑（整合即证伪分层推理）",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：观测=投影丢自身项",
+     "ℝ toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "ℝ toy：统一观测=外部（丢自身）、非单射、错认=外部当自身、证伪分界"
+   }
+  },
+  {
+   "ref_id": "INT-observation-theory#1",
+   "contract": "INT-observation-theory",
+   "idx": 1,
+   "text": "MetaModel.lean:unifiedObservation/unify_observation_loses_self/noninjective/misrecognition/unified_observation_chain/unify_observation_falsification/observation_chain_integration_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "unifiedObservation",
+     "file": "MetaModel.lean",
+     "line": 2013,
+     "decl_kind": "def"
+    },
+    {
+     "name": "unify_observation_loses_self",
+     "file": "MetaModel.lean",
+     "line": 2016,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unified_observation_chain",
+     "file": "MetaModel.lean",
+     "line": 2036,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_observation_falsification",
+     "file": "MetaModel.lean",
+     "line": 2046,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "observation_chain_integration_verified",
+     "file": "MetaModel.lean",
+     "line": 2055,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [
+    "noninjective",
+    "misrecognition"
+   ],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：观测=投影丢自身项",
+     "ℝ toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "ℝ toy：统一观测=外部（丢自身）、非单射、错认=外部当自身、证伪分界"
+   }
+  },
+  {
+   "ref_id": "INT-observation-theory#2",
+   "contract": "INT-observation-theory",
+   "idx": 2,
+   "text": "子模型 S3/Φ/错认/投影/二类一类（参考）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：观测=投影丢自身项",
+     "ℝ toy"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "ℝ toy：统一观测=外部（丢自身）、非单射、错认=外部当自身、证伪分界"
+   }
+  },
+  {
+   "ref_id": "INT-gr-sr-dec#0",
+   "contract": "INT-gr-sr-dec",
+   "idx": 0,
+   "text": "阿余大模型逻辑（整合即证伪）",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：曲率=离散缺陷=单纯复形",
+     "toy 曲率/缺陷"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR（toy）"
+   }
+  },
+  {
+   "ref_id": "INT-gr-sr-dec#1",
+   "contract": "INT-gr-sr-dec",
+   "idx": 1,
+   "text": "MetaModel.lean:unify_flat_zero_curvature/deficit/action/unified_flat_limit_sr/unify_gr_falsification_check/gr_chain_integration_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "unify_flat_zero_curvature",
+     "file": "MetaModel.lean",
+     "line": 2074,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unified_flat_limit_sr",
+     "file": "MetaModel.lean",
+     "line": 2086,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_gr_falsification_check",
+     "file": "MetaModel.lean",
+     "line": 2093,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "gr_chain_integration_verified",
+     "file": "MetaModel.lean",
+     "line": 2103,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [
+    "deficit",
+    "action"
+   ],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：曲率=离散缺陷=单纯复形",
+     "toy 曲率/缺陷"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR（toy）"
+   }
+  },
+  {
+   "ref_id": "INT-gr-sr-dec#2",
+   "contract": "INT-gr-sr-dec",
+   "idx": 2,
+   "text": "子模型 EXT-gr/cutObservation/deficitAngle/reggeAction/dec_d_squared（参考）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：曲率=离散缺陷=单纯复形",
+     "toy 曲率/缺陷"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR（toy）"
+   }
+  },
+  {
+   "ref_id": "INT-gr-sr-dec#3",
+   "contract": "INT-gr-sr-dec",
+   "idx": 3,
+   "text": "Regge arXiv:1812.06193",
+   "kinds": [
+    "authority"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：曲率=离散缺陷=单纯复形",
+     "toy 曲率/缺陷"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR（toy）"
+   }
+  },
+  {
+   "ref_id": "INT-number-coupling-contraction#0",
+   "contract": "INT-number-coupling-contraction",
+   "idx": 0,
+   "text": "阿余大模型逻辑（整合即证伪）",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：正向切生维度+反向收缩回1",
+     "2的幂循环"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "切生维度 1→2→2ⁿ、收缩回 1（2ⁿ→1）、1 吸引子、割圆减半、奇数 3/5/7→1"
+   }
+  },
+  {
+   "ref_id": "INT-number-coupling-contraction#1",
+   "contract": "INT-number-coupling-contraction",
+   "idx": 1,
+   "text": "MetaModel.lean:unify_cut_doubles/unify_contraction_halves/unified_cut_contraction_cycle/unify_contraction_falsification/number_chain_integration_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "unify_cut_doubles",
+     "file": "MetaModel.lean",
+     "line": 2122,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_contraction_halves",
+     "file": "MetaModel.lean",
+     "line": 2126,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unified_cut_contraction_cycle",
+     "file": "MetaModel.lean",
+     "line": 2132,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_contraction_falsification",
+     "file": "MetaModel.lean",
+     "line": 2141,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "number_chain_integration_verified",
+     "file": "MetaModel.lean",
+     "line": 2150,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：正向切生维度+反向收缩回1",
+     "2的幂循环"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "切生维度 1→2→2ⁿ、收缩回 1（2ⁿ→1）、1 吸引子、割圆减半、奇数 3/5/7→1"
+   }
+  },
+  {
+   "ref_id": "INT-number-coupling-contraction#2",
+   "contract": "INT-number-coupling-contraction",
+   "idx": 2,
+   "text": "子模型 first_cut/coupling_recursion/contraction/割圆（参考）",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：正向切生维度+反向收缩回1",
+     "2的幂循环"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "切生维度 1→2→2ⁿ、收缩回 1（2ⁿ→1）、1 吸引子、割圆减半、奇数 3/5/7→1"
+   }
+  },
+  {
+   "ref_id": "INT-thermo-info-entropy#0",
+   "contract": "INT-thermo-info-entropy",
+   "idx": 0,
+   "text": "阿余大模型逻辑（整合即证伪）",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：熵泛函H=−Σp ln p",
+     "均匀二点/平衡/等温"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "均匀二点/平衡/等温：熵统一 ln2（Gibbs β=0/Bell 约化/最大混合）+ Landauer Q≥kBTln2"
+   }
+  },
+  {
+   "ref_id": "INT-thermo-info-entropy#1",
+   "contract": "INT-thermo-info-entropy",
+   "idx": 1,
+   "text": "MetaModel.lean:unify_gibbs_entropy/unify_bell_entropy/unify_maxmixed_entropy/unified_entropy_ln2/unify_info_energy/unify_thermo_falsification/thermo_chain_integration_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "unify_gibbs_entropy",
+     "file": "MetaModel.lean",
+     "line": 2169,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_bell_entropy",
+     "file": "MetaModel.lean",
+     "line": 2172,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_maxmixed_entropy",
+     "file": "MetaModel.lean",
+     "line": 2175,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unified_entropy_ln2",
+     "file": "MetaModel.lean",
+     "line": 2180,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_info_energy",
+     "file": "MetaModel.lean",
+     "line": 2186,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_thermo_falsification",
+     "file": "MetaModel.lean",
+     "line": 2193,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "thermo_chain_integration_verified",
+     "file": "MetaModel.lean",
+     "line": 2202,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：熵泛函H=−Σp ln p",
+     "均匀二点/平衡/等温"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "均匀二点/平衡/等温：熵统一 ln2（Gibbs β=0/Bell 约化/最大混合）+ Landauer Q≥kBTln2"
+   }
+  },
+  {
+   "ref_id": "INT-thermo-info-entropy#2",
+   "contract": "INT-thermo-info-entropy",
+   "idx": 2,
+   "text": "子模型 Jaynes/Landauer/Bell/退相干（参考）",
+   "kinds": [
+    "authority",
+    "internal_derivation"
+   ],
+   "primary": "authority",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：熵泛函H=−Σp ln p",
+     "均匀二点/平衡/等温"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "均匀二点/平衡/等温：熵统一 ln2（Gibbs β=0/Bell 约化/最大混合）+ Landauer Q≥kBTln2"
+   }
+  },
+  {
+   "ref_id": "INT-three-sides#0",
+   "contract": "INT-three-sides",
+   "idx": 0,
+   "text": "阿余大模型逻辑（整合即证伪）",
+   "kinds": [
+    "internal_hypothesis"
+   ],
+   "primary": "internal_hypothesis",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：Z2/投影非单射/群作用",
+     "具体共享点（非全同构）"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "三侧面具体共享点：Z2、投影非单射、群作用、∂²=0、Lorentz 保 s²"
+   }
+  },
+  {
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "idx": 1,
+   "text": "MetaModel.lean:lorentzT/lorentzX/minkowskiSq/lorentz_preserves_minkowski/unify_three_sides_projection/z2/group/unified_three_sides_shared/unify_three_sides_falsification/three_sides_integration_verified",
+   "kinds": [
+    "lean_local"
+   ],
+   "primary": "lean_local",
+   "role": "support",
+   "atoms": [
+    {
+     "name": "lorentzT",
+     "file": "MetaModel.lean",
+     "line": 2214,
+     "decl_kind": "def"
+    },
+    {
+     "name": "lorentzX",
+     "file": "MetaModel.lean",
+     "line": 2215,
+     "decl_kind": "def"
+    },
+    {
+     "name": "minkowskiSq",
+     "file": "MetaModel.lean",
+     "line": 2216,
+     "decl_kind": "def"
+    },
+    {
+     "name": "lorentz_preserves_minkowski",
+     "file": "MetaModel.lean",
+     "line": 2218,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_three_sides_projection",
+     "file": "MetaModel.lean",
+     "line": 2224,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unified_three_sides_shared",
+     "file": "MetaModel.lean",
+     "line": 2237,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "unify_three_sides_falsification",
+     "file": "MetaModel.lean",
+     "line": 2245,
+     "decl_kind": "theorem"
+    },
+    {
+     "name": "three_sides_integration_verified",
+     "file": "MetaModel.lean",
+     "line": 2254,
+     "decl_kind": "theorem"
+    }
+   ],
+   "unresolved_tokens": [
+    "z2",
+    "group"
+   ],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：Z2/投影非单射/群作用",
+     "具体共享点（非全同构）"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "三侧面具体共享点：Z2、投影非单射、群作用、∂²=0、Lorentz 保 s²"
+   }
+  },
+  {
+   "ref_id": "INT-three-sides#2",
+   "contract": "INT-three-sides",
+   "idx": 2,
+   "text": "子模型 QM/DEC/相对论（参考）；YU-three-sides-shared",
+   "kinds": [
+    "internal_derivation"
+   ],
+   "primary": "internal_derivation",
+   "role": "support",
+   "atoms": [],
+   "unresolved_tokens": [],
+   "conditions_from_contract": {
+    "assumptions": [
+     "子模型已证（参考）",
+     "共享结构：Z2/投影非单射/群作用",
+     "具体共享点（非全同构）"
+    ],
+    "scope_regime": "toy",
+    "scope_domain": "三侧面具体共享点：Z2、投影非单射、群作用、∂²=0、Lorentz 保 s²"
+   }
+  }
+ ],
+ "lean_atoms": [
+  {
+   "name": "projN_noninjective",
+   "file": "MetaModel.lean",
+   "line": 615,
+   "decl_kind": "theorem",
+   "ref_id": "S2-proj#3",
+   "contract": "S2-proj",
+   "contract_status": "proven"
+  },
+  {
+   "name": "orthogonal_cut_loss_minimal",
+   "file": "MutualReference6.lean",
+   "line": 28,
+   "decl_kind": "theorem",
+   "ref_id": "S2-proj#4",
+   "contract": "S2-proj",
+   "contract_status": "proven"
+  },
+  {
+   "name": "skewProj_expands_norm2",
+   "file": "V3_IntermediateLinks.lean",
+   "line": 58,
+   "decl_kind": "theorem",
+   "ref_id": "S2-proj#5",
+   "contract": "S2-proj",
+   "contract_status": "proven"
+  },
+  {
+   "name": "boostW",
+   "file": "MetaModel.lean",
+   "line": 97,
+   "decl_kind": "def",
+   "ref_id": "S4-accel#1",
+   "contract": "S4-accel",
+   "contract_status": "proven"
+  },
+  {
+   "name": "accelReading",
+   "file": "MetaModel.lean",
+   "line": 98,
+   "decl_kind": "def",
+   "ref_id": "S4-accel#1",
+   "contract": "S4-accel",
+   "contract_status": "proven"
+  },
+  {
+   "name": "accel_exp",
+   "file": "MetaModel.lean",
+   "line": 101,
+   "decl_kind": "theorem",
+   "ref_id": "S4-accel#1",
+   "contract": "S4-accel",
+   "contract_status": "proven"
+  },
+  {
+   "name": "gibbsP",
+   "file": "MetaModel.lean",
+   "line": 142,
+   "decl_kind": "def",
+   "ref_id": "S6-thermo#1",
+   "contract": "S6-thermo",
+   "contract_status": "proven"
+  },
+  {
+   "name": "gibbsEntropy",
+   "file": "MetaModel.lean",
+   "line": 146,
+   "decl_kind": "def",
+   "ref_id": "S6-thermo#1",
+   "contract": "S6-thermo",
+   "contract_status": "proven"
+  },
+  {
+   "name": "gibbs_detailed_balance",
+   "file": "MetaModel.lean",
+   "line": 150,
+   "decl_kind": "theorem",
+   "ref_id": "S6-thermo#1",
+   "contract": "S6-thermo",
+   "contract_status": "proven"
+  },
+  {
+   "name": "gibbs_zero_beta_entropy",
+   "file": "MetaModel.lean",
+   "line": 163,
+   "decl_kind": "theorem",
+   "ref_id": "S6-thermo#1",
+   "contract": "S6-thermo",
+   "contract_status": "proven"
+  },
+  {
+   "name": "omega_self_is_self_frequency",
+   "file": "MetaModel.lean",
+   "line": 418,
+   "decl_kind": "theorem",
+   "ref_id": "U1-omega-self#3",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "self_term_invisible",
+   "file": "MetaModel.lean",
+   "line": 427,
+   "decl_kind": "theorem",
+   "ref_id": "U1-omega-self#3",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "self_energy_gap",
+   "file": "MetaModel.lean",
+   "line": 433,
+   "decl_kind": "theorem",
+   "ref_id": "U1-omega-self#3",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "u1_omega_self_verified",
+   "file": "MetaModel.lean",
+   "line": 441,
+   "decl_kind": "theorem",
+   "ref_id": "U1-omega-self#3",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "phiCorrect",
+   "file": "MetaModel.lean",
+   "line": 702,
+   "decl_kind": "def",
+   "ref_id": "U1-omega-self#4",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "phiMisGeneral",
+   "file": "MetaModel.lean",
+   "line": 703,
+   "decl_kind": "def",
+   "ref_id": "U1-omega-self#4",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "phi_mis_error",
+   "file": "MetaModel.lean",
+   "line": 707,
+   "decl_kind": "theorem",
+   "ref_id": "U1-omega-self#4",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "phi_correct_error",
+   "file": "MetaModel.lean",
+   "line": 710,
+   "decl_kind": "theorem",
+   "ref_id": "U1-omega-self#4",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "phi_cannot_recover_self",
+   "file": "MetaModel.lean",
+   "line": 715,
+   "decl_kind": "theorem",
+   "ref_id": "U1-omega-self#4",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "phi_mis_error_nonzero",
+   "file": "MetaModel.lean",
+   "line": 721,
+   "decl_kind": "theorem",
+   "ref_id": "U1-omega-self#4",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "phi_verified",
+   "file": "MetaModel.lean",
+   "line": 728,
+   "decl_kind": "theorem",
+   "ref_id": "U1-omega-self#4",
+   "contract": "U1-omega-self",
+   "contract_status": "proven"
+  },
+  {
+   "name": "phiId",
+   "file": "MetaModel.lean",
+   "line": 566,
+   "decl_kind": "def",
+   "ref_id": "U2-type2-to-type1#4",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "phiMis",
+   "file": "MetaModel.lean",
+   "line": 567,
+   "decl_kind": "def",
+   "ref_id": "U2-type2-to-type1#4",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "highDim",
+   "file": "MetaModel.lean",
+   "line": 561,
+   "decl_kind": "def",
+   "ref_id": "U2-type2-to-type1#4",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "readR",
+   "file": "MetaModel.lean",
+   "line": 562,
+   "decl_kind": "def",
+   "ref_id": "U2-type2-to-type1#4",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "misState",
+   "file": "MetaModel.lean",
+   "line": 584,
+   "decl_kind": "def",
+   "ref_id": "U2-type2-to-type1#4",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "type2_mis_loses_self",
+   "file": "MetaModel.lean",
+   "line": 571,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#4",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "type1_readR_noninjective",
+   "file": "MetaModel.lean",
+   "line": 576,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#4",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "u2_general_implication",
+   "file": "MetaModel.lean",
+   "line": 593,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#4",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "mis_error_invisible_to_readR",
+   "file": "MetaModel.lean",
+   "line": 603,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#4",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "projN",
+   "file": "MetaModel.lean",
+   "line": 611,
+   "decl_kind": "def",
+   "ref_id": "U2-type2-to-type1#5",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "projN_noninjective",
+   "file": "MetaModel.lean",
+   "line": 615,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#5",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "projN_error_bound",
+   "file": "MetaModel.lean",
+   "line": 628,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#5",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "type1_error_invisible_general",
+   "file": "MetaModel.lean",
+   "line": 635,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#5",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "phi_verified",
+   "file": "MetaModel.lean",
+   "line": 728,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#6",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "misrecognize",
+   "file": "MetaModel.lean",
+   "line": 1229,
+   "decl_kind": "def",
+   "ref_id": "U2-type2-to-type1#7",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "misrecognize_replaces_self",
+   "file": "MetaModel.lean",
+   "line": 1233,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#7",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "misrecognize_other",
+   "file": "MetaModel.lean",
+   "line": 1238,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#7",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "misrecognize_noninjective",
+   "file": "MetaModel.lean",
+   "line": 1244,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#7",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "misrecognize_operator_verified",
+   "file": "MetaModel.lean",
+   "line": 1260,
+   "decl_kind": "theorem",
+   "ref_id": "U2-type2-to-type1#7",
+   "contract": "U2-type2-to-type1",
+   "contract_status": "proven"
+  },
+  {
+   "name": "loss_reading",
+   "file": "MetaModel.lean",
+   "line": 654,
+   "decl_kind": "def",
+   "ref_id": "U3-loss-entropy-area#4",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "loss_info",
+   "file": "MetaModel.lean",
+   "line": 657,
+   "decl_kind": "def",
+   "ref_id": "U3-loss-entropy-area#4",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "loss_info_correlated_zero",
+   "file": "MetaModel.lean",
+   "line": 660,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#4",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "loss_reading_correlated_ln2",
+   "file": "MetaModel.lean",
+   "line": 665,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#4",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "loss_definitions_differ",
+   "file": "MetaModel.lean",
+   "line": 671,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#4",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "loss_independent_coincide",
+   "file": "MetaModel.lean",
+   "line": 678,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#4",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "u3_loss_functional_verified",
+   "file": "MetaModel.lean",
+   "line": 687,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#4",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "pureStateGlobalEntropy",
+   "file": "MetaModel.lean",
+   "line": 1277,
+   "decl_kind": "def",
+   "ref_id": "U3-loss-entropy-area#5",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "bellReducedEntropy",
+   "file": "MetaModel.lean",
+   "line": 1280,
+   "decl_kind": "def",
+   "ref_id": "U3-loss-entropy-area#5",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "entanglementEntropyAsProjectionLoss",
+   "file": "MetaModel.lean",
+   "line": 1287,
+   "decl_kind": "def",
+   "ref_id": "U3-loss-entropy-area#5",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "entanglement_entropy_is_projection_loss",
+   "file": "MetaModel.lean",
+   "line": 1290,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#5",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "quantum_vs_classical_projection_loss",
+   "file": "MetaModel.lean",
+   "line": 1297,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#5",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "entanglement_projection_loss_verified",
+   "file": "MetaModel.lean",
+   "line": 1308,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#5",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "DensityDiag",
+   "file": "MetaModel.lean",
+   "line": 1322,
+   "decl_kind": "structure",
+   "ref_id": "U3-loss-entropy-area#6",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "vnEntropy",
+   "file": "MetaModel.lean",
+   "line": 1328,
+   "decl_kind": "def",
+   "ref_id": "U3-loss-entropy-area#6",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "partialTraceA",
+   "file": "MetaModel.lean",
+   "line": 1332,
+   "decl_kind": "def",
+   "ref_id": "U3-loss-entropy-area#6",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "partialTrace_preserves_trace",
+   "file": "MetaModel.lean",
+   "line": 1336,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#6",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "pure_diagonal_entropy_zero",
+   "file": "MetaModel.lean",
+   "line": 1343,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#6",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "maximally_mixed_entropy",
+   "file": "MetaModel.lean",
+   "line": 1358,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#6",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "density_structure_verified",
+   "file": "MetaModel.lean",
+   "line": 1372,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#6",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "areaLawEntropy",
+   "file": "MetaModel.lean",
+   "line": 1385,
+   "decl_kind": "def",
+   "ref_id": "U3-loss-entropy-area#7",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "areaLaw_positive",
+   "file": "MetaModel.lean",
+   "line": 1388,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#7",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "areaLaw_monotone",
+   "file": "MetaModel.lean",
+   "line": 1394,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#7",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "rt_conjecture",
+   "file": "MetaModel.lean",
+   "line": 1402,
+   "decl_kind": "def",
+   "ref_id": "U3-loss-entropy-area#7",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "area_law_interface_verified",
+   "file": "MetaModel.lean",
+   "line": 1408,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#7",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "Density2",
+   "file": "MetaModel.lean",
+   "line": 1590,
+   "decl_kind": "structure",
+   "ref_id": "U3-loss-entropy-area#8",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "decohere",
+   "file": "MetaModel.lean",
+   "line": 1599,
+   "decl_kind": "def",
+   "ref_id": "U3-loss-entropy-area#8",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "decoherence_kills_coherence",
+   "file": "MetaModel.lean",
+   "line": 1604,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#8",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "decoherence_preserves_diagonal",
+   "file": "MetaModel.lean",
+   "line": 1608,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#8",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "decoherence_idempotent",
+   "file": "MetaModel.lean",
+   "line": 1613,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#8",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "bell_decoherence_entropy_increase",
+   "file": "MetaModel.lean",
+   "line": 1619,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#8",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "offdiag_density_verified",
+   "file": "MetaModel.lean",
+   "line": 1629,
+   "decl_kind": "theorem",
+   "ref_id": "U3-loss-entropy-area#8",
+   "contract": "U3-loss-entropy-area",
+   "contract_status": "blocked"
+  },
+  {
+   "name": "couplingDist",
+   "file": "MetaModel.lean",
+   "line": 846,
+   "decl_kind": "def",
+   "ref_id": "YU-spacetime-default#4",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "default_coupling_uniform",
+   "file": "MetaModel.lean",
+   "line": 850,
+   "decl_kind": "theorem",
+   "ref_id": "YU-spacetime-default#4",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "spaceProj",
+   "file": "MetaModel.lean",
+   "line": 856,
+   "decl_kind": "def",
+   "ref_id": "YU-spacetime-default#4",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "spaceProj_noninjective",
+   "file": "MetaModel.lean",
+   "line": 860,
+   "decl_kind": "theorem",
+   "ref_id": "YU-spacetime-default#4",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "space_default_coupling_verified",
+   "file": "MetaModel.lean",
+   "line": 874,
+   "decl_kind": "theorem",
+   "ref_id": "YU-spacetime-default#4",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "couplingFreq",
+   "file": "MetaModel.lean",
+   "line": 884,
+   "decl_kind": "def",
+   "ref_id": "YU-spacetime-default#5",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "timePhase",
+   "file": "MetaModel.lean",
+   "line": 885,
+   "decl_kind": "def",
+   "ref_id": "YU-spacetime-default#5",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "time_from_coupling_freq",
+   "file": "MetaModel.lean",
+   "line": 888,
+   "decl_kind": "theorem",
+   "ref_id": "YU-spacetime-default#5",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "freq_is_spectral_gap",
+   "file": "MetaModel.lean",
+   "line": 893,
+   "decl_kind": "theorem",
+   "ref_id": "YU-spacetime-default#5",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "same_freq_iff_same_gap",
+   "file": "MetaModel.lean",
+   "line": 899,
+   "decl_kind": "theorem",
+   "ref_id": "YU-spacetime-default#5",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "time_coupling_freq_verified",
+   "file": "MetaModel.lean",
+   "line": 909,
+   "decl_kind": "theorem",
+   "ref_id": "YU-spacetime-default#5",
+   "contract": "YU-spacetime-default",
+   "contract_status": "proven"
+  },
+  {
+   "name": "kuramoto_mean_field_identity",
+   "file": "MetaModel.lean",
+   "line": 448,
+   "decl_kind": "theorem",
+   "ref_id": "EXT-kuramoto#3",
+   "contract": "EXT-kuramoto",
+   "contract_status": "proven"
+  },
+  {
+   "name": "landauer_isothermal_step",
+   "file": "MetaModel.lean",
+   "line": 490,
+   "decl_kind": "theorem",
+   "ref_id": "EXT-landauer-jaynes#4",
+   "contract": "EXT-landauer-jaynes",
+   "contract_status": "proven"
+  },
+  {
+   "name": "bellAmp",
+   "file": "MetaModel.lean",
+   "line": 523,
+   "decl_kind": "def",
+   "ref_id": "EXT-bell-vn#4",
+   "contract": "EXT-bell-vn",
+   "contract_status": "proven"
+  },
+  {
+   "name": "bellRhoA",
+   "file": "MetaModel.lean",
+   "line": 526,
+   "decl_kind": "def",
+   "ref_id": "EXT-bell-vn#4",
+   "contract": "EXT-bell-vn",
+   "contract_status": "proven"
+  },
+  {
+   "name": "bellRhoA_diag",
+   "file": "MetaModel.lean",
+   "line": 530,
+   "decl_kind": "theorem",
+   "ref_id": "EXT-bell-vn#4",
+   "contract": "EXT-bell-vn",
+   "contract_status": "proven"
+  },
+  {
+   "name": "bell_reduced_entropy_ln2",
+   "file": "MetaModel.lean",
+   "line": 545,
+   "decl_kind": "theorem",
+   "ref_id": "EXT-bell-vn#4",
+   "contract": "EXT-bell-vn",
+   "contract_status": "proven"
+  },
+  {
+   "name": "bell_verified",
+   "file": "MetaModel.lean",
+   "line": 551,
+   "decl_kind": "theorem",
+   "ref_id": "EXT-bell-vn#4",
+   "contract": "EXT-bell-vn",
+   "contract_status": "proven"
+  },
+  {
+   "name": "density_structure_verified",
+   "file": "MetaModel.lean",
+   "line": 1372,
+   "decl_kind": "theorem",
+   "ref_id": "EXT-bell-vn#5",
+   "contract": "EXT-bell-vn",
+   "contract_status": "proven"
+  },
+  {
+   "name": "structCoupling",
+   "file": "MetaModel.lean",
+   "line": 739,
+   "decl_kind": "def",
+   "ref_id": "HEB-struct-coupling#1",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "coupling_preserves_shared",
+   "file": "MetaModel.lean",
+   "line": 743,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#1",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "recombine_projects",
+   "file": "MetaModel.lean",
+   "line": 751,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#1",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "same_freq_is_struct_coupling",
+   "file": "MetaModel.lean",
+   "line": 763,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#1",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "struct_coupling_verified",
+   "file": "MetaModel.lean",
+   "line": 772,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#1",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "coupling_lift",
+   "file": "MetaModel.lean",
+   "line": 780,
+   "decl_kind": "def",
+   "ref_id": "HEB-struct-coupling#3",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "coupling_naturality",
+   "file": "MetaModel.lean",
+   "line": 790,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#3",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "coupling_lift_id",
+   "file": "MetaModel.lean",
+   "line": 801,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#3",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "coupling_functorial_verified",
+   "file": "MetaModel.lean",
+   "line": 808,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#3",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "coupling_lift_comp",
+   "file": "MetaModel.lean",
+   "line": 820,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#4",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "coupling_functor_laws",
+   "file": "MetaModel.lean",
+   "line": 835,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#4",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "similarCoupling",
+   "file": "MetaModel.lean",
+   "line": 1419,
+   "decl_kind": "def",
+   "ref_id": "HEB-struct-coupling#5",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "similarCoupling_nonempty",
+   "file": "MetaModel.lean",
+   "line": 1423,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#5",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "similar_implies_structCoupling",
+   "file": "MetaModel.lean",
+   "line": 1430,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#5",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "parityQM",
+   "file": "MetaModel.lean",
+   "line": 1438,
+   "decl_kind": "def",
+   "ref_id": "HEB-struct-coupling#5",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "parityDEC",
+   "file": "MetaModel.lean",
+   "line": 1439,
+   "decl_kind": "def",
+   "ref_id": "HEB-struct-coupling#5",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "z2_similarity_coupling",
+   "file": "MetaModel.lean",
+   "line": 1441,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#5",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "similarity_detection_verified",
+   "file": "MetaModel.lean",
+   "line": 1448,
+   "decl_kind": "theorem",
+   "ref_id": "HEB-struct-coupling#5",
+   "contract": "HEB-struct-coupling",
+   "contract_status": "proven"
+  },
+  {
+   "name": "z2_shared_struct",
+   "file": "MetaModel.lean",
+   "line": 929,
+   "decl_kind": "theorem",
+   "ref_id": "YU-three-sides-shared#2",
+   "contract": "YU-three-sides-shared",
+   "contract_status": "proven"
+  },
+  {
+   "name": "projection_shared_noninjective",
+   "file": "MetaModel.lean",
+   "line": 935,
+   "decl_kind": "theorem",
+   "ref_id": "YU-three-sides-shared#2",
+   "contract": "YU-three-sides-shared",
+   "contract_status": "proven"
+  },
+  {
+   "name": "group_action_shared",
+   "file": "MetaModel.lean",
+   "line": 941,
+   "decl_kind": "theorem",
+   "ref_id": "YU-three-sides-shared#2",
+   "contract": "YU-three-sides-shared",
+   "contract_status": "proven"
+  },
+  {
+   "name": "three_sides_shared_verified",
+   "file": "MetaModel.lean",
+   "line": 948,
+   "decl_kind": "theorem",
+   "ref_id": "YU-three-sides-shared#2",
+   "contract": "YU-three-sides-shared",
+   "contract_status": "proven"
+  },
+  {
+   "name": "discretePhase",
+   "file": "MetaModel.lean",
+   "line": 960,
+   "decl_kind": "def",
+   "ref_id": "YU-emergence#1",
+   "contract": "YU-emergence",
+   "contract_status": "proven"
+  },
+  {
+   "name": "discrete_to_continuous",
+   "file": "MetaModel.lean",
+   "line": 963,
+   "decl_kind": "theorem",
+   "ref_id": "YU-emergence#1",
+   "contract": "YU-emergence",
+   "contract_status": "proven"
+  },
+  {
+   "name": "emergence_linear_instance",
+   "file": "MetaModel.lean",
+   "line": 969,
+   "decl_kind": "theorem",
+   "ref_id": "YU-emergence#1",
+   "contract": "YU-emergence",
+   "contract_status": "proven"
+  },
+  {
+   "name": "discrete_translation_emergence",
+   "file": "MetaModel.lean",
+   "line": 975,
+   "decl_kind": "theorem",
+   "ref_id": "YU-emergence#1",
+   "contract": "YU-emergence",
+   "contract_status": "proven"
+  },
+  {
+   "name": "emergence_verified",
+   "file": "MetaModel.lean",
+   "line": 982,
+   "decl_kind": "theorem",
+   "ref_id": "YU-emergence#1",
+   "contract": "YU-emergence",
+   "contract_status": "proven"
+  },
+  {
+   "name": "fullCoupling",
+   "file": "MetaModel.lean",
+   "line": 993,
+   "decl_kind": "def",
+   "ref_id": "HYP-one-infinity#3",
+   "contract": "HYP-one-infinity",
+   "contract_status": "open"
+  },
+  {
+   "name": "first_cut_one_to_two",
+   "file": "MetaModel.lean",
+   "line": 1000,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-one-infinity#3",
+   "contract": "HYP-one-infinity",
+   "contract_status": "open"
+  },
+  {
+   "name": "one_plus_one_eq_two",
+   "file": "MetaModel.lean",
+   "line": 1005,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-one-infinity#3",
+   "contract": "HYP-one-infinity",
+   "contract_status": "open"
+  },
+  {
+   "name": "first_cut_additive",
+   "file": "MetaModel.lean",
+   "line": 1008,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-one-infinity#3",
+   "contract": "HYP-one-infinity",
+   "contract_status": "open"
+  },
+  {
+   "name": "contraction_root_one",
+   "file": "MetaModel.lean",
+   "line": 1013,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-one-infinity#3",
+   "contract": "HYP-one-infinity",
+   "contract_status": "open"
+  },
+  {
+   "name": "one_infinity_hypothesis_anchors",
+   "file": "MetaModel.lean",
+   "line": 1019,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-one-infinity#3",
+   "contract": "HYP-one-infinity",
+   "contract_status": "open"
+  },
+  {
+   "name": "contractStep",
+   "file": "MetaModel.lean",
+   "line": 1032,
+   "decl_kind": "def",
+   "ref_id": "HYP-general-to-special#3",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "power_two_contracts",
+   "file": "MetaModel.lean",
+   "line": 1035,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#3",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "iterate_contract_power_two",
+   "file": "MetaModel.lean",
+   "line": 1039,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#3",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "collatzStep",
+   "file": "MetaModel.lean",
+   "line": 1053,
+   "decl_kind": "def",
+   "ref_id": "HYP-general-to-special#3",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "one_is_attractor",
+   "file": "MetaModel.lean",
+   "line": 1055,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#3",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "contraction_structure_verified",
+   "file": "MetaModel.lean",
+   "line": 1060,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#3",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "general_contraction_conjecture",
+   "file": "MetaModel.lean",
+   "line": 1067,
+   "decl_kind": "def",
+   "ref_id": "HYP-general-to-special#3",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "halve_power_two_mul",
+   "file": "MetaModel.lean",
+   "line": 1075,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#5",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "contraction_closed_under_power_two",
+   "file": "MetaModel.lean",
+   "line": 1085,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#5",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "three_contracts",
+   "file": "MetaModel.lean",
+   "line": 1208,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#6",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "five_contracts",
+   "file": "MetaModel.lean",
+   "line": 1211,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#6",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "seven_contracts",
+   "file": "MetaModel.lean",
+   "line": 1214,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#6",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "odd_contraction_instances",
+   "file": "MetaModel.lean",
+   "line": 1218,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-general-to-special#6",
+   "contract": "HYP-general-to-special",
+   "contract_status": "open"
+  },
+  {
+   "name": "gr_local_inertial_is_sr",
+   "file": "MetaModel.lean",
+   "line": 1103,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-sr-cut#3",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "bidirectionalFreq",
+   "file": "MetaModel.lean",
+   "line": 1108,
+   "decl_kind": "def",
+   "ref_id": "HYP-gr-sr-cut#3",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "obsProjection",
+   "file": "MetaModel.lean",
+   "line": 1112,
+   "decl_kind": "def",
+   "ref_id": "HYP-gr-sr-cut#3",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "obs_projection_loses_self",
+   "file": "MetaModel.lean",
+   "line": 1114,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-sr-cut#3",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "infinite_cut_returns_to_one",
+   "file": "MetaModel.lean",
+   "line": 1127,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-sr-cut#3",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "gr_sr_conjecture_anchors",
+   "file": "MetaModel.lean",
+   "line": 1135,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-sr-cut#3",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "cutObservation",
+   "file": "MetaModel.lean",
+   "line": 1153,
+   "decl_kind": "def",
+   "ref_id": "HYP-gr-sr-cut#5",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "cutObservation_noninjective",
+   "file": "MetaModel.lean",
+   "line": 1156,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-sr-cut#5",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "cutObservation_flat_identity",
+   "file": "MetaModel.lean",
+   "line": 1163,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-sr-cut#5",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "grSrCoupling",
+   "file": "MetaModel.lean",
+   "line": 1168,
+   "decl_kind": "def",
+   "ref_id": "HYP-gr-sr-cut#5",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "cut_observation_functor_verified",
+   "file": "MetaModel.lean",
+   "line": 1173,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-sr-cut#5",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "grMorphism",
+   "file": "MetaModel.lean",
+   "line": 1186,
+   "decl_kind": "def",
+   "ref_id": "HYP-gr-sr-cut#6",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "cutObservation_preserves_id",
+   "file": "MetaModel.lean",
+   "line": 1189,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-sr-cut#6",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "cutObservation_comp_sr",
+   "file": "MetaModel.lean",
+   "line": 1194,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-sr-cut#6",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "cut_observation_functor_laws",
+   "file": "MetaModel.lean",
+   "line": 1200,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-sr-cut#6",
+   "contract": "HYP-gr-sr-cut",
+   "contract_status": "open"
+  },
+  {
+   "name": "deficitAngle",
+   "file": "MetaModel.lean",
+   "line": 1503,
+   "decl_kind": "def",
+   "ref_id": "HYP-gr-dec-topology#2",
+   "contract": "HYP-gr-dec-topology",
+   "contract_status": "open"
+  },
+  {
+   "name": "flat_zero_deficit",
+   "file": "MetaModel.lean",
+   "line": 1506,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-dec-topology#2",
+   "contract": "HYP-gr-dec-topology",
+   "contract_status": "open"
+  },
+  {
+   "name": "curvature_nonzero_deficit",
+   "file": "MetaModel.lean",
+   "line": 1510,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-dec-topology#2",
+   "contract": "HYP-gr-dec-topology",
+   "contract_status": "open"
+  },
+  {
+   "name": "dec_topology_curvature_coexist",
+   "file": "MetaModel.lean",
+   "line": 1525,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-dec-topology#2",
+   "contract": "HYP-gr-dec-topology",
+   "contract_status": "open"
+  },
+  {
+   "name": "gr_curvature_dec_topology_verified",
+   "file": "MetaModel.lean",
+   "line": 1535,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-dec-topology#2",
+   "contract": "HYP-gr-dec-topology",
+   "contract_status": "open"
+  },
+  {
+   "name": "reggeAction",
+   "file": "MetaModel.lean",
+   "line": 1547,
+   "decl_kind": "def",
+   "ref_id": "HYP-gr-dec-topology#4",
+   "contract": "HYP-gr-dec-topology",
+   "contract_status": "open"
+  },
+  {
+   "name": "reggeAction_flat_zero",
+   "file": "MetaModel.lean",
+   "line": 1551,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-dec-topology#4",
+   "contract": "HYP-gr-dec-topology",
+   "contract_status": "open"
+  },
+  {
+   "name": "reggeAction_additive",
+   "file": "MetaModel.lean",
+   "line": 1556,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-dec-topology#4",
+   "contract": "HYP-gr-dec-topology",
+   "contract_status": "open"
+  },
+  {
+   "name": "reggeAction_positive",
+   "file": "MetaModel.lean",
+   "line": 1566,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-dec-topology#4",
+   "contract": "HYP-gr-dec-topology",
+   "contract_status": "open"
+  },
+  {
+   "name": "regge_action_verified",
+   "file": "MetaModel.lean",
+   "line": 1576,
+   "decl_kind": "theorem",
+   "ref_id": "HYP-gr-dec-topology#4",
+   "contract": "HYP-gr-dec-topology",
+   "contract_status": "open"
+  },
+  {
+   "name": "precisionError",
+   "file": "MetaModel.lean",
+   "line": 1640,
+   "decl_kind": "def",
+   "ref_id": "REL-circle-method-closure#1",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "precisionError_positive",
+   "file": "MetaModel.lean",
+   "line": 1643,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#1",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "self_push_implies_coupling",
+   "file": "MetaModel.lean",
+   "line": 1668,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#1",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "coupling_recursion_dimension",
+   "file": "MetaModel.lean",
+   "line": 1673,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#1",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "relative_time_back_to_sr",
+   "file": "MetaModel.lean",
+   "line": 1680,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#1",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "circle_method_closure_verified",
+   "file": "MetaModel.lean",
+   "line": 1687,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#1",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "precisionError_halving_ratio",
+   "file": "MetaModel.lean",
+   "line": 1702,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#4",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "precisionError_geometric_bound",
+   "file": "MetaModel.lean",
+   "line": 1709,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#4",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "chordArcGap",
+   "file": "MetaModel.lean",
+   "line": 1720,
+   "decl_kind": "def",
+   "ref_id": "REL-circle-method-closure#4",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "chordArcGap_positive",
+   "file": "MetaModel.lean",
+   "line": 1723,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#4",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "chordArcGap_bounded_by_arc",
+   "file": "MetaModel.lean",
+   "line": 1730,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#4",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "convergence_rate_verified",
+   "file": "MetaModel.lean",
+   "line": 1747,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#4",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "singleChordGap",
+   "file": "MetaModel.lean",
+   "line": 1760,
+   "decl_kind": "def",
+   "ref_id": "REL-circle-method-closure#5",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "singleChordGap_nonneg",
+   "file": "MetaModel.lean",
+   "line": 1763,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#5",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "singleChordGap_cubic_bound",
+   "file": "MetaModel.lean",
+   "line": 1769,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#5",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "singleChordGap_halving_bound",
+   "file": "MetaModel.lean",
+   "line": 1783,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#5",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "single_chord_rate_verified",
+   "file": "MetaModel.lean",
+   "line": 1793,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#5",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "singleChordGap_squeeze",
+   "file": "MetaModel.lean",
+   "line": 1803,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#6",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "singleChordGap_ratio_upper",
+   "file": "MetaModel.lean",
+   "line": 1813,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#6",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "singleChordGap_squeeze_zero",
+   "file": "MetaModel.lean",
+   "line": 1821,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#6",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "singleChordGap_asymptotic_ratio",
+   "file": "MetaModel.lean",
+   "line": 1828,
+   "decl_kind": "def",
+   "ref_id": "REL-circle-method-closure#6",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "perimeterDeficit",
+   "file": "MetaModel.lean",
+   "line": 1838,
+   "decl_kind": "def",
+   "ref_id": "REL-circle-method-closure#7",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "perimeterDeficit_eq",
+   "file": "MetaModel.lean",
+   "line": 1842,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#7",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "perimeter_deficit_verified",
+   "file": "MetaModel.lean",
+   "line": 1884,
+   "decl_kind": "theorem",
+   "ref_id": "REL-circle-method-closure#7",
+   "contract": "REL-circle-method-closure",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unifiedProjectionLoss",
+   "file": "MetaModel.lean",
+   "line": 1904,
+   "decl_kind": "def",
+   "ref_id": "INT-projection-loss-unified#1",
+   "contract": "INT-projection-loss-unified",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_S5_entropy",
+   "file": "MetaModel.lean",
+   "line": 1907,
+   "decl_kind": "theorem",
+   "ref_id": "INT-projection-loss-unified#1",
+   "contract": "INT-projection-loss-unified",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_entanglement",
+   "file": "MetaModel.lean",
+   "line": 1911,
+   "decl_kind": "theorem",
+   "ref_id": "INT-projection-loss-unified#1",
+   "contract": "INT-projection-loss-unified",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_decoherence",
+   "file": "MetaModel.lean",
+   "line": 1916,
+   "decl_kind": "theorem",
+   "ref_id": "INT-projection-loss-unified#1",
+   "contract": "INT-projection-loss-unified",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unified_loss_positive",
+   "file": "MetaModel.lean",
+   "line": 1922,
+   "decl_kind": "theorem",
+   "ref_id": "INT-projection-loss-unified#1",
+   "contract": "INT-projection-loss-unified",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_falsification_check",
+   "file": "MetaModel.lean",
+   "line": 1928,
+   "decl_kind": "theorem",
+   "ref_id": "INT-projection-loss-unified#1",
+   "contract": "INT-projection-loss-unified",
+   "contract_status": "proven"
+  },
+  {
+   "name": "big_model_integration_verified",
+   "file": "MetaModel.lean",
+   "line": 1939,
+   "decl_kind": "theorem",
+   "ref_id": "INT-projection-loss-unified#1",
+   "contract": "INT-projection-loss-unified",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unifiedRelativeTime",
+   "file": "MetaModel.lean",
+   "line": 1956,
+   "decl_kind": "def",
+   "ref_id": "INT-time-freq-dimension#1",
+   "contract": "INT-time-freq-dimension",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_relative_time_phase",
+   "file": "MetaModel.lean",
+   "line": 1959,
+   "decl_kind": "theorem",
+   "ref_id": "INT-time-freq-dimension#1",
+   "contract": "INT-time-freq-dimension",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unified_time_gauge_invariant",
+   "file": "MetaModel.lean",
+   "line": 1976,
+   "decl_kind": "theorem",
+   "ref_id": "INT-time-freq-dimension#1",
+   "contract": "INT-time-freq-dimension",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_time_falsification_check",
+   "file": "MetaModel.lean",
+   "line": 1983,
+   "decl_kind": "theorem",
+   "ref_id": "INT-time-freq-dimension#1",
+   "contract": "INT-time-freq-dimension",
+   "contract_status": "proven"
+  },
+  {
+   "name": "time_chain_integration_verified",
+   "file": "MetaModel.lean",
+   "line": 1995,
+   "decl_kind": "theorem",
+   "ref_id": "INT-time-freq-dimension#1",
+   "contract": "INT-time-freq-dimension",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unifiedObservation",
+   "file": "MetaModel.lean",
+   "line": 2013,
+   "decl_kind": "def",
+   "ref_id": "INT-observation-theory#1",
+   "contract": "INT-observation-theory",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_observation_loses_self",
+   "file": "MetaModel.lean",
+   "line": 2016,
+   "decl_kind": "theorem",
+   "ref_id": "INT-observation-theory#1",
+   "contract": "INT-observation-theory",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unified_observation_chain",
+   "file": "MetaModel.lean",
+   "line": 2036,
+   "decl_kind": "theorem",
+   "ref_id": "INT-observation-theory#1",
+   "contract": "INT-observation-theory",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_observation_falsification",
+   "file": "MetaModel.lean",
+   "line": 2046,
+   "decl_kind": "theorem",
+   "ref_id": "INT-observation-theory#1",
+   "contract": "INT-observation-theory",
+   "contract_status": "proven"
+  },
+  {
+   "name": "observation_chain_integration_verified",
+   "file": "MetaModel.lean",
+   "line": 2055,
+   "decl_kind": "theorem",
+   "ref_id": "INT-observation-theory#1",
+   "contract": "INT-observation-theory",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_flat_zero_curvature",
+   "file": "MetaModel.lean",
+   "line": 2074,
+   "decl_kind": "theorem",
+   "ref_id": "INT-gr-sr-dec#1",
+   "contract": "INT-gr-sr-dec",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unified_flat_limit_sr",
+   "file": "MetaModel.lean",
+   "line": 2086,
+   "decl_kind": "theorem",
+   "ref_id": "INT-gr-sr-dec#1",
+   "contract": "INT-gr-sr-dec",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_gr_falsification_check",
+   "file": "MetaModel.lean",
+   "line": 2093,
+   "decl_kind": "theorem",
+   "ref_id": "INT-gr-sr-dec#1",
+   "contract": "INT-gr-sr-dec",
+   "contract_status": "proven"
+  },
+  {
+   "name": "gr_chain_integration_verified",
+   "file": "MetaModel.lean",
+   "line": 2103,
+   "decl_kind": "theorem",
+   "ref_id": "INT-gr-sr-dec#1",
+   "contract": "INT-gr-sr-dec",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_cut_doubles",
+   "file": "MetaModel.lean",
+   "line": 2122,
+   "decl_kind": "theorem",
+   "ref_id": "INT-number-coupling-contraction#1",
+   "contract": "INT-number-coupling-contraction",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_contraction_halves",
+   "file": "MetaModel.lean",
+   "line": 2126,
+   "decl_kind": "theorem",
+   "ref_id": "INT-number-coupling-contraction#1",
+   "contract": "INT-number-coupling-contraction",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unified_cut_contraction_cycle",
+   "file": "MetaModel.lean",
+   "line": 2132,
+   "decl_kind": "theorem",
+   "ref_id": "INT-number-coupling-contraction#1",
+   "contract": "INT-number-coupling-contraction",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_contraction_falsification",
+   "file": "MetaModel.lean",
+   "line": 2141,
+   "decl_kind": "theorem",
+   "ref_id": "INT-number-coupling-contraction#1",
+   "contract": "INT-number-coupling-contraction",
+   "contract_status": "proven"
+  },
+  {
+   "name": "number_chain_integration_verified",
+   "file": "MetaModel.lean",
+   "line": 2150,
+   "decl_kind": "theorem",
+   "ref_id": "INT-number-coupling-contraction#1",
+   "contract": "INT-number-coupling-contraction",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_gibbs_entropy",
+   "file": "MetaModel.lean",
+   "line": 2169,
+   "decl_kind": "theorem",
+   "ref_id": "INT-thermo-info-entropy#1",
+   "contract": "INT-thermo-info-entropy",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_bell_entropy",
+   "file": "MetaModel.lean",
+   "line": 2172,
+   "decl_kind": "theorem",
+   "ref_id": "INT-thermo-info-entropy#1",
+   "contract": "INT-thermo-info-entropy",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_maxmixed_entropy",
+   "file": "MetaModel.lean",
+   "line": 2175,
+   "decl_kind": "theorem",
+   "ref_id": "INT-thermo-info-entropy#1",
+   "contract": "INT-thermo-info-entropy",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unified_entropy_ln2",
+   "file": "MetaModel.lean",
+   "line": 2180,
+   "decl_kind": "theorem",
+   "ref_id": "INT-thermo-info-entropy#1",
+   "contract": "INT-thermo-info-entropy",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_info_energy",
+   "file": "MetaModel.lean",
+   "line": 2186,
+   "decl_kind": "theorem",
+   "ref_id": "INT-thermo-info-entropy#1",
+   "contract": "INT-thermo-info-entropy",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_thermo_falsification",
+   "file": "MetaModel.lean",
+   "line": 2193,
+   "decl_kind": "theorem",
+   "ref_id": "INT-thermo-info-entropy#1",
+   "contract": "INT-thermo-info-entropy",
+   "contract_status": "proven"
+  },
+  {
+   "name": "thermo_chain_integration_verified",
+   "file": "MetaModel.lean",
+   "line": 2202,
+   "decl_kind": "theorem",
+   "ref_id": "INT-thermo-info-entropy#1",
+   "contract": "INT-thermo-info-entropy",
+   "contract_status": "proven"
+  },
+  {
+   "name": "lorentzT",
+   "file": "MetaModel.lean",
+   "line": 2214,
+   "decl_kind": "def",
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "contract_status": "proven"
+  },
+  {
+   "name": "lorentzX",
+   "file": "MetaModel.lean",
+   "line": 2215,
+   "decl_kind": "def",
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "contract_status": "proven"
+  },
+  {
+   "name": "minkowskiSq",
+   "file": "MetaModel.lean",
+   "line": 2216,
+   "decl_kind": "def",
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "contract_status": "proven"
+  },
+  {
+   "name": "lorentz_preserves_minkowski",
+   "file": "MetaModel.lean",
+   "line": 2218,
+   "decl_kind": "theorem",
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_three_sides_projection",
+   "file": "MetaModel.lean",
+   "line": 2224,
+   "decl_kind": "theorem",
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unified_three_sides_shared",
+   "file": "MetaModel.lean",
+   "line": 2237,
+   "decl_kind": "theorem",
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "contract_status": "proven"
+  },
+  {
+   "name": "unify_three_sides_falsification",
+   "file": "MetaModel.lean",
+   "line": 2245,
+   "decl_kind": "theorem",
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "contract_status": "proven"
+  },
+  {
+   "name": "three_sides_integration_verified",
+   "file": "MetaModel.lean",
+   "line": 2254,
+   "decl_kind": "theorem",
+   "ref_id": "INT-three-sides#1",
+   "contract": "INT-three-sides",
+   "contract_status": "proven"
+  }
+ ]
+}

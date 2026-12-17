@@ -23,6 +23,9 @@
 | [audit/contract/criteria.json](audit/contract/criteria.json) · [CRITERIA_判据卡索引_20261218.md](audit/contract/CRITERIA_判据卡索引_20261218.md) | **判据层**：proven 32 条六件套判据卡（P/H/R/F/L/S）+ 依赖图 |
 | [audit/contract/framework.json](audit/contract/framework.json) · [query.py](audit/contract/query.py) | **透明框架 v0**：49 节点 / 196 边 / 5 耦合边；查询 `--id/--theorem/--corpus-class/--status/--refs`；**形状筛选** `--shape/--model/--mathlib/--const/--hyp/--like`（读 lean_shape_index.json） |
 | [audit/contract/lean_shape_index.json](audit/contract/lean_shape_index.json) | **层 S · Lean 陈述形状索引**（SHAPE/1）：85 个 .lean 文件 / 536 条 theorem/lemma 的 binders、假设、结论形状、类型类、Mathlib 命中、项目常量、模型标签（启发式，仅筛选/候选） |
+| [audit/contract/references.json](audit/contract/references.json) | **层 R · 引用记录**（REFERENCES/1）：201 条 evidence → 类型化引用（lean_local/mathlib/authority/external_conjecture/internal_hypothesis/audit_record/lean_module/internal_derivation）+ 227 个 Lean 原子（168 theorem + 57 def + 2 structure）逐个解析到 file:line |
+| [audit/contract/reasoning.json](audit/contract/reasoning.json) | **L2 推理谱系**（REASONING/1）：7 条 INT 链 × 4 步（参考 → 共享结构 → 分层结论+Lean 联合定理 → 证伪分界） |
+| [audit/contract/version_ledger.json](audit/contract/version_ledger.json) · [stamp_version.py](audit/contract/stamp_version.py) | **L3 判据级版本锚**（VERSION/1，只追加）：version / time / actor / note / counts / artifacts sha256 |
 | [audit/contract/COVERAGE_语料层覆盖矩阵_20261218.md](audit/contract/COVERAGE_语料层覆盖矩阵_20261218.md) | **语料层覆盖矩阵**：49/49 有 corpus_class+scope+provenance；缺口显式登记 |
 | [bridge_20261218/BRIDGE_验明与连接_20261218.md](bridge_20261218/BRIDGE_验明与连接_20261218.md) | 权威验明：假设背景 / 推导过程 / 得到什么 / 得不到什么 |
 | [bridge_20261218/SOURCES_证据索引_20261218.md](bridge_20261218/SOURCES_证据索引_20261218.md) | 证据索引：逐环坐标 |
@@ -98,7 +101,11 @@
 - **P4 透明框架 v0**：`framework.json` 49 节点 / 196 边 / 5 耦合边 / 悬空引用 0；`query.py` 可按 id / 定理名 / 语料类 / 状态 / 依赖闭包查询，并可按 Lean 形状/模型/Mathlib/常量/假设筛选与 --like 相似候选；判据层孤儿 0。
 - **P5 重蒸馏演练**：REJ-loss-entropy-general（falsified）桌面演练（触发→影响面仅自身→维持 falsified→留痕），不改任何 status；见 [reevidence_drill_20261218.md](audit/contract/reevidence_drill_20261218.md)。
 - 校验：`validate_contracts.py` v3 FAILS 0、**WARN 0（悬空引用已清零）**；`validate_framework.py` PASS；`build_all.py` 一键重建 PASS（含 build_shape_index）。Lean 本轮重跑 `compile_meta.py` → MetaModel.lean exit 0（56812 ms）。
-- 未做：**L0 已补** S4-accel / S6-thermo（47→49 / proven 32→34，悬空 6→0）；耦合见证 3/5 仍为定义展开级（L1 未做）；`V2:34` 未解析；无真实状态翻转演练；层 S 形状索引是启发式语法索引（不是语义等价），--like 只给候选。
+- **层 R（引用记录）已落地**：`references.json` 把 199→201 条 evidence（S2-proj 补 2 条后）全部类型化；primary 分布 internal_derivation 75 / authority 35 / lean_local 49 / internal_hypothesis 15 / audit_record 10 / external_conjecture 9 / mathlib 4 / lean_module 4；227 个 Lean 原子（168 theorem + 57 def + 2 structure）按 file:line 命中；22 个缩写 token 未解析（如 locking_condition、verified、z2），原样列为 WARN。查询：`--ref-summary / --ref-kind / --refs-of / --ref-atom / --unresolved-refs`。
+- **L2 推理谱系已落地**：`reasoning.json` 七条 INT 链各 4 步（references → shared_structure → layered_conclusion（Lean 联合定理）→ falsification_boundary）；`query.py --chains / --chain <id>`。只有 INT-observation-theory 有 coupling_edges（5 条），另六条标 `not_registered`（不冒充）。
+- **L3 版本锚已落地**：`version_ledger.json` 首条 `v3.0.3-framework-R-L2`（2026-12-17T15:36:44Z，counts 49/34/34/201/227，9 个 artifact sha256）；`stamp_version.py --version ... --note ...` 只追加。
+- **S2-proj 覆盖复核已补证**：原 claim 里的「最小性」由 `lean_audit/MutualReference6.lean:orthogonal_cut_loss_minimal`（‖y−starProjection y‖ ≤ ‖y−x‖）承载；「斜投影放大范数」由 `lean_audit/V3_IntermediateLinks.lean:skewProj_expands_norm2`（Q(x,y)=(x+2y,0)，‖(0,1)‖²=1→4）承载；两文件 recompile 日志 exit 0。已追加进 S2-proj 的 evidence（references.json 原子 +2），claim 未改。
+- 未做：耦合见证 3/5 仍为定义展开级（L1 未做，`unifiedObservation` 仍 `:= external`）；另六条 INT 链的耦合边未登记；22 个缩写 token 未解析；`V2:34` 仍非 Lean 文件；L4（authority sha / experiment 面）未做；层 S 形状索引是启发式语法索引（不是语义等价）；无真实状态翻转演练。
 
 原计划表（P1–P6）保留如下：
 

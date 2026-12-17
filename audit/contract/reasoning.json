@@ -1,0 +1,417 @@
+{
+ "schema": "REASONING/1",
+ "date": "2026-12-18",
+ "note": "L2 推理谱系：七条 INT 链的 参考→共享结构→分层结论→证伪分界 四步机读记录 + Lean 联合定理坐标 + coupling_refs；只读派生不改状态。",
+ "counts": {
+  "chains": 7,
+  "with_coupling_edges": 1
+ },
+ "chains": [
+  {
+   "id": "INT-projection-loss-unified",
+   "short": "投影损失统一链",
+   "status": "proven",
+   "steps": [
+    {
+     "step": 1,
+     "kind": "references",
+     "label": "参考依据（子模型已证，各自独立成立）",
+     "contracts": [
+      "S2-proj",
+      "S3-observer",
+      "S5-entropy-max",
+      "REL-circle-method-closure",
+      "U3-loss-entropy-area",
+      "HEB-struct-coupling"
+     ],
+     "text": "子模型参考依据：S2-proj, S3-observer, S5-entropy-max, REL-circle-method-closure, U3-loss-entropy-area, HEB-struct-coupling"
+    },
+    {
+     "step": 2,
+     "kind": "shared_structure",
+     "label": "共享结构（耦合点）",
+     "text": "投影丢信息 → 读数熵增（统一读数熵 unifiedProjectionLoss；均匀二点实例）",
+     "from_assumptions": [
+      "共享结构：投影丢信息→读数熵增"
+     ]
+    },
+    {
+     "step": 3,
+     "kind": "layered_conclusion",
+     "label": "分层结论（联合定理）",
+     "text": "各子模型实例统一为读数熵 = ln2（S5 最大熵 / 纠缠熵 / 退相干）",
+     "formal_statement": "unifiedProjectionLoss 各实例一致=ln2（S5/纠缠/退相干）+ 正性 + 证伪分界（≠经典信息损失0）",
+     "lean": {
+      "file": "MetaModel.lean:big_model_integration_verified",
+      "exit": 0,
+      "theorem_names": [
+       "big_model_integration_verified"
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "kind": "falsification_boundary",
+     "label": "证伪分界",
+     "text": "≠ 经典信息损失 0（loss_info 在完全关联时=0）",
+     "falsification_condition": "找某子模型投影损失≠统一读数熵的反例；或经典信息损失=读数熵（覆盖分界消失）",
+     "outside_scope": "一般投影损失泛函/非均匀/无穷维待",
+     "blocker": {
+      "kind": "missing_formalization",
+      "detail": "均匀二点实例统一已整合；一般投影损失泛函/非均匀/无穷维待"
+     }
+    }
+   ],
+   "coupling_edges": [],
+   "coupling_status": "not_registered"
+  },
+  {
+   "id": "INT-time-freq-dimension",
+   "short": "时间/频率/维度统一链",
+   "status": "proven",
+   "steps": [
+    {
+     "step": 1,
+     "kind": "references",
+     "label": "参考依据（子模型已证，各自独立成立）",
+     "contracts": [
+      "S1-phase",
+      "S4-accel",
+      "YU-spacetime-default",
+      "REL-circle-method-closure",
+      "EXT-lorentz"
+     ],
+     "text": "子模型参考依据：S1-phase, S4-accel, YU-spacetime-default, REL-circle-method-closure, EXT-lorentz"
+    },
+    {
+     "step": 2,
+     "kind": "shared_structure",
+     "label": "共享结构（耦合点）",
+     "text": "耦合频率差 → 相对时间（unifiedRelativeTime = Δω·t = 相位差）",
+     "from_assumptions": [
+      "共享结构：耦合频率差→相对时间"
+     ]
+    },
+    {
+     "step": 3,
+     "kind": "layered_conclusion",
+     "label": "分层结论（联合定理）",
+     "text": "相对时间 Δω·t，规范平移不变，同频零漂移 → 绝对频率/绝对时间不可读",
+     "formal_statement": "unifiedRelativeTime=Δω·t=相位差 + 规范不变（平移不变）+ 同频零 + 证伪分界（≠绝对时间）",
+     "lean": {
+      "file": "MetaModel.lean:time_chain_integration_verified",
+      "exit": 0,
+      "theorem_names": [
+       "time_chain_integration_verified"
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "kind": "falsification_boundary",
+     "label": "证伪分界",
+     "text": "规范不变量（绝对频率不可读）≠ 绝对时间",
+     "falsification_condition": "找相对时间随平移变的反例；或绝对时间=相对时间（分界消失）",
+     "outside_scope": "一般耦合 H/无穷维未形式化；绝对时间不可读是分界",
+     "blocker": {
+      "kind": "missing_formalization",
+      "detail": "线性相位整合已编译（规范不变量分层结论）；一般耦合 H/无穷维待"
+     }
+    }
+   ],
+   "coupling_edges": [],
+   "coupling_status": "not_registered"
+  },
+  {
+   "id": "INT-observation-theory",
+   "short": "观察论统一链",
+   "status": "proven",
+   "steps": [
+    {
+     "step": 1,
+     "kind": "references",
+     "label": "参考依据（子模型已证，各自独立成立）",
+     "contracts": [
+      "S3-observer",
+      "U1-omega-self",
+      "U2-type2-to-type1",
+      "S2-proj",
+      "YU-causal-chain"
+     ],
+     "text": "子模型参考依据：S3-observer, U1-omega-self, U2-type2-to-type1, S2-proj, YU-causal-chain"
+    },
+    {
+     "step": 2,
+     "kind": "shared_structure",
+     "label": "共享结构（耦合点）",
+     "text": "观测 = 投影丢自身项（unifiedObservation；读数=外部）",
+     "from_assumptions": [
+      "共享结构：观测=投影丢自身项"
+     ]
+    },
+    {
+     "step": 3,
+     "kind": "layered_conclusion",
+     "label": "分层结论（联合定理）",
+     "text": "读数捕获外部（丢自身）→ 非单射一类不可恢复 ∧ 错认=外部当自身",
+     "formal_statement": "unifiedObservation=外部（丢自身）+ 非单射（一类不可恢复）+ 错认=外部当自身 + 证伪分界（捕获外部≠恢复自身）",
+     "lean": {
+      "file": "MetaModel.lean:observation_chain_integration_verified",
+      "exit": 0,
+      "theorem_names": [
+       "observation_chain_integration_verified"
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "kind": "falsification_boundary",
+     "label": "证伪分界",
+     "text": "捕获外部 ≠ 恢复自身",
+     "falsification_condition": "找观测能恢复自身项的反例；或观测不丢自身（分界消失）",
+     "outside_scope": "一般 n 维/无穷维 Hilbert 未证；捕获外部≠恢复自身",
+     "blocker": {
+      "kind": "missing_formalization",
+      "detail": "ℝ toy 观察论整合已编译；一般 n 维/无穷维 Hilbert 待"
+     }
+    }
+   ],
+   "coupling_edges": [
+    "CPL-OBS-01",
+    "CPL-OBS-02",
+    "CPL-OBS-03",
+    "CPL-OBS-04",
+    "CPL-OBS-05"
+   ],
+   "coupling_status": "registered"
+  },
+  {
+   "id": "INT-gr-sr-dec",
+   "short": "GR/SR/DEC 统一链",
+   "status": "proven",
+   "steps": [
+    {
+     "step": 1,
+     "kind": "references",
+     "label": "参考依据（子模型已证，各自独立成立）",
+     "contracts": [
+      "EXT-gr",
+      "HYP-gr-sr-cut",
+      "HYP-gr-dec-topology",
+      "S7-dec",
+      "EXT-lorentz"
+     ],
+     "text": "子模型参考依据：EXT-gr, HYP-gr-sr-cut, HYP-gr-dec-topology, S7-dec, EXT-lorentz"
+    },
+    {
+     "step": 2,
+     "kind": "shared_structure",
+     "label": "共享结构（耦合点）",
+     "text": "曲率 = 离散缺陷 = 单纯复形（平坦零点共存：曲率0/缺陷0/Regge作用量0）",
+     "from_assumptions": [
+      "共享结构：曲率=离散缺陷=单纯复形"
+     ]
+    },
+    {
+     "step": 3,
+     "kind": "layered_conclusion",
+     "label": "分层结论（联合定理）",
+     "text": "平坦极限 = SR；曲率非零 = 缺陷非零",
+     "formal_statement": "平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR；全等价 GR=DEC 是猜想",
+     "lean": {
+      "file": "MetaModel.lean:gr_chain_integration_verified",
+      "exit": 0,
+      "theorem_names": [
+       "gr_chain_integration_verified"
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "kind": "falsification_boundary",
+     "label": "证伪分界",
+     "text": "全等价 GR=DEC（Regge 连续极限→EFE）待验，是猜想不是已证",
+     "falsification_condition": "找平坦极限≠SR 的反例；或曲率非零但缺陷0（对应断裂）",
+     "outside_scope": "全等价 GR=DEC 是猜想待验；一般曲率张量缺",
+     "blocker": {
+      "kind": "external_conjecture",
+      "detail": "平坦极限/曲率-缺陷对应已整合；GR=DEC 全等价（Regge 连续极限→EFE）是外部猜想待验"
+     }
+    }
+   ],
+   "coupling_edges": [],
+   "coupling_status": "not_registered"
+  },
+  {
+   "id": "INT-number-coupling-contraction",
+   "short": "数论/耦合/收缩统一链",
+   "status": "proven",
+   "steps": [
+    {
+     "step": 1,
+     "kind": "references",
+     "label": "参考依据（子模型已证，各自独立成立）",
+     "contracts": [
+      "HYP-one-infinity",
+      "HYP-general-to-special",
+      "REL-circle-method-closure",
+      "YU-cut-orthant"
+     ],
+     "text": "子模型参考依据：HYP-one-infinity, HYP-general-to-special, REL-circle-method-closure, YU-cut-orthant"
+    },
+    {
+     "step": 2,
+     "kind": "shared_structure",
+     "label": "共享结构（耦合点）",
+     "text": "正向切生维度（1→2→2ⁿ）+ 反向收缩回 1（contractStep/collatzStep）",
+     "from_assumptions": [
+      "共享结构：正向切生维度+反向收缩回1"
+     ]
+    },
+    {
+     "step": 3,
+     "kind": "layered_conclusion",
+     "label": "分层结论（联合定理）",
+     "text": "1 是吸引子；2ⁿ→1、1→4→2→1、奇数 3/5/7→1、割圆减半",
+     "formal_statement": "切生维度（1→2→2ⁿ）+ 收缩回1（2ⁿ→1）+ 1吸引子 + 割圆减半 + 奇数3/5/7→1；一般任意态收缩=Collatz猜想",
+     "lean": {
+      "file": "MetaModel.lean:number_chain_integration_verified",
+      "exit": 0,
+      "theorem_names": [
+       "number_chain_integration_verified"
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "kind": "falsification_boundary",
+     "label": "证伪分界",
+     "text": "一般任意态→1 = Collatz 猜想（数学未证），只证特例",
+     "falsification_condition": "找2ⁿ收缩不回1的反例；或一般态收缩反例（Collatz反例）",
+     "outside_scope": "一般任意态收缩=Collatz 猜想未证；不声称一般循环",
+     "blocker": {
+      "kind": "external_conjecture",
+      "detail": "2的幂循环+奇数特例已整合；一般任意态→1=Collatz猜想数学未证"
+     }
+    }
+   ],
+   "coupling_edges": [],
+   "coupling_status": "not_registered"
+  },
+  {
+   "id": "INT-thermo-info-entropy",
+   "short": "热力学/信息/熵统一链",
+   "status": "proven",
+   "steps": [
+    {
+     "step": 1,
+     "kind": "references",
+     "label": "参考依据（子模型已证，各自独立成立）",
+     "contracts": [
+      "EXT-landauer-jaynes",
+      "EXT-bell-vn",
+      "S5-entropy-max",
+      "U3-loss-entropy-area",
+      "INT-projection-loss-unified"
+     ],
+     "text": "子模型参考依据：EXT-landauer-jaynes, EXT-bell-vn, S5-entropy-max, U3-loss-entropy-area, INT-projection-loss-unified"
+    },
+    {
+     "step": 2,
+     "kind": "shared_structure",
+     "label": "共享结构（耦合点）",
+     "text": "熵泛函 H=−Σp ln p 连接信息—能量—温度（Gibbs β=0 / Bell 约化 / Landauer）",
+     "from_assumptions": [
+      "共享结构：熵泛函H=−Σp ln p"
+     ]
+    },
+    {
+     "step": 3,
+     "kind": "layered_conclusion",
+     "label": "分层结论（联合定理）",
+     "text": "熵统一 ln2（Gibbs β=0 / Bell 约化 / 最大混合）+ Q≥kBTln2 + 正性",
+     "formal_statement": "熵统一ln2（Gibbs β=0/Bell约化/最大混合）+ 信息-能量连接（Landauer Q≥kBTln2）+ 正性；等温/平衡假设显式",
+     "lean": {
+      "file": "MetaModel.lean:thermo_chain_integration_verified",
+      "exit": 0,
+      "theorem_names": [
+       "thermo_chain_integration_verified"
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "kind": "falsification_boundary",
+     "label": "证伪分界",
+     "text": "等温/平衡假设不可去；非平衡/非广延待",
+     "falsification_condition": "找均匀二点熵≠ln2反例；或Landauer下界无等温仍成立（假设可去）",
+     "outside_scope": "非平衡/非广延/一般态待；等温/平衡假设不可去",
+     "blocker": {
+      "kind": "missing_formalization",
+      "detail": "均匀二点/平衡/等温整合已编译；非平衡/非广延/一般态待"
+     }
+    }
+   ],
+   "coupling_edges": [],
+   "coupling_status": "not_registered"
+  },
+  {
+   "id": "INT-three-sides",
+   "short": "三侧面统一链",
+   "status": "proven",
+   "steps": [
+    {
+     "step": 1,
+     "kind": "references",
+     "label": "参考依据（子模型已证，各自独立成立）",
+     "contracts": [
+      "YU-three-sides-shared",
+      "S7-dec",
+      "EXT-lorentz",
+      "EXT-bell-vn",
+      "HEB-struct-coupling"
+     ],
+     "text": "子模型参考依据：YU-three-sides-shared, S7-dec, EXT-lorentz, EXT-bell-vn, HEB-struct-coupling"
+    },
+    {
+     "step": 2,
+     "kind": "shared_structure",
+     "label": "共享结构（耦合点）",
+     "text": "QM/DEC/相对论共享具体子结构：Z2 / 投影非单射 / 群作用（+∂²=0、Lorentz 保 s²）",
+     "from_assumptions": [
+      "共享结构：Z2/投影非单射/群作用",
+      "具体共享点（非全同构）"
+     ]
+    },
+    {
+     "step": 3,
+     "kind": "layered_conclusion",
+     "label": "分层结论（联合定理）",
+     "text": "三侧面具体共享点成立；全同构 G7 未证、不声称",
+     "formal_statement": "三侧面共享Z2/投影/群作用 + ∂²=0（DEC）+ Lorentz保s²（自包含）；全同构G7开放",
+     "lean": {
+      "file": "MetaModel.lean:three_sides_integration_verified",
+      "exit": 0,
+      "theorem_names": [
+       "three_sides_integration_verified"
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "kind": "falsification_boundary",
+     "label": "证伪分界",
+     "text": "全同构 G7（保运算映射双向互译）开放",
+     "falsification_condition": "找某侧面无Z2/投影/群作用结构的反例；或全同构映射不存在反例",
+     "outside_scope": "全同构 G7 开放；不声称三侧面全同构",
+     "blocker": {
+      "kind": "external_conjecture",
+      "detail": "具体共享点已整合（Z2/投影/群作用/∂²=0/Lorentz）；全同构G7（保运算映射双方互译）开放"
+     }
+    }
+   ],
+   "coupling_edges": [],
+   "coupling_status": "not_registered"
+  }
+ ]
+}
