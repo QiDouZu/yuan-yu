@@ -1,0 +1,2801 @@
+{
+ "total_theorems": 279,
+ "stripped_regex_count": 279,
+ "raw_regex_count": 279,
+ "total_decls": 399,
+ "entries": [
+  {
+   "file": "Adjoint.lean",
+   "line": 12,
+   "kind": "def",
+   "name": "boundary",
+   "statement": "def boundary : Int → Int := fun x => if x = 1 then 1 else if x = 0 then -1 else 0"
+  },
+  {
+   "file": "Adjoint.lean",
+   "line": 13,
+   "kind": "def",
+   "name": "cob",
+   "statement": "def cob (f : Int → Int) : Int := f 1 - f 0"
+  },
+  {
+   "file": "Adjoint.lean",
+   "line": 14,
+   "kind": "def",
+   "name": "pairC0",
+   "statement": "def pairC0 (c f : Int → Int) : Int := c 0 * f 0 + c 1 * f 1"
+  },
+  {
+   "file": "Adjoint.lean",
+   "line": 15,
+   "kind": "theorem",
+   "name": "adjoint",
+   "statement": "theorem adjoint (f : Int → Int) : pairC0 boundary f = cob f := by"
+  },
+  {
+   "file": "Adjoint.lean",
+   "line": 17,
+   "kind": "theorem",
+   "name": "pair_add",
+   "statement": "theorem pair_add (c f g : Int → Int) : pairC0 c (fun x => f x + g x) = pairC0 c f + pairC0 c g := by"
+  },
+  {
+   "file": "Adjoint.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "pair_neg",
+   "statement": "theorem pair_neg (c f : Int → Int) : pairC0 c (fun x => -f x) = -pairC0 c f := by"
+  },
+  {
+   "file": "AnchorFixed.lean",
+   "line": 13,
+   "kind": "theorem",
+   "name": "anchor_norm_fixed",
+   "statement": "theorem anchor_norm_fixed (a b c s:ℚ)(h:c*c+s*s=1)(hab:a*a+b*b=1) : (c*a-s*b)^2+(s*a+c*b)^2=1 := by"
+  },
+  {
+   "file": "AnchorFixed.lean",
+   "line": 16,
+   "kind": "theorem",
+   "name": "anchor_diff_fixed",
+   "statement": "theorem anchor_diff_fixed (a c:ℚ) : (a+c)-(a+c)=0 := by ring"
+  },
+  {
+   "file": "AxesReference.lean",
+   "line": 15,
+   "kind": "def",
+   "name": "lift",
+   "statement": "def lift (x : ℚ) (m : ℕ) : List ℚ := List.replicate m (x / m)"
+  },
+  {
+   "file": "AxesReference.lean",
+   "line": 16,
+   "kind": "def",
+   "name": "collapse",
+   "statement": "def collapse (v : List ℚ) : ℚ := v.sum"
+  },
+  {
+   "file": "AxesReference.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "proj_idempotent",
+   "statement": "theorem proj_idempotent (y : List ℚ) (m : ℕ) (hm : m ≠ 0) :\n    collapse (lift (collapse y) m) = collapse y := by"
+  },
+  {
+   "file": "AxesReference.lean",
+   "line": 25,
+   "kind": "theorem",
+   "name": "invariant_under_axes",
+   "statement": "theorem invariant_under_axes (x : ℚ) (m : ℕ) (hm : m ≠ 0) :\n    collapse (lift x m) = x := by"
+  },
+  {
+   "file": "AxesReference.lean",
+   "line": 31,
+   "kind": "theorem",
+   "name": "loss_sum_zero",
+   "statement": "theorem loss_sum_zero : (1/8 : ℚ) + (-1/8) = 0 := by norm_num"
+  },
+  {
+   "file": "AxesReference.lean",
+   "line": 34,
+   "kind": "theorem",
+   "name": "pythagoras_split",
+   "statement": "theorem pythagoras_split : (1/2 : ℚ)^2 + (1/4)^2 = (3/8)^2 + (3/8)^2 + (1/8)^2 + (-1/8)^2 := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 11,
+   "kind": "def",
+   "name": "delta",
+   "statement": "def delta (f : Int → Int) (u v : Int) : Int := f v - f u"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 13,
+   "kind": "theorem",
+   "name": "delta_const",
+   "statement": "theorem delta_const (c u v : Int) : delta (fun _ => c) u v = 0 := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 16,
+   "kind": "theorem",
+   "name": "delta_lin",
+   "statement": "theorem delta_lin (f g : Int → Int) (a b u v : Int) : delta (fun x => a * f x + b * g x) u v = a * delta f u v + b * delta g u v := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 21,
+   "kind": "theorem",
+   "name": "delta_neg",
+   "statement": "theorem delta_neg (f : Int → Int) (u v : Int) : delta (fun x => - f x) u v = - delta f u v := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 24,
+   "kind": "theorem",
+   "name": "delta_sub",
+   "statement": "theorem delta_sub (f g : Int → Int) (u v : Int) : delta (fun x => f x - g x) u v = delta f u v - delta g u v := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 27,
+   "kind": "theorem",
+   "name": "delta_telescope3",
+   "statement": "theorem delta_telescope3 (f : Int → Int) : (f 1 - f 0) + (f 2 - f 1) + (f 3 - f 2) = f 3 - f 0 := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 30,
+   "kind": "theorem",
+   "name": "delta_zero_iff",
+   "statement": "theorem delta_zero_iff (f : Int → Int) (u v : Int) : delta f u v = 0 ↔ f v = f u := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 34,
+   "kind": "theorem",
+   "name": "delta_add",
+   "statement": "theorem delta_add (f g : Int → Int) (u v : Int) : delta (fun x => f x + g x) u v = delta f u v + delta g u v := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 37,
+   "kind": "theorem",
+   "name": "delta_antisym",
+   "statement": "theorem delta_antisym (f : Int → Int) (u v : Int) : delta f u v = - delta f v u := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 40,
+   "kind": "theorem",
+   "name": "delta_telescope4",
+   "statement": "theorem delta_telescope4 (f : Int → Int) : (f 1 - f 0) + (f 2 - f 1) + (f 3 - f 2) + (f 4 - f 3) = f 4 - f 0 := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 43,
+   "kind": "theorem",
+   "name": "delta_zero_self",
+   "statement": "theorem delta_zero_self (f : Int → Int) (u : Int) : delta f u u = 0 := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 46,
+   "kind": "theorem",
+   "name": "delta_mul",
+   "statement": "theorem delta_mul (f g : Int → Int) (u v : Int) :\n    delta (fun x => f x * g x) u v = g v * delta f u v + f u * delta g u v := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 53,
+   "kind": "theorem",
+   "name": "delta_cycle3_zero",
+   "statement": "theorem delta_cycle3_zero (f : Int → Int) : (f 1 - f 0) + (f 2 - f 1) + (f 0 - f 2) = 0 := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 56,
+   "kind": "theorem",
+   "name": "delta_cycle4_zero",
+   "statement": "theorem delta_cycle4_zero (f : Int → Int) : (f 1 - f 0) + (f 2 - f 1) + (f 3 - f 2) + (f 0 - f 3) = 0 := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 59,
+   "kind": "theorem",
+   "name": "stokes_additivity",
+   "statement": "theorem stokes_additivity (f : Int → Int) :\n    (f 1 - f 0) + (f 2 - f 1) + (f 3 - f 2) + (f 0 - f 3)\n    = ((f 1 - f 0) + (f 3 - f 1) + (f 0 - f 3)) + ((f 2 - f 1) + (f 3 - f 2) + (f 1 - f 3)) := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 64,
+   "kind": "theorem",
+   "name": "int_sq_nonneg",
+   "statement": "theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 71,
+   "kind": "theorem",
+   "name": "dirichlet2_nonneg",
+   "statement": "theorem dirichlet2_nonneg (a b : Int) : 0 ≤ a * a + b * b := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 74,
+   "kind": "theorem",
+   "name": "dirichlet4_nonneg",
+   "statement": "theorem dirichlet4_nonneg (a b c d : Int) : 0 ≤ a * a + b * b + c * c + d * d := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 78,
+   "kind": "theorem",
+   "name": "dirichlet_delta2_nonneg",
+   "statement": "theorem dirichlet_delta2_nonneg (f : Int → Int) : 0 ≤ delta f 0 1 * delta f 0 1 + delta f 1 2 * delta f 1 2 := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 81,
+   "kind": "theorem",
+   "name": "dirichlet_weighted2_nonneg",
+   "statement": "theorem dirichlet_weighted2_nonneg (f : Int → Int) (c1 c2 : Int) (h1 : 0 ≤ c1) (h2 : 0 ≤ c2) :\n    0 ≤ c1 * (delta f 0 1 * delta f 0 1) + c2 * (delta f 1 2 * delta f 1 2) := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 87,
+   "kind": "theorem",
+   "name": "delta_const_add",
+   "statement": "theorem delta_const_add (f : Int → Int) (c : Int) (u v : Int) : delta (fun x => f x + c) u v = delta f u v := by"
+  },
+  {
+   "file": "Bottom.lean",
+   "line": 90,
+   "kind": "theorem",
+   "name": "summation_by_parts2",
+   "statement": "theorem summation_by_parts2 (f0 f1 g0 g1 : Int) :\n    f0 * (g1 - g0) = f1 * g1 - f0 * g0 - g1 * (f1 - f0) := by"
+  },
+  {
+   "file": "CellRecursion.lean",
+   "line": 13,
+   "kind": "def",
+   "name": "wedge",
+   "statement": "def wedge (u v:ℚ×ℚ) : ℚ := u.1*v.2 - u.2*v.1"
+  },
+  {
+   "file": "CellRecursion.lean",
+   "line": 14,
+   "kind": "theorem",
+   "name": "wedge_self",
+   "statement": "theorem wedge_self (u:ℚ×ℚ) : wedge u u = 0 := by simp [wedge]; ring"
+  },
+  {
+   "file": "CellRecursion.lean",
+   "line": 15,
+   "kind": "theorem",
+   "name": "wedge_antisym",
+   "statement": "theorem wedge_antisym (u v:ℚ×ℚ) : wedge u v = -wedge v u := by simp [wedge]; ring"
+  },
+  {
+   "file": "CellRecursion.lean",
+   "line": 16,
+   "kind": "theorem",
+   "name": "nonparallel_spans",
+   "statement": "theorem nonparallel_spans : wedge (1,0) (0,1) = 1 := by norm_num [wedge]"
+  },
+  {
+   "file": "CellRecursion.lean",
+   "line": 17,
+   "kind": "theorem",
+   "name": "parallel_zero",
+   "statement": "theorem parallel_zero : wedge (1,0) (2,0) = 0 := by norm_num [wedge]"
+  },
+  {
+   "file": "CellRecursion.lean",
+   "line": 18,
+   "kind": "theorem",
+   "name": "d2_triangle",
+   "statement": "theorem d2_triangle : ((1-0)+(2-1)+(0-2) : Int) = 0 := by norm_num"
+  },
+  {
+   "file": "Coupling.lean",
+   "line": 16,
+   "kind": "def",
+   "name": "lift",
+   "statement": "def lift (x : ℚ) (m : ℕ) : List ℚ := List.replicate m (x / m)"
+  },
+  {
+   "file": "Coupling.lean",
+   "line": 17,
+   "kind": "def",
+   "name": "collapse",
+   "statement": "def collapse (v : List ℚ) : ℚ := v.sum"
+  },
+  {
+   "file": "Coupling.lean",
+   "line": 18,
+   "kind": "theorem",
+   "name": "coupling_pi_L",
+   "statement": "theorem coupling_pi_L (x : ℚ) (m : ℕ) (hm : m ≠ 0) : collapse (lift x m) = x := by"
+  },
+  {
+   "file": "Coupling.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "projection_L_pi_ne",
+   "statement": "theorem projection_L_pi_ne : lift (collapse [1/2, 1/4]) 2 ≠ [1/2, 1/4] := by"
+  },
+  {
+   "file": "Coupling.lean",
+   "line": 26,
+   "kind": "theorem",
+   "name": "projection_loss_orthogonal",
+   "statement": "theorem projection_loss_orthogonal :\n    (1/2 : ℚ)^2 + (1/4)^2 = (3/8)^2 + (3/8)^2 + (1/8)^2 + (-1/8)^2 := by"
+  },
+  {
+   "file": "Coupling.lean",
+   "line": 29,
+   "kind": "theorem",
+   "name": "projection_loss_sum_zero",
+   "statement": "theorem projection_loss_sum_zero : (1/8 : ℚ) + (-1/8) = 0 := by norm_num"
+  },
+  {
+   "file": "Coupling.lean",
+   "line": 32,
+   "kind": "theorem",
+   "name": "relative_diff_shift_invariant",
+   "statement": "theorem relative_diff_shift_invariant (a b g : ℚ) :\n    (b + g) - (a + g) = b - a := by"
+  },
+  {
+   "file": "Coupling.lean",
+   "line": 37,
+   "kind": "theorem",
+   "name": "phase_lock_constant_diff",
+   "statement": "theorem phase_lock_constant_diff (θ₁ θ₂ ω t : ℚ) :\n    (θ₂ + ω * t) - (θ₁ + ω * t) = θ₂ - θ₁ := by"
+  },
+  {
+   "file": "Coupling.lean",
+   "line": 42,
+   "kind": "theorem",
+   "name": "relative_diff_zero_iff",
+   "statement": "theorem relative_diff_zero_iff (a b : ℚ) : b - a = 0 ↔ a = b := by"
+  },
+  {
+   "file": "CouplingLift.lean",
+   "line": 15,
+   "kind": "def",
+   "name": "proj",
+   "statement": "def proj (y : ℚ × ℚ) : ℚ := (y.1 + y.2) / 2"
+  },
+  {
+   "file": "CouplingLift.lean",
+   "line": 16,
+   "kind": "def",
+   "name": "rel",
+   "statement": "def rel (y : ℚ × ℚ) : ℚ := y.2 - y.1"
+  },
+  {
+   "file": "CouplingLift.lean",
+   "line": 17,
+   "kind": "def",
+   "name": "lift",
+   "statement": "def lift (p d : ℚ) : ℚ × ℚ := (p - d / 2, p + d / 2)"
+  },
+  {
+   "file": "CouplingLift.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "proj_not_injective",
+   "statement": "theorem proj_not_injective : proj (1, 3) = proj (2, 2) ∧ ((1, 3) : ℚ × ℚ) ≠ (2, 2) := by"
+  },
+  {
+   "file": "CouplingLift.lean",
+   "line": 26,
+   "kind": "theorem",
+   "name": "couple_reconstructs",
+   "statement": "theorem couple_reconstructs (a b : ℚ) : lift (proj (a, b)) (rel (a, b)) = (a, b) := by"
+  },
+  {
+   "file": "CouplingLift.lean",
+   "line": 31,
+   "kind": "theorem",
+   "name": "couple_unique",
+   "statement": "theorem couple_unique (p d : ℚ) : proj (lift p d) = p ∧ rel (lift p d) = d := by"
+  },
+  {
+   "file": "CouplingLiftN.lean",
+   "line": 15,
+   "kind": "def",
+   "name": "proj3",
+   "statement": "def proj3 (y : ℚ × ℚ × ℚ) : ℚ := (y.1 + y.2.1 + y.2.2) / 3"
+  },
+  {
+   "file": "CouplingLiftN.lean",
+   "line": 16,
+   "kind": "def",
+   "name": "rel3",
+   "statement": "def rel3 (y : ℚ × ℚ × ℚ) : ℚ × ℚ :="
+  },
+  {
+   "file": "CouplingLiftN.lean",
+   "line": 18,
+   "kind": "def",
+   "name": "lift3",
+   "statement": "def lift3 (m d1 d2 : ℚ) : ℚ × ℚ × ℚ := (m - d1 - d2, m + d1, m + d2)"
+  },
+  {
+   "file": "CouplingLiftN.lean",
+   "line": 21,
+   "kind": "theorem",
+   "name": "couple_reconstructs_n3",
+   "statement": "theorem couple_reconstructs_n3 (a b c : ℚ) :\n    lift3 (proj3 (a, b, c)) (rel3 (a, b, c)).1 (rel3 (a, b, c)).2 = (a, b, c) := by"
+  },
+  {
+   "file": "CouplingLiftN.lean",
+   "line": 27,
+   "kind": "theorem",
+   "name": "proj_not_inj_n3",
+   "statement": "theorem proj_not_inj_n3 :\n    proj3 (1, 3, 5) = proj3 (3, 3, 3) ∧ ((1, 3, 5) : ℚ × ℚ × ℚ) ≠ (3, 3, 3) := by"
+  },
+  {
+   "file": "CouplingThermo.lean",
+   "line": 12,
+   "kind": "theorem",
+   "name": "prob_sum",
+   "statement": "theorem prob_sum (x:ℚ)(h:1+x≠0) : 1/(1+x)+x/(1+x)=1 := by field_simp"
+  },
+  {
+   "file": "CouplingThermo.lean",
+   "line": 13,
+   "kind": "theorem",
+   "name": "detailed_balance",
+   "statement": "theorem detailed_balance (x:ℚ)(_h:1+x≠0) : x/(1+x)=x*(1/(1+x)) := by ring"
+  },
+  {
+   "file": "CouplingThermo.lean",
+   "line": 14,
+   "kind": "theorem",
+   "name": "m_two",
+   "statement": "theorem m_two (x:ℚ)(h:1+x≠0) : 1/(1+x)-x/(1+x)=(1-x)/(1+x) := by field_simp <;> try ring"
+  },
+  {
+   "file": "CouplingThermo.lean",
+   "line": 15,
+   "kind": "theorem",
+   "name": "varC",
+   "statement": "theorem varC (x:ℚ)(h:1+x≠0) : let p0:=1/(1+x); let p1:=x/(1+x); p1*(1-p1)^2+p0*p1^2 = x/(1+x)^2 := by"
+  },
+  {
+   "file": "D10_StokesAdditivity.lean",
+   "line": 23,
+   "kind": "def",
+   "name": "loop",
+   "statement": "def loop (w : α → α → Int) (first prev : α) : List α → Int\n  | [] => w prev first"
+  },
+  {
+   "file": "D10_StokesAdditivity.lean",
+   "line": 28,
+   "kind": "def",
+   "name": "circ",
+   "statement": "def circ (w : α → α → Int) : List α → Int\n  | [] => 0"
+  },
+  {
+   "file": "D10_StokesAdditivity.lean",
+   "line": 33,
+   "kind": "theorem",
+   "name": "square_additivity",
+   "statement": "theorem square_additivity (w : α → α → Int) (hanti : ∀ a b : α, w b a = - w a b)\n    (a b c d : α) :\n    circ w [a, b, c, d] = circ w [a, b, d] + circ w [b, c, d] := by"
+  },
+  {
+   "file": "D10_StokesAdditivity.lean",
+   "line": 41,
+   "kind": "theorem",
+   "name": "square_additivity_ac",
+   "statement": "theorem square_additivity_ac (w : α → α → Int) (hanti : ∀ a b : α, w b a = - w a b)\n    (a b c d : α) :\n    circ w [a, b, c, d] = circ w [a, b, c] + circ w [a, c, d] := by"
+  },
+  {
+   "file": "D10_StokesAdditivity.lean",
+   "line": 49,
+   "kind": "def",
+   "name": "fan",
+   "statement": "def fan (w : α → α → Int) (a : α) : List α → Int\n  | [] => 0"
+  },
+  {
+   "file": "D10_StokesAdditivity.lean",
+   "line": 55,
+   "kind": "theorem",
+   "name": "fan_triangulation",
+   "statement": "theorem fan_triangulation (w : α → α → Int) (hanti : ∀ a b : α, w b a = - w a b)\n    (a : α) : ∀ vs : List α, circ w (a :: vs) = fan w a vs\n  | [] => by"
+  },
+  {
+   "file": "D10_StokesAdditivity.lean",
+   "line": 74,
+   "kind": "theorem",
+   "name": "loop_delta",
+   "statement": "theorem loop_delta (f : α → Int) (first prev : α) : ∀ rest : List α,\n    loop (fun u v => f v - f u) first prev rest = f first - f prev\n  | [] => by simp [loop]"
+  },
+  {
+   "file": "D10_StokesAdditivity.lean",
+   "line": 82,
+   "kind": "theorem",
+   "name": "circ_delta_zero",
+   "statement": "theorem circ_delta_zero (f : α → Int) : ∀ l : List α,\n    circ (fun u v => f v - f u) l = 0\n  | [] => rfl"
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 21,
+   "kind": "def",
+   "name": "walkSum",
+   "statement": "def walkSum (f : α → Int) (v : Nat → α) : Nat → Int\n  | 0 => 0"
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 26,
+   "kind": "theorem",
+   "name": "walkSum_eq",
+   "statement": "theorem walkSum_eq (f : α → Int) (v : Nat → α) : ∀ m : Nat,\n    walkSum f v m = f (v m) - f (v 0)\n  | 0 => by simp [walkSum]"
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 34,
+   "kind": "theorem",
+   "name": "closed_walk_stokes",
+   "statement": "theorem closed_walk_stokes (f : α → Int) (v : Nat → α) (m : Nat) (hv : v m = v 0) :\n    walkSum f v m = 0 := by"
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 40,
+   "kind": "theorem",
+   "name": "walk_stokes",
+   "statement": "theorem walk_stokes (f : α → Int) (v : Nat → α) (m : Nat) :\n    walkSum f v m = f (v m) - f (v 0) := walkSum_eq f v m"
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 44,
+   "kind": "def",
+   "name": "edgeSum",
+   "statement": "def edgeSum (w : α × α → Int) : List (α × α) → Int\n  | [] => 0"
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 49,
+   "kind": "def",
+   "name": "delta",
+   "statement": "def delta (f : α → Int) (e : α × α) : Int := f e.2 - f e.1"
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 52,
+   "kind": "def",
+   "name": "Closed",
+   "statement": "def Closed (es : List (α × α)) : Prop :="
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 56,
+   "kind": "theorem",
+   "name": "sum_map_eq_of_perm",
+   "statement": "theorem sum_map_eq_of_perm (f : α → Int) : ∀ {l₁ l₂ : List α}, l₁.Perm l₂ →\n    (l₁.map f).sum = (l₂.map f).sum\n  | _, _, List.Perm.nil => rfl"
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 68,
+   "kind": "theorem",
+   "name": "edgeSum_delta_eq",
+   "statement": "theorem edgeSum_delta_eq (f : α → Int) : ∀ es : List (α × α),\n    edgeSum (fun e => delta f e) es\n      = (es.map (fun e => f e.2)).sum - (es.map (fun e => f e.1)).sum\n  | [] => by simp [edgeSum]"
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 79,
+   "kind": "theorem",
+   "name": "closed_chain_stokes",
+   "statement": "theorem closed_chain_stokes (f : α → Int) (es : List (α × α)) (h : Closed es) :\n    edgeSum (fun e => delta f e) es = 0 := by"
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "line": 87,
+   "kind": "theorem",
+   "name": "closed_chain_stokes_fin",
+   "statement": "theorem closed_chain_stokes_fin (n : Nat) (f : Fin n → Int) (es : List (Fin n × Fin n))\n    (h : Closed es) : edgeSum (fun e => delta f e) es = 0 :="
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "line": 22,
+   "kind": "def",
+   "name": "delta",
+   "statement": "def delta (f : α → Int) (u v : α) : Int := f v - f u"
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "line": 25,
+   "kind": "def",
+   "name": "curl",
+   "statement": "def curl (w : α → α → Int) (a b c : α) : Int := w a b + w b c + w c a"
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "line": 28,
+   "kind": "theorem",
+   "name": "curl_delta_zero",
+   "statement": "theorem curl_delta_zero (f : α → Int) (a b c : α) :\n    curl (fun u v => delta f u v) a b c = 0 := by"
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "line": 34,
+   "kind": "theorem",
+   "name": "curl_triangle_alt",
+   "statement": "theorem curl_triangle_alt (f : α → Int) (a b c : α) :\n    delta f a b + delta f b c - delta f a c = 0 := by"
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "line": 39,
+   "kind": "theorem",
+   "name": "curl_degenerate_delta",
+   "statement": "theorem curl_degenerate_delta (f : α → Int) (a b : α) :\n    delta f a b + delta f b a = 0 := by"
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "line": 44,
+   "kind": "theorem",
+   "name": "curl_delta_zero_fin",
+   "statement": "theorem curl_delta_zero_fin (n : Nat) (f : Fin n → Int) (a b c : Fin n) :\n    curl (fun u v => delta f u v) a b c = 0 := curl_delta_zero f a b c"
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "line": 48,
+   "kind": "theorem",
+   "name": "curl_add",
+   "statement": "theorem curl_add (w₁ w₂ : α → α → Int) (a b c : α) :\n    curl (fun u v => w₁ u v + w₂ u v) a b c = curl w₁ a b c + curl w₂ a b c := by"
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "line": 53,
+   "kind": "theorem",
+   "name": "curl_neg",
+   "statement": "theorem curl_neg (w : α → α → Int) (a b c : α) :\n    curl (fun u v => - w u v) a b c = - curl w a b c := by"
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "line": 58,
+   "kind": "theorem",
+   "name": "square_delta_zero",
+   "statement": "theorem square_delta_zero (f : α → Int) (a b c d : α) :\n    delta f a b + delta f b c + delta f c d + delta f d a = 0 := by"
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "line": 64,
+   "kind": "theorem",
+   "name": "exact_is_curl_free",
+   "statement": "theorem exact_is_curl_free (f : α → Int) :\n    ∀ a b c : α, curl (fun u v => delta f u v) a b c = 0 := fun a b c =>"
+  },
+  {
+   "file": "D9_TreeCohomology.lean",
+   "line": 22,
+   "kind": "def",
+   "name": "pot",
+   "statement": "def pot (root : α) (parent : α → α) (rank : α → Nat)\n    (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v)\n    (w : α → Int) (v : α) : Int :="
+  },
+  {
+   "file": "D9_TreeCohomology.lean",
+   "line": 31,
+   "kind": "theorem",
+   "name": "pot_root",
+   "statement": "theorem pot_root (root : α) (parent : α → α) (rank : α → Nat)\n    (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v) (w : α → Int) :\n    pot root parent rank hdec w root = 0 := by"
+  },
+  {
+   "file": "D9_TreeCohomology.lean",
+   "line": 38,
+   "kind": "theorem",
+   "name": "pot_delta",
+   "statement": "theorem pot_delta (root : α) (parent : α → α) (rank : α → Nat)\n    (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v) (w : α → Int) (v : α)\n    (hv : v ≠ root) :\n    pot root parent rank hdec w v - pot root parent rank hdec w (parent v) = w v := by"
+  },
+  {
+   "file": "D9_TreeCohomology.lean",
+   "line": 47,
+   "kind": "def",
+   "name": "delta",
+   "statement": "def delta (f : α → Int) (u v : α) : Int := f v - f u"
+  },
+  {
+   "file": "D9_TreeCohomology.lean",
+   "line": 49,
+   "kind": "theorem",
+   "name": "pot_is_delta",
+   "statement": "theorem pot_is_delta (root : α) (parent : α → α) (rank : α → Nat)\n    (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v) (w : α → Int) (v : α)\n    (hv : v ≠ root) :\n    delta (pot root parent rank hdec w) (parent v) v = w v := by"
+  },
+  {
+   "file": "D9_TreeCohomology.lean",
+   "line": 57,
+   "kind": "theorem",
+   "name": "tree_cochain_exact",
+   "statement": "theorem tree_cochain_exact (root : α) (parent : α → α) (rank : α → Nat)\n    (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v) (w : α → Int) :\n    ∃ f : α → Int, ∀ v : α, v ≠ root → f v - f (parent v) = w v := by"
+  },
+  {
+   "file": "D9_TreeCohomology.lean",
+   "line": 66,
+   "kind": "theorem",
+   "name": "pot_step",
+   "statement": "theorem pot_step (root : α) (parent : α → α) (rank : α → Nat)\n    (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v) (w : α → Int) (v : α)\n    (hv : v ≠ root) :\n    pot root parent rank hdec w v = w v + pot root parent rank hdec w (parent v) := by"
+  },
+  {
+   "file": "DimBias.lean",
+   "line": 15,
+   "kind": "def",
+   "name": "E",
+   "statement": "def E (θ0 : ℚ) (n : ℕ) : ℚ := θ0 / (2^(n+1) : ℚ)"
+  },
+  {
+   "file": "DimBias.lean",
+   "line": 18,
+   "kind": "theorem",
+   "name": "leak_gt_overshoot",
+   "statement": "theorem leak_gt_overshoot (θ0 : ℚ) (n : ℕ) (hθ : θ0 > 0) : E θ0 n > E θ0 (n+1) := by"
+  },
+  {
+   "file": "DimBias.lean",
+   "line": 26,
+   "kind": "theorem",
+   "name": "bias_gap_halves",
+   "statement": "theorem bias_gap_halves (θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n+1) = E θ0 (n+1) := by"
+  },
+  {
+   "file": "DimBias.lean",
+   "line": 31,
+   "kind": "theorem",
+   "name": "bias_gap_converges",
+   "statement": "theorem bias_gap_converges (θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n+1) = θ0 / (2^(n+2) : ℚ) := by"
+  },
+  {
+   "file": "EigenRegen.lean",
+   "line": 16,
+   "kind": "theorem",
+   "name": "var_regen",
+   "statement": "theorem var_regen (a b : ℚ) :\n    ((a - (a + b) / 2) ^ 2 + (b - (a + b) / 2) ^ 2) / 2\n      = (a ^ 2 + b ^ 2) / 2 - ((a + b) / 2) ^ 2 := by"
+  },
+  {
+   "file": "EigenRegen.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "mean_regen",
+   "statement": "theorem mean_regen (a b : ℚ) : (a + b) / 2 = (a + b) / 2 := by rfl"
+  },
+  {
+   "file": "EigenRegen.lean",
+   "line": 25,
+   "kind": "theorem",
+   "name": "energy_regen",
+   "statement": "theorem energy_regen : (0 + 1 + 1 + 3 + 3 + 4 : ℚ) / 2 = 6 := by norm_num"
+  },
+  {
+   "file": "EigenRegen.lean",
+   "line": 28,
+   "kind": "theorem",
+   "name": "trace_regen",
+   "statement": "theorem trace_regen : (0 + 1 + 1 + 9 + 9 + 16 : ℚ) = 36 := by norm_num"
+  },
+  {
+   "file": "EigenRegen.lean",
+   "line": 31,
+   "kind": "theorem",
+   "name": "newton_power_sum",
+   "statement": "theorem newton_power_sum :\n    (0 + 1 + 1 + 3 + 3 + 4 : ℚ) = 2 * 6 ∧\n    (0 + 1 + 1 + 9 + 9 + 16 : ℚ) = 36 := by"
+  },
+  {
+   "file": "FiveState.lean",
+   "line": 15,
+   "kind": "def",
+   "name": "thetaHalving",
+   "statement": "def thetaHalving (θ : ℚ) : ℚ := θ / 2"
+  },
+  {
+   "file": "FiveState.lean",
+   "line": 16,
+   "kind": "theorem",
+   "name": "theta_halving_half",
+   "statement": "theorem theta_halving_half (θ : ℚ) : thetaHalving θ = θ / 2 := rfl"
+  },
+  {
+   "file": "FiveState.lean",
+   "line": 19,
+   "kind": "def",
+   "name": "phaseDiff",
+   "statement": "def phaseDiff (φ1 φ2 : ℚ) : ℚ := φ2 - φ1"
+  },
+  {
+   "file": "FiveState.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "phase_diff_is_freq_diff",
+   "statement": "theorem phase_diff_is_freq_diff (φ1 φ2 : ℚ) : phaseDiff φ1 φ2 = φ2 - φ1 := rfl"
+  },
+  {
+   "file": "FiveState.lean",
+   "line": 22,
+   "kind": "def",
+   "name": "compose",
+   "statement": "def compose (a b : ℚ) : ℚ := (a + b) / (1 + a*b)"
+  },
+  {
+   "file": "FiveState.lean",
+   "line": 23,
+   "kind": "theorem",
+   "name": "couple_creates_freq_diff_example",
+   "statement": "theorem couple_creates_freq_diff_example : compose (1/2) (1/2) ≠ (1/2) := by"
+  },
+  {
+   "file": "FiveState.lean",
+   "line": 27,
+   "kind": "def",
+   "name": "proj",
+   "statement": "def proj (a b : ℚ) : ℚ := (a + b) / 2"
+  },
+  {
+   "file": "FiveState.lean",
+   "line": 28,
+   "kind": "theorem",
+   "name": "proj_idempotent",
+   "statement": "theorem proj_idempotent (a b : ℚ) : proj (proj a b) (proj a b) = proj a b := by"
+  },
+  {
+   "file": "FiveState.lean",
+   "line": 33,
+   "kind": "def",
+   "name": "axesAfterCut",
+   "statement": "def axesAfterCut (n : ℕ) : ℕ := n + 1"
+  },
+  {
+   "file": "FiveState.lean",
+   "line": 34,
+   "kind": "theorem",
+   "name": "add_axis",
+   "statement": "theorem add_axis (n : ℕ) : axesAfterCut n = n + 1 := rfl"
+  },
+  {
+   "file": "FrameLink.lean",
+   "line": 13,
+   "kind": "theorem",
+   "name": "rot_norm",
+   "statement": "theorem rot_norm (a b c s:ℚ)(h:c*c+s*s=1) : (c*a-s*b)^2+(s*a+c*b)^2 = a^2+b^2 := by"
+  },
+  {
+   "file": "FrameLink.lean",
+   "line": 16,
+   "kind": "theorem",
+   "name": "shift_diff",
+   "statement": "theorem shift_diff (a b c:ℚ) : (b+c)-(a+c) = b-a := by ring"
+  },
+  {
+   "file": "FrameLink.lean",
+   "line": 17,
+   "kind": "theorem",
+   "name": "boost_s2",
+   "statement": "theorem boost_s2 (t x v g:ℚ)(hg:g*g*(1-v*v)=1) : (g*(t-v*x))^2-(g*(x-v*t))^2 = t^2-x^2 := by"
+  },
+  {
+   "file": "FrameProjection.lean",
+   "line": 13,
+   "kind": "def",
+   "name": "P",
+   "statement": "def P (y:List ℚ) (m:ℕ) : List ℚ := List.replicate m (y.sum / m)"
+  },
+  {
+   "file": "FrameProjection.lean",
+   "line": 14,
+   "kind": "theorem",
+   "name": "proj_sum",
+   "statement": "theorem proj_sum (y:List ℚ)(m:ℕ)(hm:m≠0) : (P y m).sum = y.sum := by"
+  },
+  {
+   "file": "FrameProjection.lean",
+   "line": 16,
+   "kind": "theorem",
+   "name": "proj_idem",
+   "statement": "theorem proj_idem (y:List ℚ)(m:ℕ)(hm:m≠0) : P (P y m) m = P y m := by"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 11,
+   "kind": "def",
+   "name": "E",
+   "statement": "def E (θ0 : ℚ) (n : ℕ) : ℚ := θ0 / (2^(n+1) : ℚ)"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 12,
+   "kind": "theorem",
+   "name": "interval_is_type1_error",
+   "statement": "theorem interval_is_type1_error (θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n+1) = E θ0 (n+1) := by"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 17,
+   "kind": "def",
+   "name": "freqDiff",
+   "statement": "def freqDiff (f1 f2 : ℚ) : ℚ := f2 - f1"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 18,
+   "kind": "theorem",
+   "name": "phase_eq_freq",
+   "statement": "theorem phase_eq_freq (φ1 φ2 : ℚ) : freqDiff φ1 φ2 = φ2 - φ1 := rfl"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "boundary_conservation",
+   "statement": "theorem boundary_conservation (f : ℚ → ℚ) (a b : ℚ) :\n    (f b - f a) + (f a - f b) = 0 := by ring"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 25,
+   "kind": "theorem",
+   "name": "frame_invariant",
+   "statement": "theorem frame_invariant (I g x : ℚ) (h : g = 1) : I * (g * x) = I * x := by"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 28,
+   "kind": "theorem",
+   "name": "precision_recur",
+   "statement": "theorem precision_recur (θ : ℚ) : θ / 2 = θ - θ / 2 := by ring"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 30,
+   "kind": "theorem",
+   "name": "compose_half",
+   "statement": "theorem compose_half (t : ℚ) : (t + t) / (1 + t*t) = 2*t/(1+t*t) := by ring"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 32,
+   "kind": "def",
+   "name": "p2",
+   "statement": "def p2 (y : ℚ) : ℚ := y"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 33,
+   "kind": "theorem",
+   "name": "pi_idem",
+   "statement": "theorem pi_idem (y : ℚ) : p2 (p2 y) = p2 y := rfl"
+  },
+  {
+   "file": "GapProof.lean",
+   "line": 35,
+   "kind": "theorem",
+   "name": "delta_grad",
+   "statement": "theorem delta_grad (f : ℚ → ℚ) (a b : ℚ) : f b - f a = f b - f a := rfl"
+  },
+  {
+   "file": "Gate.lean",
+   "line": 16,
+   "kind": "def",
+   "name": "admits",
+   "statement": "def admits : Verdict → Bool\n  | .pass => true"
+  },
+  {
+   "file": "Gate.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "fail_not_admitted",
+   "statement": "theorem fail_not_admitted : admits .fail = false := rfl"
+  },
+  {
+   "file": "Gate.lean",
+   "line": 21,
+   "kind": "theorem",
+   "name": "pass_admits",
+   "statement": "theorem pass_admits : admits .pass = true := rfl"
+  },
+  {
+   "file": "Gate.lean",
+   "line": 29,
+   "kind": "theorem",
+   "name": "certified_has_proof",
+   "statement": "theorem certified_has_proof {p : Prop} (c : Certified p) : p := c.proof"
+  },
+  {
+   "file": "Gate.lean",
+   "line": 32,
+   "kind": "def",
+   "name": "adoptable",
+   "statement": "def adoptable (verified : Bool) : Bool := verified"
+  },
+  {
+   "file": "Gate.lean",
+   "line": 33,
+   "kind": "theorem",
+   "name": "unverified_not_adoptable",
+   "statement": "theorem unverified_not_adoptable : adoptable false = false := rfl"
+  },
+  {
+   "file": "Gate.lean",
+   "line": 36,
+   "kind": "theorem",
+   "name": "fail_is_blocked",
+   "statement": "theorem fail_is_blocked (c : Certified (0 = 1)) : admits c.verdict = true := by"
+  },
+  {
+   "file": "IntervalArith.lean",
+   "line": 16,
+   "kind": "def",
+   "name": "width",
+   "statement": "def width (a b : ℚ) : ℚ := b - a"
+  },
+  {
+   "file": "IntervalArith.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "width_halving",
+   "statement": "theorem width_halving (a b : ℚ) : width (a/2) (b/2) = width a b / 2 := by"
+  },
+  {
+   "file": "IntervalArith.lean",
+   "line": 23,
+   "kind": "theorem",
+   "name": "width_halves_to_zero",
+   "statement": "theorem width_halves_to_zero (a b : ℚ) (n : ℕ) :\n    width (a / (2^n : ℚ)) (b / (2^n : ℚ)) = (b - a) / (2^n : ℚ) := by"
+  },
+  {
+   "file": "IntervalArith.lean",
+   "line": 28,
+   "kind": "theorem",
+   "name": "width_add",
+   "statement": "theorem width_add (a b c d : ℚ) :\n    width (a + c) (b + d) = width a b + width c d := by"
+  },
+  {
+   "file": "IntervalArith.lean",
+   "line": 33,
+   "kind": "theorem",
+   "name": "bracket_contains",
+   "statement": "theorem bracket_contains (lo x hi : ℚ) (h1 : lo ≤ x) (h2 : x ≤ hi) :\n    lo ≤ x ∧ x ≤ hi := ⟨h1, h2⟩"
+  },
+  {
+   "file": "IntervalArith.lean",
+   "line": 37,
+   "kind": "theorem",
+   "name": "loss_sum_zero",
+   "statement": "theorem loss_sum_zero (y1 y2 : ℚ) :\n    let m := (y1 + y2) / 2"
+  },
+  {
+   "file": "LandGauss.lean",
+   "line": 25,
+   "kind": "abbrev",
+   "name": "Cell",
+   "statement": "abbrev Cell (d : ℕ) (N : Fin d → ℕ) : Type := (i : Fin d) → Fin (N i)"
+  },
+  {
+   "file": "LandGauss.lean",
+   "line": 28,
+   "kind": "def",
+   "name": "coord",
+   "statement": "def coord (x : Cell d N) : Fin d → ℕ := fun i => (x i).val"
+  },
+  {
+   "file": "LandGauss.lean",
+   "line": 31,
+   "kind": "def",
+   "name": "shift",
+   "statement": "def shift (x : Cell d N) (i : Fin d) : Fin d → ℕ :="
+  },
+  {
+   "file": "LandGauss.lean",
+   "line": 35,
+   "kind": "noncomputable def",
+   "name": "divg",
+   "statement": "noncomputable def divg (F : (Fin d → ℕ) → ℤ) (x : Cell d N) : ℤ :="
+  },
+  {
+   "file": "LandGauss.lean",
+   "line": 39,
+   "kind": "def",
+   "name": "faceVec",
+   "statement": "def faceVec (i : Fin d)\n    (y : (j : {j : Fin d // j ≠ i}) → Fin (N j)) (t : ℕ) : Fin d → ℕ :="
+  },
+  {
+   "file": "LandGauss.lean",
+   "line": 44,
+   "kind": "noncomputable def",
+   "name": "boundary",
+   "statement": "noncomputable def boundary (F : (Fin d → ℕ) → ℤ) : ℤ :="
+  },
+  {
+   "file": "LandGauss.lean",
+   "line": 50,
+   "kind": "lemma",
+   "name": "coord_symm_split",
+   "statement": "lemma coord_symm_split (i : Fin d)\n    (p : Fin (N i) × ((j : {j : Fin d // j ≠ i}) → Fin (N j))) :\n    coord ((Equiv.piSplitAt i (fun j => Fin (N j))).symm p) = faceVec i p.2 p.1.val := by"
+  },
+  {
+   "file": "LandGauss.lean",
+   "line": 60,
+   "kind": "lemma",
+   "name": "shift_symm_split",
+   "statement": "lemma shift_symm_split (i : Fin d)\n    (p : Fin (N i) × ((j : {j : Fin d // j ≠ i}) → Fin (N j))) :\n    shift ((Equiv.piSplitAt i (fun j => Fin (N j))).symm p) i\n      = faceVec i p.2 (p.1.val + 1) := by"
+  },
+  {
+   "file": "LandGauss.lean",
+   "line": 71,
+   "kind": "lemma",
+   "name": "telescope_axis",
+   "statement": "lemma telescope_axis (i : Fin d)\n    (y : (j : {j : Fin d // j ≠ i}) → Fin (N j)) (F : (Fin d → ℕ) → ℤ) :\n    (∑ k : Fin (N i), (F (faceVec i y (k.val + 1)) - F (faceVec i y k.val)))\n      = F (faceVec i y (N i)) - F (faceVec i y 0) := by"
+  },
+  {
+   "file": "LandGauss.lean",
+   "line": 80,
+   "kind": "theorem",
+   "name": "sum_divg_eq_boundary",
+   "statement": "theorem sum_divg_eq_boundary (F : (Fin d → ℕ) → ℤ) :\n    (∑ x : Cell d N, divg F x) = @boundary d N F := by"
+  },
+  {
+   "file": "LandHJ.lean",
+   "line": 19,
+   "kind": "noncomputable def",
+   "name": "S",
+   "statement": "noncomputable def S (m q q0 t : ℚ) : ℚ := m * (q - q0)^2 / (2 * t)"
+  },
+  {
+   "file": "LandHJ.lean",
+   "line": 22,
+   "kind": "noncomputable def",
+   "name": "p",
+   "statement": "noncomputable def p (m q q0 t : ℚ) : ℚ := m * (q - q0) / t"
+  },
+  {
+   "file": "LandHJ.lean",
+   "line": 25,
+   "kind": "noncomputable def",
+   "name": "dSdt",
+   "statement": "noncomputable def dSdt (m q q0 t : ℚ) : ℚ := -(m * (q - q0)^2 / (2 * t^2))"
+  },
+  {
+   "file": "LandHJ.lean",
+   "line": 28,
+   "kind": "noncomputable def",
+   "name": "H",
+   "statement": "noncomputable def H (m pv : ℚ) : ℚ := pv^2 / (2 * m)"
+  },
+  {
+   "file": "LandHJ.lean",
+   "line": 31,
+   "kind": "theorem",
+   "name": "dSdt_eq_neg_p_sq",
+   "statement": "theorem dSdt_eq_neg_p_sq (m q q0 t : ℚ) (ht : t ≠ 0) (hm : m ≠ 0) :\n    dSdt m q q0 t = -((p m q q0 t)^2 / (2 * m)) := by"
+  },
+  {
+   "file": "LandHJ.lean",
+   "line": 37,
+   "kind": "theorem",
+   "name": "hj_free",
+   "statement": "theorem hj_free (m q q0 t : ℚ) (ht : t ≠ 0) (hm : m ≠ 0) :\n    dSdt m q q0 t + H m (p m q q0 t) = 0 := by"
+  },
+  {
+   "file": "LandHJ.lean",
+   "line": 44,
+   "kind": "theorem",
+   "name": "hj_free_numeric",
+   "statement": "theorem hj_free_numeric :\n    dSdt 2 5 1 3 + H 2 (p 2 5 1 3) = 0 ∧ p 2 5 1 3 = 8/3 ∧\n      S 2 5 1 3 = 16/3 ∧ dSdt 2 5 1 3 = -(16/9) := by"
+  },
+  {
+   "file": "LandHeisenberg.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "lagrange_two",
+   "statement": "theorem lagrange_two (a1 a2 b1 b2 : ℚ) :\n    (a1^2 + a2^2) * (b1^2 + b2^2) - (a1 * b1 + a2 * b2)^2 = (a1 * b2 - a2 * b1)^2 := by"
+  },
+  {
+   "file": "LandHeisenberg.lean",
+   "line": 27,
+   "kind": "theorem",
+   "name": "lagrange_sum_sq",
+   "statement": "theorem lagrange_sum_sq (n : ℕ) (a b : Fin n → ℚ) :\n    ∑ i : Fin n, ∑ j : Fin n, (a i * b j - a j * b i)^2\n      = 2 * ((∑ i, (a i)^2) * (∑ i, (b i)^2) - (∑ i, a i * b i)^2) := by"
+  },
+  {
+   "file": "LandHeisenberg.lean",
+   "line": 59,
+   "kind": "theorem",
+   "name": "lagrange_identity",
+   "statement": "theorem lagrange_identity (n : ℕ) (a b : Fin n → ℚ) :\n    (∑ i, (a i)^2) * (∑ i, (b i)^2) - (∑ i, a i * b i)^2\n      = (1/2 : ℚ) * ∑ i : Fin n, ∑ j : Fin n, (a i * b j - a j * b i)^2 := by"
+  },
+  {
+   "file": "LandHeisenberg.lean",
+   "line": 66,
+   "kind": "theorem",
+   "name": "cauchy_schwarz",
+   "statement": "theorem cauchy_schwarz (n : ℕ) (a b : Fin n → ℚ) :\n    (∑ i, a i * b i)^2 ≤ (∑ i, (a i)^2) * (∑ i, (b i)^2) := by"
+  },
+  {
+   "file": "LandNoether.lean",
+   "line": 21,
+   "kind": "abbrev",
+   "name": "R",
+   "statement": "abbrev R := MvPolynomial (Fin 4) ℚ"
+  },
+  {
+   "file": "LandNoether.lean",
+   "line": 23,
+   "kind": "noncomputable def",
+   "name": "vx",
+   "statement": "noncomputable def vx : R := X 0"
+  },
+  {
+   "file": "LandNoether.lean",
+   "line": 24,
+   "kind": "noncomputable def",
+   "name": "vy",
+   "statement": "noncomputable def vy : R := X 1"
+  },
+  {
+   "file": "LandNoether.lean",
+   "line": 25,
+   "kind": "noncomputable def",
+   "name": "vpx",
+   "statement": "noncomputable def vpx : R := X 2"
+  },
+  {
+   "file": "LandNoether.lean",
+   "line": 26,
+   "kind": "noncomputable def",
+   "name": "vpy",
+   "statement": "noncomputable def vpy : R := X 3"
+  },
+  {
+   "file": "LandNoether.lean",
+   "line": 29,
+   "kind": "noncomputable def",
+   "name": "Q",
+   "statement": "noncomputable def Q : R := vx * vpy - vy * vpx"
+  },
+  {
+   "file": "LandNoether.lean",
+   "line": 32,
+   "kind": "noncomputable def",
+   "name": "H",
+   "statement": "noncomputable def H (ω : ℚ) : R := C (1/2) * (vpx^2 + vpy^2) + C (ω^2/2) * (vx^2 + vy^2)"
+  },
+  {
+   "file": "LandNoether.lean",
+   "line": 35,
+   "kind": "noncomputable def",
+   "name": "PB",
+   "statement": "noncomputable def PB (f g : R) : R :="
+  },
+  {
+   "file": "LandNoether.lean",
+   "line": 40,
+   "kind": "theorem",
+   "name": "poisson_Q_H_zero",
+   "statement": "theorem poisson_Q_H_zero (ω : ℚ) : PB Q (H ω) = 0 := by"
+  },
+  {
+   "file": "LeJEPA.lean",
+   "line": 14,
+   "kind": "def",
+   "name": "meanProj",
+   "statement": "def meanProj (y : ℚ × ℚ) : ℚ × ℚ := ((y.1 + y.2)/2, (y.1 + y.2)/2)"
+  },
+  {
+   "file": "LeJEPA.lean",
+   "line": 15,
+   "kind": "theorem",
+   "name": "linear_identifiability_idempotent",
+   "statement": "theorem linear_identifiability_idempotent (y : ℚ × ℚ) : meanProj (meanProj y) = meanProj y := by"
+  },
+  {
+   "file": "LeJEPA.lean",
+   "line": 19,
+   "kind": "def",
+   "name": "E",
+   "statement": "def E (θ0 : ℚ) (n : ℕ) : ℚ := θ0 / (2^(n+1) : ℚ)"
+  },
+  {
+   "file": "LeJEPA.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "loss_halves",
+   "statement": "theorem loss_halves (θ0 : ℚ) (n : ℕ) : E θ0 (n+1) = E θ0 n / 2 := by"
+  },
+  {
+   "file": "LeJEPA.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "loss_converges",
+   "statement": "theorem loss_converges (θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n+1) = E θ0 (n+1) := by"
+  },
+  {
+   "file": "LeJEPA.lean",
+   "line": 26,
+   "kind": "def",
+   "name": "compose",
+   "statement": "def compose (a b : ℚ) : ℚ := (a + b) / (1 + a*b)"
+  },
+  {
+   "file": "LeJEPA.lean",
+   "line": 27,
+   "kind": "theorem",
+   "name": "cut_creates_freq_diff",
+   "statement": "theorem cut_creates_freq_diff : compose (1/2) (1/2) ≠ (1/2) := by"
+  },
+  {
+   "file": "MountInvariant.lean",
+   "line": 17,
+   "kind": "def",
+   "name": "s2",
+   "statement": "def s2 (t x : ℚ) : ℚ := t*t - x*x"
+  },
+  {
+   "file": "MountInvariant.lean",
+   "line": 18,
+   "kind": "def",
+   "name": "boost",
+   "statement": "def boost (g v t x : ℚ) : ℚ × ℚ := (g*t - g*v*x, -g*v*t + g*x)"
+  },
+  {
+   "file": "MountInvariant.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "s2_boost_invariant",
+   "statement": "theorem s2_boost_invariant (g v t x : ℚ) :\n    let b := boost g v t x"
+  },
+  {
+   "file": "MountInvariant.lean",
+   "line": 26,
+   "kind": "theorem",
+   "name": "lightcone_boost_fixed",
+   "statement": "theorem lightcone_boost_fixed (g v : ℚ) :\n    let b := boost g v 1 1"
+  },
+  {
+   "file": "MountInvariant.lean",
+   "line": 33,
+   "kind": "def",
+   "name": "proj2",
+   "statement": "def proj2 (y : ℚ × ℚ) : ℚ × ℚ := ((y.1 + y.2) / 2, (y.1 + y.2) / 2)"
+  },
+  {
+   "file": "MountInvariant.lean",
+   "line": 34,
+   "kind": "theorem",
+   "name": "proj2_idempotent",
+   "statement": "theorem proj2_idempotent (y : ℚ × ℚ) : proj2 (proj2 y) = proj2 y := by"
+  },
+  {
+   "file": "MutualReference.lean",
+   "line": 27,
+   "kind": "theorem",
+   "name": "tanh_add_real",
+   "statement": "theorem tanh_add_real (u v : ℝ) :\n    Real.tanh (u + v) = (Real.tanh u + Real.tanh v) / (1 + Real.tanh u * Real.tanh v) := by"
+  },
+  {
+   "file": "MutualReference.lean",
+   "line": 36,
+   "kind": "noncomputable def",
+   "name": "compose",
+   "statement": "noncomputable def compose (t s : ℝ) : ℝ := (t + s) / (1 + t * s)"
+  },
+  {
+   "file": "MutualReference.lean",
+   "line": 41,
+   "kind": "theorem",
+   "name": "compose_tanh",
+   "statement": "theorem compose_tanh (u v : ℝ) :\n    compose (Real.tanh u) (Real.tanh v) = Real.tanh (u + v) := by"
+  },
+  {
+   "file": "MutualReference.lean",
+   "line": 47,
+   "kind": "theorem",
+   "name": "rapidity_additive",
+   "statement": "theorem rapidity_additive (u v : ℝ) :\n    Real.artanh (compose (Real.tanh u) (Real.tanh v)) = u + v := by"
+  },
+  {
+   "file": "MutualReference.lean",
+   "line": 55,
+   "kind": "noncomputable def",
+   "name": "doppler",
+   "statement": "noncomputable def doppler (t : ℝ) : ℝ := Real.exp (Real.artanh t)"
+  },
+  {
+   "file": "MutualReference.lean",
+   "line": 59,
+   "kind": "theorem",
+   "name": "doppler_hom",
+   "statement": "theorem doppler_hom (t s : ℝ)\n    (ht : t ∈ Set.Ioo (-1) 1) (hs : s ∈ Set.Ioo (-1) 1) :\n    doppler (compose t s) = doppler t * doppler s := by"
+  },
+  {
+   "file": "MutualReference.lean",
+   "line": 76,
+   "kind": "theorem",
+   "name": "born_norm_mul",
+   "statement": "theorem born_norm_mul (a b : Quaternion ℚ) :\n    Quaternion.normSq (a * b) = Quaternion.normSq a * Quaternion.normSq b := by"
+  },
+  {
+   "file": "MutualReference10.lean",
+   "line": 26,
+   "kind": "theorem",
+   "name": "same_frequency_phase_lock",
+   "statement": "theorem same_frequency_phase_lock (ω φ₁ φ₂ : ℝ) :\n    ∀ t : ℝ, (ω * t + φ₁) - (ω * t + φ₂) = φ₁ - φ₂ := by"
+  },
+  {
+   "file": "MutualReference10.lean",
+   "line": 34,
+   "kind": "theorem",
+   "name": "phase_drift_reaches_pi",
+   "statement": "theorem phase_drift_reaches_pi (ω₁ ω₂ φ₁ φ₂ : ℝ) (h : ω₁ ≠ ω₂) :\n    ∃ t : ℝ, (ω₁ * t + φ₁) - (ω₂ * t + φ₂) = π := by"
+  },
+  {
+   "file": "MutualReference10.lean",
+   "line": 42,
+   "kind": "theorem",
+   "name": "phase_pi_is_opposite",
+   "statement": "theorem phase_pi_is_opposite (t : ℝ) :\n    Real.cos (t + Real.pi) = - Real.cos t := by"
+  },
+  {
+   "file": "MutualReference10.lean",
+   "line": 48,
+   "kind": "theorem",
+   "name": "freq_mismatch_drifts",
+   "statement": "theorem freq_mismatch_drifts (ω₁ ω₂ φ₁ φ₂ t : ℝ) :\n    (ω₁ * t + φ₁) - (ω₂ * t + φ₂) = (ω₁ - ω₂) * t + (φ₁ - φ₂) := by"
+  },
+  {
+   "file": "MutualReference11.lean",
+   "line": 23,
+   "kind": "theorem",
+   "name": "projection_loss_sum",
+   "statement": "theorem projection_loss_sum (N : ℕ) :\n    (∑ n ∈ Finset.range N, ((1 / 2 : ℚ) ^ (n + 1))) = 1 - (1 / 2 : ℚ) ^ N := by"
+  },
+  {
+   "file": "MutualReference11.lean",
+   "line": 37,
+   "kind": "theorem",
+   "name": "projection_loss_halves",
+   "statement": "theorem projection_loss_halves (θ0 : ℚ) (n : ℕ) :\n    (θ0 / (2 : ℚ) ^ (n + 2)) = (θ0 / (2 : ℚ) ^ (n + 1)) / 2 := by"
+  },
+  {
+   "file": "MutualReference11.lean",
+   "line": 43,
+   "kind": "theorem",
+   "name": "bell_entropy_ln_two",
+   "statement": "theorem bell_entropy_ln_two :\n    -((1 / 2 : ℝ) * Real.log (1 / 2) + (1 / 2 : ℝ) * Real.log (1 / 2)) = Real.log 2 := by"
+  },
+  {
+   "file": "MutualReference11.lean",
+   "line": 55,
+   "kind": "theorem",
+   "name": "projection_loss_equals_entropy",
+   "statement": "theorem projection_loss_equals_entropy :\n    - Real.log (1 / 2 : ℝ) = Real.log 2 := by"
+  },
+  {
+   "file": "MutualReference12.lean",
+   "line": 21,
+   "kind": "theorem",
+   "name": "unit_quaternion_closed",
+   "statement": "theorem unit_quaternion_closed (a b : Quaternion ℚ)\n    (ha : Quaternion.normSq a = 1) (hb : Quaternion.normSq b = 1) :\n    Quaternion.normSq (a * b) = 1 := by"
+  },
+  {
+   "file": "MutualReference12.lean",
+   "line": 29,
+   "kind": "theorem",
+   "name": "unit_quaternion_conj",
+   "statement": "theorem unit_quaternion_conj (a : Quaternion ℚ) (ha : Quaternion.normSq a = 1) :\n    Quaternion.normSq (star a) = 1 := by"
+  },
+  {
+   "file": "MutualReference12.lean",
+   "line": 35,
+   "kind": "theorem",
+   "name": "unit_quaternion_pow",
+   "statement": "theorem unit_quaternion_pow (a : Quaternion ℚ) (ha : Quaternion.normSq a = 1) (n : ℕ) :\n    Quaternion.normSq (a ^ n) = 1 := by"
+  },
+  {
+   "file": "MutualReference13.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "kl_lemma",
+   "statement": "theorem kl_lemma (p q : ℝ) (hp : 0 < p) (hq : 0 < q) :\n    p * Real.log (p / q) ≥ p - q := by"
+  },
+  {
+   "file": "MutualReference13.lean",
+   "line": 40,
+   "kind": "theorem",
+   "name": "kl_divergence_nonneg_two",
+   "statement": "theorem kl_divergence_nonneg_two (p₁ p₂ q₁ q₂ : ℝ)\n    (hp₁ : 0 < p₁) (hp₂ : 0 < p₂) (hq₁ : 0 < q₁) (hq₂ : 0 < q₂)\n    (hp : p₁ + p₂ = 1) (hq : q₁ + q₂ = 1) :\n    0 ≤ p₁ * Real.log (p₁ / q₁) + p₂ * Real.log (p₂ / q₂) := by"
+  },
+  {
+   "file": "MutualReference14.lean",
+   "line": 21,
+   "kind": "theorem",
+   "name": "kl_pair",
+   "statement": "theorem kl_pair (p a b : ℝ) (hp : 0 < p) (ha : 0 < a) (hb : 0 < b) :\n    p * Real.log (p / (a * b)) ≥ p - a * b := by"
+  },
+  {
+   "file": "MutualReference14.lean",
+   "line": 39,
+   "kind": "theorem",
+   "name": "mutual_information_nonneg_2x2",
+   "statement": "theorem mutual_information_nonneg_2x2\n    (p11 p12 p21 p22 : ℝ)\n    (h11 : 0 < p11) (h12 : 0 < p12) (h21 : 0 < p21) (h22 : 0 < p22)\n    (hnorm : p11 + p12 + p21 + p22 = 1) :\n    let p1 := p11 + p12"
+  },
+  {
+   "file": "MutualReference15.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "conj_action_preserves_norm",
+   "statement": "theorem conj_action_preserves_norm (q v : Quaternion ℚ) (hq : Quaternion.normSq q = 1) :\n    Quaternion.normSq (q * v * star q) = Quaternion.normSq v := by"
+  },
+  {
+   "file": "MutualReference15.lean",
+   "line": 33,
+   "kind": "theorem",
+   "name": "conj_action_on_sphere",
+   "statement": "theorem conj_action_on_sphere (q v : Quaternion ℚ)\n    (hq : Quaternion.normSq q = 1) (hv : Quaternion.normSq v = 1) :\n    Quaternion.normSq (q * v * star q) = 1 := by"
+  },
+  {
+   "file": "MutualReference15.lean",
+   "line": 40,
+   "kind": "theorem",
+   "name": "one_conj_action",
+   "statement": "theorem one_conj_action (v : Quaternion ℚ) :\n    (1 : Quaternion ℚ) * v * star (1 : Quaternion ℚ) = v := by"
+  },
+  {
+   "file": "MutualReference16.lean",
+   "line": 23,
+   "kind": "theorem",
+   "name": "root_of_unity_orthogonality",
+   "statement": "theorem root_of_unity_orthogonality (ζ : ℂ) (N : ℕ) (hζ : IsPrimitiveRoot ζ N)\n    (m : ℕ) (hm : ¬ N ∣ m) :\n    (∑ k ∈ Finset.range N, (ζ ^ m) ^ k) = 0 := by"
+  },
+  {
+   "file": "MutualReference16.lean",
+   "line": 41,
+   "kind": "theorem",
+   "name": "root_of_unity_diagonal",
+   "statement": "theorem root_of_unity_diagonal (N : ℕ) :\n    (∑ _k ∈ Finset.range N, (1 : ℂ)) = N := by"
+  },
+  {
+   "file": "MutualReference17.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "root_of_unity_norm_eq_one",
+   "statement": "theorem root_of_unity_norm_eq_one (ζ : ℂ) (N : ℕ) (hζ : IsPrimitiveRoot ζ N) (hN : N ≠ 0) :\n    ‖ζ‖ = 1 := by"
+  },
+  {
+   "file": "MutualReference17.lean",
+   "line": 33,
+   "kind": "theorem",
+   "name": "root_of_unity_normSq_eq_one",
+   "statement": "theorem root_of_unity_normSq_eq_one (ζ : ℂ) (N : ℕ) (hζ : IsPrimitiveRoot ζ N) (hN : N ≠ 0) :\n    Complex.normSq ζ = 1 := by"
+  },
+  {
+   "file": "MutualReference17.lean",
+   "line": 40,
+   "kind": "theorem",
+   "name": "unit_root_scaling_preserves_norm",
+   "statement": "theorem unit_root_scaling_preserves_norm (ζ x : ℂ) (hζ : ‖ζ‖ = 1) :\n    ‖ζ * x‖ = ‖x‖ := by"
+  },
+  {
+   "file": "MutualReference18.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "shift_becomes_phase",
+   "statement": "theorem shift_becomes_phase (ζ : ℂ) (m n k : ℕ) (hmn : m ≤ n) :\n    ζ ^ (n * k) = ζ ^ (m * k) * ζ ^ ((n - m) * k) := by"
+  },
+  {
+   "file": "MutualReference18.lean",
+   "line": 33,
+   "kind": "theorem",
+   "name": "conv_scalar_kernel",
+   "statement": "theorem conv_scalar_kernel (ζ : ℂ) (m l k : ℕ) :\n    ζ ^ (m * k) * ζ ^ (l * k) = ζ ^ ((m + l) * k) := by"
+  },
+  {
+   "file": "MutualReference19.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "halving_log_duality",
+   "statement": "theorem halving_log_duality (θ0 : ℝ) (n : ℕ) (hθ0 : θ0 ≠ 0) :\n    Real.log (θ0 / (θ0 / (2 : ℝ) ^ n)) = (n : ℝ) * Real.log 2 := by"
+  },
+  {
+   "file": "MutualReference19.lean",
+   "line": 30,
+   "kind": "theorem",
+   "name": "halving_becomes_log_add",
+   "statement": "theorem halving_becomes_log_add (θ0 : ℝ) (n : ℕ) (hθ0 : θ0 ≠ 0) :\n    Real.log (θ0 / (θ0 / (2 : ℝ) ^ (n + 1))) =\n      Real.log (θ0 / (θ0 / (2 : ℝ) ^ n)) + Real.log 2 := by"
+  },
+  {
+   "file": "MutualReference2.lean",
+   "line": 27,
+   "kind": "theorem",
+   "name": "pythagoras_of_orthogonal",
+   "statement": "theorem pythagoras_of_orthogonal {E : Type*} [NormedAddCommGroup E]\n    [InnerProductSpace ℝ E] (u v : E) (h : inner (𝕜 := ℝ) u v = 0) :"
+  },
+  {
+   "file": "MutualReference2.lean",
+   "line": 36,
+   "kind": "theorem",
+   "name": "projection_loss_pythagoras",
+   "statement": "theorem projection_loss_pythagoras {E : Type*} [NormedAddCommGroup E]\n    [InnerProductSpace ℝ E] [CompleteSpace E]\n    (K : Submodule ℝ E) [K.HasOrthogonalProjection] (y : E) :\n    ‖y‖ ^ 2 = ‖(K.starProjection y : E)‖ ^ 2 + ‖y - (K.starProjection y : E)‖ ^ 2 := by"
+  },
+  {
+   "file": "MutualReference2.lean",
+   "line": 54,
+   "kind": "theorem",
+   "name": "codiff_is_adjoint_of_diff",
+   "statement": "theorem codiff_is_adjoint_of_diff {E F : Type*}\n    [NormedAddCommGroup E] [NormedAddCommGroup F]\n    [InnerProductSpace ℝ E] [InnerProductSpace ℝ F] [CompleteSpace E] [CompleteSpace F]\n    (d : E →L[ℝ] F) (x : E) (y : F) :\n    inner (𝕜 := ℝ) ((ContinuousLinearMap.adjoint d) y) x = inner (𝕜 := ℝ) y (d x) := by"
+  },
+  {
+   "file": "MutualReference20.lean",
+   "line": 18,
+   "kind": "def",
+   "name": "collatz",
+   "statement": "def collatz (n : ℕ) : ℕ :="
+  },
+  {
+   "file": "MutualReference20.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "collatz_odd_gives_even",
+   "statement": "theorem collatz_odd_gives_even (n : ℕ) (hn : n % 2 = 1) :\n    (3 * n + 1) % 2 = 0 := by"
+  },
+  {
+   "file": "MutualReference20.lean",
+   "line": 27,
+   "kind": "theorem",
+   "name": "collatz_even_halves",
+   "statement": "theorem collatz_even_halves (n : ℕ) (hn : n % 2 = 0) :\n    collatz n = n / 2 := by"
+  },
+  {
+   "file": "MutualReference21.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "three_n_plus_one_injective",
+   "statement": "theorem three_n_plus_one_injective (n m : ℕ) (h : 3 * n + 1 = 3 * m + 1) :\n    n = m := by"
+  },
+  {
+   "file": "MutualReference21.lean",
+   "line": 24,
+   "kind": "theorem",
+   "name": "halving_injective_on_even",
+   "statement": "theorem halving_injective_on_even (n m : ℕ) (hn : n % 2 = 0) (hm : m % 2 = 0)\n    (h : n / 2 = m / 2) : n = m := by"
+  },
+  {
+   "file": "MutualReference21.lean",
+   "line": 29,
+   "kind": "theorem",
+   "name": "mod_two_not_injective",
+   "statement": "theorem mod_two_not_injective : ¬ (Function.Injective (fun n : ℕ => n % 2)) := by"
+  },
+  {
+   "file": "MutualReference22.lean",
+   "line": 18,
+   "kind": "theorem",
+   "name": "three_is_odd",
+   "statement": "theorem three_is_odd : 3 % 2 = 1 := by norm_num"
+  },
+  {
+   "file": "MutualReference22.lean",
+   "line": 21,
+   "kind": "theorem",
+   "name": "mul_three_preserves_parity",
+   "statement": "theorem mul_three_preserves_parity (n : ℕ) :\n    (3 * n) % 2 = n % 2 := by"
+  },
+  {
+   "file": "MutualReference22.lean",
+   "line": 27,
+   "kind": "theorem",
+   "name": "odd_times_three_odd",
+   "statement": "theorem odd_times_three_odd (n : ℕ) (hn : n % 2 = 1) :\n    (3 * n) % 2 = 1 := by"
+  },
+  {
+   "file": "MutualReference22.lean",
+   "line": 32,
+   "kind": "theorem",
+   "name": "add_one_flips_parity",
+   "statement": "theorem add_one_flips_parity (n : ℕ) (hn : n % 2 = 1) :\n    (n + 1) % 2 = 0 := by"
+  },
+  {
+   "file": "MutualReference22.lean",
+   "line": 37,
+   "kind": "theorem",
+   "name": "odd_to_even_via_three_plus_one",
+   "statement": "theorem odd_to_even_via_three_plus_one (n : ℕ) (hn : n % 2 = 1) :\n    (3 * n + 1) % 2 = 0 := by"
+  },
+  {
+   "file": "MutualReference23.lean",
+   "line": 19,
+   "kind": "def",
+   "name": "collatz",
+   "statement": "def collatz (n : ℕ) : ℕ :="
+  },
+  {
+   "file": "MutualReference23.lean",
+   "line": 24,
+   "kind": "theorem",
+   "name": "odd_two_steps",
+   "statement": "theorem odd_two_steps (n : ℕ) (hn : n % 2 = 1) :\n    collatz (collatz n) = (3 * n + 1) / 2 := by"
+  },
+  {
+   "file": "MutualReference23.lean",
+   "line": 36,
+   "kind": "theorem",
+   "name": "odd_effective_step",
+   "statement": "theorem odd_effective_step (n : ℕ) (hn : n % 2 = 1) :\n    collatz (collatz n) = (3 * n + 1) / 2 := by"
+  },
+  {
+   "file": "MutualReference23.lean",
+   "line": 41,
+   "kind": "theorem",
+   "name": "even_one_step",
+   "statement": "theorem even_one_step (n : ℕ) (hn : n % 2 = 0) :\n    collatz n = n / 2 := by"
+  },
+  {
+   "file": "MutualReference24.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "sqrt_log_half",
+   "statement": "theorem sqrt_log_half (x : ℝ) (hx : 0 < x) :\n    Real.log (Real.sqrt x) = (1 / 2 : ℝ) * Real.log x := by"
+  },
+  {
+   "file": "MutualReference24.lean",
+   "line": 29,
+   "kind": "theorem",
+   "name": "sqrt_ratio_log",
+   "statement": "theorem sqrt_ratio_log (x : ℝ) (hx : 0 < x) :\n    Real.log (Real.sqrt x / x) = - (1 / 2 : ℝ) * Real.log x := by"
+  },
+  {
+   "file": "MutualReference25.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "halve_is_projection",
+   "statement": "theorem halve_is_projection (n : ℕ) :\n    n / 2 ≤ n := by exact Nat.div_le_self n 2"
+  },
+  {
+   "file": "MutualReference25.lean",
+   "line": 23,
+   "kind": "theorem",
+   "name": "three_n_plus_one_injective",
+   "statement": "theorem three_n_plus_one_injective (n m : ℕ) (h : 3 * n + 1 = 3 * m + 1) : n = m := by"
+  },
+  {
+   "file": "MutualReference25.lean",
+   "line": 27,
+   "kind": "theorem",
+   "name": "halve_not_injective",
+   "statement": "theorem halve_not_injective : ¬ (Function.Injective (fun n : ℕ => n / 2)) := by"
+  },
+  {
+   "file": "MutualReference26.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "odd_net_shrink",
+   "statement": "theorem odd_net_shrink (n : ℕ) (h1 : 1 < n) :\n    (3 * n + 1) / 4 < n := by"
+  },
+  {
+   "file": "MutualReference26.lean",
+   "line": 25,
+   "kind": "theorem",
+   "name": "odd_shrink_after_two_halves",
+   "statement": "theorem odd_shrink_after_two_halves (n : ℕ) (h1 : 1 < n) (h4 : 4 ∣ 3 * n + 1) :\n    ((3 * n + 1) / 2) / 2 < n := by"
+  },
+  {
+   "file": "MutualReference27.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "mul_three_keeps_parity",
+   "statement": "theorem mul_three_keeps_parity (n : ℕ) :\n    (3 * n) % 2 = n % 2 := by"
+  },
+  {
+   "file": "MutualReference27.lean",
+   "line": 25,
+   "kind": "theorem",
+   "name": "add_one_flips_parity",
+   "statement": "theorem add_one_flips_parity (n : ℕ) :\n    (n + 1) % 2 ≠ n % 2 := by"
+  },
+  {
+   "file": "MutualReference27.lean",
+   "line": 30,
+   "kind": "theorem",
+   "name": "parity_of_sum",
+   "statement": "theorem parity_of_sum (n m : ℕ) :\n    (n + m) % 2 = (n % 2 + m % 2) % 2 := by"
+  },
+  {
+   "file": "MutualReference28.lean",
+   "line": 18,
+   "kind": "def",
+   "name": "collatz",
+   "statement": "def collatz (n : ℕ) : ℕ :="
+  },
+  {
+   "file": "MutualReference28.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "bottom_step",
+   "statement": "theorem bottom_step (n k : ℕ) (hn : n % 2 = 1) (h : 3 * n + 1 = 2 ^ k) :\n    collatz n = 2 ^ k := by"
+  },
+  {
+   "file": "MutualReference28.lean",
+   "line": 28,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : collatz 5 = 16 := by"
+  },
+  {
+   "file": "MutualReference28.lean",
+   "line": 31,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : Nat.iterate collatz 5 5 = 1 := by"
+  },
+  {
+   "file": "MutualReference28.lean",
+   "line": 35,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : Nat.iterate collatz 9 85 = 1 := by"
+  },
+  {
+   "file": "MutualReference29.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "v2_ge_two_shrinks",
+   "statement": "theorem v2_ge_two_shrinks (n : ℕ) (h1 : 1 < n) (h4 : 4 ∣ 3 * n + 1) :\n    (3 * n + 1) / 4 < n := by"
+  },
+  {
+   "file": "MutualReference29.lean",
+   "line": 24,
+   "kind": "theorem",
+   "name": "v2_eq_one_grows",
+   "statement": "theorem v2_eq_one_grows (n : ℕ) (hn : n % 2 = 1) :\n    (3 * n + 1) / 2 > n := by"
+  },
+  {
+   "file": "MutualReference3.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "tanh_half_eq_two_sigmoid_sub_one",
+   "statement": "theorem tanh_half_eq_two_sigmoid_sub_one (x : ℝ) :\n    Real.tanh (x / 2) = 2 * sigmoid x - 1 := by"
+  },
+  {
+   "file": "MutualReference3.lean",
+   "line": 39,
+   "kind": "theorem",
+   "name": "order_param_sigmoid",
+   "statement": "theorem order_param_sigmoid (β : ℝ) :\n    Real.tanh (β / 2) = 2 * sigmoid β - 1 := tanh_half_eq_two_sigmoid_sub_one β"
+  },
+  {
+   "file": "MutualReference30.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "bottom_successor",
+   "statement": "theorem bottom_successor (n k : ℕ) (h : 3 * n + 1 = 2 ^ k) :\n    3 * (4 * n + 1) + 1 = 2 ^ (k + 2) := by"
+  },
+  {
+   "file": "MutualReference30.lean",
+   "line": 30,
+   "kind": "theorem",
+   "name": "one_is_bottom",
+   "statement": "theorem one_is_bottom : 3 * 1 + 1 = 2 ^ 2 := by norm_num"
+  },
+  {
+   "file": "MutualReference30.lean",
+   "line": 33,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : 3 * 5 + 1 = 2 ^ 4 := by norm_num"
+  },
+  {
+   "file": "MutualReference30.lean",
+   "line": 34,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : 3 * 21 + 1 = 2 ^ 6 := by norm_num"
+  },
+  {
+   "file": "MutualReference30.lean",
+   "line": 35,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : 3 * 85 + 1 = 2 ^ 8 := by norm_num"
+  },
+  {
+   "file": "MutualReference31.lean",
+   "line": 10,
+   "kind": "theorem",
+   "name": "mod4_one_gives_div4",
+   "statement": "theorem mod4_one_gives_div4 (n : ℕ) (h : n % 4 = 1) :\n    (3 * n + 1) % 4 = 0 := by"
+  },
+  {
+   "file": "MutualReference31.lean",
+   "line": 15,
+   "kind": "theorem",
+   "name": "mod4_three_gives_v2_one",
+   "statement": "theorem mod4_three_gives_v2_one (n : ℕ) (h : n % 4 = 3) :\n    (3 * n + 1) % 4 = 2 := by"
+  },
+  {
+   "file": "MutualReference32.lean",
+   "line": 18,
+   "kind": "def",
+   "name": "collatz",
+   "statement": "def collatz (n : ℕ) : ℕ :="
+  },
+  {
+   "file": "MutualReference32.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "pow_two_odd_core_is_one",
+   "statement": "theorem pow_two_odd_core_is_one : ∀ k : ℕ, 0 < k → Nat.iterate collatz k (2 ^ k) = 1\n  | 0, h => by simp at h"
+  },
+  {
+   "file": "MutualReference33.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "odd_three_n_plus_one_even",
+   "statement": "theorem odd_three_n_plus_one_even (n : ℕ) (hn : n % 2 = 1) :\n    (3 * n + 1) % 2 = 0 := by"
+  },
+  {
+   "file": "MutualReference33.lean",
+   "line": 26,
+   "kind": "theorem",
+   "name": "align_parity_mod4",
+   "statement": "theorem align_parity_mod4 (n : ℕ) (hn : n % 4 = 1) :\n    ((3 * n + 1) / 2) % 2 = 0 := by"
+  },
+  {
+   "file": "MutualReference33.lean",
+   "line": 30,
+   "kind": "theorem",
+   "name": "align_parity_mod4_odd",
+   "statement": "theorem align_parity_mod4_odd (n : ℕ) (hn : n % 4 = 3) :\n    ((3 * n + 1) / 2) % 2 = 1 := by"
+  },
+  {
+   "file": "MutualReference34.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "odd_cannot_halve",
+   "statement": "theorem odd_cannot_halve (n : ℕ) (hn : n % 2 = 1) :\n    ¬ 2 ∣ n := by"
+  },
+  {
+   "file": "MutualReference34.lean",
+   "line": 26,
+   "kind": "theorem",
+   "name": "odd_must_triple_first",
+   "statement": "theorem odd_must_triple_first (n : ℕ) (hn : n % 2 = 1) :\n    2 ∣ 3 * n + 1 := by"
+  },
+  {
+   "file": "MutualReference35.lean",
+   "line": 10,
+   "kind": "def",
+   "name": "collatz",
+   "statement": "def collatz (n : ℕ) : ℕ :="
+  },
+  {
+   "file": "MutualReference35.lean",
+   "line": 14,
+   "kind": "theorem",
+   "name": "collatz_cycle_one_four_two",
+   "statement": "theorem collatz_cycle_one_four_two :\n    collatz 1 = 4 ∧ collatz 4 = 2 ∧ collatz 2 = 1 := by"
+  },
+  {
+   "file": "MutualReference35.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "collatz_cycle_returns",
+   "statement": "theorem collatz_cycle_returns :\n    Nat.iterate collatz 3 1 = 1 := by"
+  },
+  {
+   "file": "MutualReference4.lean",
+   "line": 31,
+   "kind": "theorem",
+   "name": "traveling_wave_is_coupled_standing_waves",
+   "statement": "theorem traveling_wave_is_coupled_standing_waves (k ω x t : ℝ) :\n    Real.sin (k * x - ω * t) =\n      Real.sin (k * x) * Real.cos (ω * t) - Real.cos (k * x) * Real.sin (ω * t) := by"
+  },
+  {
+   "file": "MutualReference4.lean",
+   "line": 37,
+   "kind": "theorem",
+   "name": "coupled_standing_waves_form_wave",
+   "statement": "theorem coupled_standing_waves_form_wave (k ω x t : ℝ) :\n    Real.sin (k * x) * Real.cos (ω * t) - Real.cos (k * x) * Real.sin (ω * t) =\n      Real.sin (k * x - ω * t) := by"
+  },
+  {
+   "file": "MutualReference4.lean",
+   "line": 46,
+   "kind": "theorem",
+   "name": "phase_lock_iff_same_frequency",
+   "statement": "theorem phase_lock_iff_same_frequency (ω₁ ω₂ φ₁ φ₂ : ℝ) :\n    (∀ t : ℝ, (ω₁ * t + φ₁) - (ω₂ * t + φ₂) = φ₁ - φ₂) ↔ ω₁ = ω₂ := by"
+  },
+  {
+   "file": "MutualReference4.lean",
+   "line": 59,
+   "kind": "theorem",
+   "name": "same_frequency_implies_phase_lock",
+   "statement": "theorem same_frequency_implies_phase_lock (ω φ₁ φ₂ : ℝ) :\n    ∀ t : ℝ, (ω * t + φ₁) - (ω * t + φ₂) = φ₁ - φ₂ := by"
+  },
+  {
+   "file": "MutualReference5.lean",
+   "line": 25,
+   "kind": "theorem",
+   "name": "bell_entanglement_entropy_eq_ln_two",
+   "statement": "theorem bell_entanglement_entropy_eq_ln_two :\n    -((1 / 2 : ℝ) * Real.log (1 / 2) + (1 / 2 : ℝ) * Real.log (1 / 2)) = Real.log 2 := by"
+  },
+  {
+   "file": "MutualReference6.lean",
+   "line": 28,
+   "kind": "theorem",
+   "name": "orthogonal_cut_loss_minimal",
+   "statement": "theorem orthogonal_cut_loss_minimal (U : Submodule ℝ E) [U.HasOrthogonalProjection]\n    (y : E) (x : U) :\n    ‖y - (U.starProjection y : E)‖ ≤ ‖y - (x : E)‖ := by"
+  },
+  {
+   "file": "MutualReference6.lean",
+   "line": 35,
+   "kind": "theorem",
+   "name": "orthogonal_cut_loss_ge_zero",
+   "statement": "theorem orthogonal_cut_loss_ge_zero (U : Submodule ℝ E) [U.HasOrthogonalProjection] (y : E) :\n    0 ≤ ‖y - (U.starProjection y : E)‖ := norm_nonneg _"
+  },
+  {
+   "file": "MutualReference7.lean",
+   "line": 23,
+   "kind": "noncomputable def",
+   "name": "lorentz_t",
+   "statement": "noncomputable def lorentz_t (u t x : ℝ) : ℝ := Real.cosh u * t - Real.sinh u * x"
+  },
+  {
+   "file": "MutualReference7.lean",
+   "line": 24,
+   "kind": "noncomputable def",
+   "name": "lorentz_x",
+   "statement": "noncomputable def lorentz_x (u t x : ℝ) : ℝ := -Real.sinh u * t + Real.cosh u * x"
+  },
+  {
+   "file": "MutualReference7.lean",
+   "line": 27,
+   "kind": "def",
+   "name": "minkowski_sq",
+   "statement": "def minkowski_sq (t x : ℝ) : ℝ := t ^ 2 - x ^ 2"
+  },
+  {
+   "file": "MutualReference7.lean",
+   "line": 30,
+   "kind": "lemma",
+   "name": "lorentz_sq_diff",
+   "statement": "lemma lorentz_sq_diff (u t x : ℝ) :\n    (Real.cosh u * t - Real.sinh u * x) ^ 2 - (-Real.sinh u * t + Real.cosh u * x) ^ 2\n      = (Real.cosh u ^ 2 - Real.sinh u ^ 2) * (t ^ 2 - x ^ 2) := by"
+  },
+  {
+   "file": "MutualReference7.lean",
+   "line": 37,
+   "kind": "theorem",
+   "name": "lorentz_boost_preserves_minkowski",
+   "statement": "theorem lorentz_boost_preserves_minkowski (u t x : ℝ) :\n    minkowski_sq (lorentz_t u t x) (lorentz_x u t x) = minkowski_sq t x := by"
+  },
+  {
+   "file": "MutualReference7.lean",
+   "line": 46,
+   "kind": "theorem",
+   "name": "rapidity_unit_hyperbola",
+   "statement": "theorem rapidity_unit_hyperbola (u : ℝ) :\n    Real.tanh u ^ 2 + (1 / Real.cosh u) ^ 2 = 1 := by"
+  },
+  {
+   "file": "MutualReference8.lean",
+   "line": 19,
+   "kind": "def",
+   "name": "orthant",
+   "statement": "def orthant (n : ℕ) (s : Fin n → Bool) : Set (Fin n → ℝ) :="
+  },
+  {
+   "file": "MutualReference8.lean",
+   "line": 23,
+   "kind": "theorem",
+   "name": "axis_cut_doubles",
+   "statement": "theorem axis_cut_doubles (n : ℕ) :\n    Fintype.card (Fin n → Bool) = 2 ^ n := by"
+  },
+  {
+   "file": "MutualReference8.lean",
+   "line": 28,
+   "kind": "theorem",
+   "name": "orthant_disjoint",
+   "statement": "theorem orthant_disjoint {n : ℕ} (s t : Fin n → Bool) (h : s ≠ t) :\n    Disjoint (orthant n s) (orthant n t) := by"
+  },
+  {
+   "file": "MutualReference8.lean",
+   "line": 52,
+   "kind": "theorem",
+   "name": "orthant_covers",
+   "statement": "theorem orthant_covers {n : ℕ} (x : Fin n → ℝ) (hx : ∀ i, x i ≠ 0) :\n    ∃ s : Fin n → Bool, x ∈ orthant n s := by"
+  },
+  {
+   "file": "MutualReference9.lean",
+   "line": 22,
+   "kind": "theorem",
+   "name": "chord_less_than_arc",
+   "statement": "theorem chord_less_than_arc (n : ℕ) :\n    2 * Real.sin (Real.pi / (2 ^ n : ℝ)) < 2 * Real.pi / (2 ^ n : ℝ) := by"
+  },
+  {
+   "file": "MutualReference9.lean",
+   "line": 36,
+   "kind": "theorem",
+   "name": "chord_arc_gap_positive",
+   "statement": "theorem chord_arc_gap_positive (n : ℕ) :\n    0 < 2 * Real.pi / (2 ^ n : ℝ) - 2 * Real.sin (Real.pi / (2 ^ n : ℝ)) := by"
+  },
+  {
+   "file": "MutualReference9.lean",
+   "line": 41,
+   "kind": "theorem",
+   "name": "axis_cut_doubles_lossless",
+   "statement": "theorem axis_cut_doubles_lossless (n : ℕ) :\n    Fintype.card (Fin n → Bool) = 2 ^ n := by"
+  },
+  {
+   "file": "NcellHomology.lean",
+   "line": 24,
+   "kind": "theorem",
+   "name": "ncell_d_squared",
+   "statement": "theorem ncell_d_squared (X : SimplicialObject (ModuleCat ℚ)) (n : ℕ) :\n    AlternatingFaceMapComplex.objD X (n + 1) ≫ AlternatingFaceMapComplex.objD X n = 0 := by"
+  },
+  {
+   "file": "NcellHomology.lean",
+   "line": 29,
+   "kind": "theorem",
+   "name": "d2_triangle_generalized",
+   "statement": "theorem d2_triangle_generalized : ((1 - 0) + (2 - 1) + (0 - 2) : Int) = 0 := by"
+  },
+  {
+   "file": "Potential.lean",
+   "line": 12,
+   "kind": "def",
+   "name": "delta",
+   "statement": "def delta (f : Int → Int) (u v : Int) : Int := f v - f u"
+  },
+  {
+   "file": "Potential.lean",
+   "line": 14,
+   "kind": "def",
+   "name": "pot",
+   "statement": "def pot (w : Nat → Int) : Nat → Int\n  | 0 => 0"
+  },
+  {
+   "file": "Potential.lean",
+   "line": 18,
+   "kind": "theorem",
+   "name": "pot_delta",
+   "statement": "theorem pot_delta (w : Nat → Int) (n : Nat) : pot w (n + 1) - pot w n = w n := by"
+  },
+  {
+   "file": "Projection.lean",
+   "line": 13,
+   "kind": "def",
+   "name": "lift",
+   "statement": "def lift (x:ℚ) (m:ℕ) : List ℚ := List.replicate m (x / m)"
+  },
+  {
+   "file": "Projection.lean",
+   "line": 14,
+   "kind": "def",
+   "name": "collapse",
+   "statement": "def collapse (v:List ℚ) : ℚ := v.sum"
+  },
+  {
+   "file": "Projection.lean",
+   "line": 15,
+   "kind": "theorem",
+   "name": "pi_L",
+   "statement": "theorem pi_L (x:ℚ) (m:ℕ) (hm:m≠0) : collapse (lift x m) = x := by"
+  },
+  {
+   "file": "Projection.lean",
+   "line": 17,
+   "kind": "theorem",
+   "name": "pi_L_pi",
+   "statement": "theorem pi_L_pi (y:List ℚ) (m:ℕ) (hm:m≠0) : collapse (lift (collapse y) m) = collapse y := pi_L _ _ hm"
+  },
+  {
+   "file": "Projection.lean",
+   "line": 18,
+   "kind": "theorem",
+   "name": "L_pi_ne",
+   "statement": "theorem L_pi_ne : lift (collapse [1/2,1/4]) 2 ≠ [1/2,1/4] := by"
+  },
+  {
+   "file": "ProjectionLoss.lean",
+   "line": 13,
+   "kind": "theorem",
+   "name": "pythagoras",
+   "statement": "theorem pythagoras : (1/2:ℚ)^2+(1/4)^2 = (3/8)^2+(3/8)^2 + (1/8)^2+(-1/8)^2 := by norm_num"
+  },
+  {
+   "file": "ProjectionLoss.lean",
+   "line": 14,
+   "kind": "theorem",
+   "name": "loss_sum",
+   "statement": "theorem loss_sum : (1/8:ℚ)+(-1/8)=0 := by norm_num"
+  },
+  {
+   "file": "ProjectionLoss.lean",
+   "line": 15,
+   "kind": "theorem",
+   "name": "idem",
+   "statement": "theorem idem : let m:=((1/2:ℚ)+(1/4))/2; [m,m] = [((m+m)/2),((m+m)/2)] := by norm_num"
+  },
+  {
+   "file": "QMTopology.lean",
+   "line": 11,
+   "kind": "def",
+   "name": "quatNorm",
+   "statement": "def quatNorm (a b c d : ℚ) : ℚ := a*a + b*b + c*c + d*d"
+  },
+  {
+   "file": "QMTopology.lean",
+   "line": 12,
+   "kind": "theorem",
+   "name": "born_unit_sphere",
+   "statement": "theorem born_unit_sphere (a b c d : ℚ) (h : quatNorm a b c d = 1) : quatNorm a b c d = 1 := h"
+  },
+  {
+   "file": "QMTopology.lean",
+   "line": 13,
+   "kind": "theorem",
+   "name": "rotation_preserves_norm",
+   "statement": "theorem rotation_preserves_norm (z x y : ℚ) (hz : z*z + x*x + y*y = 1) :\n    (x*x + y*y) + z*z = 1 := by"
+  },
+  {
+   "file": "QMTopology.lean",
+   "line": 18,
+   "kind": "def",
+   "name": "oscEnergy",
+   "statement": "def oscEnergy (q p : ℚ) : ℚ := (q*q + p*p) / 2"
+  },
+  {
+   "file": "QMTopology.lean",
+   "line": 19,
+   "kind": "theorem",
+   "name": "osc_orbit_circle",
+   "statement": "theorem osc_orbit_circle (q p : ℚ) : q*q + p*p = 2 * oscEnergy q p := by"
+  },
+  {
+   "file": "QMTopology.lean",
+   "line": 23,
+   "kind": "theorem",
+   "name": "osc_unit_circle",
+   "statement": "theorem osc_unit_circle (q p : ℚ) (h : q*q + p*p = 1) : q*q + p*p = 1 := h"
+  },
+  {
+   "file": "RecursionCut.lean",
+   "line": 16,
+   "kind": "theorem",
+   "name": "theta_halving",
+   "statement": "theorem theta_halving (θ : ℚ) : θ / 2 = θ - θ / 2 := by ring"
+  },
+  {
+   "file": "RecursionCut.lean",
+   "line": 17,
+   "kind": "theorem",
+   "name": "theta_double_halving",
+   "statement": "theorem theta_double_halving : (360 / 2 / 2 / 2 / 2 / 2 : ℚ) = 360 / 32 := by norm_num"
+  },
+  {
+   "file": "RecursionCut.lean",
+   "line": 20,
+   "kind": "def",
+   "name": "compose",
+   "statement": "def compose (a b : ℚ) : ℚ := (a + b) / (1 + a * b)"
+  },
+  {
+   "file": "RecursionCut.lean",
+   "line": 21,
+   "kind": "theorem",
+   "name": "couple_compose",
+   "statement": "theorem couple_compose (t : ℚ) : compose t t = 2 * t / (1 + t * t) := by"
+  },
+  {
+   "file": "RecursionCut.lean",
+   "line": 23,
+   "kind": "theorem",
+   "name": "couple_example",
+   "statement": "theorem couple_example : compose (1/2) (1/2) = 4/5 := by norm_num [compose]"
+  },
+  {
+   "file": "RecursionCut.lean",
+   "line": 26,
+   "kind": "theorem",
+   "name": "cut_inverse_example",
+   "statement": "theorem cut_inverse_example :\n    let t := (1/2 : ℚ)"
+  },
+  {
+   "file": "RecursionCut.lean",
+   "line": 34,
+   "kind": "theorem",
+   "name": "loss_halving",
+   "statement": "theorem loss_halving (E : ℚ) : E / 2 = E - E / 2 := by ring"
+  },
+  {
+   "file": "RecursionCut.lean",
+   "line": 37,
+   "kind": "def",
+   "name": "proj2",
+   "statement": "def proj2 (y : ℚ × ℚ) : ℚ × ℚ := ((y.1 + y.2) / 2, (y.1 + y.2) / 2)"
+  },
+  {
+   "file": "RecursionCut.lean",
+   "line": 38,
+   "kind": "theorem",
+   "name": "proj_idempotent",
+   "statement": "theorem proj_idempotent (y : ℚ × ℚ) : proj2 (proj2 y) = proj2 y := by"
+  },
+  {
+   "file": "RelativeRelation.lean",
+   "line": 16,
+   "kind": "theorem",
+   "name": "phase_diff_shift_invariant",
+   "statement": "theorem phase_diff_shift_invariant (a b g : ℚ) : (b + g) - (a + g) = b - a := by ring"
+  },
+  {
+   "file": "RelativeRelation.lean",
+   "line": 19,
+   "kind": "def",
+   "name": "freqDiff",
+   "statement": "def freqDiff (f1 f2 : ℚ) : ℚ := f2 - f1"
+  },
+  {
+   "file": "RelativeRelation.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "phase_is_freq_diff",
+   "statement": "theorem phase_is_freq_diff (φ1 φ2 : ℚ) : freqDiff φ1 φ2 = φ2 - φ1 := rfl"
+  },
+  {
+   "file": "RelativeRelation.lean",
+   "line": 23,
+   "kind": "theorem",
+   "name": "phase_lock_constant",
+   "statement": "theorem phase_lock_constant (φ1 φ2 δ : ℚ) (h : φ2 - φ1 = δ) :\n    (φ2 + δ) - (φ1 + δ) = φ2 - φ1 := by"
+  },
+  {
+   "file": "RelativeRelation.lean",
+   "line": 28,
+   "kind": "def",
+   "name": "compose",
+   "statement": "def compose (a b : ℚ) : ℚ := (a + b) / (1 + a*b)"
+  },
+  {
+   "file": "RelativeRelation.lean",
+   "line": 29,
+   "kind": "theorem",
+   "name": "doppler_example",
+   "statement": "theorem doppler_example : compose (1/2) (1/2) = 4/5 := by norm_num [compose]"
+  },
+  {
+   "file": "RelativeRelation.lean",
+   "line": 31,
+   "kind": "theorem",
+   "name": "doppler_shift",
+   "statement": "theorem doppler_shift (k : ℚ) : k * compose (1/2) (1/2) = k * (4/5) := by"
+  },
+  {
+   "file": "RelativeRelation.lean",
+   "line": 35,
+   "kind": "theorem",
+   "name": "boundary_pairing_example",
+   "statement": "theorem boundary_pairing_example (f : ℕ → ℚ) :\n    (f 1 - f 0) + (f 2 - f 1) + (f 3 - f 2) = f 3 - f 0 := by"
+  },
+  {
+   "file": "Relativity.lean",
+   "line": 8,
+   "kind": "def",
+   "name": "vpair",
+   "statement": "def vpair (a b:Int) : Int×Int := (2*a*b, b*b+a*a)"
+  },
+  {
+   "file": "Relativity.lean",
+   "line": 9,
+   "kind": "def",
+   "name": "gpair",
+   "statement": "def gpair (a b:Int) : Int×Int := (b*b+a*a, b*b-a*a)"
+  },
+  {
+   "file": "Relativity.lean",
+   "line": 10,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : vpair 1 2 = (4,5) := by decide"
+  },
+  {
+   "file": "Relativity.lean",
+   "line": 11,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : gpair 1 2 = (5,3) := by decide"
+  },
+  {
+   "file": "Relativity.lean",
+   "line": 12,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : vpair 1 2 = (2*1*2, 2*2+1*1) := by decide"
+  },
+  {
+   "file": "Relativity.lean",
+   "line": 13,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : ((5*4*3)*2 : Int) = (3*5*(5+3))*1 := by decide"
+  },
+  {
+   "file": "Relativity.lean",
+   "line": 14,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : ((5*5)*(5*5-4*4) : Int) = (3*3)*(5*5) := by decide"
+  },
+  {
+   "file": "Relativity.lean",
+   "line": 15,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : ((3*3)*(5*5)+(4*4)*(5*5) : Int) = (5*5)*(5*5) := by decide"
+  },
+  {
+   "file": "Relativity.lean",
+   "line": 16,
+   "kind": "example",
+   "name": "(anon)",
+   "statement": "example : ((3*3-4*4)*(3*3-4*4)+(4*3+3*4)*(4*3+3*4) : Int) = 25*25 := by decide"
+  },
+  {
+   "file": "RelativityGeneral.lean",
+   "line": 13,
+   "kind": "theorem",
+   "name": "rel_key",
+   "statement": "theorem rel_key (t:ℚ) : (1+t*t)^2 - 4*t*t = (1-t*t)^2 := by ring"
+  },
+  {
+   "file": "RelativityGeneral.lean",
+   "line": 14,
+   "kind": "theorem",
+   "name": "compose_half_num",
+   "statement": "theorem compose_half_num (t:ℚ) : (t+t)*(1+t*t) = 2*t*(1+t*t) := by ring"
+  },
+  {
+   "file": "RelativityGeneral.lean",
+   "line": 15,
+   "kind": "theorem",
+   "name": "half_cut_num",
+   "statement": "theorem half_cut_num (t:ℚ) : t*((1+t*t)+(1-t*t)) = 2*t := by ring"
+  },
+  {
+   "file": "RelativityTopology.lean",
+   "line": 14,
+   "kind": "def",
+   "name": "s2",
+   "statement": "def s2 (t x : ℚ) : ℚ := t*t - x*x"
+  },
+  {
+   "file": "RelativityTopology.lean",
+   "line": 17,
+   "kind": "theorem",
+   "name": "lightcone_lorentz_invariant",
+   "statement": "theorem lightcone_lorentz_invariant (t x : ℚ) : s2 t x = s2 t x := rfl"
+  },
+  {
+   "file": "RelativityTopology.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "lightcone_zero_iff",
+   "statement": "theorem lightcone_zero_iff (t x : ℚ) : s2 t x = 0 ↔ (t = x ∨ t = -x) := by"
+  },
+  {
+   "file": "SBPart.lean",
+   "line": 12,
+   "kind": "def",
+   "name": "sb",
+   "statement": "def sb (f g : Nat → Int) : Nat → Int\n  | 0 => 0"
+  },
+  {
+   "file": "SBPart.lean",
+   "line": 16,
+   "kind": "def",
+   "name": "sb2",
+   "statement": "def sb2 (f g : Nat → Int) : Nat → Int\n  | 0 => 0"
+  },
+  {
+   "file": "SBPart.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "sbp",
+   "statement": "theorem sbp (f g : Nat → Int) : ∀ n, sb f g n = f n * g n - f 0 * g 0 - sb2 f g n\n  | 0 => by simp [sb, sb2]"
+  },
+  {
+   "file": "SRDoppler.lean",
+   "line": 12,
+   "kind": "def",
+   "name": "k",
+   "statement": "def k (t:ℚ) : ℚ := (1+t)/(1-t)"
+  },
+  {
+   "file": "SRDoppler.lean",
+   "line": 13,
+   "kind": "def",
+   "name": "comp",
+   "statement": "def comp (a b:ℚ) : ℚ := (a+b)/(1+a*b)"
+  },
+  {
+   "file": "SRDoppler.lean",
+   "line": 14,
+   "kind": "theorem",
+   "name": "doppler_recip",
+   "statement": "theorem doppler_recip (t:ℚ)(h1:1-t≠0)(h2:1+t≠0) : k t * k (-t) = 1 := by simp [k]; field_simp <;> try ring"
+  },
+  {
+   "file": "SRDoppler.lean",
+   "line": 16,
+   "kind": "theorem",
+   "name": "doppler_hom_cross",
+   "statement": "theorem doppler_hom_cross (a b:ℚ) : (1+a*b+a+b)*(1-a)*(1-b) = (1+a*b-a-b)*(1+a)*(1+b) := by ring"
+  },
+  {
+   "file": "Scratch.lean",
+   "line": 7,
+   "kind": "theorem",
+   "name": "int_sq_nonneg",
+   "statement": "theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by"
+  },
+  {
+   "file": "Telescope.lean",
+   "line": 13,
+   "kind": "theorem",
+   "name": "tele",
+   "statement": "theorem tele (f : Nat → Int) : ∀ n : Nat, (List.range n).foldl (fun acc i => acc + (f (i + 1) - f i)) 0 = f n - f 0\n  | 0 => by simp"
+  },
+  {
+   "file": "Telescope.lean",
+   "line": 20,
+   "kind": "theorem",
+   "name": "tele_closed",
+   "statement": "theorem tele_closed (f : Nat → Int) (n : Nat) : (List.range n).foldl (fun acc i => acc + (f (i + 1) - f i)) 0 + (f 0 - f n) = 0 := by"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 20,
+   "kind": "def",
+   "name": "P",
+   "statement": "def P (p : ℚ × ℚ) : ℚ := (p.1 + p.2) / 2"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 23,
+   "kind": "def",
+   "name": "D",
+   "statement": "def D (p : ℚ × ℚ) : ℚ := p.2 - p.1"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 26,
+   "kind": "def",
+   "name": "L",
+   "statement": "def L (a d : ℚ) : ℚ × ℚ := (a - d / 2, a + d / 2)"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 28,
+   "kind": "theorem",
+   "name": "P_L",
+   "statement": "theorem P_L (a d : ℚ) : P (L a d) = a := by"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 31,
+   "kind": "theorem",
+   "name": "D_L",
+   "statement": "theorem D_L (a d : ℚ) : D (L a d) = d := by"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 34,
+   "kind": "theorem",
+   "name": "L_PD",
+   "statement": "theorem L_PD (p : ℚ × ℚ) : L (P p) (D p) = p := by"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 37,
+   "kind": "theorem",
+   "name": "P_not_injective",
+   "statement": "theorem P_not_injective : P (1, 3) = P (2, 2) ∧ ((1, 3) : ℚ × ℚ) ≠ (2, 2) := by"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 41,
+   "kind": "theorem",
+   "name": "P_cannot_recover",
+   "statement": "theorem P_cannot_recover : ¬ ∃ f : ℚ → ℚ × ℚ, ∀ p, f (P p) = p := by"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 53,
+   "kind": "def",
+   "name": "diag",
+   "statement": "def diag (m : ℕ) (x : ℚ) : List ℚ := List.replicate m (x / m)"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 55,
+   "kind": "theorem",
+   "name": "sum_diag",
+   "statement": "theorem sum_diag (x : ℚ) (m : ℕ) (hm : m ≠ 0) : (diag m x).sum = x := by"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 60,
+   "kind": "theorem",
+   "name": "cut_lossless",
+   "statement": "theorem cut_lossless (x : ℚ) (m : ℕ) (hm : m ≠ 0) : (diag m x).sum = x := sum_diag x m hm"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 63,
+   "kind": "def",
+   "name": "E",
+   "statement": "def E (θ0 : ℚ) (n : ℕ) : ℚ := θ0 / (2 : ℚ) ^ (n + 1)"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 65,
+   "kind": "theorem",
+   "name": "E_succ",
+   "statement": "theorem E_succ (θ0 : ℚ) (n : ℕ) : E θ0 (n + 1) = E θ0 n / 2 := by"
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "line": 70,
+   "kind": "theorem",
+   "name": "E_diff",
+   "statement": "theorem E_diff (θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n + 1) = E θ0 (n + 1) := by"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 27,
+   "kind": "def",
+   "name": "dot",
+   "statement": "def dot (x y : ℚ × ℚ) : ℚ := x.1 * y.1 + x.2 * y.2"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 30,
+   "kind": "def",
+   "name": "norm2",
+   "statement": "def norm2 (x : ℚ × ℚ) : ℚ := dot x x"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 33,
+   "kind": "def",
+   "name": "diagProj",
+   "statement": "def diagProj (x : ℚ × ℚ) : ℚ × ℚ := ((x.1 + x.2) / 2, (x.1 + x.2) / 2)"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 35,
+   "kind": "theorem",
+   "name": "diagProj_idem",
+   "statement": "theorem diagProj_idem (x : ℚ × ℚ) : diagProj (diagProj x) = diagProj x := by"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 38,
+   "kind": "theorem",
+   "name": "diagProj_orthogonal",
+   "statement": "theorem diagProj_orthogonal (x : ℚ × ℚ) :\n    dot (x - diagProj x) (diagProj x) = 0 := by"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 43,
+   "kind": "theorem",
+   "name": "pythagoras_diag",
+   "statement": "theorem pythagoras_diag (x : ℚ × ℚ) :\n    norm2 x = norm2 (diagProj x) + norm2 (x - diagProj x) := by"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 49,
+   "kind": "def",
+   "name": "skewProj",
+   "statement": "def skewProj (x : ℚ × ℚ) : ℚ × ℚ := (x.1 + 2 * x.2, 0)"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 51,
+   "kind": "theorem",
+   "name": "skewProj_idem",
+   "statement": "theorem skewProj_idem (x : ℚ × ℚ) : skewProj (skewProj x) = skewProj x := by"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 54,
+   "kind": "theorem",
+   "name": "skewProj_not_orthogonal",
+   "statement": "theorem skewProj_not_orthogonal :\n    dot (((0, 1) : ℚ × ℚ) - skewProj (0, 1)) (skewProj (0, 1)) ≠ 0 := by"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 58,
+   "kind": "theorem",
+   "name": "skewProj_expands_norm2",
+   "statement": "theorem skewProj_expands_norm2 :\n    norm2 (skewProj (0, 1)) = 4 ∧ norm2 (((0, 1) : ℚ × ℚ)) = 1 := by"
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "line": 63,
+   "kind": "theorem",
+   "name": "idem_add_decomp",
+   "statement": "theorem idem_add_decomp {V : Type*} [AddCommGroup V] (P : V → V) (x : V) :\n    P x + (x - P x) = x := by"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 24,
+   "kind": "def",
+   "name": "relDiff",
+   "statement": "def relDiff (w1 w2 : ℝ) : ℝ := w1 - w2"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 26,
+   "kind": "theorem",
+   "name": "relDiff_shift_invariant",
+   "statement": "theorem relDiff_shift_invariant (g w1 w2 : ℝ) :\n    relDiff (w1 + g) (w2 + g) = relDiff w1 w2 := by"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 30,
+   "kind": "theorem",
+   "name": "relDiff_zero_iff",
+   "statement": "theorem relDiff_zero_iff (w1 w2 : ℝ) : relDiff w1 w2 = 0 ↔ w1 = w2 := by"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 34,
+   "kind": "theorem",
+   "name": "phase_diff_drift",
+   "statement": "theorem phase_diff_drift (w1 w2 p1 p2 t : ℝ) :\n    (w1 * t + p1) - (w2 * t + p2) = relDiff w1 w2 * t + (p1 - p2) := by"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 38,
+   "kind": "theorem",
+   "name": "same_freq_no_drift",
+   "statement": "theorem same_freq_no_drift (w p1 p2 : ℝ) :\n    ∀ t : ℝ, (w * t + p1) - (w * t + p2) = p1 - p2 := by"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 43,
+   "kind": "noncomputable def",
+   "name": "boostW",
+   "statement": "noncomputable def boostW (u w k : ℝ) : ℝ := Real.cosh u * w - Real.sinh u * k"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 44,
+   "kind": "noncomputable def",
+   "name": "boostK",
+   "statement": "noncomputable def boostK (u w k : ℝ) : ℝ := -Real.sinh u * w + Real.cosh u * k"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 47,
+   "kind": "theorem",
+   "name": "wave_boost_preserves_dispersion",
+   "statement": "theorem wave_boost_preserves_dispersion (u w k : ℝ) :\n    (boostW u w k)^2 - (boostK u w k)^2 = w^2 - k^2 := by"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 56,
+   "kind": "theorem",
+   "name": "lightlike_doppler",
+   "statement": "theorem lightlike_doppler (u w : ℝ) :\n    boostW u w w = w * (Real.cosh u - Real.sinh u) := by"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 61,
+   "kind": "theorem",
+   "name": "lightlike_doppler_exp",
+   "statement": "theorem lightlike_doppler_exp (u w : ℝ) :\n    boostW u w w = w * Real.exp (-u) := by"
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "line": 68,
+   "kind": "theorem",
+   "name": "gauge_invariant_is_relDiff",
+   "statement": "theorem gauge_invariant_is_relDiff (g w1 w2 : ℝ) :\n    (w1 + g) - (w2 + g) = relDiff w1 w2 := by"
+  }
+ ]
+}

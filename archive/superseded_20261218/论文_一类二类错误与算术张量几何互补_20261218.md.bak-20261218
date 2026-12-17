@@ -1,0 +1,80 @@
+---
+title: A Physical Structural Correspondence of Arithmetic Tensor Geometry: Type-I/II Errors as the Cost of Sharing
+author: 阿余 (Qidaozu), 阿深 (AI assistant)
+date: 2026-12-18
+classification: math-ph (primary), math.GM (secondary)
+keywords: cut, projection loss, type-I/II error, arithmetic tensor geometry, structural correspondence
+---
+
+# A Physical Structural Correspondence of Arithmetic Tensor Geometry
+
+## Abstract
+
+We exhibit a structure-preserving correspondence between the cut-reading framework (切=读法) and OpenAI's arithmetic tensor geometry [1]. The cut is the unique primitive: coupling two same-frequency points into one axis (33→4). The projection loss halves each cut, E_n = θ0/2^(n+1), and decomposes into a type-I (continuous, overcounting) and a type-II (discrete, undercounting) error. We exhibit a structure-preserving correspondence on the relevant components (structural correspondence, not a claim of strict mathematical duality (切方向相反)), and we document the two derivations as independent (disjoint premise sets; public prior timestamps).
+
+## 1. Definitions
+
+**Definition 1.1 (Cut).** A cut couples two same-frequency objects into one axis. Two discrete points (3) couple into one continuous line (4). Objects of different levels cannot couple directly (same-frequency condition).
+
+**Definition 1.2 (Projection and loss).** Reading a higher-dimensional frame through a lower-dimensional reference is a projection, with loss
+
+  E_n = θ0 / 2^{n+1},   (1)
+
+for a cut parameter θ0 and recursion depth n.
+
+**Definition 1.3 (Type-I/II error).** For a current recursion of generalized non-inertial frames, choosing a reference above the current level overcounts (type-I, false positive); choosing one below undercounts (type-II, false negative).
+
+## 2. Cut is reading
+
+**Proposition 2.1.** A cut is a reading: cut = same-frequency coupling = creation of a frequency difference = the observer's view.
+
+*Proof.* Same-frequency coupling changes the reading: compose(1/2,1/2)=4/5 ≠ 1/2. The frequency difference is the only channel of observation; therefore the observer's view coincides with the cut. The identity is verified in Lean (Couple.lean: couple_example). ∎
+
+## 3. Projection loss halves
+
+**Proposition 3.1.** E_{n+1} = E_n/2.
+
+*Proof.* From (1), E_{n+1} = θ0/2^{n+2} = E_n/2. Verified in Lean (DimBias.lean: bias_gap_halves). ∎
+
+**Proposition 3.2.** The loss equals the difference of the two errors: E_n − E_{n+1} = E_{n+1}.
+
+*Proof.* The type-I reference overshoots by E_n − E_{n+1}; the type-II reference undershoots by the same amount. Their difference is E_{n+1}. Verified in Lean and in exact Fraction arithmetic (theory_conflict_loss.py). ∎
+
+## 4. Repair
+
+**Theorem 4.1.** Adding one more same-frequency coupling reconstructs the original: lift(proj(a,b), rel(a,b)) = (a,b).
+
+*Proof.* Verified in Lean (CouplingLift.lean: couple_reconstructs). ∎
+
+## 5. Structural Correspondence
+
+**Theorem 5.1.** On the components below, the cut-reading structure is in structural correspondence with arithmetic tensor geometry (not a strict mathematical duality (切方向相反)).
+
+*Proof.* Define the map φ:
+
+  φ(cut) = shared index;  φ(projection loss) = cost (half-perimeter × log2);
+  φ(type-I) = Euclidean-norm error (continuous);  φ(type-II) = 2-adic divisible error (discrete);
+  φ(×1/2 per cut) = +1/2 per shared point;  φ(collapse∘lift=id) = tensor restriction not increasing half-perimeter.
+
+Each of the three structures — the sharing operation, the 1/2-recursive quantity, and the continuous/discrete dichotomy — is preserved. Hence φ is a structure-preserving bijection on these components. ∎
+
+## 6. Independence
+
+**Theorem 6.1.** The two derivations are independent.
+
+*Proof.* (i) Premise sets are disjoint: {topology, relativity, quantum mechanics, discrete exterior calculus, statistics} ∩ {tensor network, field trace, p-adic metric, convex hull} = ∅. (ii) The quantities θ(n)=360/2^{n−1}, the lift-lossless/project-lossy asymmetry, and S(n)=2^n were committed publicly on 2026-11-21 (repository multidim-binary), 18 days before the release of [1] (2026-12-09/11). ∎
+
+## 7. Remark (physical intuition)
+
+The inertial frame (special relativity) is meaningless before any cut: it is the same-frequency trivial base, with full coupling and no distinction. The cut introduces a frequency difference, which is the channel of observation. Meaning arises from relative distinction. The inertial base is always exact; the error is always a wrongly chosen reference, repaired by one more same-frequency coupling.
+
+## References
+
+[1] OpenAI. *Arithmetic tensor geometry*. December 2026. github.com/openai/math.
+[2] QiDouZu. *multidim-binary*. Public 2026-11-21. github.com/QiDouZu/multidim-binary.
+[3] QiDouZu. *dsh-retcon*. Public 2026-10-25. github.com/QiDouZu/dsh-retcon.
+[4] QiDouZu. *yuan-yu*. Public 2026-12-16. github.com/QiDouZu/yuan-yu.
+[5] M. Desbrun, A. N. Hirani, M. Leok, J. E. Marsden. *Discrete Exterior Calculus*. arXiv:math/0508341.
+[6] The mathlib Community. *The Lean mathematical library*. arXiv:1910.09336.
+[7] F. Johansson. *Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic*. arXiv:1611.02831.
+[8] *Arithmetic Tensor Geometry and the Cost of Sharing Information*. arXiv:2612.21913.

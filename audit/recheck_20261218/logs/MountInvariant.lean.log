@@ -1,0 +1,4 @@
+exit=1 ms=5408
+D:\大肥鱼工作区\元语\lean_audit\MountInvariant.lean:11:0: error: failed to read file 'D:\大肥鱼工作区\_down\mathlib4-v4.36.0\.lake\build\lib\lean\Mathlib\AlgebraicTopology\SimplicialSet\AnodyneExtensions\IsUniquelyCodimOneFace.olean.private'
+
+--stderr--

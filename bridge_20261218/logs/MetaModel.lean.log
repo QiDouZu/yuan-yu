@@ -1,0 +1,136 @@
+exit=0 ms=19592
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:254:10: warning: This simp argument is unused:
+  Complex.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.cos_pi, Real.sin_pi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:254:27: warning: This simp argument is unused:
+  Real.cos_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.ext_iff, Real.sin_pi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:254:40: warning: This simp argument is unused:
+  Real.sin_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.ext_iff, Real.cos_pi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:344:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [py]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:358:28: warning: This simp argument is unused:
+  Finset.card_fin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_const, nsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:377:47: warning: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:490:66: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:533:52: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:533:48: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:533:52: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:567:12: warning: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:702:16: warning: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1359:7: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1375:8: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1485:25: warning: Unused tactic linter: there are no goals left for `try ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1718:13: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1718:9: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1718:13: warning: Unused tactic linter: `try assumption` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1742:21: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1742:17: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1742:21: warning: Unused tactic linter: `try assumption` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1845:14: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1862:18: warning: Unused tactic linter: there are no goals left for `try ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1870:20: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1878:14: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:1880:14: warning: Unused tactic linter: there are no goals left for `try ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:2013:33: warning: Variable name `self` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _self
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\大肥鱼工作区\元语\bridge_20261218\MetaModel.lean:2150:52: warning: Variable name `hθ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hθ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+--stderr--

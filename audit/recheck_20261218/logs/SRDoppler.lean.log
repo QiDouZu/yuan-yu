@@ -1,0 +1,12 @@
+exit=0 ms=15993
+D:\大肥鱼工作区\元语\lean_audit\SRDoppler.lean:14:94: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+D:\大肥鱼工作区\元语\lean_audit\SRDoppler.lean:14:94: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\大肥鱼工作区\元语\lean_audit\SRDoppler.lean:14:98: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+
+--stderr--

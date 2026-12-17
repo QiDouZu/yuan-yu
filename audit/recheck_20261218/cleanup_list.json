@@ -1,0 +1,368 @@
+{
+ "generated": "2026-12-18",
+ "method": "corpus-scan 子代理扫描 + lead 抽查/去重；坐标相对 元语/",
+ "verification_legend": {
+  "lead_verified": "lead 本轮读过原文坐标",
+  "subagent_reported": "子代理报告，lead 未逐条复核"
+ },
+ "no_banner_files": [
+  {
+   "path": "meta-computing/冻结口径_v2_统一_20261218.md",
+   "cls": "A/W1",
+   "lines": "10,14,37-39,102",
+   "verification": "lead_verified",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/全链收口_20261218.md",
+   "cls": "A/W2",
+   "lines": "1,14,32,58",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/推导串讲_从底层一路串_20261218.md",
+   "cls": "A/W3",
+   "lines": "76,84,86,122,124",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/底牌整理_工程_仿生缺口_20261218.md",
+   "cls": "A/W4",
+   "lines": "7,13,53",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/底牌整理_数论结合底层_仿生_20261218.md",
+   "cls": "A/W5",
+   "lines": "9,15",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/坍缩_丢失_无穷逼近_20261218.md",
+   "cls": "A/W6",
+   "lines": "32,38,70,91,105; 自相矛盾 94,96",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/论文_切同频_统一基底_英文_20261218.md",
+   "cls": "A/W7",
+   "lines": "2,9,13,33,92",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/AI幻觉_vs_重新证明_20261218.md",
+   "cls": "A/W8",
+   "lines": "27,41,51",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "archive/README_v1.md",
+   "cls": "B/W9",
+   "lines": "6,11,13,30,52,54,58,60,64,67,84",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/完整理论清单_20261218.md",
+   "cls": "B/W12",
+   "lines": "10,95,100,101,108",
+   "verification": "lead_verified",
+   "banner_applied": true
+  },
+  {
+   "path": "twin-brain/完整理论清单_20261218.md",
+   "cls": "B/W13",
+   "lines": "10,92,95",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "twin-brain/理论推导过程_人读版_20261218.md",
+   "cls": "B",
+   "lines": "44-52,60-70",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "twin-brain/可验明清单_20261218.md",
+   "cls": "D/N1",
+   "lines": "5,16,41,50,57-60",
+   "verification": "lead_verified",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/重扫审计_20261218.md",
+   "cls": "D/W15",
+   "lines": "13-18,16,31,47-53",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/archive/完整体系总表_20261218.md",
+   "cls": "D/O4",
+   "lines": "34,43,47-51",
+   "note": "已被 archive/作废标注清单:10 列作废，文件本身无横幅",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/透明仿生AI_真实任务_第11轮_20261218.md",
+   "cls": "E/W16",
+   "lines": "9,19,25-28",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/透明仿生AI_优化实测_第7轮_20261218.md",
+   "cls": "E/W16",
+   "lines": "1,3,9-11,17,22,29",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/透明仿生AI_autoloop_第8轮_20261218.md",
+   "cls": "E/W16",
+   "lines": "1,3,20-22,28",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/透明仿生AI_接主链真调用_第10轮_20261218.md",
+   "cls": "E/W16",
+   "lines": "1,11,13-16,26",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/透明仿生AI_达成_第12轮_20261218.md",
+   "cls": "E/W16",
+   "lines": "1,7-9,11,18-23,31-32",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "archive/superseded_20261218/arXiv背书请求材料_20261218.md",
+   "cls": "F/W10",
+   "lines": "20,31",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "archive/superseded_20261218/论文_一类二类错误与算术张量几何互补_20261218.md",
+   "cls": "F/W11",
+   "lines": "13,31,51,59,63-65",
+   "verification": "lead_verified",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/独立推导证明_20261218.md",
+   "cls": "F/W17",
+   "lines": "32,37,40",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/仓库独立推导时间线_严谨版_20261218.md",
+   "cls": "F/W17",
+   "lines": "15-18,46-47",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/推导路径审计_20261218.md",
+   "cls": "F/W17",
+   "lines": "13,18",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/元语完整全貌_20261218.md",
+   "cls": "F/W14",
+   "lines": "3,11,16-17,32-34,38,44-45",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "twin-brain/独立推导证明_20261218.md",
+   "cls": "F/W17",
+   "lines": "18,25,27,33,38",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "twin-brain/互补说明_算术张量几何_20261218.md",
+   "cls": "F/W17",
+   "lines": "1,4,19-26",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "twin-brain/算术张量几何_人读版严格推导_20261218.md",
+   "cls": "F/W17",
+   "lines": "4,44-58,65-66",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "twin-brain/定理清单_20261218.md",
+   "cls": "G/W18",
+   "lines": "29,34",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/人读版推导_全逻辑_20261218.md",
+   "cls": "G/W18",
+   "lines": "38,112,142",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/archive/定理内嵌形式清单_20261218.md",
+   "cls": "G/W18",
+   "lines": "47,215-253",
+   "note": "标签体系最完整(:8)，但被 作废标注清单:11 列作废；数值为照录非本轮实测(:257)",
+   "verification": "subagent_reported",
+   "banner_applied": true
+  },
+  {
+   "path": "meta-computing/假设链验明_耦合引力纠缠_20261218.md",
+   "cls": "I/O1",
+   "lines": "23,115,119 vs 40-42",
+   "action": "needs_adjudication",
+   "verification": "subagent_reported",
+   "banner_applied": false
+  },
+  {
+   "path": "meta-computing/黎曼theta提升_跨点耦合同构_20261218.md",
+   "cls": "I/O2",
+   "lines": "1,16-19,26,31",
+   "action": "needs_adjudication",
+   "verification": "subagent_reported",
+   "banner_applied": false
+  },
+  {
+   "path": "meta-computing/数论离散_物理对齐_20261218.md",
+   "cls": "I/O2",
+   "lines": "52",
+   "action": "needs_adjudication",
+   "verification": "subagent_reported",
+   "banner_applied": false
+  },
+  {
+   "path": "jepa_repro/_theta_cross.md",
+   "cls": "I/O2",
+   "lines": "7,35,45-47",
+   "action": "needs_adjudication",
+   "verification": "subagent_reported",
+   "banner_applied": false
+  },
+  {
+   "path": "meta-computing/archive/内部整理_完全版_20261218.md",
+   "cls": "I/O3",
+   "lines": "8-10,26",
+   "action": "needs_adjudication",
+   "verification": "subagent_reported",
+   "banner_applied": false
+  },
+  {
+   "path": "meta-computing/archive/千禧年难题试金石_20261218.md",
+   "cls": "I/O3",
+   "lines": "4,8,18,29",
+   "action": "needs_adjudication",
+   "verification": "subagent_reported",
+   "banner_applied": false
+  },
+  {
+   "path": "meta-computing/archive/维度划分表_20261218.md",
+   "cls": "I/O3",
+   "lines": "4,44",
+   "action": "needs_adjudication",
+   "verification": "subagent_reported",
+   "banner_applied": false
+  }
+ ],
+ "series_watch_no_banner": [
+  "meta-computing/透明仿生AI_完整版_20261218.md",
+  "meta-computing/透明仿生AI_真实学习_第2轮_20261218.md",
+  "meta-computing/透明仿生AI_进化学习验证_第3轮_20261218.md",
+  "meta-computing/透明仿生AI_语义检索_第4轮_20261218.md",
+  "meta-computing/透明仿生AI_端到端_第5轮_20261218.md",
+  "meta-computing/透明仿生AI_完整闭环_第6轮_20261218.md"
+ ],
+ "needs_adjudication": [
+  {
+   "id": "D2",
+   "item": "meta-computing/同频误判_二类错误_20261218.md:1,14 「同频误判=二类错误=投影π（已证）」",
+   "lean": "MR10:26/34/42/48 exit 0，但类型不含 二类错误/自判/观察者 谓词",
+   "lead_verified": true
+  },
+  {
+   "id": "K1",
+   "item": "frozen/unified_caliber.json step6 「投影损失=纠缠熵」 vs README:56 撤回",
+   "lean": "MR11:55-56 类型仅 −ln(1/2)=ln2；MR5:25-26 实数等式",
+   "lead_verified": true
+  },
+  {
+   "id": "K2/K16",
+   "item": "一类/二类三套坐标系并存（axes:12,16-17 / unified:21-29 / CAUSAL:7-18）+ README:56 撤回旧标签",
+   "lean": "IntervalArith:19 / CouplingLift:20 类型不含错误类谓词",
+   "lead_verified": true
+  },
+  {
+   "id": "K7",
+   "item": "unified_caliber:5,61 「22 定理」无指代（13/23/28/33 均≠22）",
+   "lead_verified": true
+  },
+  {
+   "id": "K5/K6",
+   "item": "frozen 双副本：MANIFEST 封 /1（含已撤幻觉），元语 /2 未封；frozen_check.py 路径 bug+恒 exit 0；float_distinction 元语版引用不存在目录",
+   "lead_verified": true
+  }
+ ],
+ "stale_references": [
+  {
+   "ref": "CutError.lean / CutTwoWay.lean",
+   "cited_by": "frozen/axes_reference.json:15; archive/README_v1.md:64",
+   "disk": "全树 glob 0 命中【lead实测】"
+  },
+  {
+   "ref": "Couple.lean / couple_example",
+   "cited_by": "archive/superseded_20261218/论文_一类二类…:31; 原理定理清单 T:15",
+   "disk": "Couple.lean 不存在；couple_example 实在 RecursionCut.lean:23【lead实测】"
+  },
+  {
+   "ref": "simplex_face_count",
+   "cited_by": "原理定理清单 T:48",
+   "disk": "lean_audit grep 0 命中【lead实测】"
+  },
+  {
+   "ref": "loss_halves@IntervalArith",
+   "cited_by": "meta-computing/人读版推导_全逻辑:38",
+   "disk": "实在 LeJEPA.lean:20（DEPRECATED）【子代理实测】"
+  },
+  {
+   "ref": "SUPERSEDED:13/17 的 meta-computing 路径",
+   "cited_by": "audit/SUPERSEDED.md",
+   "disk": "MC/互补说明 Test-Path=False；仅 TB/ARC 副本【lead实测】"
+  },
+  {
+   "ref": "OurLogic.lean",
+   "cited_by": "meta-computing/archive/PNP翻译骨架_OurLogic:1,3,19,27",
+   "disk": "存在于 研究_已搬_20261206\\lean\\proofs\\OurLogic.lean【lead实测，纠正子代理缺失结论】；未编译"
+  },
+  {
+   "ref": "theory_conflict_loss.py",
+   "cited_by": "原理定理清单 T:34",
+   "disk": "存在于 研究\\孪生脑_独立_20261218\\【lead实测，纠正子代理缺失结论】；未重跑"
+  }
+ ],
+ "line_number_note": "证据行号为加横幅前坐标；2026-12-18 已对 32 份（非 I 类）加 5 行横幅，其后正文行号 = 原行号 + 5；I 类 7 份未动。"
+}

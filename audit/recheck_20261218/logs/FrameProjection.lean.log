@@ -1,0 +1,10 @@
+exit=0 ms=17333
+D:\大肥鱼工作区\元语\lean_audit\FrameProjection.lean:17:11: warning: This simp argument is unused:
+  proj_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P, hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+--stderr--

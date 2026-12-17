@@ -1,84 +1,102 @@
-# 元语 v2 · 审计后重写版（Meta Computing · audited edition）
+# 元语 v3 · 大模型推导卷版（Meta Computing · integrated derivation edition）
 
-> 2026-12-18 · 原口径与署名：阿余 · 本次全量复核、撤回与重写：阿深（AI 助手）
-> 状态：**v2.0，可审计版**。这不是「统一数学物理」的完成稿；它是对原项目的全量审计 + 可辩护部分的重写。
+> 2026-12-18 · 原口径与署名：阿余 · 本版以《大模型推导卷（第一版）》为纲重写主入口。
+> 状态：**v3.0，推导卷版**。理论为主；五态/元语口径为可选落地标注（能用就用、不能就换）。这不是「统一数学物理」的完成稿——已证的、待验的、被证伪的，下面分开写清楚。
 
 ## 一句话
 
-**保留：多数人读推导是有效的标准数学/物理事实（割圆递推、行波=驻波、锁相⟺同频、Lorentz 保 s²、速度合成=tanh 加法、四元数范数同态、投影勾股、离散散度定理等），并逐条接入「人读推导→Lean形态→Mathlib锚点」的过程证据链；保留一个严格的读法词典与两个精确计算件。撤回：把标准结果升格为「唯一原语/五态定理/统一理论」的越界说法、AI 复述造成的错配（同构 vs 互补、43 文件全编译等），以及与 OpenAI 类比的经验验证和产品化宣称。**
+**底层 = 切（唯一原语）；上层 = 参考系与参照物的变化。** 把七个各自独立成立的子模型（相位、投影、观测者、加速、熵、热力学、DEC）装进一个「大模型」：每个子模型只用自己的假设独立成立，之间的关系是**定理**而不是字段命名；再按大模型整合方法分层推理，产出七条整合链。
 
-## 先读这二十二份（当前口径）
+## 大模型整合方法（阿余确立，本阶段核心）
+
+**小模型当参考依据 → 结构耦合整合 → 整合过程即证伪（查连接覆盖）→ 分层推理推新结论。** 不是往清单里加孤立定理，而是用大模型整合已有结论、再分层推出新结论。
+
+## 先读这些（当前口径）
 
 | 文件 | 内容 |
 |---|---|
-| [audit/MASTER_总整理_人读_Lean_外部假设.md](audit/MASTER_总整理_人读_Lean_外部假设.md) | **总入口**：原始前十六轮人读推导 + 当前 Lean 内核 + 外部定理/猜测的假设条件 + 问题清单（先看这一份） |
-| [audit/HUMAN_DERIVATION_THREAD_人读总串.md](audit/HUMAN_DERIVATION_THREAD_人读总串.md) | **人读一页线**：判据→正交轴切→正切/投影→有损逼近→同频→参考系→二类先于一类→时空一体/零点能/引力→外部桥；按阿余口径串起来 |
-| [audit/EXTERNAL_权威_假设_证伪条件_关系.md](audit/EXTERNAL_权威_假设_证伪条件_关系.md) | **外部权威逐条审计**：每条模型/假设、结论、失效/证伪条件、与元语的候选接口（Hilbert/Kuramoto/Lorentz/GR/Unruh/RT/ER=EPR/Landauer/Jaynes/Bell/宇称/光电…） |
-| [audit/SAME_ASSUMPTIONS_BRIDGE.md](audit/SAME_ASSUMPTIONS_BRIDGE.md) | **同假设下的联系方法论**：共享公理/同一对象/交集模型/弱类比四分；列出 Hilbert↔正交切、Kuramoto↔同频、Lorentz↔相对频率、Gibbs↔温度/零点能、量子信息↔最小二分等强候选 |
-| [audit/PROOF_FALSIFICATION_LEDGER_总账.md](audit/PROOF_FALSIFICATION_LEDGER_总账.md) | **证明与证伪总账**：已证条件命题、外部权威各自的假设/证明/证伪条件、仍待证命题（ω_self/Φ/二类→一类/零点能投影/引力桥等）的证明形态与证伪条件；不以作者判断代替证明/证伪 |
-| [PAPER_v2_重推版.md](PAPER_v2_重推版.md) | 人读论文：定义 → 命题 → 推导 → 边界；v2 的主文档 |
-| [PAPER_人读推导_原始前十六轮补全.md](PAPER_人读推导_原始前十六轮补全.md) | **按原始对话前 16 轮重建的人读推导稿**：无损原型（定心/直径/正交轴/2ⁿ面）与有损逼近（精度递推/割圆/斜投影）分开；同频的严格内核；外部权威文献对应；未证假设单列 |
-| [audit/DICTIONARY.md](audit/DICTIONARY.md) | 「元语」词 → 标准数学/物理 的逐项对照与裁决 |
-| [audit/REVIEW.md](audit/REVIEW.md) | 全量审计报告：证据、实测、缺陷与 v2 改动 |
-| [audit/PROCESS_CHAIN.md](audit/PROCESS_CHAIN.md) | **过程证据链**：每条 theorem 的人读推导、Lean 形态、实际策略与 Mathlib/标准锚点；以及 G1–G8 未闭合桥 |
-| [audit/NL_TEST_REPORT.md](audit/NL_TEST_REPORT.md) | **人读口径数值测试 + 文献补全**：对同频/锁相、行波、卦限边界、弦弧差率（1/8 vs 1/4）、信息 bit、Lorentz、Collatz 的逐条测试与外部文献/Mathlib 锚点 |
-| [audit/RESEARCH_跨层桥接_权威锚点.md](audit/RESEARCH_跨层桥接_权威锚点.md) | **假设→Lean/Mathlib→外部权威**：正交/同频/参考系/Unruh/ER=EPR/RT/Jacobson/Landauer 的逐条定位、可做与不可做边界、下一步工单 |
-| [audit/FRAME_FUSION_两参考系融合.md](audit/FRAME_FUSION_两参考系融合.md) | **惯性帧 + 广义局部帧/连接** 的融合研究稿：各自原理、结合后局部/全局如何同时成立、同频的帧依赖、ER=EPR/RT/Unruh 等猜想的定位 |
-| [audit/PARITY_GRAVITY_信息交换_评估.md](audit/PARITY_GRAVITY_信息交换_评估.md) | 宇称（Z2、弱作用最大破坏）、连续频率/光电效应、引力红移与“一次耦合=信息交换=引力”的严格边界；“权威网不能充当证明”的逻辑说明 |
-| [audit/DERIVATION_总补全_按阿余口径.md](audit/DERIVATION_总补全_按阿余口径.md) | **按阿余口径的总补全**：一类=高维投影/影子（无穷逼近）；二类=观测者无法感知自身推动、把外部耦合当自我时间（同频误判）；明确统计学只是举例；含 Lean 锚点与开放项 |
-| [audit/CAUSAL_观测者自判_二类先于一类.md](audit/CAUSAL_观测者自判_二类先于一类.md) | **因果顺序纠正**：自判参考系→丢失自身推动频率（二类）→把外部频率当自我→错参考系下读高维投影→影子/无限逼近（一类）；最小模型与未形式化项 |
-| [audit/PROOF_ROUTE_猜想严谨化.md](audit/PROOF_ROUTE_猜想严谨化.md) | **严谨证明路线与证据边界**：现有 Lean 内核能证什么、外部权威/外部猜想各自的位置、缺的 ω_self/自判映射/错认算子与最小有限维 Lean 模型 |
-| [audit/BRIDGE_三缺项_候选定义.md](audit/BRIDGE_三缺项_候选定义.md) | **三缺项的候选数学对应**：ω_self↔相对论局部时间/频率；Φ↔广义局部帧下靠外部光的自模型；H/投影↔零点能/模式投影+Gibbs/Unruh 热力学；逐项列现有锚点与仍缺定义 |
-| [audit/QUANTUM_COUPLING_TIME.md](audit/QUANTUM_COUPLING_TIME.md) | **量子耦合中的时间/频率**：H 生成演化、E=ℏω、同频=简并共振、g 与失谐、弯曲时空 QFT 无全局时间/真空；补 GR 读法不能覆盖 QM 耦合形式 |
-| [audit/ONTOLOGY_时空一体_默认耦合_投影磨损.md](audit/ONTOLOGY_时空一体_默认耦合_投影磨损.md) | **时空一体/空间=默认耦合/投影磨损** 的本体论记录：与标准 GR/QM 的精确对应、有限维 toy（偏迹/约化熵/投影非增）、RT/ER=EPR 的定位 |
-| [audit/ASSUMPTIONS_定理的假设背景原理.md](audit/ASSUMPTIONS_定理的假设背景原理.md) | **定理审计模板**：每个定理必须记录 假设/模型+原理+结论+适用域/失效条件；逐条列出关键 Lean 与外部权威的假设背景 |
-| [audit/AUDIT.md](audit/AUDIT.md) | 逐文件分级、证明形态统计（自动生成） |
-| [audit/THEOREMS.md](audit/THEOREMS.md) | 全部 279 条 theorem 的逐条陈述/位置/证明形态 |
+| [bridge_20261218/META_大模型推导卷_20261218.md](bridge_20261218/META_大模型推导卷_20261218.md) | **总入口**：§0–§14 推导骨架、逐环权威证据、Lean 坐标、诚实分界、余 frontier |
+| [bridge_20261218/MetaModel.lean](bridge_20261218/MetaModel.lean) | **大模型本体**：225 定理，exit 0，0 sorry/admit/axiom，0 顶层 rfl；自包含 |
+| [audit/contract/contracts.json](audit/contract/contracts.json) | **契约台账 47 条**（proven 32 / blocked 5 / open 7 / falsified 3） |
+| [audit/contract/validate_contracts.py](audit/contract/validate_contracts.py) · [CONTRACT_审核契约_schema.md](audit/contract/CONTRACT_审核契约_schema.md) | 契约校验器（FAILS: 0）与 schema：可证伪必填、拦截显式、状态凭证据 |
+| [bridge_20261218/BRIDGE_验明与连接_20261218.md](bridge_20261218/BRIDGE_验明与连接_20261218.md) | 权威验明：假设背景 / 推导过程 / 得到什么 / 得不到什么 |
+| [bridge_20261218/SOURCES_证据索引_20261218.md](bridge_20261218/SOURCES_证据索引_20261218.md) | 证据索引：逐环坐标 |
+| [audit/RECHECK_严谨复核_20261218.md](audit/RECHECK_严谨复核_20261218.md) | 前序全量复核：K1–K16 冲突（32 横幅已加）；CALIBER 建议稿 C1–C7 待批 |
+| [audit/theorem_ledger.json](audit/theorem_ledger.json) · [audit/THEOREMS.md](audit/THEOREMS.md) | lean_audit 基线台账：79 文件 / 279 定理（本阶段未动） |
+| [PAPER_v2_重推版.md](PAPER_v2_重推版.md) | v2 人读论文（审计后重写版，仍为基线材料） |
 
-机器可读台账：[audit/theorem_ledger.json](audit/theorem_ledger.json)；编译记录：[audit/COMPILE.md](audit/COMPILE.md)。
+## 大模型里有什么（S1–S7，各自独立成立）
 
-## 清单（数字由 `tools/build_ledger.py` 从磁盘实测生成）
-
-- Lean 文件：**79** 个；`theorem`：**279** 条（active 257，deprecated 22）；`example`：**13** 个。
-- 分级（沿用旧口径）：金级 8 条（4 文件）、核心互指 33 条（11 文件）、银级 159 条（34 文件，含 v2 新重证 9 + v3 中间环节 7 + v4 相对频率 8）、银级（补录）57 条（24 文件）、铜级/作废 22 条（6 文件）。
-- 证明形态（关键词粗筛，非人工逐行复核）：机械闭合 121；重写/引用 83；结构化推导 50；定义重言 25。
-- 本地 Lean 4.36.0 + Mathlib 完整编译结果见 [audit/COMPILE.md](audit/COMPILE.md)。**不把未编译通过的文件计为验证通过。**
-
-## 保留 / 降级 / 撤回
-
-| 类别 | 内容 | 处理 |
+| 子模型 | 独立假设 | 核心定理（MetaModel.lean） |
 |---|---|---|
-| 保留（过程证据链） | 279 条 theorem 全部有：结论原文/行号、人读推导、Lean 形态（策略）、Mathlib/标准锚点；其中 255 条已对齐、2 条部分对齐（rfl 重言式需修）、22 条作废 | 见 audit/PROCESS_CHAIN.md 与 process_chain.json；标准结果，不是新发现 |
-| 保留（严格） | 二维读数+相对差完全分解；正交投影勾股；速度合成=tanh加法；Doppler 同态；四元数范数乘法同态；离散望远镜；一般维离散 Gauss 散度定理；Lagrange 恒等式/Cauchy–Schwarz；形式 Poisson 括号 {Q,H}=0 | 见 PAPER_v2 第 1–3 节；标准结果，不是新发现 |
-| 保留（工程） | `exact/exact_kuramoto.py`（Fraction 区间算术，--selftest 19/19 通过）；`exact/exact_dispersion.py`、`exact/exact_adapt_gram.py` | 数值可靠性工具箱；验证算法误差，不验证统一理论 |
-| 降级 | 「五态」→ 工程数据模式；「切=同频=观察者视角」→ 启发式词典；透明仿生 AI → 2 特征线性 mod 3 分类教学 toy | 不称定理/产品 |
-| 降级为待验类比 | 与 OpenAI「算术张量几何」的关系 | 原文档自认「结构对照，不是证明关系」；不再称同构/对偶/优先权 |
-| 撤回 | 六份铜级文件（FiveState、GapProof、QMTopology、Relativity、Scratch、LeJEPA）；「投影损失=纠缠熵」「一类=区间/二类=结构混用」「67 条全部定理」；NIST held-out 作为元语验证；透明仿生 AI 产品化/真落地四条 | 文件保留并带 DEPRECATED 或标注历史；不计入证据 |
+| S1 相位 Phase | 自由线性相位 θᵢ=ωᵢt+φᵢ，无耦合 | `phase_lock_iff`：相位差恒定 ⟺ ω₁=ω₂ |
+| S2 投影 Proj | ℝ² 均值投影 / 粗粒化 | `proj_lift` / `lift_proj_rel` / `proj_noninjective` |
+| S3 观测者 Observer | 自项不可见（构造性），读数 = 外部相位 | `reading_captures_external` |
+| S4 加速 Accel | 匀固有加速 a，光like，瞬时共动 | `accel_exp`：读数 = ω₀exp(−aτ) |
+| S5 熵 Entropy | 二点谱 H₂=−Σp ln p；粗粒化 = 对纤维求和 | `marginal_coarseGrain` / `H2_half_ln2` |
+| S6 热力学 | 二能级 Gibbs，β=1/kT | `gibbs_detailed_balance` / `gibbs_zero_beta_entropy` |
+| S7 DEC | 离散外微积分 / 单纯对象 ∂²=0；望远镜 | `dec_d_squared` / `tele_sum` / `loss_telescope` |
+
+## 关系是定理（不是字段拼接）
+
+`R_obs_proj` 观测者读数 = 投影非单射的实例；`R_accel_lorentz` 加速读数 = boost 读数；`R_entropy_proj` 边缘熵 = 粗粒化后熵；`R_phase_lorentz` 相对频率差平移不变；`R_dec_cut` / `R_dec_loss` DEC ↔ 切/投影/熵；`R_obs_entropy` 观测者 ↔ 熵（二类错误信息论内核）；`R_lorentz_gr` Lorentz ↔ GR 局部惯性（平坦极限）；`R_phase_entropy` 相位 ↔ 熵；`R_coupling_info` 一次耦合 → 信息交换。
+
+`big_independent_and_related` 证：给定 Big，独立假设各自成立 ∧ 关系同时持有。
+
+## 七条整合链（分层结论与证伪分界）
+
+| 整合链 | 统一结构 | 分层结论 | 证伪分界 |
+|---|---|---|---|
+| INT-projection-loss-unified | 投影损失 = 读数熵 | 各实例统一 = ln2 | ≠ 经典信息损失 0 |
+| INT-time-freq-dimension | 相对时间 = Δω·t | 规范不变量（绝对频率不可读） | ≠ 绝对时间 |
+| INT-observation-theory | 观测 = 投影丢自身 | 二类 → 一类统一 | 捕获外部 ≠ 恢复自身 |
+| INT-gr-sr-dec | 曲率 = 离散缺陷 | GR 平坦极限 = SR | 全等价 GR=DEC 待验 |
+| INT-number-coupling-contraction | 切生维度 / 收缩回 1 | 1 是吸引子循环 | 一般 Collatz 待验 |
+| INT-thermo-info-entropy | 熵连接信息-能量-温度 | ln2 = 1 bit = kTln2/kT | 等温 / 平衡假设 |
+| INT-three-sides | QM / DEC / 相对论共享切=读法 | Z2 / 投影 / 群作用共享 | 全同构 G7 待验 |
+
+## 数字（实测）
+
+- **MetaModel.lean：225 定理，exit 0，0 sorry/admit/axiom，0 顶层 rfl**（编译日志 `bridge_20261218/logs/MetaModel.lean.log`）。
+- **三桥接** `BridgeLn2` / `BridgeAccel` / `BridgeObserver`：全 exit 0（`bridge_20261218/compile_results.json`）。
+- **lean_audit 基线：79 文件 / 279 定理**，本阶段未动；审计覆盖合计 **504 定理**。
+- **契约 47 条**：proven 32 / blocked 5 / open 7 / falsified 3；校验器输出 `FAILS: 0, VALIDATION: PASS`。
+- **静态自检 `verify_all.py`：5/5 PASS**；`sha256sum.txt` 覆盖全部发布文件（条数由 `tools/make_manifest.py` 生成）。
+
+## 诚实分界（证伪形式核心）
+
+- **已证**：各子模型内核 + 七条整合链的具体共享结构 + 割圆三比率（E_n 1/2 精确 / 单弦差 ≤ 1/8 / 周长亏 ≤ 1/4）+ 纠缠熵 = 投影损失的依据（纯态全局熵 0）。
+- **待验假设**（立 Prop/契约，不冒充已证）：一般 Collatz（任意态 → 1）、GR=DEC 全等价（Regge 连续极限 → EFE）、全同构 G7、一般涌现 G8、RT 全等价、精确 1/8 渐近（sin 五阶）。
+- **拒收**：证明=1+1、P=NP（不可证伪）；一般投影损失=熵（被反例证伪：经典信息损失 0）。
+
+## 口径（不变的部分）
+
+- 五态 = 基底 σ/R_s/A/θ/φ+K1；元语 = 切/读法（同频耦合、观察者视角）。**本阶段口径优先级：理论为主；五态是可选落地标注，能用就用、不能就换；元语口径后续再定；当前大模型不依赖五态。**
+- 不宣称「统一数学物理」完成；标准结果不是新发现；外部权威只是锚点不是证明；仅类比不进已证。
+- v2 审计仍为基线：撤回的 rfl 重言式（FiveState、GapProof、QMTopology、Relativity、Scratch、LeJEPA 等）保持 DEPRECATED，不计入证据；`lean_audit/` 的 12 条 rfl 已全分类、active 无冒充。
+- v3 的 225 定理全部在 `bridge_20261218/`，未改 `lean_audit/` 基线；`bridge_20261218/MetaModel.lean` 自包含，不 import lean_audit。
 
 ## 复现
 
-环境见 [frozen/toolchain.json](frozen/toolchain.json)（Python 路径、Lean 4.36.0、Mathlib 4.36.0）。
+环境见 [frozen/toolchain.json](frozen/toolchain.json)（Lean 4.36.0 + Mathlib 4.36.0、Python 路径）。
 
 ```powershell
-# 1. 静态自检（不编译 Lean）
-python verify_all.py
-# 2. 重新生成逐条台账
-python tools/build_ledger.py
-# 3. 重新生成 sha256 清单（改完文件后）
-python tools/make_manifest.py
-# 4. Lean 单文件编译模板见 audit/COMPILE.md；exact 自检：
-python exact/exact_kuramoto.py --selftest
+python verify_all.py                 # 静态自检 5 项
+python tools/make_manifest.py        # 改完文件后重生成 sha256sum.txt
+python bridge_20261218/compile_meta.py      # 编译 MetaModel.lean（exit 0）
+python bridge_20261218/compile_bridges.py   # 编译三桥接
+python audit/contract/validate_contracts.py # 契约校验器
 ```
 
 ## 目录
 
-- `lean_audit/`：79 个 Lean 文件（含 v2 `V2_ReDerivation.lean`、v3 `V3_IntermediateLinks.lean`、v4 `V4_RelativeFrequency.lean`）；已作废文件仍在但文件头写 DEPRECATED。
-- `audit/`：本次审计产物（报告、词典、逐条台账、编译记录）。
-- `exact/`：有理/区间精确计算件。
-- `tools/`：台账与清单生成器。
-- `meta-computing/`、`twin-brain/`、`frozen/`、`frozen_deprecated/`、`jepa_repro/`：原研究材料。除本 README 指向的 v2 文件外，**均为历史材料**；其中的「统一理论」「同构」「优先权」「产品化」表述以本次审计裁决为准，不得再当作已验证结论引用。
-- `archive/README_v1.md`：v1 README 原文（仅存档）。
+- `bridge_20261218/`：**本阶段主产物**——推导卷、MetaModel.lean、三桥接、证据索引、编译脚本。
+- `audit/`：v2 审计产物 + 本轮复核（RECHECK）与契约台账 `audit/contract/`。
+- `lean_audit/`：v2 基线 79 个 Lean 文件 / 279 定理（未动）。
+- `exact/`：有理 / 区间精确计算件；`tools/`：台账、自检与清单生成器；`frozen/`：冻结口径。
+- `meta-computing/`、`twin-brain/`、`jepa_repro/`：历史研究材料，结论以本 README 与推导卷分界为准。
+- `archive/README_v1.md`、`archive/README_v2_审计版_20261218.md`：旧版 README 存档。
 
 ## 致谢与边界
 
-原项目正确的地方——把判断写成可证伪形式、发现并撤回 rfl 重言式、把证明核心落到 Lean/Mathlib、用 Fraction 做严格区间——保留了下来。错误的地方不是「不够宏大」，而是把标准结果、定义重排和类比包装成了已经完成的统一理论。v2 只做一件事：把能站住的部分写清楚，把站不住的部分标明。
+把判断写成可证伪形式、把证明核心落到 Lean/Mathlib、用 Fraction 做严格区间——这些保留。v3 改的只是主入口：从「审计后重写」推进到「大模型整合」——可证的给出 Lean 坐标与 exit 0，待验的立假设写证伪条件，不可证伪的拒收。

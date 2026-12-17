@@ -1,3 +1,8 @@
+> ⚠ 审计标注（2026-12-18 RECHECK · 历史材料）
+> 本文件含 README v2 已撤回/降级断言（类别 B/W9；证据行 6,11,13,30,52,54,58,60,64,67,84）。结论性措辞不得再作为已验证结果引用；
+> 以 README.md、audit/PROOF_FALSIFICATION_LEDGER_总账.md、audit/RECHECK_严谨复核_20261218.md 与 Lean 编译证据为准。
+> 原文未删改；备份 README_v1.md.bak-20261218；清单 audit/recheck_20261218/cleanup_list.json。
+
 # 元计算 · 统一精确基底（Meta Computing · Unified Exact Substrate）
 
 > 署名：**阿余**（提出者/口径制定者）· 执行整理：**阿深（AI 助手）**

@@ -1,0 +1,17 @@
+[
+ {
+  "file": "BridgeLn2.lean",
+  "exit": 0,
+  "ms": 28014
+ },
+ {
+  "file": "BridgeAccel.lean",
+  "exit": 0,
+  "ms": 23201
+ },
+ {
+  "file": "BridgeObserver.lean",
+  "exit": 0,
+  "ms": 16418
+ }
+]

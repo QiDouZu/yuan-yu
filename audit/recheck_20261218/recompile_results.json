@@ -1,0 +1,1093 @@
+{
+ "lean_version": "4.36.0",
+ "lean_path_segments": 8,
+ "generated_local": "2026-12-17T16:16:28",
+ "workers": 3,
+ "results": [
+  {
+   "file": "Adjoint.lean",
+   "exit": 0,
+   "ms": 773,
+   "theorems": 3,
+   "theorem_names": [
+    "adjoint",
+    "pair_add",
+    "pair_neg"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "AnchorFixed.lean",
+   "exit": 0,
+   "ms": 19107,
+   "theorems": 2,
+   "theorem_names": [
+    "anchor_norm_fixed",
+    "anchor_diff_fixed"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "AxesReference.lean",
+   "exit": 0,
+   "ms": 19067,
+   "theorems": 4,
+   "theorem_names": [
+    "proj_idempotent",
+    "invariant_under_axes",
+    "loss_sum_zero",
+    "pythagoras_split"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "Bottom.lean",
+   "exit": 0,
+   "ms": 876,
+   "theorems": 21,
+   "theorem_names": [
+    "delta_const",
+    "delta_lin",
+    "delta_neg",
+    "delta_sub",
+    "delta_telescope3",
+    "delta_zero_iff",
+    "delta_add",
+    "delta_antisym",
+    "delta_telescope4",
+    "delta_zero_self",
+    "delta_mul",
+    "delta_cycle3_zero",
+    "delta_cycle4_zero",
+    "stokes_additivity",
+    "int_sq_nonneg",
+    "dirichlet2_nonneg",
+    "dirichlet4_nonneg",
+    "dirichlet_delta2_nonneg",
+    "dirichlet_weighted2_nonneg",
+    "delta_const_add",
+    "summation_by_parts2"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "CellRecursion.lean",
+   "exit": 0,
+   "ms": 18210,
+   "theorems": 5,
+   "theorem_names": [
+    "wedge_self",
+    "wedge_antisym",
+    "nonparallel_spans",
+    "parallel_zero",
+    "d2_triangle"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "Coupling.lean",
+   "exit": 0,
+   "ms": 19498,
+   "theorems": 7,
+   "theorem_names": [
+    "coupling_pi_L",
+    "projection_L_pi_ne",
+    "projection_loss_orthogonal",
+    "projection_loss_sum_zero",
+    "relative_diff_shift_invariant",
+    "phase_lock_constant_diff",
+    "relative_diff_zero_iff"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "CouplingLift.lean",
+   "exit": 0,
+   "ms": 18997,
+   "theorems": 3,
+   "theorem_names": [
+    "proj_not_injective",
+    "couple_reconstructs",
+    "couple_unique"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "CouplingLiftN.lean",
+   "exit": 0,
+   "ms": 18970,
+   "theorems": 2,
+   "theorem_names": [
+    "couple_reconstructs_n3",
+    "proj_not_inj_n3"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "CouplingThermo.lean",
+   "exit": 0,
+   "ms": 17106,
+   "theorems": 4,
+   "theorem_names": [
+    "prob_sum",
+    "detailed_balance",
+    "m_two",
+    "varC"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "D10_StokesAdditivity.lean",
+   "exit": 0,
+   "ms": 697,
+   "theorems": 5,
+   "theorem_names": [
+    "square_additivity",
+    "square_additivity_ac",
+    "fan_triangulation",
+    "loop_delta",
+    "circ_delta_zero"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "D2_Stokes.lean",
+   "exit": 0,
+   "ms": 664,
+   "theorems": 7,
+   "theorem_names": [
+    "walkSum_eq",
+    "closed_walk_stokes",
+    "walk_stokes",
+    "sum_map_eq_of_perm",
+    "edgeSum_delta_eq",
+    "closed_chain_stokes",
+    "closed_chain_stokes_fin"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "D7_CurlFree.lean",
+   "exit": 0,
+   "ms": 648,
+   "theorems": 8,
+   "theorem_names": [
+    "curl_delta_zero",
+    "curl_triangle_alt",
+    "curl_degenerate_delta",
+    "curl_delta_zero_fin",
+    "curl_add",
+    "curl_neg",
+    "square_delta_zero",
+    "exact_is_curl_free"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "D9_TreeCohomology.lean",
+   "exit": 0,
+   "ms": 644,
+   "theorems": 5,
+   "theorem_names": [
+    "pot_root",
+    "pot_delta",
+    "pot_is_delta",
+    "tree_cochain_exact",
+    "pot_step"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "DimBias.lean",
+   "exit": 0,
+   "ms": 17397,
+   "theorems": 3,
+   "theorem_names": [
+    "leak_gt_overshoot",
+    "bias_gap_halves",
+    "bias_gap_converges"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "EigenRegen.lean",
+   "exit": 0,
+   "ms": 16782,
+   "theorems": 5,
+   "theorem_names": [
+    "var_regen",
+    "mean_regen",
+    "energy_regen",
+    "trace_regen",
+    "newton_power_sum"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "FiveState.lean",
+   "exit": 0,
+   "ms": 16978,
+   "theorems": 5,
+   "theorem_names": [
+    "theta_halving_half",
+    "phase_diff_is_freq_diff",
+    "couple_creates_freq_diff_example",
+    "proj_idempotent",
+    "add_axis"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "FrameLink.lean",
+   "exit": 0,
+   "ms": 17052,
+   "theorems": 3,
+   "theorem_names": [
+    "rot_norm",
+    "shift_diff",
+    "boost_s2"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "FrameProjection.lean",
+   "exit": 0,
+   "ms": 17333,
+   "theorems": 2,
+   "theorem_names": [
+    "proj_sum",
+    "proj_idem"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "GapProof.lean",
+   "exit": 0,
+   "ms": 16964,
+   "theorems": 8,
+   "theorem_names": [
+    "interval_is_type1_error",
+    "phase_eq_freq",
+    "boundary_conservation",
+    "frame_invariant",
+    "precision_recur",
+    "compose_half",
+    "pi_idem",
+    "delta_grad"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "Gate.lean",
+   "exit": 0,
+   "ms": 743,
+   "theorems": 5,
+   "theorem_names": [
+    "fail_not_admitted",
+    "pass_admits",
+    "certified_has_proof",
+    "unverified_not_adoptable",
+    "fail_is_blocked"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "IntervalArith.lean",
+   "exit": 0,
+   "ms": 16577,
+   "theorems": 5,
+   "theorem_names": [
+    "width_halving",
+    "width_halves_to_zero",
+    "width_add",
+    "bracket_contains",
+    "loss_sum_zero"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "LandGauss.lean",
+   "exit": 0,
+   "ms": 16825,
+   "theorems": 1,
+   "theorem_names": [
+    "sum_divg_eq_boundary"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "LandHJ.lean",
+   "exit": 0,
+   "ms": 17615,
+   "theorems": 3,
+   "theorem_names": [
+    "dSdt_eq_neg_p_sq",
+    "hj_free",
+    "hj_free_numeric"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "LandHeisenberg.lean",
+   "exit": 0,
+   "ms": 18138,
+   "theorems": 4,
+   "theorem_names": [
+    "lagrange_two",
+    "lagrange_sum_sq",
+    "lagrange_identity",
+    "cauchy_schwarz"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "LandNoether.lean",
+   "exit": 0,
+   "ms": 18530,
+   "theorems": 1,
+   "theorem_names": [
+    "poisson_Q_H_zero"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "LeJEPA.lean",
+   "exit": 0,
+   "ms": 17174,
+   "theorems": 4,
+   "theorem_names": [
+    "linear_identifiability_idempotent",
+    "loss_halves",
+    "loss_converges",
+    "cut_creates_freq_diff"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MountInvariant.lean",
+   "exit": 1,
+   "ms": 5408,
+   "theorems": 3,
+   "theorem_names": [
+    "s2_boost_invariant",
+    "lightcone_boost_fixed",
+    "proj2_idempotent"
+   ],
+   "forbidden": [],
+   "stderr_head": "",
+   "retry_serial": {
+    "exit": 0,
+    "ms": 15282,
+    "note": "first parallel attempt exit 1: failed to read Mathlib olean (transient); olean exists on disk; serial retry exit 0"
+   }
+  },
+  {
+   "file": "MutualReference.lean",
+   "exit": 1,
+   "ms": 4664,
+   "theorems": 5,
+   "theorem_names": [
+    "tanh_add_real",
+    "compose_tanh",
+    "rapidity_additive",
+    "doppler_hom",
+    "born_norm_mul"
+   ],
+   "forbidden": [],
+   "stderr_head": "",
+   "retry_serial": {
+    "exit": 0,
+    "ms": 15134,
+    "note": "first parallel attempt exit 1: failed to read Mathlib olean (transient); olean exists on disk; serial retry exit 0"
+   }
+  },
+  {
+   "file": "MutualReference10.lean",
+   "exit": 0,
+   "ms": 16547,
+   "theorems": 4,
+   "theorem_names": [
+    "same_frequency_phase_lock",
+    "phase_drift_reaches_pi",
+    "phase_pi_is_opposite",
+    "freq_mismatch_drifts"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference11.lean",
+   "exit": 0,
+   "ms": 16825,
+   "theorems": 4,
+   "theorem_names": [
+    "projection_loss_sum",
+    "projection_loss_halves",
+    "bell_entropy_ln_two",
+    "projection_loss_equals_entropy"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference12.lean",
+   "exit": 0,
+   "ms": 15581,
+   "theorems": 3,
+   "theorem_names": [
+    "unit_quaternion_closed",
+    "unit_quaternion_conj",
+    "unit_quaternion_pow"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference13.lean",
+   "exit": 0,
+   "ms": 16686,
+   "theorems": 2,
+   "theorem_names": [
+    "kl_lemma",
+    "kl_divergence_nonneg_two"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference14.lean",
+   "exit": 0,
+   "ms": 17376,
+   "theorems": 2,
+   "theorem_names": [
+    "kl_pair",
+    "mutual_information_nonneg_2x2"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference15.lean",
+   "exit": 0,
+   "ms": 15810,
+   "theorems": 3,
+   "theorem_names": [
+    "conj_action_preserves_norm",
+    "conj_action_on_sphere",
+    "one_conj_action"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference16.lean",
+   "exit": 0,
+   "ms": 16490,
+   "theorems": 2,
+   "theorem_names": [
+    "root_of_unity_orthogonality",
+    "root_of_unity_diagonal"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference17.lean",
+   "exit": 0,
+   "ms": 16297,
+   "theorems": 3,
+   "theorem_names": [
+    "root_of_unity_norm_eq_one",
+    "root_of_unity_normSq_eq_one",
+    "unit_root_scaling_preserves_norm"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference18.lean",
+   "exit": 0,
+   "ms": 15605,
+   "theorems": 2,
+   "theorem_names": [
+    "shift_becomes_phase",
+    "conv_scalar_kernel"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference19.lean",
+   "exit": 0,
+   "ms": 17280,
+   "theorems": 2,
+   "theorem_names": [
+    "halving_log_duality",
+    "halving_becomes_log_add"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference2.lean",
+   "exit": 0,
+   "ms": 17146,
+   "theorems": 3,
+   "theorem_names": [
+    "pythagoras_of_orthogonal",
+    "projection_loss_pythagoras",
+    "codiff_is_adjoint_of_diff"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference20.lean",
+   "exit": 0,
+   "ms": 16826,
+   "theorems": 2,
+   "theorem_names": [
+    "collatz_odd_gives_even",
+    "collatz_even_halves"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference21.lean",
+   "exit": 0,
+   "ms": 17321,
+   "theorems": 3,
+   "theorem_names": [
+    "three_n_plus_one_injective",
+    "halving_injective_on_even",
+    "mod_two_not_injective"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference22.lean",
+   "exit": 0,
+   "ms": 17372,
+   "theorems": 5,
+   "theorem_names": [
+    "three_is_odd",
+    "mul_three_preserves_parity",
+    "odd_times_three_odd",
+    "add_one_flips_parity",
+    "odd_to_even_via_three_plus_one"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference23.lean",
+   "exit": 0,
+   "ms": 16421,
+   "theorems": 3,
+   "theorem_names": [
+    "odd_two_steps",
+    "odd_effective_step",
+    "even_one_step"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference24.lean",
+   "exit": 0,
+   "ms": 15960,
+   "theorems": 2,
+   "theorem_names": [
+    "sqrt_log_half",
+    "sqrt_ratio_log"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference25.lean",
+   "exit": 0,
+   "ms": 15832,
+   "theorems": 3,
+   "theorem_names": [
+    "halve_is_projection",
+    "three_n_plus_one_injective",
+    "halve_not_injective"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference26.lean",
+   "exit": 0,
+   "ms": 15339,
+   "theorems": 2,
+   "theorem_names": [
+    "odd_net_shrink",
+    "odd_shrink_after_two_halves"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference27.lean",
+   "exit": 0,
+   "ms": 16050,
+   "theorems": 3,
+   "theorem_names": [
+    "mul_three_keeps_parity",
+    "add_one_flips_parity",
+    "parity_of_sum"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference28.lean",
+   "exit": 0,
+   "ms": 16084,
+   "theorems": 1,
+   "theorem_names": [
+    "bottom_step"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference29.lean",
+   "exit": 0,
+   "ms": 15654,
+   "theorems": 2,
+   "theorem_names": [
+    "v2_ge_two_shrinks",
+    "v2_eq_one_grows"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference3.lean",
+   "exit": 0,
+   "ms": 17430,
+   "theorems": 2,
+   "theorem_names": [
+    "tanh_half_eq_two_sigmoid_sub_one",
+    "order_param_sigmoid"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference30.lean",
+   "exit": 0,
+   "ms": 16778,
+   "theorems": 2,
+   "theorem_names": [
+    "bottom_successor",
+    "one_is_bottom"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference31.lean",
+   "exit": 0,
+   "ms": 16248,
+   "theorems": 2,
+   "theorem_names": [
+    "mod4_one_gives_div4",
+    "mod4_three_gives_v2_one"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference32.lean",
+   "exit": 0,
+   "ms": 16307,
+   "theorems": 1,
+   "theorem_names": [
+    "pow_two_odd_core_is_one"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference33.lean",
+   "exit": 0,
+   "ms": 16082,
+   "theorems": 3,
+   "theorem_names": [
+    "odd_three_n_plus_one_even",
+    "align_parity_mod4",
+    "align_parity_mod4_odd"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference34.lean",
+   "exit": 0,
+   "ms": 16103,
+   "theorems": 2,
+   "theorem_names": [
+    "odd_cannot_halve",
+    "odd_must_triple_first"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference35.lean",
+   "exit": 0,
+   "ms": 16168,
+   "theorems": 2,
+   "theorem_names": [
+    "collatz_cycle_one_four_two",
+    "collatz_cycle_returns"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference4.lean",
+   "exit": 0,
+   "ms": 16575,
+   "theorems": 4,
+   "theorem_names": [
+    "traveling_wave_is_coupled_standing_waves",
+    "coupled_standing_waves_form_wave",
+    "phase_lock_iff_same_frequency",
+    "same_frequency_implies_phase_lock"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference5.lean",
+   "exit": 0,
+   "ms": 16197,
+   "theorems": 1,
+   "theorem_names": [
+    "bell_entanglement_entropy_eq_ln_two"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference6.lean",
+   "exit": 0,
+   "ms": 16216,
+   "theorems": 2,
+   "theorem_names": [
+    "orthogonal_cut_loss_minimal",
+    "orthogonal_cut_loss_ge_zero"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference7.lean",
+   "exit": 0,
+   "ms": 16550,
+   "theorems": 2,
+   "theorem_names": [
+    "lorentz_boost_preserves_minkowski",
+    "rapidity_unit_hyperbola"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference8.lean",
+   "exit": 0,
+   "ms": 16317,
+   "theorems": 3,
+   "theorem_names": [
+    "axis_cut_doubles",
+    "orthant_disjoint",
+    "orthant_covers"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "MutualReference9.lean",
+   "exit": 0,
+   "ms": 16482,
+   "theorems": 3,
+   "theorem_names": [
+    "chord_less_than_arc",
+    "chord_arc_gap_positive",
+    "axis_cut_doubles_lossless"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "NcellHomology.lean",
+   "exit": 0,
+   "ms": 6603,
+   "theorems": 2,
+   "theorem_names": [
+    "ncell_d_squared",
+    "d2_triangle_generalized"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "Potential.lean",
+   "exit": 0,
+   "ms": 702,
+   "theorems": 1,
+   "theorem_names": [
+    "pot_delta"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "Projection.lean",
+   "exit": 0,
+   "ms": 15998,
+   "theorems": 3,
+   "theorem_names": [
+    "pi_L",
+    "pi_L_pi",
+    "L_pi_ne"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "ProjectionLoss.lean",
+   "exit": 0,
+   "ms": 15551,
+   "theorems": 3,
+   "theorem_names": [
+    "pythagoras",
+    "loss_sum",
+    "idem"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "QMTopology.lean",
+   "exit": 0,
+   "ms": 15818,
+   "theorems": 4,
+   "theorem_names": [
+    "born_unit_sphere",
+    "rotation_preserves_norm",
+    "osc_orbit_circle",
+    "osc_unit_circle"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "RecursionCut.lean",
+   "exit": 0,
+   "ms": 16387,
+   "theorems": 7,
+   "theorem_names": [
+    "theta_halving",
+    "theta_double_halving",
+    "couple_compose",
+    "couple_example",
+    "cut_inverse_example",
+    "loss_halving",
+    "proj_idempotent"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "RelativeRelation.lean",
+   "exit": 0,
+   "ms": 15895,
+   "theorems": 6,
+   "theorem_names": [
+    "phase_diff_shift_invariant",
+    "phase_is_freq_diff",
+    "phase_lock_constant",
+    "doppler_example",
+    "doppler_shift",
+    "boundary_pairing_example"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "Relativity.lean",
+   "exit": 0,
+   "ms": 587,
+   "theorems": 0,
+   "theorem_names": [],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "RelativityGeneral.lean",
+   "exit": 0,
+   "ms": 15918,
+   "theorems": 3,
+   "theorem_names": [
+    "rel_key",
+    "compose_half_num",
+    "half_cut_num"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "RelativityTopology.lean",
+   "exit": 0,
+   "ms": 16380,
+   "theorems": 2,
+   "theorem_names": [
+    "lightcone_lorentz_invariant",
+    "lightcone_zero_iff"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "SBPart.lean",
+   "exit": 0,
+   "ms": 621,
+   "theorems": 1,
+   "theorem_names": [
+    "sbp"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "SRDoppler.lean",
+   "exit": 0,
+   "ms": 15993,
+   "theorems": 2,
+   "theorem_names": [
+    "doppler_recip",
+    "doppler_hom_cross"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "Scratch.lean",
+   "exit": 0,
+   "ms": 566,
+   "theorems": 1,
+   "theorem_names": [
+    "int_sq_nonneg"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "Telescope.lean",
+   "exit": 0,
+   "ms": 602,
+   "theorems": 2,
+   "theorem_names": [
+    "tele",
+    "tele_closed"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "V2_ReDerivation.lean",
+   "exit": 0,
+   "ms": 16585,
+   "theorems": 9,
+   "theorem_names": [
+    "P_L",
+    "D_L",
+    "L_PD",
+    "P_not_injective",
+    "P_cannot_recover",
+    "sum_diag",
+    "cut_lossless",
+    "E_succ",
+    "E_diff"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "V3_IntermediateLinks.lean",
+   "exit": 0,
+   "ms": 16479,
+   "theorems": 7,
+   "theorem_names": [
+    "diagProj_idem",
+    "diagProj_orthogonal",
+    "pythagoras_diag",
+    "skewProj_idem",
+    "skewProj_not_orthogonal",
+    "skewProj_expands_norm2",
+    "idem_add_decomp"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  },
+  {
+   "file": "V4_RelativeFrequency.lean",
+   "exit": 0,
+   "ms": 16311,
+   "theorems": 8,
+   "theorem_names": [
+    "relDiff_shift_invariant",
+    "relDiff_zero_iff",
+    "phase_diff_drift",
+    "same_freq_no_drift",
+    "wave_boost_preserves_dispersion",
+    "lightlike_doppler",
+    "lightlike_doppler_exp",
+    "gauge_invariant_is_relDiff"
+   ],
+   "forbidden": [],
+   "stderr_head": ""
+  }
+ ],
+ "final_summary": {
+  "files": 79,
+  "exit0_after_retry": 79,
+  "first_attempt_exit0": 77,
+  "theorems": 279,
+  "forbidden_markers": 0
+ }
+}

@@ -1,0 +1,9 @@
+exit=0 ms=17146
+D:\大肥鱼工作区\元语\lean_audit\MutualReference2.lean:43:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [py]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+--stderr--

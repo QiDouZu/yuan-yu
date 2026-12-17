@@ -1,0 +1,269 @@
+{
+ "applied": [
+  {
+   "path": "meta-computing/冻结口径_v2_统一_20261218.md",
+   "status": "BANNERED",
+   "cls": "A/W1",
+   "bak": "冻结口径_v2_统一_20261218.md.bak-20261218",
+   "bytes_before": 6240,
+   "bytes_after": 6711
+  },
+  {
+   "path": "meta-computing/全链收口_20261218.md",
+   "status": "BANNERED",
+   "cls": "A/W2",
+   "bak": "全链收口_20261218.md.bak-20261218",
+   "bytes_before": 2584,
+   "bytes_after": 3040
+  },
+  {
+   "path": "meta-computing/推导串讲_从底层一路串_20261218.md",
+   "status": "BANNERED",
+   "cls": "A/W3",
+   "bak": "推导串讲_从底层一路串_20261218.md.bak-20261218",
+   "bytes_before": 5810,
+   "bytes_after": 6291
+  },
+  {
+   "path": "meta-computing/底牌整理_工程_仿生缺口_20261218.md",
+   "status": "BANNERED",
+   "cls": "A/W4",
+   "bak": "底牌整理_工程_仿生缺口_20261218.md.bak-20261218",
+   "bytes_before": 2345,
+   "bytes_after": 2818
+  },
+  {
+   "path": "meta-computing/底牌整理_数论结合底层_仿生_20261218.md",
+   "status": "BANNERED",
+   "cls": "A/W5",
+   "bak": "底牌整理_数论结合底层_仿生_20261218.md.bak-20261218",
+   "bytes_before": 1589,
+   "bytes_after": 2065
+  },
+  {
+   "path": "meta-computing/坍缩_丢失_无穷逼近_20261218.md",
+   "status": "BANNERED",
+   "cls": "A/W6",
+   "bak": "坍缩_丢失_无穷逼近_20261218.md.bak-20261218",
+   "bytes_before": 5273,
+   "bytes_after": 5768
+  },
+  {
+   "path": "meta-computing/论文_切同频_统一基底_英文_20261218.md",
+   "status": "BANNERED",
+   "cls": "A/W7",
+   "bak": "论文_切同频_统一基底_英文_20261218.md.bak-20261218",
+   "bytes_before": 10723,
+   "bytes_after": 11205
+  },
+  {
+   "path": "meta-computing/AI幻觉_vs_重新证明_20261218.md",
+   "status": "BANNERED",
+   "cls": "A/W8",
+   "bak": "AI幻觉_vs_重新证明_20261218.md.bak-20261218",
+   "bytes_before": 3491,
+   "bytes_after": 3957
+  },
+  {
+   "path": "archive/README_v1.md",
+   "status": "BANNERED",
+   "cls": "B/W9",
+   "bak": "README_v1.md.bak-20261218",
+   "bytes_before": 8076,
+   "bytes_after": 8541
+  },
+  {
+   "path": "meta-computing/完整理论清单_20261218.md",
+   "status": "BANNERED",
+   "cls": "B/W12",
+   "bak": "完整理论清单_20261218.md.bak-20261218",
+   "bytes_before": 8073,
+   "bytes_after": 8543
+  },
+  {
+   "path": "twin-brain/完整理论清单_20261218.md",
+   "status": "BANNERED",
+   "cls": "B/W13",
+   "bak": "完整理论清单_20261218.md.bak-20261218",
+   "bytes_before": 6559,
+   "bytes_after": 7020
+  },
+  {
+   "path": "twin-brain/理论推导过程_人读版_20261218.md",
+   "status": "BANNERED",
+   "cls": "B",
+   "bak": "理论推导过程_人读版_20261218.md.bak-20261218",
+   "bytes_before": 4199,
+   "bytes_after": 4669
+  },
+  {
+   "path": "twin-brain/可验明清单_20261218.md",
+   "status": "BANNERED",
+   "cls": "D/N1",
+   "bak": "可验明清单_20261218.md.bak-20261218",
+   "bytes_before": 3432,
+   "bytes_after": 3897
+  },
+  {
+   "path": "meta-computing/重扫审计_20261218.md",
+   "status": "BANNERED",
+   "cls": "D/W15",
+   "bak": "重扫审计_20261218.md.bak-20261218",
+   "bytes_before": 3857,
+   "bytes_after": 4321
+  },
+  {
+   "path": "meta-computing/archive/完整体系总表_20261218.md",
+   "status": "BANNERED",
+   "cls": "D/O4",
+   "bak": "完整体系总表_20261218.md.bak-20261218",
+   "bytes_before": 4550,
+   "bytes_after": 5013
+  },
+  {
+   "path": "meta-computing/透明仿生AI_真实任务_第11轮_20261218.md",
+   "status": "BANNERED",
+   "cls": "E/W16",
+   "bak": "透明仿生AI_真实任务_第11轮_20261218.md.bak-20261218",
+   "bytes_before": 1047,
+   "bytes_after": 1528
+  },
+  {
+   "path": "meta-computing/透明仿生AI_优化实测_第7轮_20261218.md",
+   "status": "BANNERED",
+   "cls": "E/W16",
+   "bak": "透明仿生AI_优化实测_第7轮_20261218.md.bak-20261218",
+   "bytes_before": 949,
+   "bytes_after": 1436
+  },
+  {
+   "path": "meta-computing/透明仿生AI_autoloop_第8轮_20261218.md",
+   "status": "BANNERED",
+   "cls": "E/W16",
+   "bak": "透明仿生AI_autoloop_第8轮_20261218.md.bak-20261218",
+   "bytes_before": 827,
+   "bytes_after": 1305
+  },
+  {
+   "path": "meta-computing/透明仿生AI_接主链真调用_第10轮_20261218.md",
+   "status": "BANNERED",
+   "cls": "E/W16",
+   "bak": "透明仿生AI_接主链真调用_第10轮_20261218.md.bak-20261218",
+   "bytes_before": 962,
+   "bytes_after": 1452
+  },
+  {
+   "path": "meta-computing/透明仿生AI_达成_第12轮_20261218.md",
+   "status": "BANNERED",
+   "cls": "E/W16",
+   "bak": "透明仿生AI_达成_第12轮_20261218.md.bak-20261218",
+   "bytes_before": 1256,
+   "bytes_after": 1741
+  },
+  {
+   "path": "archive/superseded_20261218/arXiv背书请求材料_20261218.md",
+   "status": "BANNERED",
+   "cls": "F/W10",
+   "bak": "arXiv背书请求材料_20261218.md.bak-20261218",
+   "bytes_before": 2370,
+   "bytes_after": 2833
+  },
+  {
+   "path": "archive/superseded_20261218/论文_一类二类错误与算术张量几何互补_20261218.md",
+   "status": "BANNERED",
+   "cls": "F/W11",
+   "bak": "论文_一类二类错误与算术张量几何互补_20261218.md.bak-20261218",
+   "bytes_before": 5318,
+   "bytes_after": 5822
+  },
+  {
+   "path": "meta-computing/独立推导证明_20261218.md",
+   "status": "BANNERED",
+   "cls": "F/W17",
+   "bak": "独立推导证明_20261218.md.bak-20261218",
+   "bytes_before": 2885,
+   "bytes_after": 3346
+  },
+  {
+   "path": "meta-computing/仓库独立推导时间线_严谨版_20261218.md",
+   "status": "BANNERED",
+   "cls": "F/W17",
+   "bak": "仓库独立推导时间线_严谨版_20261218.md.bak-20261218",
+   "bytes_before": 3151,
+   "bytes_after": 3634
+  },
+  {
+   "path": "meta-computing/推导路径审计_20261218.md",
+   "status": "BANNERED",
+   "cls": "F/W17",
+   "bak": "推导路径审计_20261218.md.bak-20261218",
+   "bytes_before": 2057,
+   "bytes_after": 2515
+  },
+  {
+   "path": "meta-computing/元语完整全貌_20261218.md",
+   "status": "BANNERED",
+   "cls": "F/W14",
+   "bak": "元语完整全貌_20261218.md.bak-20261218",
+   "bytes_before": 3240,
+   "bytes_after": 3718
+  },
+  {
+   "path": "twin-brain/独立推导证明_20261218.md",
+   "status": "BANNERED",
+   "cls": "F/W17",
+   "bak": "独立推导证明_20261218.md.bak-20261218",
+   "bytes_before": 2882,
+   "bytes_after": 3349
+  },
+  {
+   "path": "twin-brain/互补说明_算术张量几何_20261218.md",
+   "status": "BANNERED",
+   "cls": "F/W17",
+   "bak": "互补说明_算术张量几何_20261218.md.bak-20261218",
+   "bytes_before": 2520,
+   "bytes_after": 2995
+  },
+  {
+   "path": "twin-brain/算术张量几何_人读版严格推导_20261218.md",
+   "status": "BANNERED",
+   "cls": "F/W17",
+   "bak": "算术张量几何_人读版严格推导_20261218.md.bak-20261218",
+   "bytes_before": 4465,
+   "bytes_after": 4953
+  },
+  {
+   "path": "twin-brain/定理清单_20261218.md",
+   "status": "BANNERED",
+   "cls": "G/W18",
+   "bak": "定理清单_20261218.md.bak-20261218",
+   "bytes_before": 6427,
+   "bytes_after": 6879
+  },
+  {
+   "path": "meta-computing/人读版推导_全逻辑_20261218.md",
+   "status": "BANNERED",
+   "cls": "G/W18",
+   "bak": "人读版推导_全逻辑_20261218.md.bak-20261218",
+   "bytes_before": 11330,
+   "bytes_after": 11800
+  },
+  {
+   "path": "meta-computing/archive/定理内嵌形式清单_20261218.md",
+   "status": "BANNERED",
+   "cls": "G/W18",
+   "bak": "定理内嵌形式清单_20261218.md.bak-20261218",
+   "bytes_before": 51384,
+   "bytes_after": 51853
+  }
+ ],
+ "skipped_needs_adjudication": [
+  "meta-computing/假设链验明_耦合引力纠缠_20261218.md",
+  "meta-computing/黎曼theta提升_跨点耦合同构_20261218.md",
+  "meta-computing/数论离散_物理对齐_20261218.md",
+  "jepa_repro/_theta_cross.md",
+  "meta-computing/archive/内部整理_完全版_20261218.md",
+  "meta-computing/archive/千禧年难题试金石_20261218.md",
+  "meta-computing/archive/维度划分表_20261218.md"
+ ]
+}
