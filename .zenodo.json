@@ -1,6 +1,6 @@
 {
-  "title": "元语 · 元计算统一精确基底（Meta Computing · Unified Exact Substrate）",
-  "description": "切为唯一原语；量子力学、离散微积分、相对论是同一母体（切）在三个基底上的投影读数。外部理论经维度挂载接入，结构形式精确（Fraction/符号/Lean），经验数值区间夹逼对齐。含 29 个 Lean 4.36.0 证明（144+ theorem）+ frozen 口径标准件 + 真实 NIST 谱线 held-out A-B。",
+  "title": "元语 v3 · 大模型推导卷版（Meta Computing · Integrated Derivation Edition）",
+  "description": "把七个各自独立成立的子模型（相位、投影、观测者、加速、熵、热力学、DEC）装进一个统一大模型：每个子模型只用自己的假设独立成立，子模型之间的关系是定理而不是字段命名；再按大模型整合方法分层推理，产出七条整合链。阶段收尾实测：MetaModel.lean 225 定理 exit 0（0 sorry/admit/axiom，0 顶层 rfl）；契约台账 47 条（proven 32 / blocked 5 / open 7 / falsified 3）；连同 lean_audit 基线 279 定理，审计覆盖 504 定理；verify_all 5/5 PASS。待验假设（一般 Collatz、GR=DEC 全等价、全同构 G7、一般涌现 G8、RT 全等价等）只立 Prop + 证伪条件，不冒充已证。理论为主；五态/元语口径是可选落地标注，后续再定。",
   "creators": [
     {
       "name": "阿余",
@@ -12,14 +12,18 @@
     }
   ],
   "license": "MIT",
+  "version": "3.0.0",
+  "publication_date": "2026-12-18",
   "keywords": [
     "meta-computing",
     "meta-language",
+    "large-model-derivation",
+    "lean4",
+    "mathlib",
+    "formal-verification",
     "cut",
     "projection",
     "reference-frame",
-    "lean",
-    "fraction",
     "exact-substrate"
   ],
   "upload_type": "software",

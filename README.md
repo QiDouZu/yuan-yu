@@ -79,6 +79,36 @@
 - v2 审计仍为基线：撤回的 rfl 重言式（FiveState、GapProof、QMTopology、Relativity、Scratch、LeJEPA 等）保持 DEPRECATED，不计入证据；`lean_audit/` 的 12 条 rfl 已全分类、active 无冒充。
 - v3 的 225 定理全部在 `bridge_20261218/`，未改 `lean_audit/` 基线；`bridge_20261218/MetaModel.lean` 自包含，不 import lean_audit。
 
+## 下一步推进（据推导卷 §14.5 + PLAN）
+
+推导卷 §14 是**阶段收尾**，不是终点。下一步分两条线：工程线按 PLAN 走，理论线按推导卷余 frontier 走；两条线都遵守同一条纪律——已证 / 待验假设 / 被证伪分开写，待验只立 Prop + 证伪条件，不冒充已证。
+
+### A. 工程线：透明框架（按 [PLAN_透明框架_条件与规划_20261218.md](PLAN_透明框架_条件与规划_20261218.md) §4 · P0–P5，先动 P1）
+
+| 阶段 | 做什么 | 交付 | 验收 |
+|---|---|---|---|
+| P1 语料层 | 契约 schema 升级（CONTRACT/3）：增 corpus_class / scope / provenance / coupling_refs；先备份旧文件 | 新 schema + 47 条覆盖矩阵 | 47/47 有语料类与范围（缺的显式标 blocked）；validator PASS |
+| P2 判据层 | 为 proven 32 条生成判据卡（P 命题 / H 假设 / R 范围 / F 证伪 / L Lean 坐标 / S 来源）+ 依赖图 | `audit/contract/criteria.json` + 可读索引 | 32/32 卡齐；可按 id / 定理名 / 语料类查询 |
+| P3 耦合试点 | 选一条整合链（建议先 INT-observation-theory 或 INT-projection-loss-unified），每条边登记「两端判据 + 共享对象 + 联合定理 Lean 坐标 + 证伪分界」 | 1 条链的耦合记录 | 联合陈述 exit 0；缺的标 blocked 回候选关系 |
+| P4 透明框架 v0 | 节点 + 边的机读框架 + 指回查询 | 框架 json + 查询脚本 | 抽查 ≥10 节点全部指回；判据层孤儿 0 |
+| P5 重蒸馏演练 | 拿一条 blocked / falsified 走回炉（触发 → 影响面 → 动作 → 留痕） | 演练记录 + 状态变更 | 重跑 validator PASS |
+| P6 学习层（远） | 带标注语料接学习 / 推理 | 待定 | 指标待定；**现在不做** |
+
+### B. 理论线：推导卷 §14.5 余 frontier（全部是「待验 / 待做」，不是已证）
+
+- 一般 n×n 算符偏迹 / 非对角密度矩阵（Mathlib 缺）→ 先把 Density2 推广到 n 维。
+- Regge 连续极限 → EFE；GR = DEC 全等价（契约 HYP-gr-dec-topology）。
+- 一般 Collatz / 任意态 → 1（HYP-general-to-special 的一般形式；可证特例 2ⁿ→1、1→4→2→1、奇数 3/5/7→1 已证）。
+- 全同构 G7 映射 φ、一般涌现 G8、RT 全等价、精确 1/8 渐近（sin 五阶）。
+- 自动结构匹配算法；非平衡 / 非广延热力学。
+- 审计留痕补齐：0 sorry / 0 顶层 rfl 是全量扫描；逐条人读审在卷里只声明到 158 定理（§13.7），158 → 225 新增 67 条的逐条审记录待补。
+- 元语口径（切 = 同频 = 读法）待阿余后续定；五态可选落地标注不阻塞理论线。
+
+### C. 要阿余点头的两件事（PLAN §7）
+
+1. 是否按 P0 → P5 这个顺序开；
+2. P3 先选哪条整合链试点。
+
 ## 复现
 
 环境见 [frozen/toolchain.json](frozen/toolchain.json)（Lean 4.36.0 + Mathlib 4.36.0、Python 路径）。
