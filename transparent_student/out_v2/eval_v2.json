@@ -1,0 +1,27 @@
+{
+ "audited_student": {
+  "tag": "audited",
+  "n_train": 2193,
+  "n_holdout": 847,
+  "n_rules": 22,
+  "fidelity": 0.9787485242030697,
+  "n_correct": 829,
+  "traceable_rate": 1.0,
+  "support_is_accepted_train_rate": 1.0,
+  "input_in_rule_scope_rate": 1.0
+ },
+ "unaudited_schema_only_student": {
+  "tag": "unaudited_schema_only",
+  "n_train": 3400,
+  "n_holdout": 847,
+  "n_rules": 58,
+  "fidelity": 0.9905548996458088,
+  "n_correct": 839,
+  "traceable_rate": 1.0,
+  "support_is_accepted_train_rate": 1.0,
+  "input_in_rule_scope_rate": 1.0
+ },
+ "delta_fidelity_audited_minus_unaudited": -0.011806375442739103,
+ "holdout": "accepted_holdout（847 条：审计通过的留出；已剔污染 40/1239 与低置信）",
+ "note": "fidelity = 与教师查询标签一致率，不是准确率；教师=合成 MLP toy"
+}
