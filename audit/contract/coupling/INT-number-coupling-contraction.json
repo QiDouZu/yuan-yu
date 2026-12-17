@@ -1,0 +1,34 @@
+{
+ "schema": "COUPLING/1",
+ "chain": "INT-number-coupling-contraction",
+ "title": "耦合登记：数论/耦合/收缩统一链（INT-number-coupling-contraction）",
+ "date": "2026-12-18",
+ "joint_theorem": {
+  "file": "bridge_20261218/MetaModel.lean",
+  "name": "number_chain_integration_verified",
+  "line": 2150,
+  "exit": 0
+ },
+ "notes": "L1 补登记：三条边由 MetaModel 数论整合段定理见证。边界：一般 Collatz 未证（external conjecture），只证特例。 端点必须 proven 的篱笆：HYP-one-infinity / HYP-general-to-special 是 open，不作端点；只登记 YU-cut-orthant↔REL-circle-method-closure 一条。",
+ "edges": [
+  {
+   "id": "CPL-NUM-01",
+   "from": "YU-cut-orthant",
+   "to": "REL-circle-method-closure",
+   "type": "shared_intersection_model",
+   "shared_object": "同一条递推：切生维度（Fintype.card 翻倍 2ⁿ）↔ 割圆精度减半（precisionError halving）",
+   "statement": "number_chain_integration_verified：Fintype.card(Fin 1→Bool)=2 ∧ card(Fin (n+1)→Bool)=2·card(Fin n→Bool) ∧ iterate contractStep n (2ⁿ)=1 ∧ iterate collatzStep 3 1=1 ∧ precisionError θ0 (n+1)=precisionError θ0 n / 2。切（维数翻倍）与收缩（精度减半）在同一个联合定理里同时成立。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "number_chain_integration_verified",
+    "line": 2150,
+    "exit": 0
+   },
+   "boundary": "只证 2 的幂收缩、1→4→2→1、奇数 3/5/7 特例、割圆减半；一般任意态→1 是 Collatz 猜想未证，不作结论。",
+   "falsification": "找 card 不翻倍、或 2ⁿ 迭代 contractStep 不到 1、或精度不减半的反例（已证不存在）；一般态收缩反例开放。",
+   "witness_strength": "substantive",
+   "witness_strength_reason": "number_chain_integration_verified 合并五条独立结论（first_cut/unify_cut_doubles/unify_contraction_halves/one_is_attractor/precisionError 减半），有归纳与组合内容。",
+   "status": "proven"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "COUPLING/1",
+ "chain": "INT-time-freq-dimension",
+ "title": "耦合登记：时间/频率/维度统一链（INT-time-freq-dimension）",
+ "date": "2026-12-18",
+ "joint_theorem": {
+  "file": "bridge_20261218/MetaModel.lean",
+  "name": "time_chain_integration_verified",
+  "line": 1995,
+  "exit": 0
+ },
+ "notes": "L1 补登记：三条边由 MetaModel 时间链段已证定理见证，均 definitional 级（逐边标）。边界：线性相位 toy，一般耦合 H/无穷维待。",
+ "edges": [
+  {
+   "id": "CPL-TIME-01",
+   "from": "S1-phase",
+   "to": "S4-accel",
+   "type": "shared_intersection_model",
+   "shared_object": "相对时间 Δω·t = 相位差（S1 相位差 ↔ S4 加速读数 exp 都绕频率差展开）",
+   "statement": "unify_relative_time_phase：unifiedRelativeTime ω_self ω_ext t = (ω_ext*t) − (ω_self*t) = Δω·t，与 S1 phaseDiff 同一条；S4 的 accel_exp 给频率读数 exp(−aτ)，同层共享 Δω。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_relative_time_phase",
+    "line": 1959,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "witness_strength_reason": "unify_relative_time_phase 由 unfold unifiedRelativeTime; ring 即得；轻量。",
+   "boundary": "线性相位 toy；一般耦合 H / 无穷维未形式化；S4 的加速读数只是频率接口，不是一般相对论时间膨胀。",
+   "falsification": "找 unifiedRelativeTime ≠ (ω_ext*t − ω_self*t) 的反例（simp+ring 已证不存在）。",
+   "status": "proven"
+  },
+  {
+   "id": "CPL-TIME-02",
+   "from": "S1-phase",
+   "to": "EXT-lorentz",
+   "type": "shared_intersection_model",
+   "shared_object": "频率平移规范不变：相对频率差是规范不变量（gauge）",
+   "statement": "unify_relative_time_gauge：unifiedRelativeTime (ω_self+g) (ω_ext+g) t = unifiedRelativeTime ω_self ω_ext t。boost 快度平移不改变相对频率差（接 relDiff_shift / V4）。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_relative_time_gauge",
+    "line": 1964,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "witness_strength_reason": "unify_relative_time_gauge 由 unfold + ring 即得；轻量。",
+   "boundary": "线性相位 toy；不是协变一般证明；3+1 boost 未形式化。",
+   "falsification": "找平移后相对时间改变的反例（ring 已证不存在）。",
+   "status": "proven"
+  },
+  {
+   "id": "CPL-TIME-03",
+   "from": "S1-phase",
+   "to": "YU-spacetime-default",
+   "type": "shared_intersection_model",
+   "shared_object": "同频 ⟺ 同谱隙：频率=谱隙（耦合频率）",
+   "statement": "same_freq_iff_same_gap：couplingFreq E₀ E₁ ħ = couplingFreq E₀₂ E₁₂ ħ ↔ E₁−E₀ = E₁₂−E₀₂（ħ≠0）。把「频差」接到「谱隙/耦合频率」的结构。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "same_freq_iff_same_gap",
+    "line": 899,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "witness_strength_reason": "same_freq_iff_same_gap 是对 couplingFreq 定义做除法/代数；轻量。",
+   "boundary": "toy 二能级谱隙；一般耦合 H/无穷维未证。",
+   "falsification": "找同频不同谱隙的反例（已证不存在：除 ħ≠0 外纯代数）。",
+   "status": "proven"
+  }
+ ]
+}

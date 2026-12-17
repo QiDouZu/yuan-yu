@@ -4,7 +4,7 @@
  "note": "L2 推理谱系：七条 INT 链的 参考→共享结构→分层结论→证伪分界 四步机读记录 + Lean 联合定理坐标 + coupling_refs；只读派生不改状态。",
  "counts": {
   "chains": 7,
-  "with_coupling_edges": 1
+  "with_coupling_edges": 7
  },
  "chains": [
   {
@@ -62,8 +62,11 @@
      }
     }
    ],
-   "coupling_edges": [],
-   "coupling_status": "not_registered"
+   "coupling_edges": [
+    "CPL-PROJ-01",
+    "CPL-PROJ-02"
+   ],
+   "coupling_status": "registered"
   },
   {
    "id": "INT-time-freq-dimension",
@@ -119,8 +122,12 @@
      }
     }
    ],
-   "coupling_edges": [],
-   "coupling_status": "not_registered"
+   "coupling_edges": [
+    "CPL-TIME-01",
+    "CPL-TIME-02",
+    "CPL-TIME-03"
+   ],
+   "coupling_status": "registered"
   },
   {
    "id": "INT-observation-theory",
@@ -239,8 +246,11 @@
      }
     }
    ],
-   "coupling_edges": [],
-   "coupling_status": "not_registered"
+   "coupling_edges": [
+    "CPL-GR-01",
+    "CPL-GR-02"
+   ],
+   "coupling_status": "registered"
   },
   {
    "id": "INT-number-coupling-contraction",
@@ -295,8 +305,10 @@
      }
     }
    ],
-   "coupling_edges": [],
-   "coupling_status": "not_registered"
+   "coupling_edges": [
+    "CPL-NUM-01"
+   ],
+   "coupling_status": "registered"
   },
   {
    "id": "INT-thermo-info-entropy",
@@ -352,8 +364,12 @@
      }
     }
    ],
-   "coupling_edges": [],
-   "coupling_status": "not_registered"
+   "coupling_edges": [
+    "CPL-THERMO-01",
+    "CPL-THERMO-02",
+    "CPL-THERMO-03"
+   ],
+   "coupling_status": "registered"
   },
   {
    "id": "INT-three-sides",
@@ -410,8 +426,12 @@
      }
     }
    ],
-   "coupling_edges": [],
-   "coupling_status": "not_registered"
+   "coupling_edges": [
+    "CPL-3S-01",
+    "CPL-3S-02",
+    "CPL-3S-03"
+   ],
+   "coupling_status": "registered"
   }
  ]
 }

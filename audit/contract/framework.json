@@ -7,7 +7,7 @@
   "cards": 34,
   "edges": 196,
   "dangling": 0,
-  "coupling_edges": 5,
+  "coupling_edges": 19,
   "by_status": {
    "proven": 34,
    "blocked": 5,
@@ -33,7 +33,11 @@
     "phase_lock_iff"
    ],
    "lean_raw": "MetaModel.lean:phase_lock_iff",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-TIME-01",
+    "CPL-TIME-02",
+    "CPL-TIME-03"
+   ],
    "parents": [],
    "connects": []
   },
@@ -56,7 +60,8 @@
    "lean_raw": "MetaModel.lean:hilbert_pythagoras",
    "coupling_refs": [
     "CPL-OBS-01",
-    "CPL-OBS-04"
+    "CPL-OBS-04",
+    "CPL-PROJ-01"
    ],
    "parents": [],
    "connects": []
@@ -81,7 +86,8 @@
     "CPL-OBS-01",
     "CPL-OBS-02",
     "CPL-OBS-03",
-    "CPL-OBS-05"
+    "CPL-OBS-05",
+    "CPL-PROJ-02"
    ],
    "parents": [],
    "connects": []
@@ -103,7 +109,9 @@
     "accel_exp"
    ],
    "lean_raw": "MetaModel.lean:accel_exp",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-TIME-01"
+   ],
    "parents": [],
    "connects": []
   },
@@ -123,7 +131,12 @@
     "binEntropy_max"
    ],
    "lean_raw": "MetaModel.lean:binEntropy_max",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-PROJ-01",
+    "CPL-PROJ-02",
+    "CPL-THERMO-01",
+    "CPL-THERMO-03"
+   ],
    "parents": [],
    "connects": []
   },
@@ -145,7 +158,9 @@
     "gibbs_zero_beta_entropy"
    ],
    "lean_raw": "MetaModel.lean:gibbs_detailed_balance/gibbs_zero_beta_entropy",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-THERMO-02"
+   ],
    "parents": [],
    "connects": []
   },
@@ -165,7 +180,10 @@
     "dec_d_squared"
    ],
    "lean_raw": "MetaModel.lean:dec_d_squared",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-GR-01",
+    "CPL-3S-02"
+   ],
    "parents": [],
    "connects": []
   },
@@ -404,7 +422,9 @@
     "orthant_covers"
    ],
    "lean_raw": "MutualReference8.lean:23/28/52",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-NUM-01"
+   ],
    "parents": [],
    "connects": [
     "S2-proj"
@@ -508,7 +528,9 @@
     "space_default_coupling_verified"
    ],
    "lean_raw": "MetaModel.lean:space_default_coupling_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-TIME-03"
+   ],
    "parents": [],
    "connects": [
     "U3-loss-entropy-area",
@@ -560,7 +582,12 @@
     "compose_tanh"
    ],
    "lean_raw": "MetaModel.lean:accel_exp / MutualReference7:37 / MutualReference:41",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-GR-02",
+    "CPL-3S-02",
+    "CPL-3S-03",
+    "CPL-TIME-02"
+   ],
    "parents": [
     "S4-accel"
    ],
@@ -612,7 +639,10 @@
     "gibbs_detailed_balance"
    ],
    "lean_raw": "MetaModel.lean:landauer_verified/gibbs_detailed_balance",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-THERMO-02",
+    "CPL-THERMO-03"
+   ],
    "parents": [
     "S6-thermo",
     "S5-entropy-max"
@@ -667,7 +697,9 @@
     "bell_verified"
    ],
    "lean_raw": "MetaModel.lean:bell_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-THERMO-01"
+   ],
    "parents": [
     "S5-entropy-max",
     "R-ln2-bridge"
@@ -738,7 +770,10 @@
     "lorentz_gr_relation"
    ],
    "lean_raw": "MetaModel.lean:lorentz_gr_relation",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-GR-01",
+    "CPL-GR-02"
+   ],
    "parents": [
     "S4-accel"
    ],
@@ -836,7 +871,9 @@
     "struct_coupling_verified"
    ],
    "lean_raw": "MetaModel.lean:coupling_functorial_verified/struct_coupling_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-3S-01"
+   ],
    "parents": [
     "S1-phase",
     "S2-proj"
@@ -864,7 +901,10 @@
     "three_sides_shared_verified"
    ],
    "lean_raw": "MetaModel.lean:three_sides_shared_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-3S-01",
+    "CPL-3S-03"
+   ],
    "parents": [
     "HEB-struct-coupling",
     "S1-phase",
@@ -1042,7 +1082,9 @@
     "circle_method_closure_verified"
    ],
    "lean_raw": "MetaModel.lean:circle_method_closure_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-NUM-01"
+   ],
    "parents": [
     "YU-lossy-approx",
     "YU-causal-chain",
@@ -1075,7 +1117,10 @@
     "big_model_integration_verified"
    ],
    "lean_raw": "MetaModel.lean:big_model_integration_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-PROJ-01",
+    "CPL-PROJ-02"
+   ],
    "parents": [
     "S2-proj",
     "S3-observer",
@@ -1109,7 +1154,11 @@
     "time_chain_integration_verified"
    ],
    "lean_raw": "MetaModel.lean:time_chain_integration_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-TIME-01",
+    "CPL-TIME-02",
+    "CPL-TIME-03"
+   ],
    "parents": [
     "S1-phase",
     "S4-accel",
@@ -1182,7 +1231,10 @@
     "gr_chain_integration_verified"
    ],
    "lean_raw": "MetaModel.lean:gr_chain_integration_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-GR-01",
+    "CPL-GR-02"
+   ],
    "parents": [
     "EXT-gr",
     "HYP-gr-sr-cut",
@@ -1215,7 +1267,9 @@
     "number_chain_integration_verified"
    ],
    "lean_raw": "MetaModel.lean:number_chain_integration_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-NUM-01"
+   ],
    "parents": [
     "HYP-one-infinity",
     "HYP-general-to-special",
@@ -1246,7 +1300,11 @@
     "thermo_chain_integration_verified"
    ],
    "lean_raw": "MetaModel.lean:thermo_chain_integration_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-THERMO-01",
+    "CPL-THERMO-02",
+    "CPL-THERMO-03"
+   ],
    "parents": [
     "EXT-landauer-jaynes",
     "EXT-bell-vn",
@@ -1278,7 +1336,11 @@
     "three_sides_integration_verified"
    ],
    "lean_raw": "MetaModel.lean:three_sides_integration_verified",
-   "coupling_refs": [],
+   "coupling_refs": [
+    "CPL-3S-01",
+    "CPL-3S-02",
+    "CPL-3S-03"
+   ],
    "parents": [
     "YU-three-sides-shared",
     "S7-dec",
@@ -2477,18 +2539,66 @@
  "dangling_refs": [],
  "coupling_edges": [
   {
+   "id": "CPL-GR-01",
+   "from": "EXT-gr",
+   "to": "S7-dec",
+   "type": "shared_intersection_model",
+   "shared_object": "曲率（Regge 缺陷角）与边界算子 ∂²=0 在同一单纯复形上共存：平坦 ⇔ 缺陷 0",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "gr_curvature_dec_topology_verified",
+    "line": 1535,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "status": "proven",
+   "chain": "INT-gr-sr-dec"
+  },
+  {
+   "id": "CPL-GR-02",
+   "from": "EXT-gr",
+   "to": "EXT-lorentz",
+   "type": "same_object",
+   "shared_object": "平坦极限 = 局部惯性 = SR：GR 局部平坦读数",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "cutObservation_flat_identity",
+    "line": 1163,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "status": "proven",
+   "chain": "INT-gr-sr-dec"
+  },
+  {
+   "id": "CPL-NUM-01",
+   "from": "YU-cut-orthant",
+   "to": "REL-circle-method-closure",
+   "type": "shared_intersection_model",
+   "shared_object": "同一条递推：切生维度（Fintype.card 翻倍 2ⁿ）↔ 割圆精度减半（precisionError halving）",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "number_chain_integration_verified",
+    "line": 2150,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "status": "proven",
+   "chain": "INT-number-coupling-contraction"
+  },
+  {
    "id": "CPL-OBS-01",
    "from": "S3-observer",
    "to": "S2-proj",
    "type": "shared_intersection_model",
    "shared_object": "丢分量的非单射映射（多个自身值给同一读数）",
    "witness": {
-    "file": "bridge_20261218/MetaModel.lean",
-    "name": "unify_observation_noninjective",
-    "line": 2021,
+    "file": "bridge_20261218/ObservationGeneral.lean",
+    "name": "obsProj_noninjective",
+    "line": 62,
     "exit": 0
    },
-   "witness_strength": "definitional",
+   "witness_strength": "substantive",
    "status": "proven",
    "chain": "INT-observation-theory"
   },
@@ -2499,12 +2609,12 @@
    "type": "shared_intersection_model",
    "shared_object": "自项（ω_self / self 参数）在读数中不可见",
    "witness": {
-    "file": "bridge_20261218/MetaModel.lean",
-    "name": "unify_observation_loses_self",
-    "line": 2016,
+    "file": "bridge_20261218/ObservationGeneral.lean",
+    "name": "obsProj_add_mem_orthogonal",
+    "line": 40,
     "exit": 0
    },
-   "witness_strength": "definitional",
+   "witness_strength": "substantive",
    "status": "proven",
    "chain": "INT-observation-theory"
   },
@@ -2513,14 +2623,14 @@
    "from": "S3-observer",
    "to": "U2-type2-to-type1",
    "type": "same_object",
-   "shared_object": "外部读数 e：错认输出 phiMisGeneral e 与观测读数 unifiedObservation external self 同值",
+   "shared_object": "错认 = 把读数当自身估计：misEstimate U x := obsProj U x；x∉U 时 misEstimate U x ≠ x",
    "witness": {
-    "file": "bridge_20261218/MetaModel.lean",
-    "name": "unify_misrecognition",
-    "line": 2030,
+    "file": "bridge_20261218/ObservationGeneral.lean",
+    "name": "misEstimate_wrong",
+    "line": 82,
     "exit": 0
    },
-   "witness_strength": "definitional",
+   "witness_strength": "substantive",
    "status": "proven",
    "chain": "INT-observation-theory"
   },
@@ -2555,6 +2665,182 @@
    "witness_strength": "substantive",
    "status": "proven",
    "chain": "INT-observation-theory"
+  },
+  {
+   "id": "CPL-PROJ-01",
+   "from": "S2-proj",
+   "to": "S5-entropy-max",
+   "type": "shared_intersection_model",
+   "shared_object": "投影丢信息 → 读数熵（均匀二点 unifiedProjectionLoss = ln2；分界：经典信息损失=0）",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_falsification_check",
+    "line": 1928,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "status": "proven",
+   "chain": "INT-projection-loss-unified"
+  },
+  {
+   "id": "CPL-PROJ-02",
+   "from": "S3-observer",
+   "to": "S5-entropy-max",
+   "type": "shared_intersection_model",
+   "shared_object": "读数盲于自项 ⇒ 读数对自项零信息 ⇒ 自身熵 ln2 不減（S3 观测者 ↔ S5 熵）",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "obs_entropy_relation",
+    "line": 218,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "status": "proven",
+   "chain": "INT-projection-loss-unified"
+  },
+  {
+   "id": "CPL-THERMO-01",
+   "from": "EXT-bell-vn",
+   "to": "S5-entropy-max",
+   "type": "same_object",
+   "shared_object": "Bell 约化熵与二点最大熵同一泛函 H2，同为 ln2",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_bell_entropy",
+    "line": 2172,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "status": "proven",
+   "chain": "INT-thermo-info-entropy"
+  },
+  {
+   "id": "CPL-THERMO-02",
+   "from": "EXT-landauer-jaynes",
+   "to": "S6-thermo",
+   "type": "shared_intersection_model",
+   "shared_object": "熵 ln2（Gibbs β=0 = 最大混合）与擦除下界 k_B T ln2 同一条 ln2",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "thermo_chain_integration_verified",
+    "line": 2202,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "status": "proven",
+   "chain": "INT-thermo-info-entropy"
+  },
+  {
+   "id": "CPL-THERMO-03",
+   "from": "EXT-landauer-jaynes",
+   "to": "S5-entropy-max",
+   "type": "shared_intersection_model",
+   "shared_object": "信息—能量：读出/擦除的熵代价 k·ln2 与 Landauer 界 Q ≥ k_BT ln2",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_info_energy",
+    "line": 2186,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "status": "proven",
+   "chain": "INT-thermo-info-entropy"
+  },
+  {
+   "id": "CPL-3S-01",
+   "from": "HEB-struct-coupling",
+   "to": "YU-three-sides-shared",
+   "type": "shared_intersection_model",
+   "shared_object": "共享子结构 Z2=Bool：三侧面 Z2 符号同构于 Bool（结构耦合实例）",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "z2_shared_struct",
+    "line": 929,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "status": "proven",
+   "chain": "INT-three-sides"
+  },
+  {
+   "id": "CPL-3S-02",
+   "from": "S7-dec",
+   "to": "EXT-lorentz",
+   "type": "shared_intersection_model",
+   "shared_object": "共享点具体化：∂²=0（DEC）与 Lorentz 保 s² 同处一套三侧面结构",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_three_sides_falsification",
+    "line": 2245,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "status": "proven",
+   "chain": "INT-three-sides"
+  },
+  {
+   "id": "CPL-3S-03",
+   "from": "YU-three-sides-shared",
+   "to": "EXT-lorentz",
+   "type": "shared_intersection_model",
+   "shared_object": "平移不变群作用：相对频率差 relDiff_shift 是三侧面共同群作用结构",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "group_action_shared",
+    "line": 941,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "status": "proven",
+   "chain": "INT-three-sides"
+  },
+  {
+   "id": "CPL-TIME-01",
+   "from": "S1-phase",
+   "to": "S4-accel",
+   "type": "shared_intersection_model",
+   "shared_object": "相对时间 Δω·t = 相位差（S1 相位差 ↔ S4 加速读数 exp 都绕频率差展开）",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_relative_time_phase",
+    "line": 1959,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "status": "proven",
+   "chain": "INT-time-freq-dimension"
+  },
+  {
+   "id": "CPL-TIME-02",
+   "from": "S1-phase",
+   "to": "EXT-lorentz",
+   "type": "shared_intersection_model",
+   "shared_object": "频率平移规范不变：相对频率差是规范不变量（gauge）",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_relative_time_gauge",
+    "line": 1964,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "status": "proven",
+   "chain": "INT-time-freq-dimension"
+  },
+  {
+   "id": "CPL-TIME-03",
+   "from": "S1-phase",
+   "to": "YU-spacetime-default",
+   "type": "shared_intersection_model",
+   "shared_object": "同频 ⟺ 同谱隙：频率=谱隙（耦合频率）",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "same_freq_iff_same_gap",
+    "line": 899,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "status": "proven",
+   "chain": "INT-time-freq-dimension"
   }
  ]
 }

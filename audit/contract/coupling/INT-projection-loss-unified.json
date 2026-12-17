@@ -1,0 +1,53 @@
+{
+ "schema": "COUPLING/1",
+ "chain": "INT-projection-loss-unified",
+ "title": "耦合登记：投影损失统一链（INT-projection-loss-unified）",
+ "date": "2026-12-18",
+ "joint_theorem": {
+  "file": "bridge_20261218/MetaModel.lean",
+  "name": "big_model_integration_verified",
+  "line": 1939,
+  "exit": 0
+ },
+ "notes": "L1 补登记：三条边由 MetaModel 现成整合段定理见证，均为 toy/定义展开级或分界定理级（逐边标 witness_strength）。边界：一般投影损失泛函/非均匀/无穷维未证。",
+ "edges": [
+  {
+   "id": "CPL-PROJ-01",
+   "from": "S2-proj",
+   "to": "S5-entropy-max",
+   "type": "shared_intersection_model",
+   "shared_object": "投影丢信息 → 读数熵（均匀二点 unifiedProjectionLoss = ln2；分界：经典信息损失=0）",
+   "statement": "unify_falsification_check：unifiedProjectionLoss (1/2)(1/2)=ln2 ∧ loss_info(H2,H2)=0 ∧ ln2≠0。即统一读数熵（S5 泛函）与经典信息损失的分界同时成立——投影丢信息按读数熵计量为 ln2，按经典信息损失计量为 0。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_falsification_check",
+    "line": 1928,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "witness_strength_reason": "unify_falsification_check 把统一读数熵=ln2 与 loss_info=0 的不等式并置，是分界定理而非单一定义展开。",
+   "boundary": "ℝ 均匀二点 toy；一般投影损失泛函/非均匀/无穷维未证；loss_info 是经典信息损失定义（完全关联时 0）。",
+   "falsification": "找某实例 unifiedProjectionLoss≠ln2 或 loss_info≠0 的反例（Lean 已证不存在）。",
+   "status": "proven"
+  },
+  {
+   "id": "CPL-PROJ-02",
+   "from": "S3-observer",
+   "to": "S5-entropy-max",
+   "type": "shared_intersection_model",
+   "shared_object": "读数盲于自项 ⇒ 读数对自项零信息 ⇒ 自身熵 ln2 不減（S3 观测者 ↔ S5 熵）",
+   "statement": "obs_entropy_relation：H2(1/2,1/2)=ln2 ∧ obsReading⟨0,ωe,0,φe⟩t = obsReading⟨1,ωe,0,φe⟩t ∧ 常似然后验=先验。读数拿不到自项，自项熵 ln2 不因读数而减少——这是投影/观测损失的信息论侧，与 S5 的 H2 泛函共享同一 ln2。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "obs_entropy_relation",
+    "line": 218,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "witness_strength_reason": "obs_entropy_relation 合并三条结论（H2_half_ln2 + reading_blind_to_self + obs_self_posterior_eq_prior），含常似然归一化消去 L 的计算；非定义展开。",
+   "boundary": "toy：二点先验 + 自项不可见构造性假设 + 常似然；一般 ω_self/Φ/高维先验未定义。",
+   "falsification": "找自项不可见而读数减小自项熵的反例（toy 内 Lean 已证不存在：后验=先验）；或找 H2(1/2,1/2)≠ln2（已证不存在）。",
+   "status": "proven"
+  }
+ ]
+}

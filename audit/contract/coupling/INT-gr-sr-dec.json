@@ -1,0 +1,53 @@
+{
+ "schema": "COUPLING/1",
+ "chain": "INT-gr-sr-dec",
+ "title": "耦合登记：GR/SR/DEC 统一链（INT-gr-sr-dec）",
+ "date": "2026-12-18",
+ "joint_theorem": {
+  "file": "bridge_20261218/MetaModel.lean",
+  "name": "gr_chain_integration_verified",
+  "line": 2103,
+  "exit": 0
+ },
+ "notes": "L1 补登记：三条边由 MetaModel GR 链段定理见证。边界：toy 曲率/缺陷；GR=DEC 全等价仍是 external conjecture，不冒充。 端点必须 proven 的篱笆：HYP-gr-sr-cut（open）不作端点，故 GR↔观测函子边未登记。",
+ "edges": [
+  {
+   "id": "CPL-GR-01",
+   "from": "EXT-gr",
+   "to": "S7-dec",
+   "type": "shared_intersection_model",
+   "shared_object": "曲率（Regge 缺陷角）与边界算子 ∂²=0 在同一单纯复形上共存：平坦 ⇔ 缺陷 0",
+   "statement": "gr_curvature_dec_topology_verified：deficitAngle(2π)=0 ∧ 任意 dihedralSum≠2π 的 deficitAngle≠0 ∧ objD X (n+1)≫objD X n =0。Regge 离散曲率与 DEC 拓扑恒等式共存于同一 X。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "gr_curvature_dec_topology_verified",
+    "line": 1535,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "witness_strength_reason": "gr_curvature_dec_topology_verified 合并 flat_zero_deficit + curvature_nonzero_deficit + dec_d_squared，含非平凡定理组合。",
+   "boundary": "单纯复形/缺陷角 toy；全等价 GR=DEC（Regge 连续极限→EFE）未证、不声称；一般曲率张量 Mathlib 缺。",
+   "falsification": "找曲率非零而缺陷 0，或 ∂²≠0 的单纯复形反例（Lean 已证不存在）。",
+   "status": "proven"
+  },
+  {
+   "id": "CPL-GR-02",
+   "from": "EXT-gr",
+   "to": "EXT-lorentz",
+   "type": "same_object",
+   "shared_object": "平坦极限 = 局部惯性 = SR：GR 局部平坦读数",
+   "statement": "cutObservation_flat_identity：cutObservation (a,0) = a。平坦 GR（第二分量曲率=0）切分观测等于 SR 读数 a；与 cutObservation_noninjective 一起说明「丢曲率、保局部惯性」。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "cutObservation_flat_identity",
+    "line": 1163,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "witness_strength_reason": "cutObservation x = x.1 定义展开即得（simp）。",
+   "boundary": "grState = ℝ×ℝ toy（第二分量=曲率）；一般 GR 曲率张量未形式化。",
+   "falsification": "找 cutObservation (a,0) ≠ a 的反例（simp 已证不存在）。",
+   "status": "proven"
+  }
+ ]
+}

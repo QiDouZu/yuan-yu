@@ -1,0 +1,51 @@
+exit=0 ms=16853
+D:\大肥鱼工作区\元语\bridge_20261218\ObservationGeneral.lean:34:0: warning: automatically included section variable(s) unused in theorem `ObservationGeneral.obsProj_eq_zero_of_mem_orthogonal`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+D:\大肥鱼工作区\元语\bridge_20261218\ObservationGeneral.lean:40:0: warning: automatically included section variable(s) unused in theorem `ObservationGeneral.obsProj_add_mem_orthogonal`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+D:\大肥鱼工作区\元语\bridge_20261218\ObservationGeneral.lean:46:0: warning: automatically included section variable(s) unused in theorem `ObservationGeneral.obsProj_self_decomp`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+D:\大肥鱼工作区\元语\bridge_20261218\ObservationGeneral.lean:53:0: warning: automatically included section variable(s) unused in theorem `ObservationGeneral.obsProj_self_loss_ne_zero`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+D:\大肥鱼工作区\元语\bridge_20261218\ObservationGeneral.lean:62:0: warning: automatically included section variable(s) unused in theorem `ObservationGeneral.obsProj_noninjective`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+D:\大肥鱼工作区\元语\bridge_20261218\ObservationGeneral.lean:77:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [misEstimate, obsProj]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+D:\大肥鱼工作区\元语\bridge_20261218\ObservationGeneral.lean:74:0: warning: automatically included section variable(s) unused in theorem `ObservationGeneral.misEstimate_fixes_reading`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+D:\大肥鱼工作区\元语\bridge_20261218\ObservationGeneral.lean:82:0: warning: automatically included section variable(s) unused in theorem `ObservationGeneral.misEstimate_wrong`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+--stderr--

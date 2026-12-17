@@ -6,7 +6,7 @@
   "corpus_class": 49,
   "scope": 49,
   "provenance": 49,
-  "coupling_refs_nonempty": 6
+  "coupling_refs_nonempty": 30
  },
  "by_corpus_class": {
   "research_note": 43,
@@ -44,7 +44,11 @@
    ],
    "anchor": "MR4:46",
    "n_evidence": 2,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-TIME-01",
+    "CPL-TIME-02",
+    "CPL-TIME-03"
+   ]
   },
   {
    "id": "S2-proj",
@@ -68,7 +72,8 @@
    "n_evidence": 6,
    "coupling_refs": [
     "CPL-OBS-01",
-    "CPL-OBS-04"
+    "CPL-OBS-04",
+    "CPL-PROJ-01"
    ]
   },
   {
@@ -93,7 +98,8 @@
     "CPL-OBS-01",
     "CPL-OBS-02",
     "CPL-OBS-03",
-    "CPL-OBS-05"
+    "CPL-OBS-05",
+    "CPL-PROJ-03"
    ]
   },
   {
@@ -116,7 +122,9 @@
    ],
    "anchor": "META §1 S4 加速行",
    "n_evidence": 4,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-TIME-01"
+   ]
   },
   {
    "id": "S5-entropy-max",
@@ -136,7 +144,12 @@
    ],
    "anchor": "Jaynes R3 MaxEnt",
    "n_evidence": 2,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-PROJ-01",
+    "CPL-PROJ-02",
+    "CPL-THERMO-01",
+    "CPL-THERMO-03"
+   ]
   },
   {
    "id": "S6-thermo",
@@ -158,7 +171,9 @@
    ],
    "anchor": "META §1 S6 热力学行",
    "n_evidence": 4,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-THERMO-02"
+   ]
   },
   {
    "id": "S7-dec",
@@ -178,7 +193,11 @@
    ],
    "anchor": "NcellHomology:24",
    "n_evidence": 2,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-GR-01",
+    "CPL-GR-03",
+    "CPL-3S-02"
+   ]
   },
   {
    "id": "R-obs-entropy",
@@ -293,7 +312,10 @@
    ],
    "anchor": "总账 U3:47",
    "n_evidence": 9,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-PROJ-02",
+    "CPL-PROJ-03"
+   ]
   },
   {
    "id": "U6-coupling-gravity",
@@ -417,7 +439,9 @@
    ],
    "anchor": "DERIVATION §2.1",
    "n_evidence": 3,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-NUM-01"
+   ]
   },
   {
    "id": "YU-lossy-approx",
@@ -507,7 +531,9 @@
    ],
    "anchor": "thread §8",
    "n_evidence": 6,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-TIME-03"
+   ]
   },
   {
    "id": "EXT-hilbert",
@@ -551,7 +577,12 @@
    ],
    "anchor": "thread §10 Lorentz行",
    "n_evidence": 4,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-GR-02",
+    "CPL-3S-02",
+    "CPL-3S-03",
+    "CPL-TIME-02"
+   ]
   },
   {
    "id": "EXT-kuramoto",
@@ -595,7 +626,10 @@
    ],
    "anchor": "thread §10 Landauer行",
    "n_evidence": 5,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-THERMO-02",
+    "CPL-THERMO-03"
+   ]
   },
   {
    "id": "EXT-unruh",
@@ -639,7 +673,9 @@
    ],
    "anchor": "thread §10 Bell行",
    "n_evidence": 6,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-THERMO-01"
+   ]
   },
   {
    "id": "EXT-photoelectric",
@@ -703,7 +739,10 @@
    ],
    "anchor": "thread §10 GR行",
    "n_evidence": 3,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-GR-01",
+    "CPL-GR-02"
+   ]
   },
   {
    "id": "EXT-rt-erepr-jacobson",
@@ -791,7 +830,9 @@
    ],
    "anchor": "阿余口径：启发=结构耦合，相似点耦合→连接→重组",
    "n_evidence": 6,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-3S-01"
+   ]
   },
   {
    "id": "YU-three-sides-shared",
@@ -811,7 +852,10 @@
    ],
    "anchor": "DERIVATION §2-4",
    "n_evidence": 4,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-3S-01",
+    "CPL-3S-03"
+   ]
   },
   {
    "id": "YU-emergence",
@@ -855,7 +899,10 @@
    ],
    "anchor": "阿余假设（数论接元语）",
    "n_evidence": 5,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-NUM-01",
+    "CPL-NUM-03"
+   ]
   },
   {
    "id": "HYP-general-to-special",
@@ -877,7 +924,10 @@
    ],
    "anchor": "阿余：广义回到1狭义猜想结构",
    "n_evidence": 7,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-NUM-02",
+    "CPL-NUM-03"
+   ]
   },
   {
    "id": "HYP-gr-sr-cut",
@@ -901,7 +951,9 @@
    ],
    "anchor": "阿余猜想（GR/SR 切分观测+无限回狭义）",
    "n_evidence": 7,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-GR-03"
+   ]
   },
   {
    "id": "HYP-gr-dec-topology",
@@ -947,7 +999,9 @@
    ],
    "anchor": "阿余割圆术根源（DERIVATION §3/thread §4/MR9 弦<弧差距恒正）",
    "n_evidence": 8,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-NUM-02"
+   ]
   },
   {
    "id": "INT-projection-loss-unified",
@@ -967,7 +1021,11 @@
    ],
    "anchor": "阿余大模型逻辑（小模型参考→整合即证伪→分层推理）",
    "n_evidence": 3,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-PROJ-01",
+    "CPL-PROJ-02",
+    "CPL-PROJ-03"
+   ]
   },
   {
    "id": "INT-time-freq-dimension",
@@ -987,7 +1045,11 @@
    ],
    "anchor": "阿余大模型逻辑（整合即证伪分层推理）",
    "n_evidence": 3,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-TIME-01",
+    "CPL-TIME-02",
+    "CPL-TIME-03"
+   ]
   },
   {
    "id": "INT-observation-theory",
@@ -1035,7 +1097,11 @@
    ],
    "anchor": "阿余大模型逻辑（整合即证伪）",
    "n_evidence": 4,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-GR-01",
+    "CPL-GR-02",
+    "CPL-GR-03"
+   ]
   },
   {
    "id": "INT-number-coupling-contraction",
@@ -1055,7 +1121,11 @@
    ],
    "anchor": "阿余大模型逻辑（整合即证伪）",
    "n_evidence": 3,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-NUM-01",
+    "CPL-NUM-02",
+    "CPL-NUM-03"
+   ]
   },
   {
    "id": "INT-thermo-info-entropy",
@@ -1075,7 +1145,11 @@
    ],
    "anchor": "阿余大模型逻辑（整合即证伪）",
    "n_evidence": 3,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-THERMO-01",
+    "CPL-THERMO-02",
+    "CPL-THERMO-03"
+   ]
   },
   {
    "id": "INT-three-sides",
@@ -1095,7 +1169,11 @@
    ],
    "anchor": "阿余大模型逻辑（整合即证伪）",
    "n_evidence": 3,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-3S-01",
+    "CPL-3S-02",
+    "CPL-3S-03"
+   ]
   }
  ],
  "dangling_references": [],

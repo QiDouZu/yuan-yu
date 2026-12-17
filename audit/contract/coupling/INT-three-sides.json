@@ -1,0 +1,72 @@
+{
+ "schema": "COUPLING/1",
+ "chain": "INT-three-sides",
+ "title": "耦合登记：三侧面统一链（INT-three-sides）",
+ "date": "2026-12-18",
+ "joint_theorem": {
+  "file": "bridge_20261218/MetaModel.lean",
+  "name": "three_sides_integration_verified",
+  "line": 2254,
+  "exit": 0
+ },
+ "notes": "L1 补登记：三条边由 MetaModel 三侧面段定理见证。边界：仅具体共享点；全同构 G7 开放。",
+ "edges": [
+  {
+   "id": "CPL-3S-01",
+   "from": "HEB-struct-coupling",
+   "to": "YU-three-sides-shared",
+   "type": "shared_intersection_model",
+   "shared_object": "共享子结构 Z2=Bool：三侧面 Z2 符号同构于 Bool（结构耦合实例）",
+   "statement": "z2_shared_struct：∃ ab : structCoupling Bool Bool Bool z2QM z2DEC, ab.val.1=true ∧ ab.val.2=true。Z2 符号通过恒等耦合共享 Bool 子结构。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "z2_shared_struct",
+    "line": 929,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "witness_strength_reason": "z2_shared_struct 构造了 structCoupling 的见证并对两个投影给值，不是定义展开。",
+   "boundary": "只证 Bool 层 Z2；全同构 G7（保运算映射双向互译）未证。",
+   "falsification": "找三侧面任一无 Z2/Bool 结构或耦合点不匹配的反例；G7 反例开放。",
+   "status": "proven"
+  },
+  {
+   "id": "CPL-3S-02",
+   "from": "S7-dec",
+   "to": "EXT-lorentz",
+   "type": "shared_intersection_model",
+   "shared_object": "共享点具体化：∂²=0（DEC）与 Lorentz 保 s² 同处一套三侧面结构",
+   "statement": "unify_three_sides_falsification：objD²=0 ∧ minkowskiSq(lorentzT,lorentzX)=minkowskiSq t x ∧ ∃x≠y readR x=readR y。三侧面各自定理在同一联合陈述中同时成立。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_three_sides_falsification",
+    "line": 2245,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "witness_strength_reason": "unify_three_sides_falsification 合并 dec_d_squared（Mathlib）+ lorentz_preserves_minkowski + projection_shared_noninjective。",
+   "boundary": "toy：DEC 任意维单纯对象 + 1+1 Lorentz boost + readR 非单射；不是三侧面全同构 G7。",
+   "falsification": "找 ∂²≠0 或 Lorentz 不保 s² 的反例（Lean 已证不存在）；全同构 G7 开放。",
+   "status": "proven"
+  },
+  {
+   "id": "CPL-3S-03",
+   "from": "YU-three-sides-shared",
+   "to": "EXT-lorentz",
+   "type": "shared_intersection_model",
+   "shared_object": "平移不变群作用：相对频率差 relDiff_shift 是三侧面共同群作用结构",
+   "statement": "group_action_shared：(ω₁+g)−(ω₂+g)=ω₁−ω₂。相位差/相对频率在平移下的不变性，是相对论与 DEC 共有的群作用读法。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "group_action_shared",
+    "line": 941,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "witness_strength_reason": "group_action_shared 由 relDiff_shift（ring）即得；轻量。",
+   "boundary": "toy 平移（ℝ 加法）；群作用的一般结构（保运算映射）未形式化，G7 开放。",
+   "falsification": "找平移改变差值的反例（ring 已证不存在）。",
+   "status": "proven"
+  }
+ ]
+}

@@ -37,10 +37,19 @@ def organ_of(ep):
     return o
 
 def topic_of(ep):
+    """话题由峰终的内容区分（不是固定 task id）：取题目里的函数名/主题词作为内容键；峰终内容一变就是天然的新段。"""
+    import re
     q = ep.get('question') or ''
-    m = __import__('re').search(r'T\d{4}', q)
-    if m: return 'task:' + m.group(0)
-    return 'task:' + (ep.get('task_type') or 'general')
+    m = re.search(r'def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(', q)
+    if m: return 'fn:' + m.group(1)
+    t = re.search(r'T\d{4}', q)
+    if t: return 'task:' + t.group(0)
+    return 'topic:' + (ep.get('task_type') or 'general')
+
+def task_id_of_ep(ep):
+    import re
+    m = re.search(r'T\d{4}', ep.get('question') or '')
+    return m.group(0) if m else None
 
 def E_of(ep):
     if ep.get('contrast_E') is not None: return float(ep['contrast_E'])
@@ -74,7 +83,7 @@ def ingest_all():
             exp = e.get('expected_ok', 0.5)
             cond = 'no prior; expected_ok=' + str(exp) + ' (gap=' + str(e.get('gap')) + ')'
             falsify = 'actual_ok != expected_ok 即证伪'
-        ent = {'id': 'mem_' + str(e.get('id')), 'topic': topic_of(e), 'organs': organ_of(e), 'E': round(E_of(e), 4),
+        ent = {'id': 'mem_' + str(e.get('id')), 'topic': topic_of(e), 'task_id': task_id_of_ep(e), 'organs': organ_of(e), 'E': round(E_of(e), 4),
                'sigma': 1, 'R': source_ref(e), 'A': e.get('recommendation') or e.get('gap') or 'unknown',
                'theta': {'level': 'episode', 'task_type': e.get('task_type'), 'organ_primary': organ_of(e)[0]},
                'phi': {'direction': 'forward', 'terminal': topic_of(e), 'entry_key': e.get('id')},
@@ -139,21 +148,25 @@ def retrieve_by_terminal(query, top=1):
     返回：每个匹配话题的 {topic, terminal:{id,time,E}, peak:{id,E,condition,falsify_when}}"""
     mem = read_jsonl(MEM_FILE)
     if not mem: return []
-    topic = _task_of_text(query)
-    topics = []
-    if topic and any(m.get('topic') == topic for m in mem): topics = [topic]
-    else:
-        # 无明确任务号时，按关键词命中最近话题
-        q = (query or '').lower()
-        cand = {m.get('topic') for m in mem if any(w and w.lower() in q for w in (m.get('condition') or '').split()[:6])}
-        topics = list(cand)[:top]
+    import re
+    mt = re.search(r'T\d{4}', query or '')
     out = []
-    for t in topics:
-        arr = [m for m in mem if m.get('topic') == t]
-        if not arr: continue
+    groups = []
+    if mt:
+        arr = [m for m in mem if m.get('task_id') == mt.group(0)]
+        if arr: groups.append(arr)
+    else:
+        q = (query or '').lower()
+        topics = []
+        for m in mem:
+            if m.get('topic') not in topics and any(w and w.lower() in q for w in (m.get('condition') or '').split()[:8]): topics.append(m.get('topic'))
+        for t in topics[:top]:
+            arr = [m for m in mem if m.get('topic') == t]
+            if arr: groups.append(arr)
+    for arr in groups:
         terminal = arr[-1]  # 终：最近时间索引/入口
         peak = max(arr, key=lambda m: (float(m.get('E') or 0.0), m.get('peak_E') or 0.0))  # 峰：对比最大
-        out.append({'topic': t, 'terminal': {'id': terminal.get('id'), 'time': (terminal.get('R') or {}).get('ts'), 'E': terminal.get('E'), 'condition': terminal.get('condition')}, 'peak': {'id': peak.get('id'), 'E': peak.get('E'), 'condition': peak.get('condition'), 'falsify_when': peak.get('falsify_when')}})
+        out.append({'topic': terminal.get('topic'), 'terminal': {'id': terminal.get('id'), 'time': (terminal.get('R') or {}).get('ts'), 'E': terminal.get('E'), 'condition': terminal.get('condition')}, 'peak': {'id': peak.get('id'), 'E': peak.get('E'), 'condition': peak.get('condition'), 'falsify_when': peak.get('falsify_when')}})
     return out
 
 STATE_FILE = os.path.join(MEM, 'state.json')

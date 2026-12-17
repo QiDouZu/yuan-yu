@@ -68,7 +68,11 @@
    },
    "depends_on": [],
    "connects": [],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-TIME-01",
+    "CPL-TIME-02",
+    "CPL-TIME-03"
+   ]
   },
   {
    "id": "S2-proj",
@@ -133,7 +137,8 @@
    "connects": [],
    "coupling_refs": [
     "CPL-OBS-01",
-    "CPL-OBS-04"
+    "CPL-OBS-04",
+    "CPL-PROJ-01"
    ]
   },
   {
@@ -195,7 +200,8 @@
     "CPL-OBS-01",
     "CPL-OBS-02",
     "CPL-OBS-03",
-    "CPL-OBS-05"
+    "CPL-OBS-05",
+    "CPL-PROJ-02"
    ]
   },
   {
@@ -258,7 +264,9 @@
    },
    "depends_on": [],
    "connects": [],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-TIME-01"
+   ]
   },
   {
    "id": "S5-entropy-max",
@@ -315,7 +323,12 @@
    },
    "depends_on": [],
    "connects": [],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-PROJ-01",
+    "CPL-PROJ-02",
+    "CPL-THERMO-01",
+    "CPL-THERMO-03"
+   ]
   },
   {
    "id": "S6-thermo",
@@ -379,7 +392,9 @@
    },
    "depends_on": [],
    "connects": [],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-THERMO-02"
+   ]
   },
   {
    "id": "S7-dec",
@@ -435,7 +450,10 @@
    },
    "depends_on": [],
    "connects": [],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-GR-01",
+    "CPL-3S-02"
+   ]
   },
   {
    "id": "R-obs-entropy",
@@ -765,7 +783,9 @@
    "connects": [
     "S2-proj"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-NUM-01"
+   ]
   },
   {
    "id": "YU-lossy-approx",
@@ -1056,7 +1076,9 @@
     "U3-loss-entropy-area",
     "U6-coupling-gravity"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-TIME-03"
+   ]
   },
   {
    "id": "EXT-hilbert",
@@ -1210,7 +1232,12 @@
     "YU-spacetime-default",
     "U1-omega-self"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-GR-02",
+    "CPL-3S-02",
+    "CPL-3S-03",
+    "CPL-TIME-02"
+   ]
   },
   {
    "id": "EXT-kuramoto",
@@ -1347,7 +1374,10 @@
     "U3-loss-entropy-area",
     "YU-spacetime-default"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-THERMO-02",
+    "CPL-THERMO-03"
+   ]
   },
   {
    "id": "EXT-unruh",
@@ -1487,7 +1517,9 @@
     "U3-loss-entropy-area",
     "U6-coupling-gravity"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-THERMO-01"
+   ]
   },
   {
    "id": "EXT-gr",
@@ -1554,7 +1586,10 @@
     "YU-spacetime-default",
     "U1-omega-self"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-GR-01",
+    "CPL-GR-02"
+   ]
   },
   {
    "id": "HEB-struct-coupling",
@@ -1627,7 +1662,9 @@
     "R-obs-entropy",
     "YU-causal-chain"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-3S-01"
+   ]
   },
   {
    "id": "YU-three-sides-shared",
@@ -1697,7 +1734,10 @@
     "S7-dec",
     "EXT-lorentz"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-3S-01",
+    "CPL-3S-03"
+   ]
   },
   {
    "id": "YU-emergence",
@@ -1845,7 +1885,9 @@
     "EXT-lorentz",
     "HYP-one-infinity"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-NUM-01"
+   ]
   },
   {
    "id": "INT-projection-loss-unified",
@@ -1918,7 +1960,10 @@
     "U3-loss-entropy-area",
     "HEB-struct-coupling"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-PROJ-01",
+    "CPL-PROJ-02"
+   ]
   },
   {
    "id": "INT-time-freq-dimension",
@@ -1990,7 +2035,11 @@
     "EXT-lorentz",
     "HYP-one-infinity"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-TIME-01",
+    "CPL-TIME-02",
+    "CPL-TIME-03"
+   ]
   },
   {
    "id": "INT-observation-theory",
@@ -2143,7 +2192,10 @@
     "EXT-lorentz",
     "YU-three-sides-shared"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-GR-01",
+    "CPL-GR-02"
+   ]
   },
   {
    "id": "INT-number-coupling-contraction",
@@ -2213,7 +2265,9 @@
     "YU-cut-orthant",
     "YU-emergence"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-NUM-01"
+   ]
   },
   {
    "id": "INT-thermo-info-entropy",
@@ -2284,7 +2338,11 @@
     "U3-loss-entropy-area",
     "INT-projection-loss-unified"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-THERMO-01",
+    "CPL-THERMO-02",
+    "CPL-THERMO-03"
+   ]
   },
   {
    "id": "INT-three-sides",
@@ -2356,7 +2414,11 @@
     "HEB-struct-coupling",
     "INT-gr-sr-dec"
    ],
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-3S-01",
+    "CPL-3S-02",
+    "CPL-3S-03"
+   ]
   }
  ],
  "dependency_graph": {

@@ -1,0 +1,72 @@
+{
+ "schema": "COUPLING/1",
+ "chain": "INT-thermo-info-entropy",
+ "title": "耦合登记：热力学/信息/熵统一链（INT-thermo-info-entropy）",
+ "date": "2026-12-18",
+ "joint_theorem": {
+  "file": "bridge_20261218/MetaModel.lean",
+  "name": "thermo_chain_integration_verified",
+  "line": 2202,
+  "exit": 0
+ },
+ "notes": "L1 补登记：三条边由 MetaModel 热力学整合段定理见证。边界：等温/平衡假设显式；非平衡非广延待。",
+ "edges": [
+  {
+   "id": "CPL-THERMO-01",
+   "from": "EXT-bell-vn",
+   "to": "S5-entropy-max",
+   "type": "same_object",
+   "shared_object": "Bell 约化熵与二点最大熵同一泛函 H2，同为 ln2",
+   "statement": "unify_bell_entropy：bellReducedEntropy = Real.log 2。Bell 约化态的熵读数就是 S5 的二点熵泛函在 p=1/2 的取值。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_bell_entropy",
+    "line": 2172,
+    "exit": 0
+   },
+   "witness_strength": "definitional",
+   "witness_strength_reason": "unify_bell_entropy = exact bellReducedEntropy_ln2，别名级。",
+   "boundary": "2×2 对角 toy（ρ_A=I/2）；一般密度矩阵/偏迹见 U3；纯态 S(AB)=0 外部输入。",
+   "falsification": "找 bellReducedEntropy ≠ ln2 的反例（已证不存在）。",
+   "status": "proven"
+  },
+  {
+   "id": "CPL-THERMO-02",
+   "from": "EXT-landauer-jaynes",
+   "to": "S6-thermo",
+   "type": "shared_intersection_model",
+   "shared_object": "熵 ln2（Gibbs β=0 = 最大混合）与擦除下界 k_B T ln2 同一条 ln2",
+   "statement": "thermo_chain_integration_verified：gibbsEntropy 0 E₀ E₁ = ln2 ∧ bellReducedEntropy = ln2 ∧ H2(1/2,1/2)=ln2 ∧ 0 < k*T*ln2。Gibbs 平衡熵（S6）与 Landauer 下界（EXT-landauer-jaynes）由同一 ln2 连接。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "thermo_chain_integration_verified",
+    "line": 2202,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "witness_strength_reason": "thermo_chain_integration_verified 合并 4 条结论（gibbs/bell/H2/正性），需要 hT,hk 前提，是整合定理。",
+   "boundary": "均匀二点/平衡/等温假设显式；非平衡/非广延/一般态待；ΔS_env≥k ln2（Bennett）是外部输入。",
+   "falsification": "找 Gibbs β=0 熵 ≠ ln2 或 kTln2 ≤ 0 的反例（已证不存在：hT,hk>0）。",
+   "status": "proven"
+  },
+  {
+   "id": "CPL-THERMO-03",
+   "from": "EXT-landauer-jaynes",
+   "to": "S5-entropy-max",
+   "type": "shared_intersection_model",
+   "shared_object": "信息—能量：读出/擦除的熵代价 k·ln2 与 Landauer 界 Q ≥ k_BT ln2",
+   "statement": "unify_info_energy：由 hS : k*ln2 ≤ ΔS_env、hQ : Q=T*ΔS_env、hT,hk>0 推出 k*T*ln2 ≤ Q。把熵（ln2 单位）接到能量下界。",
+   "witness": {
+    "file": "bridge_20261218/MetaModel.lean",
+    "name": "unify_info_energy",
+    "line": 2186,
+    "exit": 0
+   },
+   "witness_strength": "substantive",
+   "witness_strength_reason": "unify_info_energy 带前提 hS,hQ,hT,hk 推出下界，含实质代数/传递推理。",
+   "boundary": "等温/平衡/热库 T 假设显式；hS 是外部输入（Bennett 熵补偿），不是内证。",
+   "falsification": "找满足前提而 Q < kTln2 的反例（已证不存在：landauer_bound）。",
+   "status": "proven"
+  }
+ ]
+}

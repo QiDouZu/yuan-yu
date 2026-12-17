@@ -17,18 +17,25 @@
    "to": "S2-proj",
    "type": "shared_intersection_model",
    "shared_object": "丢分量的非单射映射（多个自身值给同一读数）",
-   "statement": "unify_observation_noninjective：对任意 external 与 self₁≠self₂，(external,self₁)≠(external,self₂) 但 unifiedObservation external self₁ = unifiedObservation external self₂。观测读数即丢自身分量的投影，与 S2 的投影非单射同构为同一交集结构。",
+   "statement": "一般 Hilbert：E 实 Hilbert 完备，U 闭子空间（HasOrthogonalProjection），Uᗮ 含非零元 z。则 obsProj U z = 0 = obsProj U 0 且 z ≠ 0（z 与 0 不同读数同）。观测读数 obsProj U = U.starProjection 到 U，正是 S2 的正交投影结构；非单射性现在是一般维定理（starProjection_apply_eq_zero_iff）。",
    "witness": {
+    "file": "bridge_20261218/ObservationGeneral.lean",
+    "name": "obsProj_noninjective",
+    "line": 62,
+    "exit": 0
+   },
+   "boundary": "实 Hilbert + 完备 + U HasOrthogonalProjection + Uᗮ 非平凡。U = E（无自项）时投影=id 为单射，前提不成立。ω_self 动力学仍未涉及。旧 toy witness 保留在 witness_toy_previous。",
+   "falsification": "在假设内找 z∈Uᗮ, z≠0 而 obsProj U z ≠ obsProj U 0 的反例（Lean 已证不存在：starProjection_apply_eq_zero_iff）。",
+   "status": "proven",
+   "witness_strength": "substantive",
+   "witness_strength_reason": "L1 升级：obsProj_noninjective 是一般 Hilbert 空间正交投影非单射的证明（用 starProjection_apply_eq_zero_iff），非定义展开；旧 toy unify_observation_noninjective 降为 witness_toy_previous。",
+   "witness_toy_previous": {
     "file": "bridge_20261218/MetaModel.lean",
     "name": "unify_observation_noninjective",
     "line": 2021,
     "exit": 0
    },
-   "boundary": "ℝ toy（unifiedObservation : ℝ×ℝ→ℝ）。一般 n 维/无穷维 Hilbert 未证。",
-   "falsification": "在定义内找满足 self₁≠self₂ 而 unifiedObservation 读数不同的反例（Lean 已证不存在）；或找到投影非单射被破坏的模型。",
-   "status": "proven",
-   "witness_strength": "definitional",
-   "witness_strength_reason": "由 unifiedObservation 的定义（=external）直接得出去自身；非单射部分用 pair 不同 + congrArg Prod.snd。结构在定义里，不是新定理。"
+   "l1_upgraded": true
   },
   {
    "id": "CPL-OBS-02",
@@ -36,37 +43,51 @@
    "to": "U1-omega-self",
    "type": "shared_intersection_model",
    "shared_object": "自项（ω_self / self 参数）在读数中不可见",
-   "statement": "unify_observation_loses_self：对任意 external、self₁、self₂，unifiedObservation external self₁ = unifiedObservation external self₂。与 U1 的 u1_omega_self_verified（H_self/(ℏN)=ω_self ∧ 不同 ω_self 的外部读数相同）共享「ω_self 是自项参数、却不进读数」这一结构。",
+   "statement": "一般 Hilbert：对任意 x∈E 与 w∈Uᗮ，obsProj U (x+w) = obsProj U x——给状态加任意正交补分量（自项），读数不变。这是 U1「self_term_invisible：不同 ω_self 外部读数相同」在一般维的结构版本。",
    "witness": {
+    "file": "bridge_20261218/ObservationGeneral.lean",
+    "name": "obsProj_add_mem_orthogonal",
+    "line": 40,
+    "exit": 0
+   },
+   "boundary": "实 Hilbert/U 有正交投影；只证「自项分量不进读数」的结构，不涉及 ω_self 的具体动力学值（toy ω_self=H_self/(ℏN) 仍在 U1，未变）。",
+   "falsification": "找 w∈Uᗮ 而 obsProj U (x+w) ≠ obsProj U x 的反例（Lean 已证不存在：map_add + starProjection w=0）。",
+   "status": "proven",
+   "witness_strength": "substantive",
+   "witness_strength_reason": "L1 升级：obsProj_add_mem_orthogonal 用 map_add 与 starProjection_apply_eq_zero_iff 证一般维自项不可见；非 toy 定义展开。",
+   "witness_toy_previous": {
     "file": "bridge_20261218/MetaModel.lean",
     "name": "unify_observation_loses_self",
     "line": 2016,
     "exit": 0
    },
-   "boundary": "toy：ω_self 仅有限维自项频率；一般相对论 −g(k,u_s) 未形式化。",
-   "falsification": "找 self₁≠self₂ 使统一读数不同（Lean 已证不存在）；或找模型内 Φ 能由外部读数唯一确定 ω_self 的反例（phi_cannot_recover_self 反向已证不可恢复）。",
-   "status": "proven",
-   "witness_strength": "definitional",
-   "witness_strength_reason": "simp [unifiedObservation]，定义展开即得；与 U1 的 u1_omega_self_verified 是同一「自项不进读数」假设的两种写法。"
+   "l1_upgraded": true
   },
   {
    "id": "CPL-OBS-03",
    "from": "S3-observer",
    "to": "U2-type2-to-type1",
    "type": "same_object",
-   "shared_object": "外部读数 e：错认输出 phiMisGeneral e 与观测读数 unifiedObservation external self 同值",
-   "statement": "unify_misrecognition：phiMisGeneral external = unifiedObservation external self。即 U2 的错认映射把外部值当自身估计，恰等于 S3 观测读数（=外部、丢自身）；二类的「错认」就是观测丢自身的读数层表述。",
+   "shared_object": "错认 = 把读数当自身估计：misEstimate U x := obsProj U x；x∉U 时 misEstimate U x ≠ x",
+   "statement": "一般 Hilbert 版错认：misEstimate U x := obsProj U x 把观测读数当成整个状态。misEstimate_wrong：x∉U ⇒ misEstimate U x ≠ x（有非零正交补自项时错认必然偏离真态）；配套 misEstimate_fixes_reading（line 74）：再投影错认结果=它自己（读数层看不到被丢的自项）。",
    "witness": {
+    "file": "bridge_20261218/ObservationGeneral.lean",
+    "name": "misEstimate_wrong",
+    "line": 82,
+    "exit": 0
+   },
+   "boundary": "实 Hilbert；不是 U2 的 ω_self 频率错认算子（phiMis 仍是 ℝ toy）。只把「外部读数当自身」这一结构一般化；U2 的 Φ/ω_self 一般定义仍待。旧 toy witness 保留在 witness_toy_previous。",
+   "falsification": "找 x∉U 使 misEstimate U x = x 的反例（Lean 已证不存在：misEstimate_wrong via starProjection_eq_self_iff）。",
+   "status": "proven",
+   "witness_strength": "substantive",
+   "witness_strength_reason": "L1 升级：misEstimate_wrong 由 starProjection_eq_self_iff 证 x∉U ⇒ 投影≠x，非定义展开；配套 misEstimate_fixes_reading。",
+   "witness_toy_previous": {
     "file": "bridge_20261218/MetaModel.lean",
     "name": "unify_misrecognition",
     "line": 2030,
     "exit": 0
    },
-   "boundary": "ℝ toy；一般 ω_self/Φ 定义仍缺（U1/U2 blocker 不变）。",
-   "falsification": "找 phiMisGeneral external ≠ unifiedObservation external self 的反例（定义内不可能）；或错认后能恢复自身项的反例（与 phi_cannot_recover_self 冲突）。",
-   "status": "proven",
-   "witness_strength": "definitional",
-   "witness_strength_reason": "simp [phiMisGeneral, unifiedObservation]，两个定义都=external；是定义层面同一对象。"
+   "l1_upgraded": true
   },
   {
    "id": "CPL-OBS-04",
@@ -107,5 +128,18 @@
    "witness_strength_reason": "mis_hides_drift_and_loses_self 组合 misRel_no_drift + trueRel_drift + reading_noninjective，有推导内容（线性相位 toy）。"
   }
  ],
- "pilot_finding": "诚实记录：5 条边中 3 条（01/02/03）见证是定义展开级（definitional），因为统一观测 unifiedObservation 直接定义为 external；2 条（04/05）是已有定理的复合（substantive）。所以本试点证明的是「登记与检验机制能跑通、端到端 exit 0」，不是「观察论统一链获得了新的强定理」。要加强：把 unifiedObservation 换成一般投影/一般观测者结构（n 维 Hilbert），让边见证从定义展开变成结构定理。"
+ "pilot_finding": "L1 更新后：5 条耦合边全部 substantive（01/02/03 改由一般 Hilbert 的 ObservationGeneral 见证；04/05 原 substantive）。诚实边界：一般化的是「观测=正交投影丢自项」的结构（任意实 Hilbert 空间，需 Uᗮ 非平凡），不是 ω_self 的动力学一般定义（U1/U2 的 blocker 不变）；一般维联合陈述是 obsProj_chain_general（exit 0）。",
+ "general_theorem": {
+  "file": "bridge_20261218/ObservationGeneral.lean",
+  "name": "obsProj_chain_general",
+  "line": 90,
+  "exit": 0,
+  "note": "L1 一般化联合陈述：∀x w∈Uᗮ, obsProj U (x+w)=obsProj U x ∧ ∃x≠y 同读数 ∧ ∃x, x−obsProj U x≠0（实 Hilbert 完备 + U HasOrthogonalProjection + Uᗮ 非零）。"
+ },
+ "l1_update": {
+  "date": "2026-12-18",
+  "what": "unifiedObservation 的 ℝ toy 见证 → 一般 Hilbert 空间正交投影见证（ObservationGeneral.lean，6 条 theorem + 2 def，compile exit 0）。CPL-OBS-01/02/03 由 definitional 升级为 substantive；04/05 原样 substantive。",
+  "lean_file": "bridge_20261218/ObservationGeneral.lean",
+  "compile_log": "bridge_20261218/logs/ObservationGeneral.lean.log"
+ }
 }
