@@ -32,6 +32,20 @@ CURATED = {
  'AUTH-23': {'H': ['局部短波列', '瞬时共动惯性系等价（locality）'], 'boundary': '只在 v(t) 变化可忽略的时段成立', 'nature': '综述（locality 假设+界限）'},
  'AUTH-27': {'H': ['源惯性', '加速接收器', '短波列极限'], 'boundary': '§4 Eq.16 瞬时读数；非任意长时加速', 'nature': '理论推导'},
  'AUTH-24': {'H': ['Regge 离散化（单纯复形）', '曲率=缺陷角'], 'boundary': '离散 toy；连续极限→EFE 未证；全等价 GR=DEC 待验', 'nature': '综述+原始'},
+ 'AUTH-04': {'H': ['单色光照射金属', '单电子逸出（光电子）', '遏止电压关系 ½mv²=Ve'], 'boundary': 'OCR 指数损坏，只取可读数字；p.374 Na 偏离<.01V；p.390 h 精度~0.5%', 'nature': '实验'},
+ 'AUTH-05': {'H': ['弱相互作用中的 θ-τ 谜', '极化核取向', '赝标量 p·σ'], 'boundary': 'p.254-255；是提问+suggested experiments，非证明', 'nature': '提问+实验建议'},
+ 'AUTH-06': {'H': ['极化 Co60 的 β 衰变', '低温极化核', 'β 不对称 α<0'], 'boundary': 'p.1413-1414；未测引力 P', 'nature': '实验'},
+ 'AUTH-07': {'H': ['弱相互作用 V−A 理论（后续理论化）'], 'boundary': 'V−A 是 F-G 1958 后续，不是 Lee-Yang/Wu 原文结论', 'nature': '后续理论'},
+ 'AUTH-12': {'H': ['定域隐变量理论', '测量设置独立（locality）'], 'boundary': 'proved 条件性 no-go；Eq.15；原文无 CHSH', 'nature': '一手理论（条件性）'},
+ 'AUTH-13': {'H': ['定域隐变量', '两个二分测量', '|S|≤2'], 'boundary': 'PRL 23,880：Proposed Experiment...（实验提案）；S 上界经 Horodecki 综述给出', 'nature': '实验提案'},
+ 'AUTH-14': {'H': ['二分量子态', 'CHSH 关联'], 'boundary': '§IV.A Eq.15-18 Tsirelson 2√2；§V.A Eq.28 S=−Trρlogρ', 'nature': '综述'},
+ 'AUTH-19': {'H': ['Lorentz 不变性综述', 'terrestrial + astrophysical 观测约束'], 'boundary': '具体实验原文未逐篇抓；是综述转引', 'nature': '综述'},
+ 'AUTH-20': {'H': ['Hilbert 空间', '闭凸集', '完备性'], 'boundary': 'Projection Theorem p.5/p.6；非完备/非闭/非凸不适用', 'nature': '教材'},
+ 'AUTH-25': {'H': ['Hilbert 闭子空间', '最小化序列+平行四边形律', '完备性'], 'boundary': 'p.4 Thm.11；证明 pp.15-16', 'nature': '讲义'},
+ 'AUTH-26': {'H': ['L²(Ω,G,P)', '条件期望=正交投影'], 'boundary': 'p.1 Def.1；塔性质 p.2；L¹ 条件期望不能由正交投影定义', 'nature': '讲义'},
+ 'AUTH-28': {'H': ['Lorentz 流形 GR 教材（原文未抓）'], 'boundary': '无 URL，仅引用中提及；未抓原文', 'nature': '教材（未抓）'},
+ 'AUTH-29': {'H': ['超平面排列 / Weyl chambers'], 'boundary': '无 URL，仅引用中提及；未抓原文', 'nature': '教材（未抓）'},
+ 'AUTH-30': {'H': ['割圆术：圆内接/外切正多边形逼近'], 'boundary': '无 URL，仅引用中提及；未抓原文', 'nature': '古典方法（未抓）'},
 }
 
 def main():

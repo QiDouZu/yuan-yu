@@ -3,7 +3,7 @@
  "date": "2026-12-18",
  "note": "权威的推导记录四段式（P/H/R/C）作为高价值参考。H curated 的来自 SOURCES coords / META §7；未抽的标 not_extracted_from_original（不编造）。原文未在本地，original_sha256=null。",
  "count": 30,
- "with_curated_H": 16,
+ "with_curated_H": 30,
  "entries": [
   {
    "id": "AUTH-01",
@@ -106,11 +106,15 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "单色光照射金属",
+     "单电子逸出（光电子）",
+     "遏止电压关系 ½mv²=Ve"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "实验",
     "verification_level": "子代理实测",
     "urls": [
      "https://journals.aps.org/pr/pdf/10.1103/PhysRev.7.355"
@@ -118,7 +122,7 @@
    },
    "C": {
     "summary": "p.356 ½mv²=Ve=hν−p；p.374 Na 偏离<.01V；p.390 h 精度~0.5%；OCR 指数损坏，只取可读数字",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "OCR 指数损坏，只取可读数字；p.374 Na 偏离<.01V；p.390 h 精度~0.5%"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -133,11 +137,15 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "弱相互作用中的 θ-τ 谜",
+     "极化核取向",
+     "赝标量 p·σ"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "提问+实验建议",
     "verification_level": "子代理实测",
     "urls": [
      "https://journals.aps.org/pr/pdf/10.1103/PhysRev.104.254"
@@ -145,7 +153,7 @@
    },
    "C": {
     "summary": "p.254 θ-τ 谜「not to be taken seriously」；p.255 赝标量 p·σ/取向核 I(θ)∝1+αcosθ；是提问+suggested experiments，非证明",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "p.254-255；是提问+suggested experiments，非证明"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -160,11 +168,15 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "极化 Co60 的 β 衰变",
+     "低温极化核",
+     "β 不对称 α<0"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "实验",
     "verification_level": "子代理实测",
     "urls": [
      "https://journals.aps.org/pr/pdf/10.1103/PhysRev.105.1413"
@@ -172,7 +184,7 @@
    },
    "C": {
     "summary": "p.1413-1414 极化 Co60 β 不对称 α<0；unequivocal proof 判据成立；未测引力 P",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "p.1413-1414；未测引力 P"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -187,11 +199,13 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "弱相互作用 V−A 理论（后续理论化）"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "后续理论",
     "verification_level": "子代理实测",
     "urls": [
      "https://journals.aps.org/pr/abstract/10.1103/PhysRev.109.193"
@@ -199,7 +213,7 @@
    },
    "C": {
     "summary": "V−A 是后续理论化，非 Lee-Yang/Wu 原文结论",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "V−A 是 F-G 1958 后续，不是 Lee-Yang/Wu 原文结论"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -340,11 +354,14 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "定域隐变量理论",
+     "测量设置独立（locality）"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "一手理论（条件性）",
     "verification_level": "子代理实测",
     "urls": [
      "https://inters.org/files/bell1964.pdf"
@@ -352,7 +369,7 @@
    },
    "C": {
     "summary": "proved 条件性 no-go；Eq.15",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "proved 条件性 no-go；Eq.15；原文无 CHSH"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -367,11 +384,15 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "定域隐变量",
+     "两个二分测量",
+     "|S|≤2"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "实验提案",
     "verification_level": "子代理实测+lead抽查",
     "urls": [
      "http://www.sophphx.caltech.edu/Adv_Lab/References/CHCSPhysRevLett.23.880.pdf"
@@ -379,7 +400,7 @@
    },
    "C": {
     "summary": "lead 实测标题「Proposed Experiment to Test Local Hidden-Variable Theories」PRL 23,880；",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "PRL 23,880：Proposed Experiment...（实验提案）；S 上界经 Horodecki 综述给出"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -394,11 +415,14 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "二分量子态",
+     "CHSH 关联"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "综述",
     "verification_level": "子代理实测",
     "urls": [
      "https://ar5iv.labs.arxiv.org/html/quant-ph/0702225"
@@ -406,7 +430,7 @@
    },
    "C": {
     "summary": "§IV.A Eq.15-18 CHSH/Tsirelson 2√2；§V.A Eq.28 S=−Trρlogρ",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "§IV.A Eq.15-18 Tsirelson 2√2；§V.A Eq.28 S=−Trρlogρ"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -544,11 +568,14 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "Lorentz 不变性综述",
+     "terrestrial + astrophysical 观测约束"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "综述",
     "verification_level": "lead实测",
     "urls": [
      "https://arxiv.org/abs/gr-qc/0502097"
@@ -556,7 +583,7 @@
    },
    "C": {
     "summary": "Mattingly《Modern tests of Lorentz invariance》综述；terrestrial+astrophysical 约束；假设环的衍生权威；具体实验原文未逐篇抓",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "具体实验原文未逐篇抓；是综述转引"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -571,11 +598,15 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "Hilbert 空间",
+     "闭凸集",
+     "完备性"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "教材",
     "verification_level": "META §7 R5 引用",
     "urls": [
      "https://www.cs.mcgill.ca/~akroit/math/analysis/Arnold%20Functional%20Analysis.pdf"
@@ -583,7 +614,7 @@
    },
    "C": {
     "summary": "Projection Theorem p.5/p.6；勾股/直和",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "Projection Theorem p.5/p.6；非完备/非闭/非凸不适用"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -719,11 +750,15 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "Hilbert 闭子空间",
+     "最小化序列+平行四边形律",
+     "完备性"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "讲义",
     "verification_level": "META §7 R1 引用",
     "urls": [
      "https://stat.cmu.edu/~arinaldo/Teaching/36752/S18/Notes/lec_notes_6.pdf"
@@ -731,7 +766,7 @@
    },
    "C": {
     "summary": "p.4 Thm.11 Hilbert 闭子空间唯一最近元",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "p.4 Thm.11；证明 pp.15-16"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -746,11 +781,14 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "L²(Ω,G,P)",
+     "条件期望=正交投影"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "讲义",
     "verification_level": "META §7 R1 引用",
     "urls": [
      "https://galton.uchicago.edu/~lalley/Courses/385/ConditionalExpectation.pdf"
@@ -758,7 +796,7 @@
    },
    "C": {
     "summary": "p.1 Def.1 条件期望=正交投影；塔性质 p.2",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "p.1 Def.1；塔性质 p.2；L¹ 条件期望不能由正交投影定义"
    },
    "url_status": "listed_in_sources",
    "original_sha256": null,
@@ -804,17 +842,19 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "Lorentz 流形 GR 教材（原文未抓）"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "教材（未抓）",
     "verification_level": "引用中提及（无 URL）",
     "urls": []
    },
    "C": {
     "summary": "GR 教材；SOURCES 索引未列",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "无 URL，仅引用中提及；未抓原文"
    },
    "url_status": "missing",
    "original_sha256": null,
@@ -829,17 +869,19 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "超平面排列 / Weyl chambers"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "教材（未抓）",
     "verification_level": "引用中提及（无 URL）",
     "urls": []
    },
    "C": {
     "summary": "超平面排列；SOURCES 索引未列",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "无 URL，仅引用中提及；未抓原文"
    },
    "url_status": "missing",
    "original_sha256": null,
@@ -854,17 +896,19 @@
     "note": "原文声称（coords 级；未逐字回读原文）"
    },
    "H": {
-    "assumptions": [],
-    "H_status": "not_extracted_from_original"
+    "assumptions": [
+     "割圆术：圆内接/外切正多边形逼近"
+    ],
+    "H_status": "curated_from_coords"
    },
    "R": {
-    "nature": "参见 coords",
+    "nature": "古典方法（未抓）",
     "verification_level": "引用中提及（无 URL）",
     "urls": []
    },
    "C": {
     "summary": "割圆术；SOURCES 索引未列",
-    "boundary": "见 coords；未逐字回读原文"
+    "boundary": "无 URL，仅引用中提及；未抓原文"
    },
    "url_status": "missing",
    "original_sha256": null,

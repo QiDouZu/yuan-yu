@@ -27,6 +27,9 @@ def main():
             for k in ('P', 'H', 'C'):
                 if not t.get(k): fails.append('%s/%s 缺 %s' % (cid, t.get('theorem'), k))
             if not t.get('R'): fails.append('%s/%s 缺 R（tactics 形式化参考）' % (cid, t.get('theorem')))
+    for cid in cards:
+        if not os.path.isfile(os.path.join(HERE, 'derivations', cid + '.md')):
+            fails.append(cid + ' 缺 derivations/<id>.md')
     if lf.get('schema') != 'LEAN_FORMS/1': fails.append('lean_forms schema')
     if lf.get('count') != len(lf.get('entries', [])): fails.append('lean_forms count')
     if lf.get('count') != idx.get('total'): fails.append('lean_forms count != shape index total (%s vs %s)' % (lf.get('count'), idx.get('total')))
