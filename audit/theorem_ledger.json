@@ -1,6 +1,6 @@
 {
  "schema": "YUANYU-AUDIT-LEDGER/2",
- "generated_utc": "2026-12-17T06:18:01+00:00",
+ "generated_utc": "2026-12-17T06:18:25+00:00",
  "method": "静态解析 lean_audit/*.lean 的 theorem 块；tactics 为关键词匹配；不替代 Lean 编译。",
  "counts": {
   "lean_files": 77,
@@ -60,8 +60,8 @@
     "机械闭合（ring）": 1
    },
    "tactics": {
-    "have": 1,
     "ring": 2,
+    "have": 1,
     "rw": 1
    },
    "declared_lemmas": 0,
@@ -82,8 +82,8 @@
     "机械闭合（norm_num）": 2
    },
    "tactics": {
-    "simp": 2,
     "field_simp": 2,
+    "simp": 2,
     "norm_num": 2
    },
    "declared_lemmas": 2,
@@ -109,8 +109,8 @@
     "simp": 10,
     "omega": 18,
     "rw": 3,
-    "have": 5,
     "exact": 1,
+    "have": 5,
     "grind": 2
    },
    "declared_lemmas": 1,
@@ -131,8 +131,8 @@
     "机械闭合（norm_num）": 3
    },
    "tactics": {
-    "simp": 2,
     "ring": 2,
+    "simp": 2,
     "norm_num": 3
    },
    "declared_lemmas": 1,
@@ -155,13 +155,13 @@
     "机械闭合（constructor+intro+linarith）": 1
    },
    "tactics": {
-    "simp": 1,
     "field_simp": 1,
+    "simp": 1,
     "norm_num": 3,
     "ring": 2,
+    "constructor": 1,
     "linarith": 1,
-    "intro": 1,
-    "constructor": 1
+    "intro": 1
    },
    "declared_lemmas": 2,
    "examples": 0
@@ -184,8 +184,8 @@
    "tactics": {
     "norm_num": 1,
     "constructor": 2,
-    "ring_nf": 2,
-    "unfold": 2
+    "unfold": 2,
+    "ring_nf": 2
    },
    "declared_lemmas": 3,
    "examples": 0
@@ -251,8 +251,8 @@
     "机械闭合（simp）": 1
    },
    "tactics": {
-    "simp": 5,
     "have": 3,
+    "simp": 5,
     "omega": 4,
     "rw": 1
    },
@@ -320,8 +320,8 @@
     "rw": 3,
     "omega": 1,
     "exact": 2,
-    "intro": 1,
-    "refine": 1
+    "refine": 1,
+    "intro": 1
    },
    "declared_lemmas": 2,
    "examples": 0
@@ -341,12 +341,12 @@
     "重写/引用（ring_nf+unfold）": 2
    },
    "tactics": {
-    "unfold": 3,
-    "have": 1,
-    "ring_nf": 3,
-    "field_simp": 1,
+    "rw": 1,
     "nlinarith": 1,
-    "rw": 1
+    "unfold": 3,
+    "field_simp": 1,
+    "ring_nf": 3,
+    "have": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -392,8 +392,8 @@
    },
    "tactics": {
     "norm_num": 1,
-    "ring_nf": 1,
-    "unfold": 1
+    "unfold": 1,
+    "ring_nf": 1
    },
    "declared_lemmas": 6,
    "examples": 0
@@ -413,8 +413,8 @@
     "机械闭合（ring）": 1
    },
    "tactics": {
-    "have": 2,
     "ring": 3,
+    "have": 2,
     "rw": 2
    },
    "declared_lemmas": 0,
@@ -435,8 +435,8 @@
     "机械闭合（simp）": 1
    },
    "tactics": {
-    "simp": 2,
-    "field_simp": 1
+    "field_simp": 1,
+    "simp": 2
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -458,8 +458,8 @@
     "机械闭合（ring+subst）": 1
    },
    "tactics": {
-    "ring_nf": 1,
     "unfold": 1,
+    "ring_nf": 1,
     "ring": 4,
     "subst": 1
    },
@@ -522,12 +522,12 @@
     "结构化推导（have+refine）": 1
    },
    "tactics": {
-    "intro": 1,
-    "refine": 1,
-    "unfold": 1,
+    "rw": 1,
     "exact": 1,
+    "unfold": 1,
+    "refine": 1,
     "have": 1,
-    "rw": 1
+    "intro": 1
    },
    "declared_lemmas": 9,
    "examples": 0
@@ -548,8 +548,8 @@
     "重写/引用（norm_num+unfold）": 1
    },
    "tactics": {
-    "field_simp": 1,
     "unfold": 3,
+    "field_simp": 1,
     "ring": 1,
     "rw": 1,
     "norm_num": 1
@@ -576,14 +576,14 @@
    "tactics": {
     "ring": 3,
     "simp": 1,
-    "intro": 1,
+    "rw": 2,
     "refine": 1,
     "apply": 2,
     "have": 2,
-    "rw": 2,
+    "intro": 1,
     "exact": 1,
-    "norm_num": 1,
-    "linarith": 1
+    "linarith": 1,
+    "norm_num": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -602,8 +602,8 @@
     "机械闭合（ring+simp）": 1
    },
    "tactics": {
-    "simp": 1,
-    "ring": 1
+    "ring": 1,
+    "simp": 1
    },
    "declared_lemmas": 8,
    "examples": 0
@@ -623,8 +623,8 @@
     "机械闭合（norm_num）": 1
    },
    "tactics": {
-    "ring_nf": 3,
     "unfold": 3,
+    "ring_nf": 3,
     "norm_num": 1
    },
    "declared_lemmas": 3,
@@ -644,8 +644,8 @@
     "重写/引用（ring_nf+unfold）": 3
    },
    "tactics": {
-    "ring_nf": 3,
-    "unfold": 3
+    "unfold": 3,
+    "ring_nf": 3
    },
    "declared_lemmas": 3,
    "examples": 0
@@ -667,8 +667,8 @@
     "机械闭合（exact）": 1
    },
    "tactics": {
-    "have": 2,
     "field_simp": 1,
+    "have": 2,
     "rw": 4,
     "unfold": 2,
     "exact": 2
@@ -693,11 +693,11 @@
     "机械闭合（ring）": 1
    },
    "tactics": {
-    "intro": 1,
     "ring": 3,
-    "have": 1,
-    "field_simp": 1,
+    "intro": 1,
     "refine": 1,
+    "field_simp": 1,
+    "have": 1,
     "rw": 1
    },
    "declared_lemmas": 0,
@@ -719,14 +719,14 @@
     "重写/引用（rw+ring+norm_num）": 1
    },
    "tactics": {
-    "intro": 1,
     "ring": 4,
+    "rw": 3,
+    "field_simp": 2,
     "show": 1,
     "apply": 1,
     "norm_num": 3,
     "have": 2,
-    "field_simp": 2,
-    "rw": 3
+    "intro": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -768,11 +768,11 @@
    },
    "tactics": {
     "ring": 2,
-    "have": 2,
-    "calc": 2,
-    "linarith": 2,
+    "rw": 2,
     "field_simp": 1,
-    "rw": 2
+    "linarith": 2,
+    "have": 2,
+    "calc": 2
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -793,17 +793,17 @@
    },
    "tactics": {
     "ring": 1,
-    "exact": 1,
-    "have": 2,
-    "ring_nf": 1,
-    "linarith": 2,
-    "field_simp": 1,
     "rw": 2,
-    "intro": 1,
+    "exact": 1,
+    "field_simp": 1,
+    "linarith": 2,
+    "ring_nf": 1,
+    "have": 2,
+    "nlinarith": 1,
     "unfold": 1,
     "let": 1,
     "norm_num": 1,
-    "nlinarith": 1
+    "intro": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -848,12 +848,12 @@
    },
    "tactics": {
     "simp": 2,
-    "intro": 1,
+    "rw": 1,
     "exact": 1,
+    "field_simp": 1,
     "norm_num": 1,
     "have": 1,
-    "field_simp": 1,
-    "rw": 1
+    "intro": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -873,8 +873,8 @@
     "重写/引用（rw+norm_num）": 2
    },
    "tactics": {
-    "have": 1,
     "exact": 1,
+    "have": 1,
     "rw": 3,
     "norm_num": 2
    },
@@ -917,8 +917,8 @@
     "结构化推导（have）": 2
    },
    "tactics": {
-    "have": 2,
     "field_simp": 1,
+    "have": 2,
     "rw": 2,
     "norm_num": 1,
     "ring": 1
@@ -970,8 +970,8 @@
    },
    "tactics": {
     "rw": 1,
-    "simp": 1,
-    "unfold": 1
+    "unfold": 1,
+    "simp": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -993,8 +993,8 @@
    "tactics": {
     "omega": 2,
     "norm_num": 1,
-    "intro": 1,
-    "have": 1
+    "have": 1,
+    "intro": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1039,9 +1039,9 @@
     "重写/引用（simp+unfold）": 1
    },
    "tactics": {
-    "simp": 2,
-    "unfold": 2,
     "have": 1,
+    "unfold": 2,
+    "simp": 2,
     "rw": 1,
     "exact": 1
    },
@@ -1087,8 +1087,8 @@
     "exact": 1,
     "omega": 1,
     "norm_num": 1,
-    "intro": 1,
-    "have": 1
+    "have": 1,
+    "intro": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1149,8 +1149,8 @@
     "重写/引用（simp+unfold）": 1
    },
    "tactics": {
-    "simp": 1,
-    "unfold": 1
+    "unfold": 1,
+    "simp": 1
    },
    "declared_lemmas": 1,
    "examples": 3
@@ -1191,12 +1191,12 @@
    },
    "tactics": {
     "ring": 1,
-    "show": 1,
-    "have": 1,
-    "ring_nf": 1,
-    "linarith": 1,
+    "rw": 1,
     "field_simp": 1,
-    "rw": 1
+    "linarith": 1,
+    "show": 1,
+    "ring_nf": 1,
+    "have": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1217,11 +1217,11 @@
    },
    "tactics": {
     "ring": 1,
+    "rw": 1,
     "exact": 1,
-    "norm_num": 2,
-    "calc": 1,
     "show": 1,
-    "rw": 1
+    "norm_num": 2,
+    "calc": 1
    },
    "declared_lemmas": 0,
    "examples": 3
@@ -1260,12 +1260,12 @@
    },
    "tactics": {
     "simp": 1,
-    "decide": 1,
+    "rw": 1,
+    "exact": 1,
     "unfold": 1,
     "cases": 1,
-    "exact": 1,
     "have": 1,
-    "rw": 1
+    "decide": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -1306,8 +1306,8 @@
     "重写/引用（rw）": 1
    },
    "tactics": {
-    "intro": 1,
     "omega": 1,
+    "intro": 1,
     "rw": 2
    },
    "declared_lemmas": 0,
@@ -1351,13 +1351,13 @@
    "tactics": {
     "exact": 1,
     "rw": 1,
-    "intro": 2,
     "ring": 2,
     "subst": 1,
-    "have": 1,
-    "ring_nf": 1,
     "linarith": 1,
-    "constructor": 1
+    "ring_nf": 1,
+    "constructor": 1,
+    "have": 1,
+    "intro": 2
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1421,8 +1421,8 @@
     "重写/引用（rw+ring+field_simp）": 1
    },
    "tactics": {
-    "unfold": 1,
     "ring": 2,
+    "unfold": 1,
     "rw": 2,
     "field_simp": 1
    },
@@ -1447,17 +1447,17 @@
    "tactics": {
     "rw": 2,
     "simp": 2,
-    "intro": 2,
-    "cases": 1,
+    "funext": 1,
     "exact": 1,
+    "rcases": 1,
+    "linarith": 1,
+    "cases": 1,
+    "by_contra": 1,
     "apply": 1,
     "have": 2,
-    "linarith": 1,
-    "rcases": 1,
-    "funext": 1,
-    "by_contra": 1,
-    "decide": 1,
-    "refine": 1
+    "intro": 2,
+    "refine": 1,
+    "decide": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -1479,12 +1479,12 @@
    },
    "tactics": {
     "exact": 1,
+    "show": 1,
+    "positivity": 1,
+    "ring_nf": 1,
     "apply": 1,
     "norm_num": 1,
     "have": 1,
-    "positivity": 1,
-    "ring_nf": 1,
-    "show": 1,
     "linarith": 1,
     "rw": 1
    },
@@ -1547,8 +1547,8 @@
     "机械闭合（norm_num）": 1
    },
    "tactics": {
-    "simp": 1,
     "field_simp": 1,
+    "simp": 1,
     "norm_num": 1
    },
    "declared_lemmas": 2,
@@ -1615,8 +1615,8 @@
    "tactics": {
     "ring": 2,
     "norm_num": 3,
-    "ring_nf": 2,
     "unfold": 2,
+    "ring_nf": 2,
     "let": 1
    },
    "declared_lemmas": 2,
@@ -1693,17 +1693,17 @@
     "结构化推导（have+rcases）": 1
    },
    "tactics": {
-    "intro": 1,
     "ring": 1,
-    "unfold": 1,
-    "right": 1,
     "subst": 1,
-    "have": 1,
-    "left": 1,
+    "nlinarith": 1,
+    "unfold": 1,
     "linarith": 1,
     "rcases": 1,
+    "right": 1,
     "constructor": 1,
-    "nlinarith": 1
+    "have": 1,
+    "left": 1,
+    "intro": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -1742,8 +1742,8 @@
     "机械闭合（ring）": 1
    },
    "tactics": {
-    "simp": 1,
     "ring": 2,
+    "simp": 1,
     "field_simp": 1
    },
    "declared_lemmas": 2,
@@ -1761,10 +1761,10 @@
     "结构化推导（have）": 1
    },
    "tactics": {
-    "have": 1,
     "exact": 1,
-    "grind": 1,
-    "omega": 1
+    "have": 1,
+    "omega": 1,
+    "grind": 1
    },
    "declared_lemmas": 0,
    "examples": 0
