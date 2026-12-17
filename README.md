@@ -17,7 +17,7 @@
 |---|---|
 | [bridge_20261218/META_大模型推导卷_20261218.md](bridge_20261218/META_大模型推导卷_20261218.md) | **总入口**：§0–§14 推导骨架、逐环权威证据、Lean 坐标、诚实分界、余 frontier |
 | [bridge_20261218/MetaModel.lean](bridge_20261218/MetaModel.lean) | **大模型本体**：225 定理，exit 0，0 sorry/admit/axiom，0 顶层 rfl；自包含 |
-| [audit/contract/contracts.json](audit/contract/contracts.json) | **契约台账 49 条**（proven 34 / blocked 5 / open 7 / falsified 3）；已补 S4-accel / S6-thermo，悬空引用 0 |
+| [audit/contract/contracts.json](audit/contract/contracts.json) | **契约台账 49 条**（proven 34 / blocked 4 / open 7 / falsified 4）；已补 S4-accel / S6-thermo，悬空引用 0 |
 | [audit/contract/validate_contracts.py](audit/contract/validate_contracts.py) · [CONTRACT_审核契约_schema.md](audit/contract/CONTRACT_审核契约_schema.md) | 契约校验器（FAILS: 0）与 schema：可证伪必填、拦截显式、状态凭证据 |
 | [audit/contract/README_框架层_v0_20261218.md](audit/contract/README_框架层_v0_20261218.md) | **框架层 v0（P1–P4 已落地）**：语料层 CONTRACT/3 → 判据卡 → 耦合试点 → framework.json + query.py；实测与缺口 |
 | [audit/contract/criteria.json](audit/contract/criteria.json) · [CRITERIA_判据卡索引_20261218.md](audit/contract/CRITERIA_判据卡索引_20261218.md) | **判据层**：proven 32 条六件套判据卡（P/H/R/F/L/S）+ 依赖图 |
@@ -108,7 +108,9 @@
 - **S2-proj 覆盖复核已补证**：原 claim 里的「最小性」由 `lean_audit/MutualReference6.lean:orthogonal_cut_loss_minimal`（‖y−starProjection y‖ ≤ ‖y−x‖）承载；「斜投影放大范数」由 `lean_audit/V3_IntermediateLinks.lean:skewProj_expands_norm2`（Q(x,y)=(x+2y,0)，‖(0,1)‖²=1→4）承载；两文件 recompile 日志 exit 0。已追加进 S2-proj 的 evidence（references.json 原子 +2），claim 未改。
 - **L1 耦合强化已落地**：新增 [bridge_20261218/ObservationGeneral.lean](bridge_20261218/ObservationGeneral.lean)（compile exit 0 · 16853 ms；8 theorem + 2 def）：观测一般化为实 Hilbert 空间到闭子空间 U 的正交投影 `obsProj U x := U.starProjection x`；`obsProj_eq_zero_of_mem_orthogonal` / `obsProj_add_mem_orthogonal`（自项不可见）/ `obsProj_self_decomp` / `obsProj_self_loss_ne_zero` / `obsProj_noninjective` / `misEstimate` / `misEstimate_fixes_reading` / `misEstimate_wrong` / `obsProj_chain_general`。CPL-OBS-01/02/03 的 witness 换成这些一般维定理（旧 toy 见证留 `witness_toy_previous`）；另六条 INT 链新增耦合文件（投影 2 边、时间 3、GR 2、数论 1、热力学 3、三侧面 3）。**未动 MetaModel.lean（仍 225 定理）与 lean_audit 279 基线；新文件单独计、不混入旧数字。**
 - **L4（authority 面，半落地）**：新增 [authority_registry.json](audit/contract/authority_registry.json)（AUTHORITY/1，19 条权威：Einstein/Carroll/Millikan/Lee-Yang/Wu/F-G/Kuramoto/Strogatz/Landauer/Bennett/Jaynes/Unruh/Crispino/Bell/CHSH/Horodecki/N&C/RT/ER=EPR/Jacobson/Mattingly；每条 URL + 级别 + 坐标 + match_keys + **本地 SOURCES 文件 sha256 锚**）；[authority_coverage.json](audit/contract/authority_coverage.json)：authority-flagged 引用 42 条，匹配到注册表 29，**13 条未匹配**（如 Arnold、Cover-Thomas、Preskill、Mashhoon、Wald/MTW、Bourbaki、Archimedes、Regge——引用里有、SOURCES 索引没单列，如实列缺口）。**original_sha256 = null / sha256_status = not_local_unverified**：原文不在本地，未校验原件 sha。
-- **还没做**：experiment 面仍空（0 契约带 experiment face；audit/nl_test_numeric.json 的数值测试未登记进任何契约）；13 条 authority 引用未入注册表；层 S 形状索引是启发式语法索引（不是语义等价）；无真实状态翻转演练；open/blocked 假设节点不作耦合端点——端点必须 proven，故这些链只连了 proven 那部分。
+- **L4 experiment 面（已挂）**：`experiment_registry.json`（EXPERIMENT/1，9 条 NL-01..NL-09 数值/穷举测试，is_proof=false，source_sha256=audit/nl_test_numeric.json）挂到 8 条契约的 faces（kind=experiment, status=available, artifact=audit/nl_test_numeric.json#NL-xx）：S1-phase、YU-cut-orthant、YU-lossy-approx、REL-circle-method-closure、S5-entropy-max、R-ln2-bridge、EXT-lorentz、HYP-general-to-special。`validate_experiment.py` PASS。
+- **真重蒸馏演练 R-20261218-01 已做（真实状态变更）**：`U3-general-equation` 由 `blocked`（kind hypothesis）**改判为 `falsified`**（kind rejected）；触发=BridgeLn2 `loss_not_reading_entropy` 反例；影响闭包=仅自身；`reclassification` 留 from/to/trigger；scope.regime candidate→withdrawn。计数 blocked 5→4、falsified 3→4。见 [reevidence_drill_R-01_20261218.md](audit/contract/reevidence_drill_R-01_20261218.md)。
+- **还没做**：13 条 authority 引用未入注册表；层 S 形状索引是启发式语法索引（不是语义等价）；无真实状态翻转演练；open/blocked 假设节点不作耦合端点——端点必须 proven，故这些链只连了 proven 那部分。
 
 原计划表（P1–P6）保留如下：
 

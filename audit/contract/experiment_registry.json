@@ -1,0 +1,138 @@
+{
+ "schema": "EXPERIMENT/1",
+ "date": "2026-12-18",
+ "note": "L4 experiment 面：audit/nl_test_numeric.json 的 9 条数值/穷举测试登记；is_proof=false（只检验量词/常数/边界，不作证明）。",
+ "source": "audit/nl_test_numeric.json",
+ "source_sha256": "57ca2bd831d585e6b2f6fce59a808e84ca9377f0053699d4947d43dd09cd9634",
+ "count": 9,
+ "entries": [
+  {
+   "id": "NL-01",
+   "claim": "同频⇒相位差恒定；异频⇒某一时刻相位差达到 π",
+   "method": "解析求解 + 代值",
+   "verdict": "解析成立（确定性结论；不是统计错误）",
+   "contract_refs": [
+    "S1-phase"
+   ],
+   "note": "同频谱/相位差——相位差恒定⟺ω₁=ω₂ 的数值核对；异频到达 π 的时刻",
+   "artifact": "audit/nl_test_numeric.json#NL-01",
+   "source_sha256": "57ca2bd831d585e6b2f6fce59a808e84ca9377f0053699d4947d43dd09cd9634",
+   "kind": "numeric_test",
+   "is_proof": false
+  },
+  {
+   "id": "NL-02",
+   "claim": "行波 = 两个同频驻波叠加",
+   "method": "1000 组随机实数，比较 sin(kx−ωt) 与 sin(kx)cosωt−cos(kx)sinωt",
+   "verdict": "成立（Mathlib Real.sin_sub）",
+   "contract_refs": [
+    "S1-phase"
+   ],
+   "note": "和角公式 sin(kx−ωt)=sin(kx)cosωt−cos(kx)sinωt 的数值核对",
+   "artifact": "audit/nl_test_numeric.json#NL-02",
+   "source_sha256": "57ca2bd831d585e6b2f6fce59a808e84ca9377f0053699d4947d43dd09cd9634",
+   "kind": "numeric_test",
+   "is_proof": false
+  },
+  {
+   "id": "NL-03",
+   "claim": "n 根正交轴切 2^n 卦限：两两不交、每个坐标非零点恰属一个",
+   "method": "n=2..6 穷举符号向量（共 4+8+16+32+64）+ 每 n 200 个采样点；另测坐标零点",
+   "verdict": "在 x_i≠0 上成立；坐标超平面上的点不被开卦限覆盖（a.e. 覆盖，不是全空间覆盖）",
+   "contract_refs": [
+    "YU-cut-orthant"
+   ],
+   "note": "n 轴 2ⁿ 卦限两两不交+坐标全非零覆盖；坐标零点不属任何开卦限（a.e. 覆盖）",
+   "artifact": "audit/nl_test_numeric.json#NL-03",
+   "source_sha256": "57ca2bd831d585e6b2f6fce59a808e84ca9377f0053699d4947d43dd09cd9634",
+   "kind": "numeric_test",
+   "is_proof": false
+  },
+  {
+   "id": "NL-04",
+   "claim": "弦<弧，差距恒正；但「误差每步」是哪个量、缩小率是多少要分开",
+   "method": "double 精度 n=2..16 计算单弦差 g_n=2π/2^n−2sin(π/2^n)、总周长亏 2π−2^n·(2sin(π/2^n))、内接正 2^n 边形面积亏 π−(2^n/2)sin(2π/2^n)，看相邻 n 比",
+   "verdict": "单弦差→1/8；总周长亏/面积亏→1/4；都不是 E_n 的 1/2。三句人读话各自有对象，混用会错。",
+   "contract_refs": [
+    "YU-lossy-approx",
+    "REL-circle-method-closure"
+   ],
+   "note": "弦<弧；单弦差→1/8、周长/面积亏→1/4，与 E_n 的 1/2 分开",
+   "artifact": "audit/nl_test_numeric.json#NL-04",
+   "source_sha256": "57ca2bd831d585e6b2f6fce59a808e84ca9377f0053699d4947d43dd09cd9634",
+   "kind": "numeric_test",
+   "is_proof": false
+  },
+  {
+   "id": "NL-05",
+   "claim": "Σ_{n<N}(1/2)^{n+1}=1−2^{-N}，N→∞ 收敛 1",
+   "method": "Fraction 精确求和 N=10,100",
+   "verdict": "成立（有理数精确）",
+   "contract_refs": [
+    "REL-circle-method-closure"
+   ],
+   "note": "Σ(1/2)^(n+1)=1−2^-N 有理精确",
+   "artifact": "audit/nl_test_numeric.json#NL-05",
+   "source_sha256": "57ca2bd831d585e6b2f6fce59a808e84ca9377f0053699d4947d43dd09cd9634",
+   "kind": "numeric_test",
+   "is_proof": false
+  },
+  {
+   "id": "NL-06",
+   "claim": "二点均匀分布熵=ln2；半宽/半损失一次=log2",
+   "method": "数值 + Fraction",
+   "verdict": "两个标准事实分别成立：Shannon/Bell 二点熵=ln2；把误差减半⇒对数减少 ln2（即 1 bit）。「投影损失这个几何级数=量子纠缠熵」仍需定义映射，不能由两者都=ln2 推出",
+   "contract_refs": [
+    "S5-entropy-max",
+    "R-ln2-bridge"
+   ],
+   "note": "二点均匀熵=ln2；误差减半=ln2；但「几何级数=纠缠熵」仍需定义映射",
+   "artifact": "audit/nl_test_numeric.json#NL-06",
+   "source_sha256": "57ca2bd831d585e6b2f6fce59a808e84ca9377f0053699d4947d43dd09cd9634",
+   "kind": "numeric_test",
+   "is_proof": false
+  },
+  {
+   "id": "NL-07",
+   "claim": "Lorentz boost 保 s²=t²−x²",
+   "method": "1000 组随机实数 rapidity 参数，误差上界",
+   "verdict": "成立（Mathlib Real.cosh_sq_sub_sinh_sq；MR7）",
+   "contract_refs": [
+    "EXT-lorentz"
+   ],
+   "note": "Lorentz boost 保 s²=t²−x² 数值核对（Mathlib cosh²−sinh²=1）",
+   "artifact": "audit/nl_test_numeric.json#NL-07",
+   "source_sha256": "57ca2bd831d585e6b2f6fce59a808e84ca9377f0053699d4947d43dd09cd9634",
+   "kind": "numeric_test",
+   "is_proof": false
+  },
+  {
+   "id": "NL-08",
+   "claim": "速度合成 compose(tanh u, tanh v)=tanh(u+v)",
+   "method": "1000 组随机实数",
+   "verdict": "成立（MR1）",
+   "contract_refs": [
+    "EXT-lorentz"
+   ],
+   "note": "速度合成 tanh 相加的数值核对",
+   "artifact": "audit/nl_test_numeric.json#NL-08",
+   "source_sha256": "57ca2bd831d585e6b2f6fce59a808e84ca9377f0053699d4947d43dd09cd9634",
+   "kind": "numeric_test",
+   "is_proof": false
+  },
+  {
+   "id": "NL-09",
+   "claim": "Collatz：检验小范围（只作有限实验，不作证明）",
+   "method": "n=1..10000，上限 1000 步",
+   "verdict": "有限样本全到 1；不能推出对所有 n 成立。MR20-35 只有一步/模运算引理。",
+   "contract_refs": [
+    "HYP-general-to-special"
+   ],
+   "note": "Collatz n=1..10000 有限样本全到 1；不能推出对所有 n 成立",
+   "artifact": "audit/nl_test_numeric.json#NL-09",
+   "source_sha256": "57ca2bd831d585e6b2f6fce59a808e84ca9377f0053699d4947d43dd09cd9634",
+   "kind": "numeric_test",
+   "is_proof": false
+  }
+ ]
+}

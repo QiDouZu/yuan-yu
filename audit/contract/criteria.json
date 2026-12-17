@@ -5,9 +5,9 @@
  "definition": "判据 = proven 条目 + 六件套 (P 命题 / H 假设 / R 范围 / F 证伪 / L Lean 坐标 / S 来源)",
  "total_proven": 34,
  "non_proven_not_carded": {
-  "blocked": 5,
+  "blocked": 4,
   "open": 7,
-  "falsified": 3
+  "falsified": 4
  },
  "cards": [
   {

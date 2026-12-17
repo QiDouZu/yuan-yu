@@ -10,9 +10,9 @@
   "coupling_edges": 19,
   "by_status": {
    "proven": 34,
-   "blocked": 5,
+   "blocked": 4,
    "open": 7,
-   "falsified": 3
+   "falsified": 4
   }
  },
  "nodes": [
@@ -832,17 +832,16 @@
   },
   {
    "id": "U3-general-equation",
-   "kind": "hypothesis",
-   "status": "blocked",
+   "kind": "rejected",
+   "status": "falsified",
    "blocker": "coverage_gap",
    "claim": "我以为 投影损失=纠缠熵=面积（一般无条件等式，位置假设）",
    "corpus_class": [
-    "hypothesis",
-    "research_note",
-    "conjecture",
-    "lean_proof"
+    "retraction_record",
+    "lean_proof",
+    "research_note"
    ],
-   "scope_regime": "candidate",
+   "scope_regime": "withdrawn",
    "has_criteria_card": false,
    "theorem_names": [],
    "lean_raw": null,

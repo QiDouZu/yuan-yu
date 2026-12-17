@@ -12,16 +12,16 @@
   "research_note": 43,
   "authority": 24,
   "lean_proof": 45,
-  "hypothesis": 14,
-  "conjecture": 5,
-  "retraction_record": 3
+  "hypothesis": 13,
+  "conjecture": 4,
+  "retraction_record": 4
  },
  "by_regime": {
   "exact": 11,
   "toy": 21,
   "conditional": 2,
-  "candidate": 12,
-  "withdrawn": 3
+  "candidate": 11,
+  "withdrawn": 4
  },
  "rows": [
   {
@@ -786,23 +786,21 @@
   },
   {
    "id": "U3-general-equation",
-   "kind": "hypothesis",
-   "status": "blocked",
+   "kind": "rejected",
+   "status": "falsified",
    "blocker": "coverage_gap",
    "corpus_class": [
-    "hypothesis",
-    "research_note",
-    "conjecture",
-    "lean_proof"
+    "retraction_record",
+    "lean_proof",
+    "research_note"
    ],
-   "regime": "candidate",
-   "domain": "toy 读数熵=ln2 已证；一般无条件等式有反例（经典信息损失 0≠ln2，BridgeLn2）",
-   "outside": "需先钉损失定义（读数熵 vs 信息损失）并补共同模型；RT 非已证",
+   "regime": "withdrawn",
+   "domain": "被证伪的一般无条件等式『投影损失=纠缠熵=面积』（原 blocked 位置假设）；反例：经典信息损失=0≠读数熵 ln2（BridgeLn2）",
+   "outside": "不得作一般定理引用；缩到读数熵定义见 R-ln2-bridge；全息 RT 未证",
    "origins": [
-    "hypothesis",
-    "research",
-    "conjecture",
-    "lean"
+    "retraction",
+    "lean",
+    "research"
    ],
    "anchor": "总账 U3:47",
    "n_evidence": 5,

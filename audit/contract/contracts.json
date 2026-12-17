@@ -48,6 +48,22 @@
      "exit": null,
      "completable": false,
      "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-01",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-02",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
     }
    ],
    "completion": {
@@ -379,6 +395,14 @@
      "exit": null,
      "completable": false,
      "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-06",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
     }
    ],
    "completion": {
@@ -695,6 +719,14 @@
      "kind": "authority",
      "status": "available",
      "artifact": "N&C §2.4.3 偏迹/Bell",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-06",
      "exit": null,
      "completable": false,
      "completion_path": ""
@@ -1480,6 +1512,14 @@
      "exit": null,
      "completable": false,
      "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-03",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
     }
    ],
    "completion": {
@@ -1569,6 +1609,14 @@
      "kind": "falsification",
      "status": "available",
      "artifact": "NL-04：单弦差1/8 总周长亏1/4 不同误差",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-04",
      "exit": null,
      "completable": false,
      "completion_path": ""
@@ -2065,6 +2113,22 @@
      "kind": "falsification",
      "status": "available",
      "artifact": "总账 P6/P7:20-21",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-07",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-08",
      "exit": null,
      "completable": false,
      "completion_path": ""
@@ -3000,7 +3064,7 @@
   },
   {
    "id": "U3-general-equation",
-   "kind": "hypothesis",
+   "kind": "rejected",
    "claim": "我以为 投影损失=纠缠熵=面积（一般无条件等式，位置假设）",
    "assumptions": [
     "待定义损失泛函/熵/偏迹/共同模型",
@@ -3016,11 +3080,11 @@
     "condition": "同模型熵与投影量不等/不等比例（BridgeLn2 经典信息损失=0 反例已证）；RT AdS/CFT 计算失败",
     "refutable": true
    },
-   "status": "blocked",
+   "status": "falsified",
    "blocker": {
     "kind": "coverage_gap",
-    "detail": "一般等式需钉损失定义：定义(A)读数熵+共同模型可成立；定义(B)信息损失关联时=0≠ln2（反例）。分界已证（u3_loss_functional_verified）",
-    "discharge_path": "缩到读数熵定义(R-ln2-bridge) 或 补损失泛函+共同模型；全息 RT 非已证"
+    "detail": "真重蒸馏改判 R-20261218-01：原 blocked/coverage_gap；触发=BridgeLn2 loss_not_reading_entropy 反例（经典信息损失 0 ≠ 读数熵 ln2）。一般无条件等式（定义 B 信息损失下）被证伪。",
+    "discharge_path": "已改判 falsified；保留为撤回记录；缩声称到读数熵定义见 R-ln2-bridge。"
    },
    "evidence": [
     "总账 U3:47",
@@ -3078,22 +3142,20 @@
     "YU-spacetime-default"
    ],
    "corpus_class": [
-    "hypothesis",
-    "research_note",
-    "conjecture",
-    "lean_proof"
+    "retraction_record",
+    "lean_proof",
+    "research_note"
    ],
    "scope": {
-    "regime": "candidate",
-    "domain": "toy 读数熵=ln2 已证；一般无条件等式有反例（经典信息损失 0≠ln2，BridgeLn2）",
-    "outside": "需先钉损失定义（读数熵 vs 信息损失）并补共同模型；RT 非已证"
+    "regime": "withdrawn",
+    "domain": "被证伪的一般无条件等式『投影损失=纠缠熵=面积』（原 blocked 位置假设）；反例：经典信息损失=0≠读数熵 ln2（BridgeLn2）",
+    "outside": "不得作一般定理引用；缩到读数熵定义见 R-ln2-bridge；全息 RT 未证"
    },
    "provenance": {
     "origins": [
-     "hypothesis",
-     "research",
-     "conjecture",
-     "lean"
+     "retraction",
+     "lean",
+     "research"
     ],
     "anchor": "总账 U3:47",
     "evidence_indices": [
@@ -3105,7 +3167,27 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "reclassification": {
+    "drill_id": "R-20261218-01",
+    "date": "2026-12-18",
+    "from": {
+     "kind": "hypothesis",
+     "status": "blocked",
+     "blocker_kind": "coverage_gap"
+    },
+    "to": {
+     "kind": "rejected",
+     "status": "falsified"
+    },
+    "trigger": "BridgeLn2.loss_not_reading_entropy（exit 0）：classical_info_loss = 0 ≠ marginal_entropy = ln2；definition(B) 信息损失下一般无条件等式被反例证伪",
+    "procedure": "PLAN §3.E 重蒸馏规程：触发→依赖闭包影响面→动作→留痕",
+    "decided_by": "阿深 (DSH agent) · 2026-12-18",
+    "impact_closure": [
+     "U3-general-equation"
+    ],
+    "note": "原 blocked/coverage_gap 记录保留在 from；改判后作为撤回记录，不删经验。"
+   }
   },
   {
    "id": "HEB-struct-coupling",
@@ -3598,6 +3680,14 @@
      "exit": null,
      "completable": false,
      "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-09",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
     }
    ],
    "completion": {
@@ -3929,6 +4019,22 @@
      "kind": "falsification",
      "status": "available",
      "artifact": "误差=0等价反例/推动不耦合/维度不增",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-04",
+     "exit": null,
+     "completable": false,
+     "completion_path": ""
+    },
+    {
+     "kind": "experiment",
+     "status": "available",
+     "artifact": "audit/nl_test_numeric.json#NL-05",
      "exit": null,
      "completable": false,
      "completion_path": ""

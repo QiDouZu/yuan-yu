@@ -1,6 +1,7 @@
 # 重蒸馏演练记录（P5 · 2026-12-18）
 
 > 依据 PLAN §3.E 重蒸馏规程：触发 → 影响面（依赖闭包）→ 动作 → 留痕；验收：有触发/影响面/动作/留痕，重跑 validator PASS。
+> 后续（同日）：真实状态变更演练见 reevidence_drill_R-01_20261218.md（U3-general-equation blocked→falsified）。
 > 本轮是**桌面演练（dry run）**：不伪造状态翻转；结论是「复核后维持原判」。
 
 ## 案例 A：REJ-loss-entropy-general（falsified）
