@@ -1,0 +1,166 @@
+{
+ "schema": "YUANYU-NL-TEST/1",
+ "method": "数值/穷举测试（非 Lean 证明；仅用来检验自然语言口径的量词、常数与边界）",
+ "results": [
+  {
+   "test": "NL-01",
+   "claim": "同频⇒相位差恒定；异频⇒某一时刻相位差达到 π",
+   "method": "解析求解 + 代值",
+   "result": {
+    "same_freq_diff_constant": true,
+    "mismatch_diff_examples": [
+     1.2,
+     0.6,
+     0.0,
+     -4.8
+    ],
+    "t_star_reaches_pi": -1.6179938779914942,
+    "phase_at_t_star": 3.14159265359
+   },
+   "verdict": "解析成立（确定性结论；不是统计错误）"
+  },
+  {
+   "test": "NL-02",
+   "claim": "行波 = 两个同频驻波叠加",
+   "method": "1000 组随机实数，比较 sin(kx−ωt) 与 sin(kx)cosωt−cos(kx)sinωt",
+   "result": {
+    "max_abs_error": 3.219646771412954e-15
+   },
+   "verdict": "成立（Mathlib Real.sin_sub）"
+  },
+  {
+   "test": "NL-03",
+   "claim": "n 根正交轴切 2^n 卦限：两两不交、每个坐标非零点恰属一个",
+   "method": "n=2..6 穷举符号向量（共 4+8+16+32+64）+ 每 n 200 个采样点；另测坐标零点",
+   "result": {
+    "per_n": {
+     "2": {
+      "sign_vectors": 4,
+      "one_and_only_one_orthant": true
+     },
+     "3": {
+      "sign_vectors": 8,
+      "one_and_only_one_orthant": true
+     },
+     "4": {
+      "sign_vectors": 16,
+      "one_and_only_one_orthant": true
+     },
+     "5": {
+      "sign_vectors": 32,
+      "one_and_only_one_orthant": true
+     },
+     "6": {
+      "sign_vectors": 64,
+      "one_and_only_one_orthant": true
+     }
+    },
+    "boundary_example": {
+     "n": 3,
+     "x": [
+      1,
+      0,
+      -2
+     ],
+     "in_any_open_orthant": false
+    }
+   },
+   "verdict": "在 x_i≠0 上成立；坐标超平面上的点不被开卦限覆盖（a.e. 覆盖，不是全空间覆盖）"
+  },
+  {
+   "test": "NL-04",
+   "claim": "弦<弧，差距恒正；但「误差每步」是哪个量、缩小率是多少要分开",
+   "method": "double 精度 n=2..16 计算单弦差 g_n=2π/2^n−2sin(π/2^n)、总周长亏 2π−2^n·(2sin(π/2^n))、内接正 2^n 边形面积亏 π−(2^n/2)sin(2π/2^n)，看相邻 n 比",
+   "result": {
+    "single_chord_gap_ratio_near": 0.125,
+    "total_perimeter_deficit_ratio_near": 0.25,
+    "area_deficit_ratio_near": 0.25,
+    "n": 14,
+    "table_tail": [
+     {
+      "n": 10,
+      "single_gap": 9.625610612393198e-09,
+      "total_perimeter_deficit": 9.856625267090635e-06,
+      "area_deficit": 1.971322270177822e-05
+     },
+     {
+      "n": 11,
+      "single_gap": 1.203201751339561e-09,
+      "total_perimeter_deficit": 2.464157186743421e-06,
+      "area_deficit": 4.9283126335453176e-06
+     },
+     {
+      "n": 12,
+      "single_gap": 1.5040023219892174e-10,
+      "total_perimeter_deficit": 6.160393510867834e-07,
+      "area_deficit": 1.2320785933717104e-06
+     },
+     {
+      "n": 13,
+      "single_gap": 1.8800029458546086e-11,
+      "total_perimeter_deficit": 1.5400984132440954e-07,
+      "area_deficit": 3.080196755433917e-07
+     },
+     {
+      "n": 14,
+      "single_gap": 2.350003709423315e-12,
+      "total_perimeter_deficit": 3.8502460775191594e-08,
+      "area_deficit": 7.700492066220477e-08
+     }
+    ]
+   },
+   "verdict": "单弦差→1/8；总周长亏/面积亏→1/4；都不是 E_n 的 1/2。三句人读话各自有对象，混用会错。"
+  },
+  {
+   "test": "NL-05",
+   "claim": "Σ_{n<N}(1/2)^{n+1}=1−2^{-N}，N→∞ 收敛 1",
+   "method": "Fraction 精确求和 N=10,100",
+   "result": {
+    "N10": "1023/1024",
+    "N100_equals_1_minus_2pow": true
+   },
+   "verdict": "成立（有理数精确）"
+  },
+  {
+   "test": "NL-06",
+   "claim": "二点均匀分布熵=ln2；半宽/半损失一次=log2",
+   "method": "数值 + Fraction",
+   "result": {
+    "half_entropy": 0.6931471805599453,
+    "ln2": 0.6931471805599453,
+    "log_E_n_over_Enplus1": 0.6931471805599453
+   },
+   "verdict": "两个标准事实分别成立：Shannon/Bell 二点熵=ln2；把误差减半⇒对数减少 ln2（即 1 bit）。「投影损失这个几何级数=量子纠缠熵」仍需定义映射，不能由两者都=ln2 推出"
+  },
+  {
+   "test": "NL-07",
+   "claim": "Lorentz boost 保 s²=t²−x²",
+   "method": "1000 组随机实数 rapidity 参数，误差上界",
+   "result": {
+    "max_abs_error": 4.8183679268731794e-14
+   },
+   "verdict": "成立（Mathlib Real.cosh_sq_sub_sinh_sq；MR7）"
+  },
+  {
+   "test": "NL-08",
+   "claim": "速度合成 compose(tanh u, tanh v)=tanh(u+v)",
+   "method": "1000 组随机实数",
+   "result": {
+    "max_abs_error": 4.052314039881821e-15
+   },
+   "verdict": "成立（MR1）"
+  },
+  {
+   "test": "NL-09",
+   "claim": "Collatz：检验小范围（只作有限实验，不作证明）",
+   "method": "n=1..10000，上限 1000 步",
+   "result": {
+    "tested": 10000,
+    "all_reached_1_within_1000": true,
+    "max_steps": 261,
+    "argmax_n": 6171
+   },
+   "verdict": "有限样本全到 1；不能推出对所有 n 成立。MR20-35 只有一步/模运算引理。"
+  }
+ ]
+}

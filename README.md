@@ -7,7 +7,7 @@
 
 **保留：多数人读推导是有效的标准数学/物理事实（割圆递推、行波=驻波、锁相⟺同频、Lorentz 保 s²、速度合成=tanh 加法、四元数范数同态、投影勾股、离散散度定理等），并逐条接入「人读推导→Lean形态→Mathlib锚点」的过程证据链；保留一个严格的读法词典与两个精确计算件。撤回：把标准结果升格为「唯一原语/五态定理/统一理论」的越界说法、AI 复述造成的错配（同构 vs 互补、43 文件全编译等），以及与 OpenAI 类比的经验验证和产品化宣称。**
 
-## 先读这六份（当前口径）
+## 先读这七份（当前口径）
 
 | 文件 | 内容 |
 |---|---|
@@ -15,6 +15,7 @@
 | [audit/DICTIONARY.md](audit/DICTIONARY.md) | 「元语」词 → 标准数学/物理 的逐项对照与裁决 |
 | [audit/REVIEW.md](audit/REVIEW.md) | 全量审计报告：证据、实测、缺陷与 v2 改动 |
 | [audit/PROCESS_CHAIN.md](audit/PROCESS_CHAIN.md) | **过程证据链**：每条 theorem 的人读推导、Lean 形态、实际策略与 Mathlib/标准锚点；以及 G1–G8 未闭合桥 |
+| [audit/NL_TEST_REPORT.md](audit/NL_TEST_REPORT.md) | **人读口径数值测试 + 文献补全**：对同频/锁相、行波、卦限边界、弦弧差率（1/8 vs 1/4）、信息 bit、Lorentz、Collatz 的逐条测试与外部文献/Mathlib 锚点 |
 | [audit/AUDIT.md](audit/AUDIT.md) | 逐文件分级、证明形态统计（自动生成） |
 | [audit/THEOREMS.md](audit/THEOREMS.md) | 全部 264 条 theorem 的逐条陈述/位置/证明形态 |
 
