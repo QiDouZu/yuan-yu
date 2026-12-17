@@ -1,0 +1,15 @@
+{
+ "gate": "audit-gate/v1",
+ "seen": 4200,
+ "accepted": 4000,
+ "intercepted": 200,
+ "reason_hist": {
+  "missing_or_empty:scope": 40,
+  "missing_or_empty:falsification.condition": 40,
+  "refutable!=true": 40,
+  "missing_or_empty:evidence.source": 40,
+  "missing_or_empty:assumptions": 40
+ },
+ "accepted_sha256": "46700a6a691a6bfd24fc58de8b1b4552ffe9bc31dd1605e39cf678cdde0af827",
+ "intercepted_sha256": "abaa088e2c0a087353f9a4484e93e740c4998ace68f1e6bc72097be968be295b"
+}

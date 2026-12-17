@@ -1,0 +1,11 @@
+{
+ "holdout_n": 1000,
+ "fidelity_agreement_with_teacher": 0.924,
+ "n_correct": 924,
+ "n_rules": 51,
+ "traceable_rate": 1.0,
+ "support_ids_are_accepted_train": 1.0,
+ "support_provenance_rate": 1.0,
+ "holdout_scope": "AUD-HE-*，训练未见（训练只用 AUD-TR-*）",
+ "fidelity_note": "与教师标签一致率；无独立真值，不能称准确率"
+}

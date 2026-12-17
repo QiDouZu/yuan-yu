@@ -1,0 +1,7 @@
+{
+ "teacher_version": "teacher-mlp-3-16-4-s20261218",
+ "weights_sha256": "646e648a339aee17ebd9bfbfb5e8fc247468330a10e801f5ef0c611d83187dbc",
+ "train_n": 3000,
+ "holdout_n": 1000,
+ "raw_n": 200
+}
