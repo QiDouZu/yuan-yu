@@ -2,9 +2,9 @@
 
 > 证据等级：解析器实测（对 lean_audit 全部文件跑 `tools/build_ledger.py`）；编译结果另见 `audit/COMPILE.md`。
 
-- 文件数：78；theorem 数：271；active：249；deprecated：22
-- 分级（沿用现有口径）：银级 151 条；铜级 22 条；金级 8 条；核心互指 33 条；银级（补录） 57 条
-- 证明形态（关键词自动分类，粗筛）：机械闭合 120 条；重写/引用 78 条；结构化推导 48 条；定义重言 25 条
+- 文件数：79；theorem 数：279；active：257；deprecated：22
+- 分级（沿用现有口径）：银级 159 条；铜级 22 条；金级 8 条；核心互指 33 条；银级（补录） 57 条
+- 证明形态（关键词自动分类，粗筛）：机械闭合 121 条；重写/引用 83 条；结构化推导 50 条；定义重言 25 条
 - 读法：`定义重言`=只靠 rfl 或定义即成立；`机械闭合`=只调用 simp/ring/omega/norm_num 等；`重写/引用`=rw/exact 等引用已有引理；`结构化推导`=含 induction/cases/have/calc/refine 等。自动分类是保守下界，人工复核以逐条 `proof` 字段为准。
 
 ## 文件级汇总
@@ -89,3 +89,4 @@
 | lean_audit/Telescope.lean | 银级 | active | 2 | 重写/引用（rw+simp+omega） 1；重写/引用（rw+omega） 1 | 列表望远镜求和 |
 | lean_audit/V2_ReDerivation.lean | 银级 | active | 9 | 重写/引用（ring+unfold） 2；重写/引用（simp+ring+ext） 1；机械闭合（constructor+norm_num） 1；结构化推导（calc+have） 1；机械闭合（field_simp+simp） 1；定义重言（rfl/无策略） 1；重写/引用（rw+ring+unfold） 1；重写/引用（rw+ring） 1 | v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节） |
 | lean_audit/V3_IntermediateLinks.lean | 银级 | active | 7 | 重写/引用（simp+ext） 2；机械闭合（ring+simp） 2；机械闭合（norm_num） 1；机械闭合（constructor+norm_num） 1；定义重言（rfl/无策略） 1 | v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。 |
+| lean_audit/V4_RelativeFrequency.lean | 银级 | active | 8 | 重写/引用（ring+unfold） 4；重写/引用（linarith+unfold+constructor+intro） 1；机械闭合（intro+ring） 1；结构化推导（calc） 2 | v4 相对频率内核：相对频率差平移不变；同频无相位漂移；四维波矢 Lorentz boost 保 ω²−k²；光速 Doppler=e^{−u}。新增。 |

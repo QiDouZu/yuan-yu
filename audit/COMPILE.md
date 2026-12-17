@@ -98,6 +98,11 @@
 - 文件：`lean_audit/V3_IntermediateLinks.lean`；同一 Lean 4.36.0 + Mathlib 环境，单独运行，**exit 0，无 error/无 warning**。
 - 内容：7 条 theorem（diagProj_idem、diagProj_orthogonal、pythagoras_diag、skewProj_idem、skewProj_not_orthogonal、skewProj_expands_norm2、idem_add_decomp）。
 
+## 2c. v4 相对频率文件
+
+- 文件：`lean_audit/V4_RelativeFrequency.lean`；同一 Lean 4.36.0 + Mathlib 环境，单独运行，**exit 0，无 error/无 warning**。
+- 内容：8 条 theorem（relDiff_shift_invariant、relDiff_zero_iff、phase_diff_drift、same_freq_no_drift、wave_boost_preserves_dispersion、lightlike_doppler、lightlike_doppler_exp、gauge_invariant_is_relDiff）。
+
 ## 3. 边界
 
 - 这是本地环境实测；GitHub 远端快照没有在本次重新编译（远端缺 twin-brain/ 等文件且版本旧）。

@@ -1628,3 +1628,51 @@
 - 陈述：`{V : Type*} [AddCommGroup V] (P : V → V) (x : V) : P x + (x - P x) = x`
 - 策略：rfl/term
 
+## `V4_RelativeFrequency::relDiff_shift_invariant`（银级 · active）
+- 位置：`lean_audit/V4_RelativeFrequency.lean:26`
+- 形态：重写/引用（ring+unfold）
+- 陈述：`(g w1 w2 : ℝ) : relDiff (w1 + g) (w2 + g) = relDiff w1 w2`
+- 策略：ring, unfold
+
+## `V4_RelativeFrequency::relDiff_zero_iff`（银级 · active）
+- 位置：`lean_audit/V4_RelativeFrequency.lean:30`
+- 形态：重写/引用（linarith+unfold+constructor+intro）
+- 陈述：`(w1 w2 : ℝ) : relDiff w1 w2 = 0 ↔ w1 = w2`
+- 策略：linarith, unfold, constructor, intro
+
+## `V4_RelativeFrequency::phase_diff_drift`（银级 · active）
+- 位置：`lean_audit/V4_RelativeFrequency.lean:34`
+- 形态：重写/引用（ring+unfold）
+- 陈述：`(w1 w2 p1 p2 t : ℝ) : (w1 * t + p1) - (w2 * t + p2) = relDiff w1 w2 * t + (p1 - p2)`
+- 策略：ring, unfold
+
+## `V4_RelativeFrequency::same_freq_no_drift`（银级 · active）
+- 位置：`lean_audit/V4_RelativeFrequency.lean:38`
+- 形态：机械闭合（intro+ring）
+- 陈述：`(w p1 p2 : ℝ) : ∀ t : ℝ, (w * t + p1) - (w * t + p2) = p1 - p2`
+- 策略：ring, intro
+
+## `V4_RelativeFrequency::wave_boost_preserves_dispersion`（银级 · active）
+- 位置：`lean_audit/V4_RelativeFrequency.lean:47`
+- 形态：结构化推导（calc）
+- 陈述：`(u w k : ℝ) : (boostW u w k)^2 - (boostK u w k)^2 = w^2 - k^2`
+- 策略：rw, ring, unfold, calc
+
+## `V4_RelativeFrequency::lightlike_doppler`（银级 · active）
+- 位置：`lean_audit/V4_RelativeFrequency.lean:56`
+- 形态：重写/引用（ring+unfold）
+- 陈述：`(u w : ℝ) : boostW u w w = w * (Real.cosh u - Real.sinh u)`
+- 策略：ring, unfold
+
+## `V4_RelativeFrequency::lightlike_doppler_exp`（银级 · active）
+- 位置：`lean_audit/V4_RelativeFrequency.lean:61`
+- 形态：结构化推导（calc）
+- 陈述：`(u w : ℝ) : boostW u w w = w * Real.exp (-u)`
+- 策略：rw, ring, unfold, calc
+
+## `V4_RelativeFrequency::gauge_invariant_is_relDiff`（银级 · active）
+- 位置：`lean_audit/V4_RelativeFrequency.lean:68`
+- 形态：重写/引用（ring+unfold）
+- 陈述：`(g w1 w2 : ℝ) : (w1 + g) - (w2 + g) = relDiff w1 w2`
+- 策略：ring, unfold
+

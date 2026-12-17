@@ -1,26 +1,26 @@
 {
  "schema": "YUANYU-AUDIT-LEDGER/2",
- "generated_utc": "2026-12-17T06:35:07+00:00",
+ "generated_utc": "2026-12-17T06:45:44+00:00",
  "method": "静态解析 lean_audit/*.lean 的 theorem 块；tactics 为关键词匹配；不替代 Lean 编译。",
  "counts": {
-  "lean_files": 78,
-  "theorems": 271,
+  "lean_files": 79,
+  "theorems": 279,
   "examples": 13,
   "by_tier": {
-   "银级": 151,
+   "银级": 159,
    "铜级": 22,
    "金级": 8,
    "核心互指": 33,
    "银级（补录）": 57
   },
   "by_status": {
-   "active": 249,
+   "active": 257,
    "deprecated": 22
   },
   "by_proof_form": {
-   "机械闭合": 120,
-   "重写/引用": 78,
-   "结构化推导": 48,
+   "机械闭合": 121,
+   "重写/引用": 83,
+   "结构化推导": 50,
    "定义重言": 25
   }
  },
@@ -38,8 +38,8 @@
     "重写/引用（rw+simp+omega）": 2
    },
    "tactics": {
-    "simp": 3,
     "omega": 3,
+    "simp": 3,
     "rw": 2
    },
    "declared_lemmas": 3,
@@ -82,8 +82,8 @@
     "机械闭合（norm_num）": 2
    },
    "tactics": {
-    "field_simp": 2,
     "simp": 2,
+    "field_simp": 2,
     "norm_num": 2
    },
    "declared_lemmas": 2,
@@ -109,8 +109,8 @@
     "simp": 10,
     "omega": 18,
     "rw": 3,
-    "grind": 2,
     "have": 5,
+    "grind": 2,
     "exact": 1
    },
    "declared_lemmas": 1,
@@ -155,13 +155,13 @@
     "机械闭合（constructor+intro+linarith）": 1
    },
    "tactics": {
-    "field_simp": 1,
     "simp": 1,
+    "field_simp": 1,
     "norm_num": 3,
     "ring": 2,
-    "intro": 1,
+    "constructor": 1,
     "linarith": 1,
-    "constructor": 1
+    "intro": 1
    },
    "declared_lemmas": 2,
    "examples": 0
@@ -251,9 +251,9 @@
     "机械闭合（simp）": 1
    },
    "tactics": {
+    "omega": 4,
     "have": 3,
     "simp": 5,
-    "omega": 4,
     "rw": 1
    },
    "declared_lemmas": 3,
@@ -295,8 +295,8 @@
     "定义重言（rfl/无策略）": 2
    },
    "tactics": {
-    "simp": 6,
-    "omega": 6
+    "omega": 6,
+    "simp": 6
    },
    "declared_lemmas": 2,
    "examples": 0
@@ -345,8 +345,8 @@
     "have": 1,
     "rw": 1,
     "ring_nf": 3,
-    "field_simp": 1,
-    "nlinarith": 1
+    "nlinarith": 1,
+    "field_simp": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -435,8 +435,8 @@
     "机械闭合（simp）": 1
    },
    "tactics": {
-    "field_simp": 1,
-    "simp": 2
+    "simp": 2,
+    "field_simp": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -522,12 +522,12 @@
     "结构化推导（have+refine）": 1
    },
    "tactics": {
+    "refine": 1,
     "unfold": 1,
-    "exact": 1,
     "have": 1,
     "rw": 1,
-    "refine": 1,
-    "intro": 1
+    "intro": 1,
+    "exact": 1
    },
    "declared_lemmas": 9,
    "examples": 0
@@ -575,15 +575,15 @@
    },
    "tactics": {
     "ring": 3,
+    "refine": 1,
+    "apply": 2,
     "have": 2,
     "rw": 2,
-    "refine": 1,
-    "intro": 1,
-    "apply": 2,
     "simp": 1,
+    "intro": 1,
+    "norm_num": 1,
     "linarith": 1,
-    "exact": 1,
-    "norm_num": 1
+    "exact": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -667,9 +667,9 @@
     "机械闭合（exact）": 1
    },
    "tactics": {
-    "field_simp": 1,
     "have": 2,
     "rw": 4,
+    "field_simp": 1,
     "unfold": 2,
     "exact": 2
    },
@@ -695,9 +695,9 @@
    "tactics": {
     "ring": 3,
     "intro": 1,
-    "field_simp": 1,
-    "have": 1,
     "refine": 1,
+    "have": 1,
+    "field_simp": 1,
     "rw": 1
    },
    "declared_lemmas": 0,
@@ -719,14 +719,14 @@
     "重写/引用（rw+ring+norm_num）": 1
    },
    "tactics": {
-    "ring": 4,
-    "have": 2,
     "show": 1,
-    "rw": 3,
-    "field_simp": 2,
-    "intro": 1,
+    "ring": 4,
     "apply": 1,
-    "norm_num": 3
+    "have": 2,
+    "rw": 3,
+    "norm_num": 3,
+    "field_simp": 2,
+    "intro": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -746,8 +746,8 @@
     "重写/引用（rw+exact）": 1
    },
    "tactics": {
-    "rw": 3,
     "norm_num": 2,
+    "rw": 3,
     "exact": 1
    },
    "declared_lemmas": 0,
@@ -770,9 +770,9 @@
     "ring": 2,
     "have": 2,
     "rw": 2,
+    "linarith": 2,
     "field_simp": 1,
-    "calc": 2,
-    "linarith": 2
+    "calc": 2
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -793,17 +793,17 @@
    },
    "tactics": {
     "ring": 1,
-    "exact": 1,
     "have": 2,
     "rw": 2,
     "ring_nf": 1,
-    "field_simp": 1,
     "linarith": 2,
+    "field_simp": 1,
+    "exact": 1,
     "unfold": 1,
-    "intro": 1,
-    "nlinarith": 1,
+    "let": 1,
     "norm_num": 1,
-    "let": 1
+    "nlinarith": 1,
+    "intro": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -847,13 +847,13 @@
     "机械闭合（simp）": 1
    },
    "tactics": {
-    "exact": 1,
     "have": 1,
     "rw": 1,
+    "norm_num": 1,
+    "simp": 2,
     "field_simp": 1,
     "intro": 1,
-    "simp": 2,
-    "norm_num": 1
+    "exact": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -873,9 +873,9 @@
     "重写/引用（rw+norm_num）": 2
    },
    "tactics": {
-    "exact": 1,
     "have": 1,
     "rw": 3,
+    "exact": 1,
     "norm_num": 2
    },
    "declared_lemmas": 0,
@@ -896,9 +896,9 @@
     "重写/引用（rw）": 1
    },
    "tactics": {
+    "omega": 1,
     "have": 1,
-    "rw": 2,
-    "omega": 1
+    "rw": 2
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -917,11 +917,11 @@
     "结构化推导（have）": 2
    },
    "tactics": {
-    "field_simp": 1,
     "have": 2,
     "rw": 2,
-    "ring": 1,
-    "norm_num": 1
+    "field_simp": 1,
+    "norm_num": 1,
+    "ring": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -946,9 +946,9 @@
    "tactics": {
     "rw": 1,
     "simp": 1,
-    "simpa": 1,
-    "have": 1,
     "let": 1,
+    "have": 1,
+    "simpa": 1,
     "exact": 1
    },
    "declared_lemmas": 0,
@@ -992,8 +992,8 @@
    },
    "tactics": {
     "omega": 2,
-    "have": 1,
     "norm_num": 1,
+    "have": 1,
     "intro": 1
    },
    "declared_lemmas": 0,
@@ -1017,8 +1017,8 @@
    },
    "tactics": {
     "norm_num": 1,
-    "rw": 2,
-    "omega": 3
+    "omega": 3,
+    "rw": 2
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1086,8 +1086,8 @@
    "tactics": {
     "exact": 1,
     "omega": 1,
-    "have": 1,
     "norm_num": 1,
+    "have": 1,
     "intro": 1
    },
    "declared_lemmas": 0,
@@ -1128,8 +1128,8 @@
     "重写/引用（rw）": 1
    },
    "tactics": {
-    "rw": 2,
     "norm_num": 1,
+    "rw": 2,
     "omega": 1
    },
    "declared_lemmas": 0,
@@ -1190,13 +1190,13 @@
     "定义重言（rfl/无策略）": 1
    },
    "tactics": {
+    "show": 1,
     "ring": 1,
     "have": 1,
-    "show": 1,
     "rw": 1,
     "ring_nf": 1,
-    "field_simp": 1,
-    "linarith": 1
+    "linarith": 1,
+    "field_simp": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1216,12 +1216,12 @@
     "机械闭合（norm_num）": 1
    },
    "tactics": {
-    "ring": 1,
-    "exact": 1,
     "show": 1,
+    "ring": 1,
     "rw": 1,
+    "norm_num": 2,
     "calc": 1,
-    "norm_num": 2
+    "exact": 1
    },
    "declared_lemmas": 0,
    "examples": 3
@@ -1259,13 +1259,13 @@
     "结构化推导（cases+have）": 1
    },
    "tactics": {
+    "cases": 1,
     "unfold": 1,
-    "exact": 1,
     "have": 1,
     "rw": 1,
-    "cases": 1,
+    "simp": 1,
     "decide": 1,
-    "simp": 1
+    "exact": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -1306,8 +1306,8 @@
     "重写/引用（rw）": 1
    },
    "tactics": {
-    "rw": 2,
     "omega": 1,
+    "rw": 2,
     "intro": 1
    },
    "declared_lemmas": 0,
@@ -1351,13 +1351,13 @@
    "tactics": {
     "exact": 1,
     "rw": 1,
-    "subst": 1,
     "ring": 2,
     "have": 1,
     "ring_nf": 1,
-    "intro": 2,
+    "constructor": 1,
     "linarith": 1,
-    "constructor": 1
+    "subst": 1,
+    "intro": 2
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1376,10 +1376,10 @@
     "结构化推导（have）": 1
    },
    "tactics": {
+    "norm_num": 1,
     "ring": 1,
     "have": 1,
-    "rw": 1,
-    "norm_num": 1
+    "rw": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1400,8 +1400,8 @@
     "定义重言（rfl/无策略）": 1
    },
    "tactics": {
-    "exact": 1,
-    "rw": 1
+    "rw": 1,
+    "exact": 1
    },
    "declared_lemmas": 0,
    "examples": 0
@@ -1421,8 +1421,8 @@
     "重写/引用（rw+ring+field_simp）": 1
    },
    "tactics": {
-    "ring": 2,
     "unfold": 1,
+    "ring": 2,
     "rw": 2,
     "field_simp": 1
    },
@@ -1446,16 +1446,16 @@
    },
    "tactics": {
     "rw": 2,
-    "linarith": 1,
-    "funext": 1,
-    "exact": 1,
+    "cases": 1,
+    "apply": 1,
     "have": 2,
     "rcases": 1,
-    "cases": 1,
-    "intro": 2,
-    "apply": 1,
+    "funext": 1,
     "simp": 2,
+    "linarith": 1,
     "by_contra": 1,
+    "intro": 2,
+    "exact": 1,
     "refine": 1,
     "decide": 1
    },
@@ -1478,13 +1478,13 @@
     "重写/引用（rw）": 1
    },
    "tactics": {
-    "exact": 1,
-    "have": 1,
     "show": 1,
-    "ring_nf": 1,
-    "apply": 1,
-    "norm_num": 1,
     "positivity": 1,
+    "apply": 1,
+    "have": 1,
+    "ring_nf": 1,
+    "norm_num": 1,
+    "exact": 1,
     "linarith": 1,
     "rw": 1
    },
@@ -1525,8 +1525,8 @@
     "机械闭合（omega+simp）": 1
    },
    "tactics": {
-    "simp": 1,
-    "omega": 1
+    "omega": 1,
+    "simp": 1
    },
    "declared_lemmas": 2,
    "examples": 0
@@ -1547,8 +1547,8 @@
     "机械闭合（norm_num）": 1
    },
    "tactics": {
-    "field_simp": 1,
     "simp": 1,
+    "field_simp": 1,
     "norm_num": 1
    },
    "declared_lemmas": 2,
@@ -1693,17 +1693,17 @@
     "结构化推导（have+rcases）": 1
    },
    "tactics": {
-    "right": 1,
-    "subst": 1,
+    "ring": 1,
     "unfold": 1,
     "left": 1,
-    "ring": 1,
+    "right": 1,
     "have": 1,
     "rcases": 1,
-    "intro": 1,
-    "nlinarith": 1,
+    "constructor": 1,
     "linarith": 1,
-    "constructor": 1
+    "nlinarith": 1,
+    "subst": 1,
+    "intro": 1
    },
    "declared_lemmas": 1,
    "examples": 0
@@ -1720,8 +1720,8 @@
     "重写/引用（rw+simp+grind）": 1
    },
    "tactics": {
-    "grind": 1,
     "rw": 1,
+    "grind": 1,
     "simp": 1
    },
    "declared_lemmas": 2,
@@ -1743,8 +1743,8 @@
    },
    "tactics": {
     "ring": 2,
-    "field_simp": 1,
-    "simp": 1
+    "simp": 1,
+    "field_simp": 1
    },
    "declared_lemmas": 2,
    "examples": 0
@@ -1761,9 +1761,9 @@
     "结构化推导（have）": 1
    },
    "tactics": {
-    "grind": 1,
-    "have": 1,
     "omega": 1,
+    "have": 1,
+    "grind": 1,
     "exact": 1
    },
    "declared_lemmas": 0,
@@ -1849,6 +1849,34 @@
     "constructor": 1
    },
    "declared_lemmas": 4,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "stem": "V4_RelativeFrequency",
+   "theorems": 8,
+   "tier": "银级",
+   "status": "active",
+   "note": "v4 相对频率内核：相对频率差平移不变；同频无相位漂移；四维波矢 Lorentz boost 保 ω²−k²；光速 Doppler=e^{−u}。新增。",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（ring+unfold）": 4,
+    "重写/引用（linarith+unfold+constructor+intro）": 1,
+    "机械闭合（intro+ring）": 1,
+    "结构化推导（calc）": 2
+   },
+   "tactics": {
+    "ring": 7,
+    "unfold": 7,
+    "constructor": 1,
+    "linarith": 1,
+    "intro": 2,
+    "rw": 2,
+    "calc": 2
+   },
+   "declared_lemmas": 3,
    "examples": 0
   }
  ],
@@ -7545,6 +7573,184 @@
    "tier": "银级",
    "status": "active",
    "note": "v3 中间环节：ℚ² 均值方向正交投影的勾股分解；斜投影 Q(x,y)=(x+2y,0) 幂等但非正交且把 ‖(0,1)‖² 放大到 4；任意幂等分解 x=Px+(x−Px)。新增。"
+  },
+  {
+   "id": "V4_RelativeFrequency::relDiff_shift_invariant",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "name": "relDiff_shift_invariant",
+   "line": 26,
+   "statement": "(g w1 w2 : ℝ) : relDiff (w1 + g) (w2 + g) = relDiff w1 w2",
+   "proof": "by unfold relDiff; ring",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v4 相对频率内核：相对频率差平移不变；同频无相位漂移；四维波矢 Lorentz boost 保 ω²−k²；光速 Doppler=e^{−u}。新增。"
+  },
+  {
+   "id": "V4_RelativeFrequency::relDiff_zero_iff",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "name": "relDiff_zero_iff",
+   "line": 30,
+   "statement": "(w1 w2 : ℝ) : relDiff w1 w2 = 0 ↔ w1 = w2",
+   "proof": "by unfold relDiff; constructor <;> intro h <;> linarith",
+   "tactics": [
+    "linarith",
+    "unfold",
+    "constructor",
+    "intro"
+   ],
+   "proof_form": "重写/引用（linarith+unfold+constructor+intro）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v4 相对频率内核：相对频率差平移不变；同频无相位漂移；四维波矢 Lorentz boost 保 ω²−k²；光速 Doppler=e^{−u}。新增。"
+  },
+  {
+   "id": "V4_RelativeFrequency::phase_diff_drift",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "name": "phase_diff_drift",
+   "line": 34,
+   "statement": "(w1 w2 p1 p2 t : ℝ) : (w1 * t + p1) - (w2 * t + p2) = relDiff w1 w2 * t + (p1 - p2)",
+   "proof": "by unfold relDiff; ring",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v4 相对频率内核：相对频率差平移不变；同频无相位漂移；四维波矢 Lorentz boost 保 ω²−k²；光速 Doppler=e^{−u}。新增。"
+  },
+  {
+   "id": "V4_RelativeFrequency::same_freq_no_drift",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "name": "same_freq_no_drift",
+   "line": 38,
+   "statement": "(w p1 p2 : ℝ) : ∀ t : ℝ, (w * t + p1) - (w * t + p2) = p1 - p2",
+   "proof": "by intro t; ring",
+   "tactics": [
+    "ring",
+    "intro"
+   ],
+   "proof_form": "机械闭合（intro+ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v4 相对频率内核：相对频率差平移不变；同频无相位漂移；四维波矢 Lorentz boost 保 ω²−k²；光速 Doppler=e^{−u}。新增。"
+  },
+  {
+   "id": "V4_RelativeFrequency::wave_boost_preserves_dispersion",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "name": "wave_boost_preserves_dispersion",
+   "line": 47,
+   "statement": "(u w k : ℝ) : (boostW u w k)^2 - (boostK u w k)^2 = w^2 - k^2",
+   "proof": "by calc (boostW u w k)^2 - (boostK u w k)^2 = (Real.cosh u ^ 2 - Real.sinh u ^ 2) * (w^2 - k^2) := by unfold boostW boostK; ring _ = w^2 - k^2 := by rw [Real.cosh_sq_sub_sinh_sq u]; ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "unfold",
+    "calc"
+   ],
+   "proof_form": "结构化推导（calc）",
+   "mathlib_refs": [
+    "Real.cosh",
+    "Real.cosh_sq_sub_sinh_sq",
+    "Real.sinh"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v4 相对频率内核：相对频率差平移不变；同频无相位漂移；四维波矢 Lorentz boost 保 ω²−k²；光速 Doppler=e^{−u}。新增。"
+  },
+  {
+   "id": "V4_RelativeFrequency::lightlike_doppler",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "name": "lightlike_doppler",
+   "line": 56,
+   "statement": "(u w : ℝ) : boostW u w w = w * (Real.cosh u - Real.sinh u)",
+   "proof": "by unfold boostW; ring",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring+unfold）",
+   "mathlib_refs": [
+    "Real.cosh",
+    "Real.sinh"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v4 相对频率内核：相对频率差平移不变；同频无相位漂移；四维波矢 Lorentz boost 保 ω²−k²；光速 Doppler=e^{−u}。新增。"
+  },
+  {
+   "id": "V4_RelativeFrequency::lightlike_doppler_exp",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "name": "lightlike_doppler_exp",
+   "line": 61,
+   "statement": "(u w : ℝ) : boostW u w w = w * Real.exp (-u)",
+   "proof": "by calc boostW u w w = w * (Real.cosh u - Real.sinh u) := by unfold boostW; ring _ = w * Real.exp (-u) := by rw [Real.cosh_sub_sinh u]",
+   "tactics": [
+    "rw",
+    "ring",
+    "unfold",
+    "calc"
+   ],
+   "proof_form": "结构化推导（calc）",
+   "mathlib_refs": [
+    "Real.cosh",
+    "Real.cosh_sub_sinh",
+    "Real.exp",
+    "Real.sinh"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v4 相对频率内核：相对频率差平移不变；同频无相位漂移；四维波矢 Lorentz boost 保 ω²−k²；光速 Doppler=e^{−u}。新增。"
+  },
+  {
+   "id": "V4_RelativeFrequency::gauge_invariant_is_relDiff",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "name": "gauge_invariant_is_relDiff",
+   "line": 68,
+   "statement": "(g w1 w2 : ℝ) : (w1 + g) - (w2 + g) = relDiff w1 w2",
+   "proof": "by unfold relDiff; ring",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v4 相对频率内核：相对频率差平移不变；同频无相位漂移；四维波矢 Lorentz boost 保 ω²−k²；光速 Doppler=e^{−u}。新增。"
   }
  ]
 }

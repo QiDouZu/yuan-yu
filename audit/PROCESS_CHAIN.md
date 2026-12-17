@@ -16,6 +16,7 @@
 - 部分对齐（rfl 重言式需修）：2 条
 - 已对齐（v2 重推·定义展开）：9 条
 - 已对齐（v3 中间环节·Lean 已证）：7 条
+- 已对齐（v4 相对频率·Lean 已证）：8 条
 
 ## 逐文件过程链
 
@@ -982,6 +983,23 @@
 | `V3_IntermediateLinks::skewProj_not_orthogonal` | 54 | 机械闭合（norm_num） | norm_num | `: dot (((0, 1) : ℚ × ℚ) - skewProj (0, 1)) (skewProj (0, 1)) ≠ 0` |
 | `V3_IntermediateLinks::skewProj_expands_norm2` | 58 | 机械闭合（constructor+norm_num） | norm_num, constructor | `: norm2 (skewProj (0, 1)) = 4 ∧ norm2 (((0, 1) : ℚ × ℚ)) = 1` |
 | `V3_IntermediateLinks::idem_add_decomp` | 63 | 定义重言（rfl/无策略） | rfl/term | `{V : Type*} [AddCommGroup V] (P : V → V) (x : V) : P x + (x - P x) = x` |
+
+### lean_audit/V4_RelativeFrequency.lean（银级，已对齐（v4 相对频率·Lean 已证），8 条 theorem）
+
+**人读推导（本文件）：** 相对频率差 relDiff w1 w2=w1−w2 在整体平移 (g,g) 下不变；relDiff=0⇔w1=w2；相位差 (w1t+p1)−(w2t+p2)=relDiff·t+(p1−p2)，同频时恒为 p1−p2（无漂移）。1+1 维 boost：ω'=cosh u·ω−sinh u·k，k'=−sinh u·ω+cosh u·k；平方差 =(cosh²u−sinh²u)(ω²−k²)=ω²−k²。光速 k=ω 时 ω'=ω(cosh u−sinh u)=ω·e^{−u}；这就是 Doppler 因子。整体频率平移是规范，相对差是唯一可读量。
+
+**Mathlib/标准锚点：** V4_RelativeFrequency.lean：relDiff_shift_invariant / relDiff_zero_iff / phase_diff_drift / same_freq_no_drift / wave_boost_preserves_dispersion / lightlike_doppler / lightlike_doppler_exp / gauge_invariant_is_relDiff；Lean 4.36.0 exit 0。外部锚点：Einstein 1905 §7 Doppler；Landau–Lifshitz《The Classical Theory of Fields》§7；四维波矢 k=(ω/c,k) 的 Lorentz 变换。
+
+| theorem | 行 | Lean 形态 | 策略 | 结论（陈述原文截断） |
+|---|---:|---|---|---|
+| `V4_RelativeFrequency::relDiff_shift_invariant` | 26 | 重写/引用（ring+unfold） | ring, unfold | `(g w1 w2 : ℝ) : relDiff (w1 + g) (w2 + g) = relDiff w1 w2` |
+| `V4_RelativeFrequency::relDiff_zero_iff` | 30 | 重写/引用（linarith+unfold+constructor+intro） | linarith, unfold, constructor, intro | `(w1 w2 : ℝ) : relDiff w1 w2 = 0 ↔ w1 = w2` |
+| `V4_RelativeFrequency::phase_diff_drift` | 34 | 重写/引用（ring+unfold） | ring, unfold | `(w1 w2 p1 p2 t : ℝ) : (w1 * t + p1) - (w2 * t + p2) = relDiff w1 w2 * t + (p1 - p2)` |
+| `V4_RelativeFrequency::same_freq_no_drift` | 38 | 机械闭合（intro+ring） | ring, intro | `(w p1 p2 : ℝ) : ∀ t : ℝ, (w * t + p1) - (w * t + p2) = p1 - p2` |
+| `V4_RelativeFrequency::wave_boost_preserves_dispersion` | 47 | 结构化推导（calc） | rw, ring, unfold, calc | `(u w k : ℝ) : (boostW u w k)^2 - (boostK u w k)^2 = w^2 - k^2` |
+| `V4_RelativeFrequency::lightlike_doppler` | 56 | 重写/引用（ring+unfold） | ring, unfold | `(u w : ℝ) : boostW u w w = w * (Real.cosh u - Real.sinh u)` |
+| `V4_RelativeFrequency::lightlike_doppler_exp` | 61 | 结构化推导（calc） | rw, ring, unfold, calc | `(u w : ℝ) : boostW u w w = w * Real.exp (-u)` |
+| `V4_RelativeFrequency::gauge_invariant_is_relDiff` | 68 | 重写/引用（ring+unfold） | ring, unfold | `(g w1 w2 : ℝ) : (w1 + g) - (w2 + g) = relDiff w1 w2` |
 
 ## 未闭合的桥（G 清单，v2 状态）
 

@@ -12,7 +12,7 @@
 
 ## 1. 方法
 
-- 本地：扫描 `lean_audit/*.lean`（78 个，含 v2/v3 新文件）；静态解析全部 theorem 块 → `audit/theorem_ledger.json`；逐个关键词统计 tactics。
+- 本地：扫描 `lean_audit/*.lean`（79 个，含 v2/v3/v4 新文件）；静态解析全部 theorem 块 → `audit/theorem_ledger.json`；逐个关键词统计 tactics。
 - 编译：用 `frozen/toolchain.json` 的 Lean 4.36.0 + Mathlib（LEAN_PATH 8 段）对本地原 76 个 .lean 逐个 `lean <file>`；v2 新文件单独编译。结果见 `audit/COMPILE.md`。
 - 经验件：实际运行 `exact_kuramoto.py --selftest`、`exact_adapt_gram.py`、`transparent_bio_ai_benchmark.py`；`twin_ab_spectrum_full.result.json` 读取并核对代码公式。
 - 远端：因本机无 git 可执行文件，用 `gh api` 取仓库元数据/树，下载 GitHub zip 快照；对快照运行其自带 `verify_all.py`；与本地按 SHA256（换行归一）比对。
@@ -24,15 +24,15 @@
 
 | 指标 | 数值 |
 |---|---|
-| Lean 文件（v2/v3 含新文件） | 78 |
-| theorem | 271（active 249，deprecated 22） |
+| Lean 文件（v2/v3/v4 含新文件） | 79 |
+| theorem | 279（active 257，deprecated 22） |
 | example | 13 |
 | 金级（4 文件：NcellHomology、LandGauss、LandHeisenberg、LandNoether） | 8 条 theorem |
 | 核心互指（MutualReference 1–11） | 33 条 |
-| 银级（含 v2 新重证 9 + v3 中间环节 7） | 151 条 |
+| 银级（含 v2 9 + v3 7 + v4 8） | 159 条 |
 | 银级（补录，MutualReference12–35 等原索引未列） | 57 条 |
 | 铜级·deprecated | 22 条 |
-| 证明形态：机械闭合 / 重写引用 / 结构化推导 / 定义重言 | 120 / 78 / 48 / 25 |
+| 证明形态：机械闭合 / 重写引用 / 结构化推导 / 定义重言 | 121 / 83 / 50 / 25 |
 
 「机械闭合」指证明脚本只出现 rfl、 simp、 ring、 norm_num、 omega、 linarith、 field_simp、 grind、 exact、 constructor、 intro、 subst 等；「定义重言」指仅 rfl 或无策略。关键词粗筛为保守下界：例如 `simp [delta]; omega` 被算机械闭合，而 `rw [定义]; ring` 被算重写/引用，人工看仍是算术恒等式。
 
@@ -58,9 +58,9 @@
 
 ## 2.5 过程证据链（用户要求；已落到 audit/PROCESS_CHAIN.md 与 process_chain.json）
 
-**方法**：对全部 271 条 theorem 逐条给四段：① 结论（Lean 陈述原文+行号）；② 人读推导（按原《理论推导过程_人读版》《人读全逻辑推导链》及 Lean 源码整理）；③ Lean 证明实际用了什么（策略、展开方式）；④ Mathlib/标准锚点（证明中真实引用的 Mathlib 定理或标准结果；自包含初等则注明）。本次不是把定理重写一遍，而是把「之前的推导过程」嵌回 Lean 与 Mathlib 的证据链。
+**方法**：对全部 279 条 theorem 逐条给四段：① 结论（Lean 陈述原文+行号）；② 人读推导（按原《理论推导过程_人读版》《人读全逻辑推导链》及 Lean 源码整理）；③ Lean 证明实际用了什么（策略、展开方式）；④ Mathlib/标准锚点（证明中真实引用的 Mathlib 定理或标准结果；自包含初等则注明）。本次不是把定理重写一遍，而是把「之前的推导过程」嵌回 Lean 与 Mathlib 的证据链。
 
-**结果（自动计数）**：已对齐 247 条（其中：人读→Lean→Mathlib 45；标准代数 11；标准分析 4；初等数论 36；引用 Mathlib 2；自包含 109+24；v2 重推 9；v3 中间环节 7）；部分对齐 2 条（都在 RelativityTopology：lightcone_lorentz_invariant 写成 rfl 重言式，需改为真正的 boost 证明；lightcone_zero_iff 的人读推导其实成立，只是被同文件状态拖累）；作废 22 条（6 个铜级文件，是 AI 幻觉/命名冒充，不是推导本身错）。
+**结果（自动计数）**：已对齐 255 条（其中：人读→Lean→Mathlib 45；标准代数 11；标准分析 4；初等数论 36；引用 Mathlib 2；自包含 109+24；v2 重推 9；v3 中间环节 7；v4 相对频率 8）；部分对齐 2 条（都在 RelativityTopology：lightcone_lorentz_invariant 写成 rfl 重言式，需改为真正的 boost 证明；lightcone_zero_iff 的人读推导其实成立，只是被同文件状态拖累）；作废 22 条（6 个铜级文件，是 AI 幻觉/命名冒充，不是推导本身错）。
 
 **可补/已补的 G 清单**（来自原《人读版 · 全逻辑推导链》）：G4 行波=驻波（MutualReference4，已对齐）；G6 s² 不变（MutualReference7/MountInvariant，已对齐）；G5 telescoping 接 Mathlib（部分对齐：LandGauss 用了 Finset.sum_range_sub，D2_Stokes 仍是自包含归纳，但结论是标准结果）；G2 相位→频率（部分对齐：代数式已证，导数形式未形式化）；G1 精度递推=拓扑切分、G3 纠缠=同频、G7 三侧面完全同构、G8 连续=离散涌现：未证/开放。
 
@@ -112,7 +112,7 @@
 
 **有真实价值，但价值不在它自称的地方。**
 
-1. **形式化练习库（高）**：271 条 theorem/13 example 覆盖初等数论、四元数、内积空间、离散微积分、多项式；其中 4 个金文件与 MutualReference 系列可作为 Lean 学习/教学/复用素材。价值是「正确的练习与接口示例」，不是「新定理」。
+1. **形式化练习库（高）**：279 条 theorem/13 example 覆盖初等数论、四元数、内积空间、离散微积分、多项式；其中 4 个金文件与 MutualReference 系列可作为 Lean 学习/教学/复用素材。价值是「正确的练习与接口示例」，不是「新定理」。
 2. **严谨工程习惯（中高）**：`exact_kuramoto` 的 Fraction+区间包络、`exact_dispersion`/`exact_adapt_gram` 的严格界技术是真正可复用的数值可靠性工具。
 3. **证伪与撤回记录（中）**：本地索引明确标出 6 个 rfl 重言式作废，这在同类「宏大理论」项目里少见，应当保留为方法论资产。
 4. **叙事与灵感（低-中）**：把投影/读法作为组织教学与联想的线索可以；但现有的「统一」「同构」「优先权」「仿生 AI 产品」叙事会把项目带向不可辩护，必须以 v2 的词典方式降级。
@@ -122,7 +122,7 @@
 
 - 新增 `PAPER_v2_重推版.md`：人读定义→命题→推导→边界的论文形式，含撤回清单。
 - 新增 `audit/DICTIONARY.md`：逐词映射到标准数学并裁决。
-- 新增 `audit/theorem_ledger.json`（机器可读，271 条）、`audit/AUDIT.md`（文件级）、`audit/THEOREMS.md`（逐条陈述）；生成器 `tools/build_ledger.py`。
+- 新增 `audit/theorem_ledger.json`（机器可读，279 条）、`audit/AUDIT.md`（文件级）、`audit/THEOREMS.md`（逐条陈述）；生成器 `tools/build_ledger.py`。
 - 新增 `lean_audit/V2_ReDerivation.lean`（9 条定理，单独编译 exit 0）：二维读数/相对差完全分解、不可恢复反例、等分求和、E_n 折半递推。
 - 重写 `verify_all.py`：一致性自检（JSON 严格、占位符扫描、台账↔磁盘计数、sha 清单）；`tools/make_manifest.py` 全量重算。
 - 重写 `README.md` 为 v2；原 README 存档 `archive/README_v1.md`。

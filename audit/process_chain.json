@@ -12,7 +12,8 @@
   "已对齐（引用 Mathlib）": 2,
   "部分对齐（rfl 重言式需修）": 2,
   "已对齐（v2 重推·定义展开）": 9,
-  "已对齐（v3 中间环节·Lean 已证）": 7
+  "已对齐（v3 中间环节·Lean 已证）": 7,
+  "已对齐（v4 相对频率·Lean 已证）": 8
  },
  "chains": [
   {
@@ -4599,6 +4600,148 @@
    "human_derivation": "① P(x,y)=((x+y)/2,(x+y)/2)：P∘P=P；r=x−Px 与 Px 的内积=(x−y)(x+y)/4+(y−x)(x+y)/4=0；故 ‖x‖²=‖Px‖²+‖r‖²。② Q(x,y)=(x+2y,0)：Q²=Q；取 x=(0,1)，Qx=(2,0)，‖Qx‖²=4>1=‖x‖²，且 <x−Qx,Qx>=<(−2,1),(2,0)>=−4≠0，所以 Q 非正交。③ 对任意加群上 P，P x+(x−P x)=x（阿贝尔群恒等）。这就是正交切无损/斜切有损的 Lean 内核；它不声称任意投影都无损。",
    "anchor": "V3_IntermediateLinks.lean：diagProj_idem / diagProj_orthogonal / pythagoras_diag / skewProj_idem / skewProj_not_orthogonal / skewProj_expands_norm2 / idem_add_decomp；Lean 4.36.0 exit 0。外部锚点：Hilbert 空间投影定理（Rudin Ch.12；Halmos）；斜幂等投影范数>1 的标准结论。",
    "chain_status": "已对齐（v3 中间环节·Lean 已证）"
+  },
+  {
+   "id": "V4_RelativeFrequency::relDiff_shift_invariant",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "line": 26,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(g w1 w2 : ℝ) : relDiff (w1 + g) (w2 + g) = relDiff w1 w2",
+   "proof_form": "重写/引用（ring+unfold）",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "lean_proof": "by unfold relDiff; ring",
+   "human_derivation": "相对频率差 relDiff w1 w2=w1−w2 在整体平移 (g,g) 下不变；relDiff=0⇔w1=w2；相位差 (w1t+p1)−(w2t+p2)=relDiff·t+(p1−p2)，同频时恒为 p1−p2（无漂移）。1+1 维 boost：ω'=cosh u·ω−sinh u·k，k'=−sinh u·ω+cosh u·k；平方差 =(cosh²u−sinh²u)(ω²−k²)=ω²−k²。光速 k=ω 时 ω'=ω(cosh u−sinh u)=ω·e^{−u}；这就是 Doppler 因子。整体频率平移是规范，相对差是唯一可读量。",
+   "anchor": "V4_RelativeFrequency.lean：relDiff_shift_invariant / relDiff_zero_iff / phase_diff_drift / same_freq_no_drift / wave_boost_preserves_dispersion / lightlike_doppler / lightlike_doppler_exp / gauge_invariant_is_relDiff；Lean 4.36.0 exit 0。外部锚点：Einstein 1905 §7 Doppler；Landau–Lifshitz《The Classical Theory of Fields》§7；四维波矢 k=(ω/c,k) 的 Lorentz 变换。",
+   "chain_status": "已对齐（v4 相对频率·Lean 已证）"
+  },
+  {
+   "id": "V4_RelativeFrequency::relDiff_zero_iff",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "line": 30,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(w1 w2 : ℝ) : relDiff w1 w2 = 0 ↔ w1 = w2",
+   "proof_form": "重写/引用（linarith+unfold+constructor+intro）",
+   "tactics": [
+    "linarith",
+    "unfold",
+    "constructor",
+    "intro"
+   ],
+   "lean_proof": "by unfold relDiff; constructor <;> intro h <;> linarith",
+   "human_derivation": "相对频率差 relDiff w1 w2=w1−w2 在整体平移 (g,g) 下不变；relDiff=0⇔w1=w2；相位差 (w1t+p1)−(w2t+p2)=relDiff·t+(p1−p2)，同频时恒为 p1−p2（无漂移）。1+1 维 boost：ω'=cosh u·ω−sinh u·k，k'=−sinh u·ω+cosh u·k；平方差 =(cosh²u−sinh²u)(ω²−k²)=ω²−k²。光速 k=ω 时 ω'=ω(cosh u−sinh u)=ω·e^{−u}；这就是 Doppler 因子。整体频率平移是规范，相对差是唯一可读量。",
+   "anchor": "V4_RelativeFrequency.lean：relDiff_shift_invariant / relDiff_zero_iff / phase_diff_drift / same_freq_no_drift / wave_boost_preserves_dispersion / lightlike_doppler / lightlike_doppler_exp / gauge_invariant_is_relDiff；Lean 4.36.0 exit 0。外部锚点：Einstein 1905 §7 Doppler；Landau–Lifshitz《The Classical Theory of Fields》§7；四维波矢 k=(ω/c,k) 的 Lorentz 变换。",
+   "chain_status": "已对齐（v4 相对频率·Lean 已证）"
+  },
+  {
+   "id": "V4_RelativeFrequency::phase_diff_drift",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "line": 34,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(w1 w2 p1 p2 t : ℝ) : (w1 * t + p1) - (w2 * t + p2) = relDiff w1 w2 * t + (p1 - p2)",
+   "proof_form": "重写/引用（ring+unfold）",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "lean_proof": "by unfold relDiff; ring",
+   "human_derivation": "相对频率差 relDiff w1 w2=w1−w2 在整体平移 (g,g) 下不变；relDiff=0⇔w1=w2；相位差 (w1t+p1)−(w2t+p2)=relDiff·t+(p1−p2)，同频时恒为 p1−p2（无漂移）。1+1 维 boost：ω'=cosh u·ω−sinh u·k，k'=−sinh u·ω+cosh u·k；平方差 =(cosh²u−sinh²u)(ω²−k²)=ω²−k²。光速 k=ω 时 ω'=ω(cosh u−sinh u)=ω·e^{−u}；这就是 Doppler 因子。整体频率平移是规范，相对差是唯一可读量。",
+   "anchor": "V4_RelativeFrequency.lean：relDiff_shift_invariant / relDiff_zero_iff / phase_diff_drift / same_freq_no_drift / wave_boost_preserves_dispersion / lightlike_doppler / lightlike_doppler_exp / gauge_invariant_is_relDiff；Lean 4.36.0 exit 0。外部锚点：Einstein 1905 §7 Doppler；Landau–Lifshitz《The Classical Theory of Fields》§7；四维波矢 k=(ω/c,k) 的 Lorentz 变换。",
+   "chain_status": "已对齐（v4 相对频率·Lean 已证）"
+  },
+  {
+   "id": "V4_RelativeFrequency::same_freq_no_drift",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "line": 38,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(w p1 p2 : ℝ) : ∀ t : ℝ, (w * t + p1) - (w * t + p2) = p1 - p2",
+   "proof_form": "机械闭合（intro+ring）",
+   "tactics": [
+    "ring",
+    "intro"
+   ],
+   "lean_proof": "by intro t; ring",
+   "human_derivation": "相对频率差 relDiff w1 w2=w1−w2 在整体平移 (g,g) 下不变；relDiff=0⇔w1=w2；相位差 (w1t+p1)−(w2t+p2)=relDiff·t+(p1−p2)，同频时恒为 p1−p2（无漂移）。1+1 维 boost：ω'=cosh u·ω−sinh u·k，k'=−sinh u·ω+cosh u·k；平方差 =(cosh²u−sinh²u)(ω²−k²)=ω²−k²。光速 k=ω 时 ω'=ω(cosh u−sinh u)=ω·e^{−u}；这就是 Doppler 因子。整体频率平移是规范，相对差是唯一可读量。",
+   "anchor": "V4_RelativeFrequency.lean：relDiff_shift_invariant / relDiff_zero_iff / phase_diff_drift / same_freq_no_drift / wave_boost_preserves_dispersion / lightlike_doppler / lightlike_doppler_exp / gauge_invariant_is_relDiff；Lean 4.36.0 exit 0。外部锚点：Einstein 1905 §7 Doppler；Landau–Lifshitz《The Classical Theory of Fields》§7；四维波矢 k=(ω/c,k) 的 Lorentz 变换。",
+   "chain_status": "已对齐（v4 相对频率·Lean 已证）"
+  },
+  {
+   "id": "V4_RelativeFrequency::wave_boost_preserves_dispersion",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "line": 47,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(u w k : ℝ) : (boostW u w k)^2 - (boostK u w k)^2 = w^2 - k^2",
+   "proof_form": "结构化推导（calc）",
+   "tactics": [
+    "rw",
+    "ring",
+    "unfold",
+    "calc"
+   ],
+   "lean_proof": "by calc (boostW u w k)^2 - (boostK u w k)^2 = (Real.cosh u ^ 2 - Real.sinh u ^ 2) * (w^2 - k^2) := by unfold boostW boostK; ring _ = w^2 - k^2 := by rw [Real.cosh_sq_sub_sinh_sq u]; ring",
+   "human_derivation": "相对频率差 relDiff w1 w2=w1−w2 在整体平移 (g,g) 下不变；relDiff=0⇔w1=w2；相位差 (w1t+p1)−(w2t+p2)=relDiff·t+(p1−p2)，同频时恒为 p1−p2（无漂移）。1+1 维 boost：ω'=cosh u·ω−sinh u·k，k'=−sinh u·ω+cosh u·k；平方差 =(cosh²u−sinh²u)(ω²−k²)=ω²−k²。光速 k=ω 时 ω'=ω(cosh u−sinh u)=ω·e^{−u}；这就是 Doppler 因子。整体频率平移是规范，相对差是唯一可读量。",
+   "anchor": "V4_RelativeFrequency.lean：relDiff_shift_invariant / relDiff_zero_iff / phase_diff_drift / same_freq_no_drift / wave_boost_preserves_dispersion / lightlike_doppler / lightlike_doppler_exp / gauge_invariant_is_relDiff；Lean 4.36.0 exit 0。外部锚点：Einstein 1905 §7 Doppler；Landau–Lifshitz《The Classical Theory of Fields》§7；四维波矢 k=(ω/c,k) 的 Lorentz 变换。",
+   "chain_status": "已对齐（v4 相对频率·Lean 已证）"
+  },
+  {
+   "id": "V4_RelativeFrequency::lightlike_doppler",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "line": 56,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(u w : ℝ) : boostW u w w = w * (Real.cosh u - Real.sinh u)",
+   "proof_form": "重写/引用（ring+unfold）",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "lean_proof": "by unfold boostW; ring",
+   "human_derivation": "相对频率差 relDiff w1 w2=w1−w2 在整体平移 (g,g) 下不变；relDiff=0⇔w1=w2；相位差 (w1t+p1)−(w2t+p2)=relDiff·t+(p1−p2)，同频时恒为 p1−p2（无漂移）。1+1 维 boost：ω'=cosh u·ω−sinh u·k，k'=−sinh u·ω+cosh u·k；平方差 =(cosh²u−sinh²u)(ω²−k²)=ω²−k²。光速 k=ω 时 ω'=ω(cosh u−sinh u)=ω·e^{−u}；这就是 Doppler 因子。整体频率平移是规范，相对差是唯一可读量。",
+   "anchor": "V4_RelativeFrequency.lean：relDiff_shift_invariant / relDiff_zero_iff / phase_diff_drift / same_freq_no_drift / wave_boost_preserves_dispersion / lightlike_doppler / lightlike_doppler_exp / gauge_invariant_is_relDiff；Lean 4.36.0 exit 0。外部锚点：Einstein 1905 §7 Doppler；Landau–Lifshitz《The Classical Theory of Fields》§7；四维波矢 k=(ω/c,k) 的 Lorentz 变换。",
+   "chain_status": "已对齐（v4 相对频率·Lean 已证）"
+  },
+  {
+   "id": "V4_RelativeFrequency::lightlike_doppler_exp",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "line": 61,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(u w : ℝ) : boostW u w w = w * Real.exp (-u)",
+   "proof_form": "结构化推导（calc）",
+   "tactics": [
+    "rw",
+    "ring",
+    "unfold",
+    "calc"
+   ],
+   "lean_proof": "by calc boostW u w w = w * (Real.cosh u - Real.sinh u) := by unfold boostW; ring _ = w * Real.exp (-u) := by rw [Real.cosh_sub_sinh u]",
+   "human_derivation": "相对频率差 relDiff w1 w2=w1−w2 在整体平移 (g,g) 下不变；relDiff=0⇔w1=w2；相位差 (w1t+p1)−(w2t+p2)=relDiff·t+(p1−p2)，同频时恒为 p1−p2（无漂移）。1+1 维 boost：ω'=cosh u·ω−sinh u·k，k'=−sinh u·ω+cosh u·k；平方差 =(cosh²u−sinh²u)(ω²−k²)=ω²−k²。光速 k=ω 时 ω'=ω(cosh u−sinh u)=ω·e^{−u}；这就是 Doppler 因子。整体频率平移是规范，相对差是唯一可读量。",
+   "anchor": "V4_RelativeFrequency.lean：relDiff_shift_invariant / relDiff_zero_iff / phase_diff_drift / same_freq_no_drift / wave_boost_preserves_dispersion / lightlike_doppler / lightlike_doppler_exp / gauge_invariant_is_relDiff；Lean 4.36.0 exit 0。外部锚点：Einstein 1905 §7 Doppler；Landau–Lifshitz《The Classical Theory of Fields》§7；四维波矢 k=(ω/c,k) 的 Lorentz 变换。",
+   "chain_status": "已对齐（v4 相对频率·Lean 已证）"
+  },
+  {
+   "id": "V4_RelativeFrequency::gauge_invariant_is_relDiff",
+   "file": "lean_audit/V4_RelativeFrequency.lean",
+   "line": 68,
+   "tier": "银级",
+   "status": "active",
+   "statement": "(g w1 w2 : ℝ) : (w1 + g) - (w2 + g) = relDiff w1 w2",
+   "proof_form": "重写/引用（ring+unfold）",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "lean_proof": "by unfold relDiff; ring",
+   "human_derivation": "相对频率差 relDiff w1 w2=w1−w2 在整体平移 (g,g) 下不变；relDiff=0⇔w1=w2；相位差 (w1t+p1)−(w2t+p2)=relDiff·t+(p1−p2)，同频时恒为 p1−p2（无漂移）。1+1 维 boost：ω'=cosh u·ω−sinh u·k，k'=−sinh u·ω+cosh u·k；平方差 =(cosh²u−sinh²u)(ω²−k²)=ω²−k²。光速 k=ω 时 ω'=ω(cosh u−sinh u)=ω·e^{−u}；这就是 Doppler 因子。整体频率平移是规范，相对差是唯一可读量。",
+   "anchor": "V4_RelativeFrequency.lean：relDiff_shift_invariant / relDiff_zero_iff / phase_diff_drift / same_freq_no_drift / wave_boost_preserves_dispersion / lightlike_doppler / lightlike_doppler_exp / gauge_invariant_is_relDiff；Lean 4.36.0 exit 0。外部锚点：Einstein 1905 §7 Doppler；Landau–Lifshitz《The Classical Theory of Fields》§7；四维波矢 k=(ω/c,k) 的 Lorentz 变换。",
+   "chain_status": "已对齐（v4 相对频率·Lean 已证）"
   }
  ]
 }
