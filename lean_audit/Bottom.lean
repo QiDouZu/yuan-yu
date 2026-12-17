@@ -1,3 +1,13 @@
+/-
+┌─ 来源（阿余口径）──────────────
+│ delta 全套（DEC 离散差分，口径 distinction_standard_v4）
+├─ 人话（证什么）────────────────
+│ 证离散差分 delta 的线性/Leibniz/telescoping/Dirichlet 非负等 21 条。
+├─ 参考文献────────────────────
+│ 自造 Int 定义，omega/simp（未接 Mathlib 链复形）
+├─ 状态────────────────────────
+│ 银级·exit 0（但部分为自造定义，金级真接见 MutualReference 系列）
+-/
 def delta (f : Int → Int) (u v : Int) : Int := f v - f u
 
 theorem delta_const (c u v : Int) : delta (fun _ => c) u v = 0 := by

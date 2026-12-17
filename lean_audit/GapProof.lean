@@ -1,3 +1,9 @@
+/- ⚠ DEPRECATED（作废）══════════════════════════════
+来源：（已被 MutualReference 系列取代）
+人话：phase_eq_freq / pi_idem / delta_grad 全是 =rfl 重言式，命名「相位=频率」等，无推导内容。
+参考文献：无有效引用
+状态：铜级·deprecated：重言式糊弄，被 MutualReference10 取代
+════════════════════════════════════════════════ -/
 import Mathlib
 -- GapProof.lean：补缺口 2/3/4。区间=一类错误；相位=频率；6 条恒等。
 

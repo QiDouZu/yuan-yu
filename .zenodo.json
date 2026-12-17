@@ -1,6 +1,6 @@
 {
-  "title": "元语 · 切=同频：无损/有损投影、一类/二类错误与纠缠熵（统一精确基底）",
-  "description": "切=同频是唯一原语。无损切分=垂直（2ⁿ 卦限）；有损投影=弦逼近弧（一类错误，无穷逼近）；二类错误=同频误判（相位漂移π）；相对论=正交无损（Lorentz 保 s²）；投影损失=纠缠熵（丢一半=丢 ln2=1bit）。17 个定理 Lean 4.36.0 编译 exit 0（接 Mathlib）。撞见 ER=EPR（耦合=引力=纠缠）与 Unruh 效应（零点能=投影影子）。8 条可证伪假设 + 6 件 AI 幻觉撤稿声明。",
+  "title": "元语 · 元计算统一精确基底（Meta Computing · Unified Exact Substrate）",
+  "description": "切为唯一原语；量子力学、离散微积分、相对论是同一母体（切）在三个基底上的投影读数。外部理论经维度挂载接入，结构形式精确（Fraction/符号/Lean），经验数值区间夹逼对齐。含 29 个 Lean 4.36.0 证明（144+ theorem）+ frozen 口径标准件 + 真实 NIST 谱线 held-out A-B。",
   "creators": [
     {
       "name": "阿余",
@@ -16,31 +16,12 @@
     "meta-computing",
     "meta-language",
     "cut",
-    "same-frequency-coupling",
-    "projection-loss",
-    "type-I-error",
-    "type-II-error",
-    "entanglement-entropy",
-    "ER-EPR",
-    "Unruh-effect",
+    "projection",
+    "reference-frame",
     "lean",
-    "mathlib",
+    "fraction",
     "exact-substrate"
   ],
   "upload_type": "software",
-  "access_right": "open",
-  "related_identifiers": [
-    {
-      "relation": "cites",
-      "identifier": "arXiv:1306.0533"
-    },
-    {
-      "relation": "cites",
-      "identifier": "arXiv:2611.08313"
-    },
-    {
-      "relation": "cites",
-      "identifier": "arXiv:1303.3790"
-    }
-  ]
+  "access_right": "open"
 }

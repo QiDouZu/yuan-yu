@@ -1,3 +1,13 @@
+/-
+┌─ 来源（阿余口径）──────────────
+│ Hamilton-Jacobi（口径台账第 59 条）
+├─ 人话（证什么）────────────────
+│ 证 Hamilton-Jacobi 方程恒等。
+├─ 参考文献────────────────────
+│ 自造定义，Lean 核心
+├─ 状态────────────────────────
+│ 银级·exit 0（但部分为自造定义，金级真接见 MutualReference 系列）
+-/
 -- LandHJ.lean — Hamilton–Jacobi 方程：自由粒子作用量 S(q,t)=m(q−q0)²/(2t)。
 -- 验证 ∂t S = −p²/(2m)（p = ∂q S = m(q−q0)/t），即 ∂t S + H(q,p) = 0，H = p²/(2m)。
 -- 有理函数恒等式在 ℚ 上用 field_simp/ring 证明，另给具体数值例 norm_num。

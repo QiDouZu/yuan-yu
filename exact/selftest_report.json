@@ -1,0 +1,103 @@
+{
+ "all_passed": true,
+ "checks": [
+  {
+   "detail": "computed [lo,hi] intersects truncation bracket [ref,ref+1e-100]; floor(lo*10^89)==floor(hi*10^89)=314159265358979323846264338327950288419716939937510582097494459230781640628620899862803482; width=2.192e-193",
+   "name": "pi_machin_brackets_ref_truncation",
+   "ok": true
+  },
+  {
+   "detail": "width=2.192e-193",
+   "name": "pi_width_under_1e-180",
+   "ok": true
+  },
+  {
+   "detail": "theta0/omega0/K_grid/dt/transient all denominators divide 2^640",
+   "name": "all_params_dyadic_exact",
+   "ok": true
+  },
+  {
+   "detail": "(0, 0)",
+   "name": "sin0_exact_0",
+   "ok": true
+  },
+  {
+   "detail": "cos0 width ulps=91",
+   "name": "cos0_interval_contains_1",
+   "ok": true
+  },
+  {
+   "detail": "mid=0.47942553860420301 diff=0.00e+00 width=1.88e-191",
+   "name": "sin_half_matches_float_1e-15",
+   "ok": true
+  },
+  {
+   "detail": "mid=0.87758256189037276 diff=0.00e+00",
+   "name": "cos_half_matches_float_1e-15",
+   "ok": true
+  },
+  {
+   "detail": "9 angles up to 40 rad; worst interval width=7.036e-191",
+   "name": "sin2_plus_cos2_contains_1",
+   "ok": true
+  },
+  {
+   "detail": "endpoints up to |x|=40 rad",
+   "name": "sin_bounds_within_minus1_1",
+   "ok": true
+  },
+  {
+   "detail": "R interval width=2.433e-191 ulps=111",
+   "name": "R_all_equal_phases_contains_1",
+   "ok": true
+  },
+  {
+   "detail": "all 8 components overlap; max gap=0 ulps",
+   "name": "meanfield_interval_overlaps_direct_ON2",
+   "ok": true
+  },
+  {
+   "detail": "sim R_final=[0.08455029520845130,0.08455029520845130] analytic=[0.08455029520845130,0.08455029520845130]",
+   "name": "K0_closed_form_R_final_encloses_analytic",
+   "ok": true
+  },
+  {
+   "detail": "dict equal",
+   "name": "simulate_exact_same_args_identical",
+   "ok": true
+  },
+  {
+   "detail": "K=4 vs K=12 R_final mid 0.952834 vs 0.995382",
+   "name": "simulate_exact_diff_K_differs",
+   "ok": true
+  },
+  {
+   "detail": "width=7.825e-12（尾窗后期宽度增长后的实测上界）",
+   "name": "interval_width_R_mean_sub_1e-9_K12",
+   "ok": true
+  },
+  {
+   "detail": "R_mean mid=0.321448 width=2.67e-191",
+   "name": "K0_R_mean_below_finite_size_scale",
+   "ok": true
+  },
+  {
+   "detail": "R_mean mid=0.995382 width=7.83e-12",
+   "name": "K12_R_mean_above_0.95",
+   "ok": true
+  },
+  {
+   "detail": "freq_std mid=2.597e-11 width=5.19e-11",
+   "name": "K12_freq_std_below_0.1",
+   "ok": true
+  },
+  {
+   "detail": "hi_num<=S",
+   "name": "K12_R_mean_le_1",
+   "ok": true
+  }
+ ],
+ "n_checks": 19,
+ "n_passed": 19,
+ "schema": "KURAMOTO-EXACT-SELFTEST/1"
+}

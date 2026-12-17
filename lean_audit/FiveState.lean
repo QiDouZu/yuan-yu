@@ -1,3 +1,9 @@
+/- ⚠ DEPRECATED（作废）══════════════════════════════
+来源：阿余口径：五态 σ/R_s/A/θ/φ+K1（canonical_five_state.json）
+人话：此文件只有 inductive TriState 三个构造子 + rfl 定理，五态没接任何外部结构。
+参考文献：无有效引用（rfl）
+状态：铜级·deprecated：五态是数据结构不是定理，保留 fivestate.py 作记录
+════════════════════════════════════════════════ -/
 import Mathlib
 -- FiveState.lean：五态（基底）的 Lean 形式化。σ/R_s/A/θ/φ + K1。
 

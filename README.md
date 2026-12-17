@@ -1,100 +1,67 @@
-# 元计算 · 统一精确基底（Meta Computing · Unified Exact Substrate）
+# 元语 v2 · 审计后重写版（Meta Computing · audited edition）
 
-> 署名：**阿余**（提出者/口径制定者）· 执行整理：**阿深（AI 助手）**
+> 2026-12-18 · 原口径与署名：阿余 · 本次全量复核、撤回与重写：阿深（AI 助手）
+> 状态：**v2.0，可审计版**。这不是「统一数学物理」的完成稿；它是对原项目的全量审计 + 可辩护部分的重写。
 
 ## 一句话
-**切 = 唯一原语 = 读法**。量子力学、离散微积分、相对论是**同一母体（切）在三个基底上的投影读数**。完整结构 = **五态（基底 σ/R_s/A/θ/φ+K1）+ 元语（切=读法）**，加起来完整，全部定理挂上去。
 
+**保留：多数人读推导是有效的标准数学/物理事实（割圆递推、行波=驻波、锁相⟺同频、Lorentz 保 s²、速度合成=tanh 加法、四元数范数同态、投影勾股、离散散度定理等），并逐条接入「人读推导→Lean形态→Mathlib锚点」的过程证据链；保留一个严格的读法词典与两个精确计算件。撤回：把标准结果升格为「唯一原语/五态定理/统一理论」的越界说法、AI 复述造成的错配（同构 vs 互补、43 文件全编译等），以及与 OpenAI 类比的经验验证和产品化宣称。**
 
-## 核心成果：与 OpenAI 算术张量几何互补（对偶）（独立推导）
+## 先读这六份（当前口径）
 
-**这是本仓库最硬的东西**：我们从四个底层（拓扑/相对论/量子力学/离散微积分）独立推导出「切=读法，投影损失=一类/二类错误（连续+离散，1/2 减半）」，与 OpenAI 2026-12 的「算术张量几何」（张量成本=半周长×log2，两种误差=欧几里得+2进）**互补（对偶）**——同一结构的互补两侧，独立撞见。
+| 文件 | 内容 |
+|---|---|
+| [PAPER_v2_重推版.md](PAPER_v2_重推版.md) | 人读论文：定义 → 命题 → 推导 → 边界；v2 的主文档 |
+| [audit/DICTIONARY.md](audit/DICTIONARY.md) | 「元语」词 → 标准数学/物理 的逐项对照与裁决 |
+| [audit/REVIEW.md](audit/REVIEW.md) | 全量审计报告：证据、实测、缺陷与 v2 改动 |
+| [audit/PROCESS_CHAIN.md](audit/PROCESS_CHAIN.md) | **过程证据链**：每条 theorem 的人读推导、Lean 形态、实际策略与 Mathlib/标准锚点；以及 G1–G8 未闭合桥 |
+| [audit/AUDIT.md](audit/AUDIT.md) | 逐文件分级、证明形态统计（自动生成） |
+| [audit/THEOREMS.md](audit/THEOREMS.md) | 全部 264 条 theorem 的逐条陈述/位置/证明形态 |
 
-**为什么是互补（对偶）不是同构**：我们的「切」= 加轴（33→4，两个点耦合成一条线，升维）；它的「共享指标」= 张量收缩（多个对象共享一个 index，降维）。一个升维、一个降维，切方向相反 → 互补（对偶），不是同构（isomorphism）。逐项对应但方向相反。
+机器可读台账：[audit/theorem_ledger.json](audit/theorem_ledger.json)；编译记录：[audit/COMPILE.md](audit/COMPILE.md)。
 
-**严谨说明**：这是「结构对应（互补）」，不是「证明关系」；我们不声称推得它的结果，也不声称它印证我们，只作对照。
+## 清单（数字由 `tools/build_ledger.py` 从磁盘实测生成）
 
-- 人读版严格推导：见 [算术张量几何_人读版严格推导_20261218.md](meta-computing/算术张量几何_人读版严格推导_20261218.md)
-- 互补说明：见 [互补说明_算术张量几何_20261218.md](meta-computing/互补说明_算术张量几何_20261218.md)
-- 独立推导证明（日期+仓库+路径）：见 [独立推导证明_20261218.md](meta-computing/独立推导证明_20261218.md)
+- Lean 文件：**77** 个；`theorem`：**264** 条（active 242，deprecated 22）；`example`：**13** 个。
+- 分级（沿用旧口径）：金级 8 条（4 文件）、核心互指 33 条（11 文件）、银级 144 条（32 文件，含 v2 新重证 9 条）、银级（补录）57 条（24 文件）、铜级/作废 22 条（6 文件）。
+- 证明形态（关键词粗筛，非人工逐行复核）：机械闭合 116；重写/引用 76；结构化推导 48；定义重言 24。
+- 本地 Lean 4.36.0 + Mathlib 完整编译结果见 [audit/COMPILE.md](audit/COMPILE.md)。**不把未编译通过的文件计为验证通过。**
 
+## 保留 / 降级 / 撤回
 
-## 一路（仓库独立推导时间线，公开时间戳）
-
-| 时间 | 仓库 | 真实内容（引用） | 证明什么 |
-|---|---|---|---|
-| 10-25 | dsh-retcon | 「写判断必须写「什么情况下错」，没写不算数」 | 证伪性（一类/二类错误的根） |
-| 11-21 | multidim-binary | 「θ(n)=360/2^(n−1)」「升维不丢/降维丢」「S(n)=2^n」 | 投影损失 1/2 + 耦合不丢/投影丢 + 多维二进制递推 |
-| 12-16 | yuan-yu | 切=读法，一类/二类错误，与算术张量几何互补（对偶，切方向相反） | 事前理解完整形式 |
-
-**独立推导证明**：multidim-binary（11-21 公开）已有「θ 减半 + 升维不丢/降维丢 + 2^n」= 算术张量几何互补（对偶）的物理对应，公开早 OpenAI（12-09/11）18 天；前提集合不相交（我们不用它的任何概念）。详见 [仓库独立推导时间线](meta-computing/仓库独立推导时间线_严谨版_20261218.md) + [独立推导证明](meta-computing/独立推导证明_20261218.md)。
-
-## 核心口径（frozen，全可查 sha）
-
-| 口径 | 内容 | 文件 |
+| 类别 | 内容 | 处理 |
 |---|---|---|
-| 切=读法 | 切 = 同频耦合 = 创造频率不同 = 观察者视角（五者同一个）。三方向：耦合(加轴不丢 π∘L=id) + 相对关系(相位差=频率不同) + 投影(减轴丢相对 L∘π≠id) | cut_threeway.json |
-| 五态=基底 | σ(状态,三值枚举3) / R_s(参考系,轴) / A(读数) / θ(切分角) / φ(相位=频率) / K1(哈希锚)。狭义相对论的地基底层 | canonical_five_state.json / fivestate.py |
-| 两层结构 | 底层=切(唯一,圆法/割圆/割球/精度递推都是切)；上层=参考系和参照物的变化(唯一)。没有别的层 | axes_reference.json |
-| 参考系/参照物 | 参考系=轴数+惯性/非惯性(狭义=无限基座无意义,广义=递推=观察者借频率看)；参照物=参考系的投影(一个东西的两侧) | axes_reference.json |
-| 一类/二类错误 | 一类错误(误报)=高维投影=区间形式；二类错误(漏报)=低维当参照物=结构混用；差值=投影损失；补同频耦合回精确 | axes_reference.json |
-| 浮点有无 | 结构形式无浮点(Fraction/符号/严格区间)；经验数值有浮点(区间=一类错误) | float_distinction.json |
-| 转化 | 转化四方向：组件→基底/量↔量/环→环/观测→基底 | TRANSLATOR_1.json |
+| 保留（过程证据链） | 264 条 theorem 全部有：结论原文/行号、人读推导、Lean 形态（策略）、Mathlib/标准锚点；其中 240 条已对齐、2 条部分对齐（rfl 重言式需修）、22 条作废 | 见 audit/PROCESS_CHAIN.md 与 process_chain.json；标准结果，不是新发现 |
+| 保留（严格） | 二维读数+相对差完全分解；正交投影勾股；速度合成=tanh加法；Doppler 同态；四元数范数乘法同态；离散望远镜；一般维离散 Gauss 散度定理；Lagrange 恒等式/Cauchy–Schwarz；形式 Poisson 括号 {Q,H}=0 | 见 PAPER_v2 第 1–3 节；标准结果，不是新发现 |
+| 保留（工程） | `exact/exact_kuramoto.py`（Fraction 区间算术，--selftest 19/19 通过）；`exact/exact_dispersion.py`、`exact/exact_adapt_gram.py` | 数值可靠性工具箱；验证算法误差，不验证统一理论 |
+| 降级 | 「五态」→ 工程数据模式；「切=同频=观察者视角」→ 启发式词典；透明仿生 AI → 2 特征线性 mod 3 分类教学 toy | 不称定理/产品 |
+| 降级为待验类比 | 与 OpenAI「算术张量几何」的关系 | 原文档自认「结构对照，不是证明关系」；不再称同构/对偶/优先权 |
+| 撤回 | 六份铜级文件（FiveState、GapProof、QMTopology、Relativity、Scratch、LeJEPA）；「投影损失=纠缠熵」「一类=区间/二类=结构混用」「67 条全部定理」；NIST held-out 作为元语验证；透明仿生 AI 产品化/真落地四条 | 文件保留并带 DEPRECATED 或标注历史；不计入证据 |
 
-## 三侧面（L0 底座本体，互相是同一母体）
+## 复现
 
-| 侧面 | 精确对齐（Fraction 残差 0） | 拓扑结合 |
-|---|---|---|
-| 相对论 | 速度合成 compose、半快度、γ、光锥 s²、Doppler | 光锥零锥(RelativityTopology) |
-| DEC 离散微积分 | ∂²=0、Stokes、holonomy、wedge、DFT | 链复形 ∂²=0(NcellHomology) |
-| QM | Born ‖z‖²、有理旋转、SU(2)、SU(3)、谐振子 | 单位球 S³ + 相空间圆 S¹(QMTopology) |
+环境见 [frozen/toolchain.json](frozen/toolchain.json)（Python 路径、Lean 4.36.0、Mathlib 4.36.0）。
 
-## 完整理论清单（67 条：全部能表述的理论，名字全贴 + 推导 + 挂载）
-
-见 [完整理论清单_20261218.md](meta-computing/完整理论清单_20261218.md) —— 核心底座 5 + 52 台账 + 15 权威定理 + 1 外部印证，每条标「怎么推导（切=读法）+ 怎么挂（参考系+参照物）」。
-
-## 可验明清单
-
-- **Lean 4.36.0 证明**：35 个互指（MutualReference）+ 4 个金级，全编译 exit 0（∂²=0 任意维、切双向、一类/二类错误、补同频耦合回精确、五态形式化、三侧面拓扑、数论原理…）（∂²=0 任意维、切双向、一类/二类错误、补同频耦合回精确、五态形式化、三侧面拓扑…）
-- **Python Fraction 精确件**：52 行外部理论台账，约 40 行 residual=0，10 行严格区间夹逼（atanh 级数/2^-640 格点/分圆域）
-- **真实 held-out A-B**：46 条 NIST 谱线，仅 Lyα 标定，held-out 45 条
-
-## 核心定理（Lean 可验明）
-
-1. **切双向**：加轴不丢 collapse∘lift=id / 减轴有损 lift∘collapse≠id（CutTwoWay）
-2. **33→4 = 两个点耦合成线**（Couple：compose(t,t)=2t/(1+t²)）
-3. **每次切伴随投影，损失减半**（DimBias：E_n−E_{n+1}=E_{n+1}）
-4. **一类错误=区间 / 二类错误=结构混用**（GapProof / CouplingLift：proj_not_injective）
-5. **补同频耦合回精确**（CouplingLift：couple_reconstructs lift(proj(a,b),rel(a,b))=(a,b)）
-6. **∂²=0 任意维**（NcellHomology：Mathlib AlternatingFaceMapComplex.d_squared）
-7. **相对关系=相位差=频率不同**（RelativeRelation / Coupling：phase_lock）
-8. **三侧面拓扑结合**（QMTopology S³/S¹ + RelativityTopology 光锥 + NcellHomology ∂²=0）
-
-## 认识论
-
-- 内语言无损 = 定义内转化无损（无损是定义，不是证的）；任何证明 = 定义内推导 = 复杂的 1+1。
-- 相对（狭义惯性基座）始终精确；错的从来是「参考系里参照物选错」（结构混用），补一层同频耦合回精确。
-- 挂不上（不能同频耦合）= 定义不能互相指 = 底层问题。除此之外全有解。
-- 结构形式精确（Fraction 残差 0）；经验数值区间（一类错误，无限趋近但不等）。
+```powershell
+# 1. 静态自检（不编译 Lean）
+python verify_all.py
+# 2. 重新生成逐条台账
+python tools/build_ledger.py
+# 3. 重新生成 sha256 清单（改完文件后）
+python tools/make_manifest.py
+# 4. Lean 单文件编译模板见 audit/COMPILE.md；exact 自检：
+python exact/exact_kuramoto.py --selftest
+```
 
 ## 目录
 
-```
-frozen/          口径标准件（genesis_base_v9 / axes_reference / cut_threeway / float_distinction / TRANSLATOR_1 …）
-lean_audit/      Lean 4.36.0 证明（43 文件，全编译 exit 0）
-exact/           无浮点精确件（exact_kuramoto / exact_dispersion / exact_adapt_gram …）
-meta-computing/      研究主体（meta_ab_spectrum_full / complete_logic / real_parse / couple_lift_n …）
-```
+- `lean_audit/`：77 个 Lean 文件（含 v2 新增 `V2_ReDerivation.lean`）；已作废文件仍在但文件头写 DEPRECATED。
+- `audit/`：本次审计产物（报告、词典、逐条台账、编译记录）。
+- `exact/`：有理/区间精确计算件。
+- `tools/`：台账与清单生成器。
+- `meta-computing/`、`twin-brain/`、`frozen/`、`frozen_deprecated/`、`jepa_repro/`：原研究材料。除本 README 指向的 v2 文件外，**均为历史材料**；其中的「统一理论」「同构」「优先权」「产品化」表述以本次审计裁决为准，不得再当作已验证结论引用。
+- `archive/README_v1.md`：v1 README 原文（仅存档）。
 
-## 状态
+## 致谢与边界
 
-持续整理中。能验明的逐步公布；每条定理带坐标 + sha + 编译/实测证据。
-
-## 应用与主工程
-
-主工程 = **透明仿生 AI**（现在，数论原理 + DNA 记忆 + 语义 + 进化学习 + 透明）+ **JEPA 逆向工程**（未来目标），中间是**多维二进制的递推结构**。
-
-- 底层：切（元语，切=读法=同频耦合）
-- 中间：多维二进制的递推结构（每维 2 态，精度递推 ×2，S(n)=2^n）
-- 上层（现在）：透明仿生 AI（数论原理 base/lift 可改、DNA 编码、语义=奇数核、进化学习、全程账本可查/可回滚）
-- 上层（未来）：JEPA 逆向工程（观测→底座逆解析）
+原项目正确的地方——把判断写成可证伪形式、发现并撤回 rfl 重言式、把证明核心落到 Lean/Mathlib、用 Fraction 做严格区间——保留了下来。错误的地方不是「不够宏大」，而是把标准结果、定义重排和类比包装成了已经完成的统一理论。v2 只做一件事：把能站住的部分写清楚，把站不住的部分标明。

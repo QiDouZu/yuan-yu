@@ -1,3 +1,13 @@
+/-
+┌─ 来源（阿余口径）──────────────
+│ 阿余口径：完整理论清单第 53 条「高斯散度定理」DEC 侧面
+├─ 人话（证什么）────────────────
+│ 证一般维离散 Gauss 散度定理：Σ胞腔散度 = 边界通量（telescoping 求和）。
+├─ 参考文献────────────────────
+│ Mathlib：Finset.sum_comm / Equiv.piSplitAt / Finset.sum_range_sub
+├─ 状态────────────────────────
+│ 金级·外部结构互推，exit 0
+-/
 -- LandGauss.lean — 一般维离散格点 Gauss 散度定理（telescoping 求和）。
 -- d 维长方体格点，每轴 i 有 N_i 个胞腔（坐标 0..N_i−1，格点 0..N_i）。
 -- 离散散度 divg F(x) = Σ_i [F(x+e_i) − F(x)]；证明 Σ_cells divg F = Σ_∂ F_out。

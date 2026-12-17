@@ -1,3 +1,13 @@
+/-
+┌─ 来源（阿余口径）──────────────
+│ 阿余口径：切=边界∂，∂²=0 任意维（genesis_base_v9 G1 拓扑切分）
+├─ 人话（证什么）────────────────
+│ 证 ∂²=0 对任意维单纯对象成立（边界再取边界=空）。接 Mathlib 链复形已有定理。
+├─ 参考文献────────────────────
+│ Mathlib：AlternatingFaceMapComplex.d_squared（单纯复形交替面映射复合为零）
+├─ 状态────────────────────────
+│ 金级·外部结构互推，exit 0
+-/
 import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 import Mathlib.Algebra.Category.ModuleCat.Basic
 

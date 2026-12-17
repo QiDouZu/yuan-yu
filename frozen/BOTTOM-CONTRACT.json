@@ -1,7 +1,7 @@
 {
  "schema": "BOTTOM-CONTRACT/1",
  "dated": "2026-12-18 16:00",
- "source_of_truth": "CURRENT.json → genesis_base_v9.json (GENESIS-BASE/9), referential_standard_v5.json",
+ "source_of_truth": "CURRENT.json → genesis_base_v9.json (GENESIS-BASE/9), referential_standard_v6.json",
  "axiom": "切 = 相对切分（所有涉及展开的都是切）: 反切 ∂(u→v)=终点−起点；正切 δf=f(v)−f(u)；精度递推 θ→θ/2、E_n=θ0/2^(n+1) 同属切",
  "rules": [
   "任何底层声明必须引 CURRENT.json → genesis_base_v9 (G0–G8)，不得另立口径",
@@ -13,7 +13,6 @@
  "deprecated": [
   "155 旧 CORE4 轴号",
   "174 按技术分层",
-  "182 逆切=3+3成4",
   "171 genesis_base v1",
   "genesis_base v1–v8, referential v1–v4 (archive/)"
  ],

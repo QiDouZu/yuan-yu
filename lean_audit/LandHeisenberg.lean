@@ -1,3 +1,13 @@
+/-
+┌─ 来源（阿余口径）──────────────
+│ 阿余口径：完整理论清单第 57 条「海森堡不确定」= Cauchy-Schwarz-Lagrange 恒等式
+├─ 人话（证什么）────────────────
+│ 证 Lagrange 恒等式（Euler 四平方的 n 维推广）+ Cauchy-Schwarz 不等式。
+├─ 参考文献────────────────────
+│ Mathlib：Finset.sum_mul_sum / Finset.mul_sum（求和分配）
+├─ 状态────────────────────────
+│ 金级·外部结构互推，exit 0
+-/
 -- LandHeisenberg.lean — Cauchy–Schwarz–Lagrange 恒等式（ℚ 上）。
 -- 两分量：(a1²+a2²)(b1²+b2²) − (a1 b1+a2 b2)² = (a1 b2 − a2 b1)²。
 -- 一般 n 分量：(Σ a_i²)(Σ b_i²) − (Σ a_i b_i)² = ½ Σ_i Σ_j (a_i b_j − a_j b_i)²。

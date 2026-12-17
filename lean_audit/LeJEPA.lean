@@ -1,3 +1,9 @@
+/- ⚠ DEPRECATED（作废）══════════════════════════════
+来源：（已被 MutualReference5 取代）原想证 LeJEPA 可识别性
+人话：此文件把自造 meanProj 的幂等重言式命名为 linear_identifiability_idempotent，与 LeJEPA 定理无推导关系。
+参考文献：无有效引用（rfl 重言式）
+状态：铜级·deprecated：命名冒充，被 MutualReference5 的纠缠熵=ln2 取代
+════════════════════════════════════════════════ -/
 import Mathlib
 -- LeJEPA.lean：LeJEPA 补全理论的 Lean 证明。
 -- ① 线性可识别 = 投影幂等 π(πy)=πy（能线性恢复潜在变量=投影不动点）

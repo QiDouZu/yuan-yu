@@ -1,3 +1,9 @@
+/- ⚠ DEPRECATED（作废）══════════════════════════════
+来源：（已被 MutualReference.lean 的 born_norm_mul 取代）
+人话：born_unit_sphere 是前提即结论（h → h），rotation_preserves_norm 只是加法交换。
+参考文献：无有效引用
+状态：铜级·deprecated：Born 保范已由 Quaternion.normSq 乘法同态真证
+════════════════════════════════════════════════ -/
 import Mathlib
 -- QMTopology.lean：QM 和拓扑的结合。
 -- ① Born ‖z‖²=1 = 单位球 S³（四元数范数 1）；② 谐振子能量等值线 = 圆 S¹。

@@ -1,0 +1,7387 @@
+{
+ "schema": "YUANYU-AUDIT-LEDGER/2",
+ "generated_utc": "2026-12-17T06:10:14+00:00",
+ "method": "静态解析 lean_audit/*.lean 的 theorem 块；tactics 为关键词匹配；不替代 Lean 编译。",
+ "counts": {
+  "lean_files": 77,
+  "theorems": 264,
+  "examples": 13,
+  "by_tier": {
+   "银级": 144,
+   "铜级": 22,
+   "金级": 8,
+   "核心互指": 33,
+   "银级（补录）": 57
+  },
+  "by_status": {
+   "active": 242,
+   "deprecated": 22
+  },
+  "by_proof_form": {
+   "机械闭合": 116,
+   "重写/引用": 76,
+   "结构化推导": 48,
+   "定义重言": 24
+  }
+ },
+ "files": [
+  {
+   "file": "lean_audit/Adjoint.lean",
+   "stem": "Adjoint",
+   "theorems": 3,
+   "tier": "银级",
+   "status": "active",
+   "note": "离散边界/余边界的 0/1 维伴随（自造 Int 定义）",
+   "imports": [],
+   "proof_forms": {
+    "机械闭合（omega+simp）": 1,
+    "重写/引用（rw+simp+omega）": 2
+   },
+   "tactics": {
+    "simp": 3,
+    "omega": 3,
+    "rw": 2
+   },
+   "declared_lemmas": 3,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/AnchorFixed.lean",
+   "stem": "AnchorFixed",
+   "theorems": 2,
+   "tier": "银级",
+   "status": "active",
+   "note": "旋转保范；平移差不变",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 1,
+    "机械闭合（ring）": 1
+   },
+   "tactics": {
+    "rw": 1,
+    "have": 1,
+    "ring": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/AxesReference.lean",
+   "stem": "AxesReference",
+   "theorems": 4,
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 后求和：π∘L=id；有限算例",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（field_simp+simp）": 2,
+    "机械闭合（norm_num）": 2
+   },
+   "tactics": {
+    "simp": 2,
+    "field_simp": 2,
+    "norm_num": 2
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/Bottom.lean",
+   "stem": "Bottom",
+   "theorems": 21,
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）",
+   "imports": [],
+   "proof_forms": {
+    "机械闭合（simp）": 2,
+    "重写/引用（rw+simp+omega）": 2,
+    "机械闭合（omega+simp）": 6,
+    "机械闭合（omega）": 5,
+    "结构化推导（have）": 5,
+    "重写/引用（rw+grind）": 1
+   },
+   "tactics": {
+    "simp": 10,
+    "rw": 3,
+    "omega": 18,
+    "grind": 2,
+    "exact": 1,
+    "have": 5
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/CellRecursion.lean",
+   "stem": "CellRecursion",
+   "theorems": 5,
+   "tier": "银级",
+   "status": "active",
+   "note": "ℚ² 叉积反称；二维 ∂²；计数",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（ring+simp）": 2,
+    "机械闭合（norm_num）": 3
+   },
+   "tactics": {
+    "simp": 2,
+    "ring": 2,
+    "norm_num": 3
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/Coupling.lean",
+   "stem": "Coupling",
+   "theorems": 7,
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 投影无损；具体算例有损；相位差平移不变",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（field_simp+simp）": 1,
+    "机械闭合（norm_num）": 3,
+    "机械闭合（ring）": 2,
+    "机械闭合（constructor+intro+linarith）": 1
+   },
+   "tactics": {
+    "simp": 1,
+    "field_simp": 1,
+    "norm_num": 3,
+    "ring": 2,
+    "intro": 1,
+    "linarith": 1,
+    "constructor": 1
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/CouplingLift.lean",
+   "stem": "CouplingLift",
+   "theorems": 3,
+   "tier": "银级",
+   "status": "active",
+   "note": "(proj,rel) 为 ℚ² 到 ℚ² 的线性双射；投影非单射",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（constructor+norm_num）": 1,
+    "重写/引用（ring_nf+unfold）": 1,
+    "重写/引用（ring_nf+unfold+constructor）": 1
+   },
+   "tactics": {
+    "norm_num": 1,
+    "constructor": 2,
+    "ring_nf": 2,
+    "unfold": 2
+   },
+   "declared_lemmas": 3,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/CouplingLiftN.lean",
+   "stem": "CouplingLiftN",
+   "theorems": 2,
+   "tier": "银级",
+   "status": "active",
+   "note": "ℚ³ 的均值+二维相对差重构",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（ring_nf+simp）": 1,
+    "机械闭合（constructor+norm_num）": 1
+   },
+   "tactics": {
+    "simp": 1,
+    "ring_nf": 1,
+    "norm_num": 1,
+    "constructor": 1
+   },
+   "declared_lemmas": 3,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/CouplingThermo.lean",
+   "stem": "CouplingThermo",
+   "theorems": 4,
+   "tier": "银级",
+   "status": "active",
+   "note": "热容 toy 代数（自造 p0/x）",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（field_simp）": 1,
+    "机械闭合（ring）": 1,
+    "机械闭合（field_simp+ring）": 1,
+    "结构化推导（let）": 1
+   },
+   "tactics": {
+    "field_simp": 3,
+    "ring": 3,
+    "let": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/D10_StokesAdditivity.lean",
+   "stem": "D10_StokesAdditivity",
+   "theorems": 5,
+   "tier": "银级",
+   "status": "active",
+   "note": "反称权重下四边形/扇形的加性",
+   "imports": [],
+   "proof_forms": {
+    "结构化推导（have）": 3,
+    "机械闭合（omega+simp）": 1,
+    "机械闭合（simp）": 1
+   },
+   "tactics": {
+    "simp": 5,
+    "omega": 4,
+    "have": 3,
+    "rw": 1
+   },
+   "declared_lemmas": 3,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/D2_Stokes.lean",
+   "stem": "D2_Stokes",
+   "theorems": 7,
+   "tier": "银级",
+   "status": "active",
+   "note": "路径和望远镜（离散线积分）",
+   "imports": [],
+   "proof_forms": {
+    "重写/引用（rw+simp+omega）": 3,
+    "重写/引用（rw+omega）": 1,
+    "定义重言（rfl/无策略）": 2,
+    "结构化推导（have）": 1
+   },
+   "tactics": {
+    "simp": 4,
+    "rw": 5,
+    "omega": 5,
+    "have": 1
+   },
+   "declared_lemmas": 4,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/D7_CurlFree.lean",
+   "stem": "D7_CurlFree",
+   "theorems": 8,
+   "tier": "银级",
+   "status": "active",
+   "note": "离散 curl 的线性与 exact⇒curl-free",
+   "imports": [],
+   "proof_forms": {
+    "机械闭合（omega+simp）": 6,
+    "定义重言（rfl/无策略）": 2
+   },
+   "tactics": {
+    "simp": 6,
+    "omega": 6
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/D9_TreeCohomology.lean",
+   "stem": "D9_TreeCohomology",
+   "theorems": 5,
+   "tier": "银级",
+   "status": "active",
+   "note": "良基森林上势函数构造：树上 1-上闭链 exact",
+   "imports": [],
+   "proof_forms": {
+    "重写/引用（rw+simp）": 2,
+    "重写/引用（rw+simp+omega）": 1,
+    "机械闭合（exact+simp）": 1,
+    "结构化推导（refine）": 1
+   },
+   "tactics": {
+    "simp": 4,
+    "rw": 3,
+    "omega": 1,
+    "exact": 2,
+    "intro": 1,
+    "refine": 1
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/DimBias.lean",
+   "stem": "DimBias",
+   "theorems": 3,
+   "tier": "银级",
+   "status": "active",
+   "note": "E_n=θ0/2^(n+1) 的纯算术性质",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 1,
+    "重写/引用（ring_nf+unfold）": 2
+   },
+   "tactics": {
+    "have": 1,
+    "ring_nf": 3,
+    "nlinarith": 1,
+    "field_simp": 1,
+    "rw": 1,
+    "unfold": 3
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/EigenRegen.lean",
+   "stem": "EigenRegen",
+   "theorems": 5,
+   "tier": "银级",
+   "status": "active",
+   "note": "二点方差再生与 Newton 幂和数值例",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（ring）": 1,
+    "定义重言（rfl/无策略）": 1,
+    "机械闭合（norm_num）": 2,
+    "机械闭合（constructor+norm_num）": 1
+   },
+   "tactics": {
+    "ring": 1,
+    "norm_num": 3,
+    "constructor": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/FiveState.lean",
+   "stem": "FiveState",
+   "theorems": 5,
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "只有枚举与 rfl，五态是数据结构不是定理（已撤）",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "定义重言（rfl/无策略）": 3,
+    "机械闭合（norm_num）": 1,
+    "重写/引用（ring_nf+unfold）": 1
+   },
+   "tactics": {
+    "norm_num": 1,
+    "ring_nf": 1,
+    "unfold": 1
+   },
+   "declared_lemmas": 6,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/FrameLink.lean",
+   "stem": "FrameLink",
+   "theorems": 3,
+   "tier": "银级",
+   "status": "active",
+   "note": "二维旋转保范；boost 的代数恒等式",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 2,
+    "机械闭合（ring）": 1
+   },
+   "tactics": {
+    "rw": 2,
+    "have": 2,
+    "ring": 3
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/FrameProjection.lean",
+   "stem": "FrameProjection",
+   "theorems": 2,
+   "tier": "银级",
+   "status": "active",
+   "note": "列表等分投影的幂等与和",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（field_simp+simp）": 1,
+    "机械闭合（simp）": 1
+   },
+   "tactics": {
+    "simp": 2,
+    "field_simp": 1
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/GapProof.lean",
+   "stem": "GapProof",
+   "theorems": 8,
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "rfl/ring 重言式（已撤）",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（ring_nf+unfold）": 1,
+    "定义重言（rfl/无策略）": 3,
+    "机械闭合（ring）": 3,
+    "机械闭合（ring+subst）": 1
+   },
+   "tactics": {
+    "ring_nf": 1,
+    "unfold": 1,
+    "ring": 4,
+    "subst": 1
+   },
+   "declared_lemmas": 3,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/Gate.lean",
+   "stem": "Gate",
+   "theorems": 5,
+   "tier": "银级",
+   "status": "active",
+   "note": "Certified/Verdict 门控数据类型与简单性质",
+   "imports": [],
+   "proof_forms": {
+    "定义重言（rfl/无策略）": 4,
+    "重写/引用（rw）": 1
+   },
+   "tactics": {
+    "rw": 1
+   },
+   "declared_lemmas": 3,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/IntervalArith.lean",
+   "stem": "IntervalArith",
+   "theorems": 5,
+   "tier": "银级",
+   "status": "active",
+   "note": "有理区间的宽度、加法、包含性",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（ring+unfold）": 2,
+    "重写/引用（ring_nf+unfold）": 1,
+    "定义重言（rfl/无策略）": 1,
+    "机械闭合（ring）": 1
+   },
+   "tactics": {
+    "unfold": 3,
+    "ring": 3,
+    "ring_nf": 1
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/LandGauss.lean",
+   "stem": "LandGauss",
+   "theorems": 1,
+   "tier": "金级",
+   "status": "active",
+   "note": "一般维离散散度定理（telescoping 求和）",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have+refine）": 1
+   },
+   "tactics": {
+    "intro": 1,
+    "have": 1,
+    "rw": 1,
+    "exact": 1,
+    "unfold": 1,
+    "refine": 1
+   },
+   "declared_lemmas": 9,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/LandHJ.lean",
+   "stem": "LandHJ",
+   "theorems": 3,
+   "tier": "银级",
+   "status": "active",
+   "note": "一维自由粒子 Hamilton–Jacobi 的算术核验",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（unfold+field_simp）": 1,
+    "重写/引用（rw+ring+unfold）": 1,
+    "重写/引用（norm_num+unfold）": 1
+   },
+   "tactics": {
+    "field_simp": 1,
+    "unfold": 3,
+    "rw": 1,
+    "ring": 1,
+    "norm_num": 1
+   },
+   "declared_lemmas": 4,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/LandHeisenberg.lean",
+   "stem": "LandHeisenberg",
+   "theorems": 4,
+   "tier": "金级",
+   "status": "active",
+   "note": "Lagrange 恒等式与 Cauchy–Schwarz（ℚ 上）",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（ring）": 1,
+    "结构化推导（have+refine）": 1,
+    "重写/引用（rw+ring）": 1,
+    "结构化推导（have）": 1
+   },
+   "tactics": {
+    "ring": 3,
+    "intro": 1,
+    "have": 2,
+    "rw": 2,
+    "refine": 1,
+    "simp": 1,
+    "apply": 2,
+    "linarith": 1,
+    "norm_num": 1,
+    "exact": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/LandNoether.lean",
+   "stem": "LandNoether",
+   "theorems": 1,
+   "tier": "金级",
+   "status": "active",
+   "note": "二维各向同性谐振子 {Q,H}=0（形式偏导）",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（ring+simp）": 1
+   },
+   "tactics": {
+    "simp": 1,
+    "ring": 1
+   },
+   "declared_lemmas": 8,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/LeJEPA.lean",
+   "stem": "LeJEPA",
+   "theorems": 4,
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "幂等重言式冒充线性可识别性（已撤）",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（ring_nf+unfold）": 3,
+    "机械闭合（norm_num）": 1
+   },
+   "tactics": {
+    "ring_nf": 3,
+    "unfold": 3,
+    "norm_num": 1
+   },
+   "declared_lemmas": 3,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MountInvariant.lean",
+   "stem": "MountInvariant",
+   "theorems": 3,
+   "tier": "银级",
+   "status": "active",
+   "note": "boost 保 s² 的具体代数证明；幂等",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（ring_nf+unfold）": 3
+   },
+   "tactics": {
+    "ring_nf": 3,
+    "unfold": 3
+   },
+   "declared_lemmas": 3,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference.lean",
+   "stem": "MutualReference",
+   "theorems": 5,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "速度合成=tanh加法；Doppler=exp同态；四元数范数乘法同态",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 2,
+    "重写/引用（rw+unfold）": 1,
+    "重写/引用（rw）": 1,
+    "机械闭合（exact）": 1
+   },
+   "tactics": {
+    "field_simp": 1,
+    "rw": 4,
+    "have": 2,
+    "unfold": 2,
+    "exact": 2
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference10.lean",
+   "stem": "MutualReference10",
+   "theorems": 4,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "同频相位差恒定；异频相位漂移至 π",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（intro+ring）": 1,
+    "结构化推导（have+refine）": 1,
+    "重写/引用（rw）": 1,
+    "机械闭合（ring）": 1
+   },
+   "tactics": {
+    "intro": 1,
+    "ring": 3,
+    "field_simp": 1,
+    "have": 1,
+    "refine": 1,
+    "rw": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference11.lean",
+   "stem": "MutualReference11",
+   "theorems": 4,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "几何级数；二点均匀分布熵=ln2",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 2,
+    "机械闭合（field_simp+ring）": 1,
+    "重写/引用（rw+ring+norm_num）": 1
+   },
+   "tactics": {
+    "intro": 1,
+    "show": 1,
+    "have": 2,
+    "norm_num": 3,
+    "field_simp": 2,
+    "rw": 3,
+    "apply": 1,
+    "ring": 4
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference12.lean",
+   "stem": "MutualReference12",
+   "theorems": 3,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（rw+norm_num）": 2,
+    "重写/引用（rw+exact）": 1
+   },
+   "tactics": {
+    "rw": 3,
+    "norm_num": 2,
+    "exact": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference13.lean",
+   "stem": "MutualReference13",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（calc+have）": 2
+   },
+   "tactics": {
+    "linarith": 2,
+    "have": 2,
+    "calc": 2,
+    "field_simp": 1,
+    "rw": 2,
+    "ring": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference14.lean",
+   "stem": "MutualReference14",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 1,
+    "结构化推导（have+let）": 1
+   },
+   "tactics": {
+    "linarith": 2,
+    "have": 2,
+    "ring_nf": 1,
+    "field_simp": 1,
+    "rw": 2,
+    "exact": 1,
+    "ring": 1,
+    "intro": 1,
+    "norm_num": 1,
+    "nlinarith": 1,
+    "unfold": 1,
+    "let": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference15.lean",
+   "stem": "MutualReference15",
+   "theorems": 3,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（rw+ring）": 1,
+    "重写/引用（rw+exact）": 1,
+    "机械闭合（simp）": 1
+   },
+   "tactics": {
+    "rw": 2,
+    "ring": 1,
+    "exact": 1,
+    "simp": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference16.lean",
+   "stem": "MutualReference16",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 1,
+    "机械闭合（simp）": 1
+   },
+   "tactics": {
+    "intro": 1,
+    "have": 1,
+    "norm_num": 1,
+    "field_simp": 1,
+    "rw": 1,
+    "exact": 1,
+    "simp": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference17.lean",
+   "stem": "MutualReference17",
+   "theorems": 3,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 1,
+    "重写/引用（rw+norm_num）": 2
+   },
+   "tactics": {
+    "rw": 3,
+    "exact": 1,
+    "have": 1,
+    "norm_num": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference18.lean",
+   "stem": "MutualReference18",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 1,
+    "重写/引用（rw）": 1
+   },
+   "tactics": {
+    "rw": 2,
+    "omega": 1,
+    "have": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference19.lean",
+   "stem": "MutualReference19",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 2
+   },
+   "tactics": {
+    "field_simp": 1,
+    "rw": 2,
+    "have": 2,
+    "norm_num": 1,
+    "ring": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference2.lean",
+   "stem": "MutualReference2",
+   "theorems": 3,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "内积空间正交投影勾股；微分算子伴随",
+   "imports": [
+    "Mathlib",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint"
+   ],
+   "proof_forms": {
+    "重写/引用（rw+simp）": 1,
+    "结构化推导（have+let）": 1,
+    "机械闭合（exact）": 1
+   },
+   "tactics": {
+    "simp": 1,
+    "rw": 1,
+    "simpa": 1,
+    "let": 1,
+    "have": 1,
+    "exact": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference20.lean",
+   "stem": "MutualReference20",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（rw）": 1,
+    "重写/引用（simp+unfold）": 1
+   },
+   "tactics": {
+    "rw": 1,
+    "simp": 1,
+    "unfold": 1
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference21.lean",
+   "stem": "MutualReference21",
+   "theorems": 3,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（omega）": 2,
+    "结构化推导（have）": 1
+   },
+   "tactics": {
+    "omega": 2,
+    "intro": 1,
+    "norm_num": 1,
+    "have": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference22.lean",
+   "stem": "MutualReference22",
+   "theorems": 5,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（norm_num）": 1,
+    "重写/引用（rw+omega）": 1,
+    "重写/引用（rw）": 1,
+    "机械闭合（omega）": 2
+   },
+   "tactics": {
+    "norm_num": 1,
+    "rw": 2,
+    "omega": 3
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference23.lean",
+   "stem": "MutualReference23",
+   "theorems": 3,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 1,
+    "机械闭合（exact）": 1,
+    "重写/引用（simp+unfold）": 1
+   },
+   "tactics": {
+    "simp": 2,
+    "rw": 1,
+    "have": 1,
+    "unfold": 2,
+    "exact": 1
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference24.lean",
+   "stem": "MutualReference24",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（rw+ring）": 2
+   },
+   "tactics": {
+    "rw": 2,
+    "ring": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference25.lean",
+   "stem": "MutualReference25",
+   "theorems": 3,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（exact）": 1,
+    "机械闭合（omega）": 1,
+    "结构化推导（have）": 1
+   },
+   "tactics": {
+    "exact": 1,
+    "omega": 1,
+    "intro": 1,
+    "norm_num": 1,
+    "have": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference26.lean",
+   "stem": "MutualReference26",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（omega）": 2
+   },
+   "tactics": {
+    "omega": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference27.lean",
+   "stem": "MutualReference27",
+   "theorems": 3,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（rw+norm_num）": 1,
+    "机械闭合（omega）": 1,
+    "重写/引用（rw）": 1
+   },
+   "tactics": {
+    "rw": 2,
+    "norm_num": 1,
+    "omega": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference28.lean",
+   "stem": "MutualReference28",
+   "theorems": 1,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（simp+unfold）": 1
+   },
+   "tactics": {
+    "simp": 1,
+    "unfold": 1
+   },
+   "declared_lemmas": 1,
+   "examples": 3
+  },
+  {
+   "file": "lean_audit/MutualReference29.lean",
+   "stem": "MutualReference29",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（omega）": 2
+   },
+   "tactics": {
+    "omega": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference3.lean",
+   "stem": "MutualReference3",
+   "theorems": 2,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "tanh(x/2)=2·sigmoid(x)−1",
+   "imports": [
+    "Mathlib",
+    "Mathlib.Analysis.SpecialFunctions.Sigmoid"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 1,
+    "定义重言（rfl/无策略）": 1
+   },
+   "tactics": {
+    "linarith": 1,
+    "show": 1,
+    "have": 1,
+    "ring_nf": 1,
+    "field_simp": 1,
+    "rw": 1,
+    "ring": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference30.lean",
+   "stem": "MutualReference30",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（calc）": 1,
+    "机械闭合（norm_num）": 1
+   },
+   "tactics": {
+    "show": 1,
+    "norm_num": 2,
+    "calc": 1,
+    "rw": 1,
+    "exact": 1,
+    "ring": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 3
+  },
+  {
+   "file": "lean_audit/MutualReference31.lean",
+   "stem": "MutualReference31",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（omega）": 2
+   },
+   "tactics": {
+    "omega": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference32.lean",
+   "stem": "MutualReference32",
+   "theorems": 1,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（cases+have）": 1
+   },
+   "tactics": {
+    "cases": 1,
+    "have": 1,
+    "rw": 1,
+    "exact": 1,
+    "unfold": 1,
+    "decide": 1,
+    "simp": 1
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference33.lean",
+   "stem": "MutualReference33",
+   "theorems": 3,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（rw）": 1,
+    "机械闭合（omega）": 2
+   },
+   "tactics": {
+    "rw": 1,
+    "omega": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference34.lean",
+   "stem": "MutualReference34",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（rw+omega+intro）": 1,
+    "重写/引用（rw）": 1
+   },
+   "tactics": {
+    "intro": 1,
+    "rw": 2,
+    "omega": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference35.lean",
+   "stem": "MutualReference35",
+   "theorems": 2,
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（norm_num）": 2
+   },
+   "tactics": {
+    "norm_num": 2
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference4.lean",
+   "stem": "MutualReference4",
+   "theorems": 4,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "行波=驻波叠加；锁相⟺同频",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（exact）": 1,
+    "重写/引用（rw）": 1,
+    "结构化推导（have）": 1,
+    "机械闭合（intro+ring）": 1
+   },
+   "tactics": {
+    "exact": 1,
+    "rw": 1,
+    "intro": 2,
+    "linarith": 1,
+    "have": 1,
+    "constructor": 1,
+    "ring_nf": 1,
+    "subst": 1,
+    "ring": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference5.lean",
+   "stem": "MutualReference5",
+   "theorems": 1,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "−log(1/2)=log 2（二点均匀分布熵）",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 1
+   },
+   "tactics": {
+    "rw": 1,
+    "norm_num": 1,
+    "have": 1,
+    "ring": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference6.lean",
+   "stem": "MutualReference6",
+   "theorems": 2,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "正交投影损失最小（Hilbert 空间）",
+   "imports": [
+    "Mathlib",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic"
+   ],
+   "proof_forms": {
+    "重写/引用（rw+exact）": 1,
+    "定义重言（rfl/无策略）": 1
+   },
+   "tactics": {
+    "rw": 1,
+    "exact": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference7.lean",
+   "stem": "MutualReference7",
+   "theorems": 2,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "Lorentz boost 保 Minkowski 范数；快度双曲恒等式",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（rw+ring+unfold）": 1,
+    "重写/引用（rw+ring+field_simp）": 1
+   },
+   "tactics": {
+    "rw": 2,
+    "unfold": 1,
+    "ring": 2,
+    "field_simp": 1
+   },
+   "declared_lemmas": 4,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference8.lean",
+   "stem": "MutualReference8",
+   "theorems": 3,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "正交卦限互斥且覆盖；轴切 2^n",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（rw）": 1,
+    "结构化推导（cases+have+rcases）": 1,
+    "结构化推导（have+refine）": 1
+   },
+   "tactics": {
+    "rw": 2,
+    "intro": 2,
+    "linarith": 1,
+    "cases": 1,
+    "have": 2,
+    "by_contra": 1,
+    "exact": 1,
+    "rcases": 1,
+    "funext": 1,
+    "simp": 2,
+    "apply": 1,
+    "refine": 1,
+    "decide": 1
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/MutualReference9.lean",
+   "stem": "MutualReference9",
+   "theorems": 3,
+   "tier": "核心互指",
+   "status": "active",
+   "note": "弦<弧；2^n 计数",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "结构化推导（have）": 1,
+    "机械闭合（linarith）": 1,
+    "重写/引用（rw）": 1
+   },
+   "tactics": {
+    "show": 1,
+    "have": 1,
+    "positivity": 1,
+    "norm_num": 1,
+    "ring_nf": 1,
+    "exact": 1,
+    "apply": 1,
+    "linarith": 1,
+    "rw": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/NcellHomology.lean",
+   "stem": "NcellHomology",
+   "theorems": 2,
+   "tier": "金级",
+   "status": "active",
+   "note": "接 Mathlib AlternatingFaceMapComplex.d_squared：任意维 ∂²=0",
+   "imports": [
+    "Mathlib.AlgebraicTopology.AlternatingFaceMapComplex",
+    "Mathlib.Algebra.Category.ModuleCat.Basic"
+   ],
+   "proof_forms": {
+    "机械闭合（exact）": 1,
+    "机械闭合（norm_num）": 1
+   },
+   "tactics": {
+    "exact": 1,
+    "norm_num": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/Potential.lean",
+   "stem": "Potential",
+   "theorems": 1,
+   "tier": "银级",
+   "status": "active",
+   "note": "离散势函数（自造定义）",
+   "imports": [],
+   "proof_forms": {
+    "机械闭合（omega+simp）": 1
+   },
+   "tactics": {
+    "simp": 1,
+    "omega": 1
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/Projection.lean",
+   "stem": "Projection",
+   "theorems": 3,
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift/collapse：π∘L=id；反例 L∘π≠id",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（field_simp+simp）": 1,
+    "定义重言（rfl/无策略）": 1,
+    "机械闭合（norm_num）": 1
+   },
+   "tactics": {
+    "simp": 1,
+    "field_simp": 1,
+    "norm_num": 1
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/ProjectionLoss.lean",
+   "stem": "ProjectionLoss",
+   "theorems": 3,
+   "tier": "银级",
+   "status": "active",
+   "note": "有限有理算例的勾股与损失和零",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（norm_num）": 3
+   },
+   "tactics": {
+    "norm_num": 3
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/QMTopology.lean",
+   "stem": "QMTopology",
+   "theorems": 4,
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "前提即结论/加法交换（已撤）",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "定义重言（rfl/无策略）": 2,
+    "机械闭合（linarith）": 1,
+    "重写/引用（ring+unfold）": 1
+   },
+   "tactics": {
+    "linarith": 1,
+    "unfold": 1,
+    "ring": 1
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/RecursionCut.lean",
+   "stem": "RecursionCut",
+   "theorems": 7,
+   "tier": "银级",
+   "status": "active",
+   "note": "角度减半、compose 具体值、幂等",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（ring）": 2,
+    "机械闭合（norm_num）": 2,
+    "重写/引用（ring_nf+unfold）": 2,
+    "结构化推导（let）": 1
+   },
+   "tactics": {
+    "ring": 2,
+    "norm_num": 3,
+    "ring_nf": 2,
+    "unfold": 2,
+    "let": 1
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/RelativeRelation.lean",
+   "stem": "RelativeRelation",
+   "theorems": 6,
+   "tier": "银级",
+   "status": "active",
+   "note": "相位差平移不变；具体算例",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（ring）": 3,
+    "定义重言（rfl/无策略）": 1,
+    "机械闭合（norm_num）": 1,
+    "重写/引用（rw）": 1
+   },
+   "tactics": {
+    "ring": 3,
+    "norm_num": 1,
+    "rw": 1
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/Relativity.lean",
+   "stem": "Relativity",
+   "theorems": 0,
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "只有勾股数算例（已撤）",
+   "imports": [],
+   "proof_forms": {},
+   "tactics": {},
+   "declared_lemmas": 2,
+   "examples": 7
+  },
+  {
+   "file": "lean_audit/RelativityGeneral.lean",
+   "stem": "RelativityGeneral",
+   "theorems": 3,
+   "tier": "银级",
+   "status": "active",
+   "note": "速度合成相关的代数恒等式",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（ring）": 3
+   },
+   "tactics": {
+    "ring": 3
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/RelativityTopology.lean",
+   "stem": "RelativityTopology",
+   "theorems": 2,
+   "tier": "银级",
+   "status": "active",
+   "note": "光锥 s²=0 ⟺ t=±x；不变性写成 rfl 重言式",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "定义重言（rfl/无策略）": 1,
+    "结构化推导（have+rcases）": 1
+   },
+   "tactics": {
+    "intro": 1,
+    "linarith": 1,
+    "have": 1,
+    "constructor": 1,
+    "left": 1,
+    "nlinarith": 1,
+    "rcases": 1,
+    "unfold": 1,
+    "subst": 1,
+    "right": 1,
+    "ring": 1
+   },
+   "declared_lemmas": 1,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/SBPart.lean",
+   "stem": "SBPart",
+   "theorems": 1,
+   "tier": "银级",
+   "status": "active",
+   "note": "整数分部求和",
+   "imports": [],
+   "proof_forms": {
+    "重写/引用（rw+simp+grind）": 1
+   },
+   "tactics": {
+    "simp": 1,
+    "rw": 1,
+    "grind": 1
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/SRDoppler.lean",
+   "stem": "SRDoppler",
+   "theorems": 2,
+   "tier": "银级",
+   "status": "active",
+   "note": "Doppler 因子的代数互易/同态恒等式",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "机械闭合（field_simp+ring+simp）": 1,
+    "机械闭合（ring）": 1
+   },
+   "tactics": {
+    "simp": 1,
+    "field_simp": 1,
+    "ring": 2
+   },
+   "declared_lemmas": 2,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/Scratch.lean",
+   "stem": "Scratch",
+   "theorems": 1,
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "草稿（已撤）",
+   "imports": [],
+   "proof_forms": {
+    "结构化推导（have）": 1
+   },
+   "tactics": {
+    "grind": 1,
+    "exact": 1,
+    "omega": 1,
+    "have": 1
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/Telescope.lean",
+   "stem": "Telescope",
+   "theorems": 2,
+   "tier": "银级",
+   "status": "active",
+   "note": "列表望远镜求和",
+   "imports": [],
+   "proof_forms": {
+    "重写/引用（rw+simp+omega）": 1,
+    "重写/引用（rw+omega）": 1
+   },
+   "tactics": {
+    "simp": 1,
+    "rw": 2,
+    "omega": 2
+   },
+   "declared_lemmas": 0,
+   "examples": 0
+  },
+  {
+   "file": "lean_audit/V2_ReDerivation.lean",
+   "stem": "V2_ReDerivation",
+   "theorems": 9,
+   "tier": "银级",
+   "status": "active",
+   "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）",
+   "imports": [
+    "Mathlib"
+   ],
+   "proof_forms": {
+    "重写/引用（ring+unfold）": 2,
+    "重写/引用（simp+ring+ext）": 1,
+    "机械闭合（constructor+norm_num）": 1,
+    "结构化推导（calc+have）": 1,
+    "机械闭合（field_simp+simp）": 1,
+    "定义重言（rfl/无策略）": 1,
+    "重写/引用（rw+ring+unfold）": 1,
+    "重写/引用（rw+ring）": 1
+   },
+   "tactics": {
+    "unfold": 3,
+    "ring": 5,
+    "simp": 2,
+    "ext": 1,
+    "norm_num": 2,
+    "constructor": 1,
+    "rw": 3,
+    "have": 1,
+    "calc": 1,
+    "field_simp": 1
+   },
+   "declared_lemmas": 5,
+   "examples": 0
+  }
+ ],
+ "theorems": [
+  {
+   "id": "Adjoint::adjoint",
+   "file": "lean_audit/Adjoint.lean",
+   "name": "adjoint",
+   "line": 15,
+   "statement": "(f : Int → Int) : pairC0 boundary f = cob f",
+   "proof": "by simp [boundary, pairC0, cob]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散边界/余边界的 0/1 维伴随（自造 Int 定义）"
+  },
+  {
+   "id": "Adjoint::pair_add",
+   "file": "lean_audit/Adjoint.lean",
+   "name": "pair_add",
+   "line": 17,
+   "statement": "(c f g : Int → Int) : pairC0 c (fun x => f x + g x) = pairC0 c f + pairC0 c g",
+   "proof": "by simp only [pairC0]; rw [Int.mul_add, Int.mul_add]; omega",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+simp+omega）",
+   "mathlib_refs": [
+    "Int",
+    "Int.mul_add"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散边界/余边界的 0/1 维伴随（自造 Int 定义）"
+  },
+  {
+   "id": "Adjoint::pair_neg",
+   "file": "lean_audit/Adjoint.lean",
+   "name": "pair_neg",
+   "line": 19,
+   "statement": "(c f : Int → Int) : pairC0 c (fun x => -f x) = -pairC0 c f",
+   "proof": "by simp only [pairC0]; rw [Int.mul_neg, Int.mul_neg]; omega",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+simp+omega）",
+   "mathlib_refs": [
+    "Int",
+    "Int.mul_neg"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散边界/余边界的 0/1 维伴随（自造 Int 定义）"
+  },
+  {
+   "id": "AnchorFixed::anchor_norm_fixed",
+   "file": "lean_audit/AnchorFixed.lean",
+   "name": "anchor_norm_fixed",
+   "line": 13,
+   "statement": "(a b c s:ℚ)(h:c*c+s*s=1)(hab:a*a+b*b=1) : (c*a-s*b)^2+(s*a+c*b)^2=1",
+   "proof": "by have h2:(c*a-s*b)^2+(s*a+c*b)^2=(c*c+s*s)*(a*a+b*b):=by ring rw [h2,h,hab]; ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "旋转保范；平移差不变"
+  },
+  {
+   "id": "AnchorFixed::anchor_diff_fixed",
+   "file": "lean_audit/AnchorFixed.lean",
+   "name": "anchor_diff_fixed",
+   "line": 16,
+   "statement": "(a c:ℚ) : (a+c)-(a+c)=0",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "旋转保范；平移差不变"
+  },
+  {
+   "id": "AxesReference::proj_idempotent",
+   "file": "lean_audit/AxesReference.lean",
+   "name": "proj_idempotent",
+   "line": 19,
+   "statement": "(y : List ℚ) (m : ℕ) (hm : m ≠ 0) : collapse (lift (collapse y) m) = collapse y",
+   "proof": "by simp [collapse, lift, List.sum_replicate]; field_simp",
+   "tactics": [
+    "simp",
+    "field_simp"
+   ],
+   "proof_form": "机械闭合（field_simp+simp）",
+   "mathlib_refs": [
+    "List",
+    "List.sum_replicate"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 后求和：π∘L=id；有限算例"
+  },
+  {
+   "id": "AxesReference::invariant_under_axes",
+   "file": "lean_audit/AxesReference.lean",
+   "name": "invariant_under_axes",
+   "line": 25,
+   "statement": "(x : ℚ) (m : ℕ) (hm : m ≠ 0) : collapse (lift x m) = x",
+   "proof": "by simp [collapse, lift, List.sum_replicate]; field_simp",
+   "tactics": [
+    "simp",
+    "field_simp"
+   ],
+   "proof_form": "机械闭合（field_simp+simp）",
+   "mathlib_refs": [
+    "List.sum_replicate"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 后求和：π∘L=id；有限算例"
+  },
+  {
+   "id": "AxesReference::loss_sum_zero",
+   "file": "lean_audit/AxesReference.lean",
+   "name": "loss_sum_zero",
+   "line": 31,
+   "statement": ": (1/8 : ℚ) + (-1/8) = 0",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 后求和：π∘L=id；有限算例"
+  },
+  {
+   "id": "AxesReference::pythagoras_split",
+   "file": "lean_audit/AxesReference.lean",
+   "name": "pythagoras_split",
+   "line": 34,
+   "statement": ": (1/2 : ℚ)^2 + (1/4)^2 = (3/8)^2 + (3/8)^2 + (1/8)^2 + (-1/8)^2",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 后求和：π∘L=id；有限算例"
+  },
+  {
+   "id": "Bottom::delta_const",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_const",
+   "line": 13,
+   "statement": "(c u v : Int) : delta (fun _ => c) u v = 0",
+   "proof": "by simp [delta]",
+   "tactics": [
+    "simp"
+   ],
+   "proof_form": "机械闭合（simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_lin",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_lin",
+   "line": 16,
+   "statement": "(f g : Int → Int) (a b u v : Int) : delta (fun x => a * f x + b * g x) u v = a * delta f u v + b * delta g u v",
+   "proof": "by simp [delta] rw [Int.mul_sub, Int.mul_sub] omega",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+simp+omega）",
+   "mathlib_refs": [
+    "Int",
+    "Int.mul_sub"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_neg",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_neg",
+   "line": 21,
+   "statement": "(f : Int → Int) (u v : Int) : delta (fun x => - f x) u v = - delta f u v",
+   "proof": "by simp [delta]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_sub",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_sub",
+   "line": 24,
+   "statement": "(f g : Int → Int) (u v : Int) : delta (fun x => f x - g x) u v = delta f u v - delta g u v",
+   "proof": "by simp [delta]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_telescope3",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_telescope3",
+   "line": 27,
+   "statement": "(f : Int → Int) : (f 1 - f 0) + (f 2 - f 1) + (f 3 - f 2) = f 3 - f 0",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_zero_iff",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_zero_iff",
+   "line": 30,
+   "statement": "(f : Int → Int) (u v : Int) : delta f u v = 0 ↔ f v = f u",
+   "proof": "by simp [delta] omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_add",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_add",
+   "line": 34,
+   "statement": "(f g : Int → Int) (u v : Int) : delta (fun x => f x + g x) u v = delta f u v + delta g u v",
+   "proof": "by simp [delta]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_antisym",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_antisym",
+   "line": 37,
+   "statement": "(f : Int → Int) (u v : Int) : delta f u v = - delta f v u",
+   "proof": "by simp [delta]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_telescope4",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_telescope4",
+   "line": 40,
+   "statement": "(f : Int → Int) : (f 1 - f 0) + (f 2 - f 1) + (f 3 - f 2) + (f 4 - f 3) = f 4 - f 0",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_zero_self",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_zero_self",
+   "line": 43,
+   "statement": "(f : Int → Int) (u : Int) : delta f u u = 0",
+   "proof": "by simp [delta]",
+   "tactics": [
+    "simp"
+   ],
+   "proof_form": "机械闭合（simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_mul",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_mul",
+   "line": 46,
+   "statement": "(f g : Int → Int) (u v : Int) : delta (fun x => f x * g x) u v = g v * delta f u v + f u * delta g u v",
+   "proof": "by simp [delta] rw [Int.mul_sub, Int.mul_sub] rw [Int.mul_comm (g v) (f v), Int.mul_comm (g v) (f u)] omega",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+simp+omega）",
+   "mathlib_refs": [
+    "Int",
+    "Int.mul_comm",
+    "Int.mul_sub"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_cycle3_zero",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_cycle3_zero",
+   "line": 53,
+   "statement": "(f : Int → Int) : (f 1 - f 0) + (f 2 - f 1) + (f 0 - f 2) = 0",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_cycle4_zero",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_cycle4_zero",
+   "line": 56,
+   "statement": "(f : Int → Int) : (f 1 - f 0) + (f 2 - f 1) + (f 3 - f 2) + (f 0 - f 3) = 0",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::stokes_additivity",
+   "file": "lean_audit/Bottom.lean",
+   "name": "stokes_additivity",
+   "line": 59,
+   "statement": "(f : Int → Int) : (f 1 - f 0) + (f 2 - f 1) + (f 3 - f 2) + (f 0 - f 3) = ((f 1 - f 0) + (f 3 - f 1) + (f 0 - f 3)) + ((f 2 - f 1) + (f 3 - f 2) + (f 1 - f 3))",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::int_sq_nonneg",
+   "file": "lean_audit/Bottom.lean",
+   "name": "int_sq_nonneg",
+   "line": 64,
+   "statement": "(x : Int) : 0 ≤ x * x",
+   "proof": "by by_cases h : 0 ≤ x · exact Int.mul_nonneg h h · have h' : 0 ≤ -x := by omega have hm := Int.mul_nonneg h' h' grind",
+   "tactics": [
+    "omega",
+    "grind",
+    "exact",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Int",
+    "Int.mul_nonneg"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::dirichlet2_nonneg",
+   "file": "lean_audit/Bottom.lean",
+   "name": "dirichlet2_nonneg",
+   "line": 71,
+   "statement": "(a b : Int) : 0 ≤ a * a + b * b",
+   "proof": "by have ha := int_sq_nonneg a; have hb := int_sq_nonneg b; omega",
+   "tactics": [
+    "omega",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::dirichlet4_nonneg",
+   "file": "lean_audit/Bottom.lean",
+   "name": "dirichlet4_nonneg",
+   "line": 74,
+   "statement": "(a b c d : Int) : 0 ≤ a * a + b * b + c * c + d * d",
+   "proof": "by have ha := int_sq_nonneg a; have hb := int_sq_nonneg b; have hc := int_sq_nonneg c; have hd := int_sq_nonneg d omega",
+   "tactics": [
+    "omega",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::dirichlet_delta2_nonneg",
+   "file": "lean_audit/Bottom.lean",
+   "name": "dirichlet_delta2_nonneg",
+   "line": 78,
+   "statement": "(f : Int → Int) : 0 ≤ delta f 0 1 * delta f 0 1 + delta f 1 2 * delta f 1 2",
+   "proof": "by have h1 := int_sq_nonneg (delta f 0 1); have h2 := int_sq_nonneg (delta f 1 2); omega",
+   "tactics": [
+    "omega",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::dirichlet_weighted2_nonneg",
+   "file": "lean_audit/Bottom.lean",
+   "name": "dirichlet_weighted2_nonneg",
+   "line": 81,
+   "statement": "(f : Int → Int) (c1 c2 : Int) (h1 : 0 ≤ c1) (h2 : 0 ≤ c2) : 0 ≤ c1 * (delta f 0 1 * delta f 0 1) + c2 * (delta f 1 2 * delta f 1 2)",
+   "proof": "by have s1 := int_sq_nonneg (delta f 0 1); have s2 := int_sq_nonneg (delta f 1 2) have m1 := Int.mul_nonneg h1 s1; have m2 := Int.mul_nonneg h2 s2 omega",
+   "tactics": [
+    "omega",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Int",
+    "Int.mul_nonneg"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::delta_const_add",
+   "file": "lean_audit/Bottom.lean",
+   "name": "delta_const_add",
+   "line": 87,
+   "statement": "(f : Int → Int) (c : Int) (u v : Int) : delta (fun x => f x + c) u v = delta f u v",
+   "proof": "by simp [delta]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "Bottom::summation_by_parts2",
+   "file": "lean_audit/Bottom.lean",
+   "name": "summation_by_parts2",
+   "line": 90,
+   "statement": "(f0 f1 g0 g1 : Int) : f0 * (g1 - g0) = f1 * g1 - f0 * g0 - g1 * (f1 - f0)",
+   "proof": "by rw [Int.mul_sub, Int.mul_sub] grind",
+   "tactics": [
+    "rw",
+    "grind"
+   ],
+   "proof_form": "重写/引用（rw+grind）",
+   "mathlib_refs": [
+    "Int",
+    "Int.mul_sub"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数一阶差分：线性/Leibniz/望远镜/平方非负（自造 delta）"
+  },
+  {
+   "id": "CellRecursion::wedge_self",
+   "file": "lean_audit/CellRecursion.lean",
+   "name": "wedge_self",
+   "line": 14,
+   "statement": "(u:ℚ×ℚ) : wedge u u = 0",
+   "proof": "by simp [wedge]; ring",
+   "tactics": [
+    "simp",
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring+simp）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "ℚ² 叉积反称；二维 ∂²；计数"
+  },
+  {
+   "id": "CellRecursion::wedge_antisym",
+   "file": "lean_audit/CellRecursion.lean",
+   "name": "wedge_antisym",
+   "line": 15,
+   "statement": "(u v:ℚ×ℚ) : wedge u v = -wedge v u",
+   "proof": "by simp [wedge]; ring",
+   "tactics": [
+    "simp",
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring+simp）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "ℚ² 叉积反称；二维 ∂²；计数"
+  },
+  {
+   "id": "CellRecursion::nonparallel_spans",
+   "file": "lean_audit/CellRecursion.lean",
+   "name": "nonparallel_spans",
+   "line": 16,
+   "statement": ": wedge (1,0) (0,1) = 1",
+   "proof": "by norm_num [wedge]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "ℚ² 叉积反称；二维 ∂²；计数"
+  },
+  {
+   "id": "CellRecursion::parallel_zero",
+   "file": "lean_audit/CellRecursion.lean",
+   "name": "parallel_zero",
+   "line": 17,
+   "statement": ": wedge (1,0) (2,0) = 0",
+   "proof": "by norm_num [wedge]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "ℚ² 叉积反称；二维 ∂²；计数"
+  },
+  {
+   "id": "CellRecursion::d2_triangle",
+   "file": "lean_audit/CellRecursion.lean",
+   "name": "d2_triangle",
+   "line": 18,
+   "statement": ": ((1-0)+(2-1)+(0-2) : Int) = 0",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "ℚ² 叉积反称；二维 ∂²；计数"
+  },
+  {
+   "id": "Coupling::coupling_pi_L",
+   "file": "lean_audit/Coupling.lean",
+   "name": "coupling_pi_L",
+   "line": 18,
+   "statement": "(x : ℚ) (m : ℕ) (hm : m ≠ 0) : collapse (lift x m) = x",
+   "proof": "by simp [collapse, lift, List.sum_replicate, hm]; field_simp",
+   "tactics": [
+    "simp",
+    "field_simp"
+   ],
+   "proof_form": "机械闭合（field_simp+simp）",
+   "mathlib_refs": [
+    "List.sum_replicate"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 投影无损；具体算例有损；相位差平移不变"
+  },
+  {
+   "id": "Coupling::projection_L_pi_ne",
+   "file": "lean_audit/Coupling.lean",
+   "name": "projection_L_pi_ne",
+   "line": 22,
+   "statement": ": lift (collapse [1/2, 1/4]) 2 ≠ [1/2, 1/4]",
+   "proof": "by norm_num [lift, collapse]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 投影无损；具体算例有损；相位差平移不变"
+  },
+  {
+   "id": "Coupling::projection_loss_orthogonal",
+   "file": "lean_audit/Coupling.lean",
+   "name": "projection_loss_orthogonal",
+   "line": 26,
+   "statement": ": (1/2 : ℚ)^2 + (1/4)^2 = (3/8)^2 + (3/8)^2 + (1/8)^2 + (-1/8)^2",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 投影无损；具体算例有损；相位差平移不变"
+  },
+  {
+   "id": "Coupling::projection_loss_sum_zero",
+   "file": "lean_audit/Coupling.lean",
+   "name": "projection_loss_sum_zero",
+   "line": 29,
+   "statement": ": (1/8 : ℚ) + (-1/8) = 0",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 投影无损；具体算例有损；相位差平移不变"
+  },
+  {
+   "id": "Coupling::relative_diff_shift_invariant",
+   "file": "lean_audit/Coupling.lean",
+   "name": "relative_diff_shift_invariant",
+   "line": 32,
+   "statement": "(a b g : ℚ) : (b + g) - (a + g) = b - a",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 投影无损；具体算例有损；相位差平移不变"
+  },
+  {
+   "id": "Coupling::phase_lock_constant_diff",
+   "file": "lean_audit/Coupling.lean",
+   "name": "phase_lock_constant_diff",
+   "line": 37,
+   "statement": "(θ₁ θ₂ ω t : ℚ) : (θ₂ + ω * t) - (θ₁ + ω * t) = θ₂ - θ₁",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 投影无损；具体算例有损；相位差平移不变"
+  },
+  {
+   "id": "Coupling::relative_diff_zero_iff",
+   "file": "lean_audit/Coupling.lean",
+   "name": "relative_diff_zero_iff",
+   "line": 42,
+   "statement": "(a b : ℚ) : b - a = 0 ↔ a = b",
+   "proof": "by constructor · intro h; linarith · intro h; linarith",
+   "tactics": [
+    "linarith",
+    "constructor",
+    "intro"
+   ],
+   "proof_form": "机械闭合（constructor+intro+linarith）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift 投影无损；具体算例有损；相位差平移不变"
+  },
+  {
+   "id": "CouplingLift::proj_not_injective",
+   "file": "lean_audit/CouplingLift.lean",
+   "name": "proj_not_injective",
+   "line": 20,
+   "statement": ": proj (1, 3) = proj (2, 2) ∧ ((1, 3) : ℚ × ℚ) ≠ (2, 2)",
+   "proof": "by constructor · norm_num [proj] · norm_num",
+   "tactics": [
+    "norm_num",
+    "constructor"
+   ],
+   "proof_form": "机械闭合（constructor+norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "(proj,rel) 为 ℚ² 到 ℚ² 的线性双射；投影非单射"
+  },
+  {
+   "id": "CouplingLift::couple_reconstructs",
+   "file": "lean_audit/CouplingLift.lean",
+   "name": "couple_reconstructs",
+   "line": 26,
+   "statement": "(a b : ℚ) : lift (proj (a, b)) (rel (a, b)) = (a, b)",
+   "proof": "by unfold lift proj rel ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "(proj,rel) 为 ℚ² 到 ℚ² 的线性双射；投影非单射"
+  },
+  {
+   "id": "CouplingLift::couple_unique",
+   "file": "lean_audit/CouplingLift.lean",
+   "name": "couple_unique",
+   "line": 31,
+   "statement": "(p d : ℚ) : proj (lift p d) = p ∧ rel (lift p d) = d",
+   "proof": "by constructor · unfold proj lift; ring_nf · unfold rel lift; ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold",
+    "constructor"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold+constructor）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "(proj,rel) 为 ℚ² 到 ℚ² 的线性双射；投影非单射"
+  },
+  {
+   "id": "CouplingLiftN::couple_reconstructs_n3",
+   "file": "lean_audit/CouplingLiftN.lean",
+   "name": "couple_reconstructs_n3",
+   "line": 21,
+   "statement": "(a b c : ℚ) : lift3 (proj3 (a, b, c)) (rel3 (a, b, c)).1 (rel3 (a, b, c)).2 = (a, b, c)",
+   "proof": "by simp [lift3, proj3, rel3] ring_nf",
+   "tactics": [
+    "simp",
+    "ring_nf"
+   ],
+   "proof_form": "机械闭合（ring_nf+simp）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "ℚ³ 的均值+二维相对差重构"
+  },
+  {
+   "id": "CouplingLiftN::proj_not_inj_n3",
+   "file": "lean_audit/CouplingLiftN.lean",
+   "name": "proj_not_inj_n3",
+   "line": 27,
+   "statement": ": proj3 (1, 3, 5) = proj3 (3, 3, 3) ∧ ((1, 3, 5) : ℚ × ℚ × ℚ) ≠ (3, 3, 3)",
+   "proof": "by constructor · norm_num [proj3] · norm_num",
+   "tactics": [
+    "norm_num",
+    "constructor"
+   ],
+   "proof_form": "机械闭合（constructor+norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "ℚ³ 的均值+二维相对差重构"
+  },
+  {
+   "id": "CouplingThermo::prob_sum",
+   "file": "lean_audit/CouplingThermo.lean",
+   "name": "prob_sum",
+   "line": 12,
+   "statement": "(x:ℚ)(h:1+x≠0) : 1/(1+x)+x/(1+x)=1",
+   "proof": "by field_simp",
+   "tactics": [
+    "field_simp"
+   ],
+   "proof_form": "机械闭合（field_simp）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "热容 toy 代数（自造 p0/x）"
+  },
+  {
+   "id": "CouplingThermo::detailed_balance",
+   "file": "lean_audit/CouplingThermo.lean",
+   "name": "detailed_balance",
+   "line": 13,
+   "statement": "(x:ℚ)(_h:1+x≠0) : x/(1+x)=x*(1/(1+x))",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "热容 toy 代数（自造 p0/x）"
+  },
+  {
+   "id": "CouplingThermo::m_two",
+   "file": "lean_audit/CouplingThermo.lean",
+   "name": "m_two",
+   "line": 14,
+   "statement": "(x:ℚ)(h:1+x≠0) : 1/(1+x)-x/(1+x)=(1-x)/(1+x)",
+   "proof": "by field_simp <;> try ring",
+   "tactics": [
+    "ring",
+    "field_simp"
+   ],
+   "proof_form": "机械闭合（field_simp+ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "热容 toy 代数（自造 p0/x）"
+  },
+  {
+   "id": "CouplingThermo::varC",
+   "file": "lean_audit/CouplingThermo.lean",
+   "name": "varC",
+   "line": 15,
+   "statement": "(x:ℚ)(h:1+x≠0) : let p0",
+   "proof": "1/(1+x); let p1:=x/(1+x); p1*(1-p1)^2+p0*p1^2 = x/(1+x)^2 := by dsimp only; field_simp <;> try ring",
+   "tactics": [
+    "ring",
+    "field_simp",
+    "let"
+   ],
+   "proof_form": "结构化推导（let）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "热容 toy 代数（自造 p0/x）"
+  },
+  {
+   "id": "D10_StokesAdditivity::square_additivity",
+   "file": "lean_audit/D10_StokesAdditivity.lean",
+   "name": "square_additivity",
+   "line": 33,
+   "statement": "(w : α → α → Int) (hanti : ∀ a b : α, w b a = - w a b) (a b c d : α) : circ w [a, b, c, d] = circ w [a, b, d] + circ w [b, c, d]",
+   "proof": "by simp [circ, loop] have h := hanti b d omega",
+   "tactics": [
+    "simp",
+    "omega",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "反称权重下四边形/扇形的加性"
+  },
+  {
+   "id": "D10_StokesAdditivity::square_additivity_ac",
+   "file": "lean_audit/D10_StokesAdditivity.lean",
+   "name": "square_additivity_ac",
+   "line": 41,
+   "statement": "(w : α → α → Int) (hanti : ∀ a b : α, w b a = - w a b) (a b c d : α) : circ w [a, b, c, d] = circ w [a, b, c] + circ w [a, c, d]",
+   "proof": "by simp [circ, loop] have h := hanti a c omega",
+   "tactics": [
+    "simp",
+    "omega",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "反称权重下四边形/扇形的加性"
+  },
+  {
+   "id": "D10_StokesAdditivity::fan_triangulation",
+   "file": "lean_audit/D10_StokesAdditivity.lean",
+   "name": "fan_triangulation",
+   "line": 55,
+   "statement": "(w : α → α → Int) (hanti : ∀ a b : α, w b a = - w a b) (a : α) : ∀ vs : List α, circ w (a :: vs) = fan w a vs | [] => by simp [circ, loop, fan] have h",
+   "proof": "hanti a a omega | [b] => by simp [circ, loop, fan] have h := hanti a b omega | b :: c :: rest => by have ih := fan_triangulation w hanti a (c :: rest) simp only [fan] rw [← ih] simp [circ, loop] have h := hanti a c omega",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Int",
+    "List"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "反称权重下四边形/扇形的加性"
+  },
+  {
+   "id": "D10_StokesAdditivity::loop_delta",
+   "file": "lean_audit/D10_StokesAdditivity.lean",
+   "name": "loop_delta",
+   "line": 74,
+   "statement": "(f : α → Int) (first prev : α) : ∀ rest : List α,",
+   "proof": "loop (fun u v => f v - f u) first prev rest = f first - f prev | [] => by simp [loop] | b :: rest => by simp [loop, loop_delta f first b rest] omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int",
+    "List"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "反称权重下四边形/扇形的加性"
+  },
+  {
+   "id": "D10_StokesAdditivity::circ_delta_zero",
+   "file": "lean_audit/D10_StokesAdditivity.lean",
+   "name": "circ_delta_zero",
+   "line": 82,
+   "statement": "(f : α → Int) : ∀ l : List α,",
+   "proof": "circ (fun u v => f v - f u) l = 0 | [] => rfl | a :: rest => by simp [circ, loop_delta f a a rest]",
+   "tactics": [
+    "simp"
+   ],
+   "proof_form": "机械闭合（simp）",
+   "mathlib_refs": [
+    "Int",
+    "List"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "反称权重下四边形/扇形的加性"
+  },
+  {
+   "id": "D2_Stokes::walkSum_eq",
+   "file": "lean_audit/D2_Stokes.lean",
+   "name": "walkSum_eq",
+   "line": 26,
+   "statement": "(f : α → Int) (v : Nat → α) : ∀ m : Nat,",
+   "proof": "walkSum f v m = f (v m) - f (v 0) | 0 => by simp [walkSum] | m + 1 => by rw [walkSum, walkSum_eq f v m] omega",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+simp+omega）",
+   "mathlib_refs": [
+    "Int",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "路径和望远镜（离散线积分）"
+  },
+  {
+   "id": "D2_Stokes::closed_walk_stokes",
+   "file": "lean_audit/D2_Stokes.lean",
+   "name": "closed_walk_stokes",
+   "line": 34,
+   "statement": "(f : α → Int) (v : Nat → α) (m : Nat) (hv : v m = v 0) : walkSum f v m = 0",
+   "proof": "by rw [walkSum_eq, hv] omega",
+   "tactics": [
+    "rw",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+omega）",
+   "mathlib_refs": [
+    "Int",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "路径和望远镜（离散线积分）"
+  },
+  {
+   "id": "D2_Stokes::walk_stokes",
+   "file": "lean_audit/D2_Stokes.lean",
+   "name": "walk_stokes",
+   "line": 40,
+   "statement": "(f : α → Int) (v : Nat → α) (m : Nat) : walkSum f v m = f (v m) - f (v 0)",
+   "proof": "walkSum_eq f v m",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [
+    "Int",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "路径和望远镜（离散线积分）"
+  },
+  {
+   "id": "D2_Stokes::sum_map_eq_of_perm",
+   "file": "lean_audit/D2_Stokes.lean",
+   "name": "sum_map_eq_of_perm",
+   "line": 56,
+   "statement": "(f : α → Int) : ∀ {l₁ l₂ : List α}, l₁.Perm l₂ →",
+   "proof": "(l₁.map f).sum = (l₂.map f).sum | _, _, List.Perm.nil => rfl | _, _, List.Perm.cons x p => by simp [List.map, List.sum_cons, sum_map_eq_of_perm f p] | _, _, List.Perm.swap x y l => by simp [List.map, List.sum_cons] omega | _, _, List.Perm.trans p q => by rw [sum_map_eq_of_perm f p, sum_map_eq_of_perm f q]",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+simp+omega）",
+   "mathlib_refs": [
+    "Int",
+    "List",
+    "List.Perm.cons",
+    "List.Perm.nil",
+    "List.Perm.swap",
+    "List.Perm.trans",
+    "List.map",
+    "List.sum_cons"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "路径和望远镜（离散线积分）"
+  },
+  {
+   "id": "D2_Stokes::edgeSum_delta_eq",
+   "file": "lean_audit/D2_Stokes.lean",
+   "name": "edgeSum_delta_eq",
+   "line": 68,
+   "statement": "(f : α → Int) : ∀ es : List (α × α),",
+   "proof": "edgeSum (fun e => delta f e) es = (es.map (fun e => f e.2)).sum - (es.map (fun e => f e.1)).sum | [] => by simp [edgeSum] | e :: es => by rw [edgeSum] rw [edgeSum_delta_eq f es] simp only [delta, List.map, List.sum_cons] omega",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+simp+omega）",
+   "mathlib_refs": [
+    "Int",
+    "List",
+    "List.map",
+    "List.sum_cons"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "路径和望远镜（离散线积分）"
+  },
+  {
+   "id": "D2_Stokes::closed_chain_stokes",
+   "file": "lean_audit/D2_Stokes.lean",
+   "name": "closed_chain_stokes",
+   "line": 79,
+   "statement": "(f : α → Int) (es : List (α × α)) (h : Closed es) : edgeSum (fun e => delta f e) es = 0",
+   "proof": "by rw [edgeSum_delta_eq f es] have hp := sum_map_eq_of_perm f h simp only [List.map_map, Function.comp_def] at hp omega",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Function.comp_def",
+    "Int",
+    "List",
+    "List.map_map"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "路径和望远镜（离散线积分）"
+  },
+  {
+   "id": "D2_Stokes::closed_chain_stokes_fin",
+   "file": "lean_audit/D2_Stokes.lean",
+   "name": "closed_chain_stokes_fin",
+   "line": 87,
+   "statement": "(n : Nat) (f : Fin n → Int) (es : List (Fin n × Fin n)) (h : Closed es) : edgeSum (fun e => delta f e) es = 0",
+   "proof": "closed_chain_stokes f es h",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [
+    "Int",
+    "List",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "路径和望远镜（离散线积分）"
+  },
+  {
+   "id": "D7_CurlFree::curl_delta_zero",
+   "file": "lean_audit/D7_CurlFree.lean",
+   "name": "curl_delta_zero",
+   "line": 28,
+   "statement": "(f : α → Int) (a b c : α) : curl (fun u v => delta f u v) a b c = 0",
+   "proof": "by simp [curl, delta] omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散 curl 的线性与 exact⇒curl-free"
+  },
+  {
+   "id": "D7_CurlFree::curl_triangle_alt",
+   "file": "lean_audit/D7_CurlFree.lean",
+   "name": "curl_triangle_alt",
+   "line": 34,
+   "statement": "(f : α → Int) (a b c : α) : delta f a b + delta f b c - delta f a c = 0",
+   "proof": "by simp [delta]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散 curl 的线性与 exact⇒curl-free"
+  },
+  {
+   "id": "D7_CurlFree::curl_degenerate_delta",
+   "file": "lean_audit/D7_CurlFree.lean",
+   "name": "curl_degenerate_delta",
+   "line": 39,
+   "statement": "(f : α → Int) (a b : α) : delta f a b + delta f b a = 0",
+   "proof": "by simp [delta]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散 curl 的线性与 exact⇒curl-free"
+  },
+  {
+   "id": "D7_CurlFree::curl_delta_zero_fin",
+   "file": "lean_audit/D7_CurlFree.lean",
+   "name": "curl_delta_zero_fin",
+   "line": 44,
+   "statement": "(n : Nat) (f : Fin n → Int) (a b c : Fin n) : curl (fun u v => delta f u v) a b c = 0",
+   "proof": "curl_delta_zero f a b c",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [
+    "Int",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散 curl 的线性与 exact⇒curl-free"
+  },
+  {
+   "id": "D7_CurlFree::curl_add",
+   "file": "lean_audit/D7_CurlFree.lean",
+   "name": "curl_add",
+   "line": 48,
+   "statement": "(w₁ w₂ : α → α → Int) (a b c : α) : curl (fun u v => w₁ u v + w₂ u v) a b c = curl w₁ a b c + curl w₂ a b c",
+   "proof": "by simp [curl]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散 curl 的线性与 exact⇒curl-free"
+  },
+  {
+   "id": "D7_CurlFree::curl_neg",
+   "file": "lean_audit/D7_CurlFree.lean",
+   "name": "curl_neg",
+   "line": 53,
+   "statement": "(w : α → α → Int) (a b c : α) : curl (fun u v => - w u v) a b c = - curl w a b c",
+   "proof": "by simp [curl]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散 curl 的线性与 exact⇒curl-free"
+  },
+  {
+   "id": "D7_CurlFree::square_delta_zero",
+   "file": "lean_audit/D7_CurlFree.lean",
+   "name": "square_delta_zero",
+   "line": 58,
+   "statement": "(f : α → Int) (a b c d : α) : delta f a b + delta f b c + delta f c d + delta f d a = 0",
+   "proof": "by simp [delta]; omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散 curl 的线性与 exact⇒curl-free"
+  },
+  {
+   "id": "D7_CurlFree::exact_is_curl_free",
+   "file": "lean_audit/D7_CurlFree.lean",
+   "name": "exact_is_curl_free",
+   "line": 64,
+   "statement": "(f : α → Int) : ∀ a b c : α, curl (fun u v => delta f u v) a b c = 0",
+   "proof": "fun a b c => curl_delta_zero f a b c",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散 curl 的线性与 exact⇒curl-free"
+  },
+  {
+   "id": "D9_TreeCohomology::pot_root",
+   "file": "lean_audit/D9_TreeCohomology.lean",
+   "name": "pot_root",
+   "line": 31,
+   "statement": "(root : α) (parent : α → α) (rank : α → Nat) (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v) (w : α → Int) : pot root parent rank hdec w root = 0",
+   "proof": "by rw [pot] simp",
+   "tactics": [
+    "rw",
+    "simp"
+   ],
+   "proof_form": "重写/引用（rw+simp）",
+   "mathlib_refs": [
+    "Int",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "良基森林上势函数构造：树上 1-上闭链 exact"
+  },
+  {
+   "id": "D9_TreeCohomology::pot_delta",
+   "file": "lean_audit/D9_TreeCohomology.lean",
+   "name": "pot_delta",
+   "line": 38,
+   "statement": "(root : α) (parent : α → α) (rank : α → Nat) (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v) (w : α → Int) (v : α) (hv : v ≠ root) : pot root parent rank hdec w v - pot root parent rank hdec w (parent v) = w v",
+   "proof": "by rw [pot] simp only [hv, ↓reduceDIte] omega",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+simp+omega）",
+   "mathlib_refs": [
+    "Int",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "良基森林上势函数构造：树上 1-上闭链 exact"
+  },
+  {
+   "id": "D9_TreeCohomology::pot_is_delta",
+   "file": "lean_audit/D9_TreeCohomology.lean",
+   "name": "pot_is_delta",
+   "line": 49,
+   "statement": "(root : α) (parent : α → α) (rank : α → Nat) (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v) (w : α → Int) (v : α) (hv : v ≠ root) : delta (pot root parent rank hdec w) (parent v) v = w v",
+   "proof": "by simp only [delta] exact pot_delta root parent rank hdec w v hv",
+   "tactics": [
+    "simp",
+    "exact"
+   ],
+   "proof_form": "机械闭合（exact+simp）",
+   "mathlib_refs": [
+    "Int",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "良基森林上势函数构造：树上 1-上闭链 exact"
+  },
+  {
+   "id": "D9_TreeCohomology::tree_cochain_exact",
+   "file": "lean_audit/D9_TreeCohomology.lean",
+   "name": "tree_cochain_exact",
+   "line": 57,
+   "statement": "(root : α) (parent : α → α) (rank : α → Nat) (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v) (w : α → Int) : ∃ f : α → Int, ∀ v : α, v ≠ root → f v - f (parent v) = w v",
+   "proof": "by refine ⟨pot root parent rank hdec w, ?_⟩ intro v hv exact pot_delta root parent rank hdec w v hv",
+   "tactics": [
+    "exact",
+    "refine",
+    "intro"
+   ],
+   "proof_form": "结构化推导（refine）",
+   "mathlib_refs": [
+    "Int",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "良基森林上势函数构造：树上 1-上闭链 exact"
+  },
+  {
+   "id": "D9_TreeCohomology::pot_step",
+   "file": "lean_audit/D9_TreeCohomology.lean",
+   "name": "pot_step",
+   "line": 66,
+   "statement": "(root : α) (parent : α → α) (rank : α → Nat) (hdec : ∀ v : α, v ≠ root → rank (parent v) < rank v) (w : α → Int) (v : α) (hv : v ≠ root) : pot root parent rank hdec w v = w v + pot root parent rank hdec w (parent v)",
+   "proof": "by rw [pot] simp [hv]",
+   "tactics": [
+    "rw",
+    "simp"
+   ],
+   "proof_form": "重写/引用（rw+simp）",
+   "mathlib_refs": [
+    "Int",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "良基森林上势函数构造：树上 1-上闭链 exact"
+  },
+  {
+   "id": "DimBias::leak_gt_overshoot",
+   "file": "lean_audit/DimBias.lean",
+   "name": "leak_gt_overshoot",
+   "line": 18,
+   "statement": "(θ0 : ℚ) (n : ℕ) (hθ : θ0 > 0) : E θ0 n > E θ0 (n+1)",
+   "proof": "by unfold E have h2 : (2^(n+2) : ℚ) = 2 * (2^(n+1) : ℚ) := by ring_nf rw [h2] field_simp nlinarith [hθ]",
+   "tactics": [
+    "rw",
+    "ring_nf",
+    "nlinarith",
+    "unfold",
+    "field_simp",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "E_n=θ0/2^(n+1) 的纯算术性质"
+  },
+  {
+   "id": "DimBias::bias_gap_halves",
+   "file": "lean_audit/DimBias.lean",
+   "name": "bias_gap_halves",
+   "line": 26,
+   "statement": "(θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n+1) = E θ0 (n+1)",
+   "proof": "by unfold E ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "E_n=θ0/2^(n+1) 的纯算术性质"
+  },
+  {
+   "id": "DimBias::bias_gap_converges",
+   "file": "lean_audit/DimBias.lean",
+   "name": "bias_gap_converges",
+   "line": 31,
+   "statement": "(θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n+1) = θ0 / (2^(n+2) : ℚ)",
+   "proof": "by unfold E ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "E_n=θ0/2^(n+1) 的纯算术性质"
+  },
+  {
+   "id": "EigenRegen::var_regen",
+   "file": "lean_audit/EigenRegen.lean",
+   "name": "var_regen",
+   "line": 16,
+   "statement": "(a b : ℚ) : ((a - (a + b) / 2) ^ 2 + (b - (a + b) / 2) ^ 2) / 2 = (a ^ 2 + b ^ 2) / 2 - ((a + b) / 2) ^ 2",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "二点方差再生与 Newton 幂和数值例"
+  },
+  {
+   "id": "EigenRegen::mean_regen",
+   "file": "lean_audit/EigenRegen.lean",
+   "name": "mean_regen",
+   "line": 22,
+   "statement": "(a b : ℚ) : (a + b) / 2 = (a + b) / 2",
+   "proof": "by rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "二点方差再生与 Newton 幂和数值例"
+  },
+  {
+   "id": "EigenRegen::energy_regen",
+   "file": "lean_audit/EigenRegen.lean",
+   "name": "energy_regen",
+   "line": 25,
+   "statement": ": (0 + 1 + 1 + 3 + 3 + 4 : ℚ) / 2 = 6",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "二点方差再生与 Newton 幂和数值例"
+  },
+  {
+   "id": "EigenRegen::trace_regen",
+   "file": "lean_audit/EigenRegen.lean",
+   "name": "trace_regen",
+   "line": 28,
+   "statement": ": (0 + 1 + 1 + 9 + 9 + 16 : ℚ) = 36",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "二点方差再生与 Newton 幂和数值例"
+  },
+  {
+   "id": "EigenRegen::newton_power_sum",
+   "file": "lean_audit/EigenRegen.lean",
+   "name": "newton_power_sum",
+   "line": 31,
+   "statement": ": (0 + 1 + 1 + 3 + 3 + 4 : ℚ) = 2 * 6 ∧ (0 + 1 + 1 + 9 + 9 + 16 : ℚ) = 36",
+   "proof": "by constructor <;> norm_num",
+   "tactics": [
+    "norm_num",
+    "constructor"
+   ],
+   "proof_form": "机械闭合（constructor+norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "二点方差再生与 Newton 幂和数值例"
+  },
+  {
+   "id": "FiveState::theta_halving_half",
+   "file": "lean_audit/FiveState.lean",
+   "name": "theta_halving_half",
+   "line": 16,
+   "statement": "(θ : ℚ) : thetaHalving θ = θ / 2",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "只有枚举与 rfl，五态是数据结构不是定理（已撤）"
+  },
+  {
+   "id": "FiveState::phase_diff_is_freq_diff",
+   "file": "lean_audit/FiveState.lean",
+   "name": "phase_diff_is_freq_diff",
+   "line": 20,
+   "statement": "(φ1 φ2 : ℚ) : phaseDiff φ1 φ2 = φ2 - φ1",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "只有枚举与 rfl，五态是数据结构不是定理（已撤）"
+  },
+  {
+   "id": "FiveState::couple_creates_freq_diff_example",
+   "file": "lean_audit/FiveState.lean",
+   "name": "couple_creates_freq_diff_example",
+   "line": 23,
+   "statement": ": compose (1/2) (1/2) ≠ (1/2)",
+   "proof": "by norm_num [compose]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "只有枚举与 rfl，五态是数据结构不是定理（已撤）"
+  },
+  {
+   "id": "FiveState::proj_idempotent",
+   "file": "lean_audit/FiveState.lean",
+   "name": "proj_idempotent",
+   "line": 28,
+   "statement": "(a b : ℚ) : proj (proj a b) (proj a b) = proj a b",
+   "proof": "by unfold proj ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "只有枚举与 rfl，五态是数据结构不是定理（已撤）"
+  },
+  {
+   "id": "FiveState::add_axis",
+   "file": "lean_audit/FiveState.lean",
+   "name": "add_axis",
+   "line": 34,
+   "statement": "(n : ℕ) : axesAfterCut n = n + 1",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "只有枚举与 rfl，五态是数据结构不是定理（已撤）"
+  },
+  {
+   "id": "FrameLink::rot_norm",
+   "file": "lean_audit/FrameLink.lean",
+   "name": "rot_norm",
+   "line": 13,
+   "statement": "(a b c s:ℚ)(h:c*c+s*s=1) : (c*a-s*b)^2+(s*a+c*b)^2 = a^2+b^2",
+   "proof": "by have h2 : (c*a-s*b)^2+(s*a+c*b)^2 = (c*c+s*s)*(a*a+b*b) := by ring rw [h2, h]; ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "二维旋转保范；boost 的代数恒等式"
+  },
+  {
+   "id": "FrameLink::shift_diff",
+   "file": "lean_audit/FrameLink.lean",
+   "name": "shift_diff",
+   "line": 16,
+   "statement": "(a b c:ℚ) : (b+c)-(a+c) = b-a",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "二维旋转保范；boost 的代数恒等式"
+  },
+  {
+   "id": "FrameLink::boost_s2",
+   "file": "lean_audit/FrameLink.lean",
+   "name": "boost_s2",
+   "line": 17,
+   "statement": "(t x v g:ℚ)(hg:g*g*(1-v*v)=1) : (g*(t-v*x))^2-(g*(x-v*t))^2 = t^2-x^2",
+   "proof": "by have h2 : (g*(t-v*x))^2-(g*(x-v*t))^2 = (g*g*(1-v*v))*(t*t-x*x) := by ring rw [h2, hg]; ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "二维旋转保范；boost 的代数恒等式"
+  },
+  {
+   "id": "FrameProjection::proj_sum",
+   "file": "lean_audit/FrameProjection.lean",
+   "name": "proj_sum",
+   "line": 14,
+   "statement": "(y:List ℚ)(m:ℕ)(hm:m≠0) : (P y m).sum = y.sum",
+   "proof": "by simp [P, List.sum_replicate]; field_simp",
+   "tactics": [
+    "simp",
+    "field_simp"
+   ],
+   "proof_form": "机械闭合（field_simp+simp）",
+   "mathlib_refs": [
+    "List",
+    "List.sum_replicate"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "列表等分投影的幂等与和"
+  },
+  {
+   "id": "FrameProjection::proj_idem",
+   "file": "lean_audit/FrameProjection.lean",
+   "name": "proj_idem",
+   "line": 16,
+   "statement": "(y:List ℚ)(m:ℕ)(hm:m≠0) : P (P y m) m = P y m",
+   "proof": "by simp [P, proj_sum, hm]",
+   "tactics": [
+    "simp"
+   ],
+   "proof_form": "机械闭合（simp）",
+   "mathlib_refs": [
+    "List"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "列表等分投影的幂等与和"
+  },
+  {
+   "id": "GapProof::interval_is_type1_error",
+   "file": "lean_audit/GapProof.lean",
+   "name": "interval_is_type1_error",
+   "line": 12,
+   "statement": "(θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n+1) = E θ0 (n+1)",
+   "proof": "by unfold E ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "rfl/ring 重言式（已撤）"
+  },
+  {
+   "id": "GapProof::phase_eq_freq",
+   "file": "lean_audit/GapProof.lean",
+   "name": "phase_eq_freq",
+   "line": 18,
+   "statement": "(φ1 φ2 : ℚ) : freqDiff φ1 φ2 = φ2 - φ1",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "rfl/ring 重言式（已撤）"
+  },
+  {
+   "id": "GapProof::boundary_conservation",
+   "file": "lean_audit/GapProof.lean",
+   "name": "boundary_conservation",
+   "line": 22,
+   "statement": "(f : ℚ → ℚ) (a b : ℚ) : (f b - f a) + (f a - f b) = 0",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "rfl/ring 重言式（已撤）"
+  },
+  {
+   "id": "GapProof::frame_invariant",
+   "file": "lean_audit/GapProof.lean",
+   "name": "frame_invariant",
+   "line": 25,
+   "statement": "(I g x : ℚ) (h : g = 1) : I * (g * x) = I * x",
+   "proof": "by subst h; ring",
+   "tactics": [
+    "ring",
+    "subst"
+   ],
+   "proof_form": "机械闭合（ring+subst）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "rfl/ring 重言式（已撤）"
+  },
+  {
+   "id": "GapProof::precision_recur",
+   "file": "lean_audit/GapProof.lean",
+   "name": "precision_recur",
+   "line": 28,
+   "statement": "(θ : ℚ) : θ / 2 = θ - θ / 2",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "rfl/ring 重言式（已撤）"
+  },
+  {
+   "id": "GapProof::compose_half",
+   "file": "lean_audit/GapProof.lean",
+   "name": "compose_half",
+   "line": 30,
+   "statement": "(t : ℚ) : (t + t) / (1 + t*t) = 2*t/(1+t*t)",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "rfl/ring 重言式（已撤）"
+  },
+  {
+   "id": "GapProof::pi_idem",
+   "file": "lean_audit/GapProof.lean",
+   "name": "pi_idem",
+   "line": 33,
+   "statement": "(y : ℚ) : p2 (p2 y) = p2 y",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "rfl/ring 重言式（已撤）"
+  },
+  {
+   "id": "GapProof::delta_grad",
+   "file": "lean_audit/GapProof.lean",
+   "name": "delta_grad",
+   "line": 35,
+   "statement": "(f : ℚ → ℚ) (a b : ℚ) : f b - f a = f b - f a",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "rfl/ring 重言式（已撤）"
+  },
+  {
+   "id": "Gate::fail_not_admitted",
+   "file": "lean_audit/Gate.lean",
+   "name": "fail_not_admitted",
+   "line": 20,
+   "statement": ": admits .fail = false",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "Certified/Verdict 门控数据类型与简单性质"
+  },
+  {
+   "id": "Gate::pass_admits",
+   "file": "lean_audit/Gate.lean",
+   "name": "pass_admits",
+   "line": 21,
+   "statement": ": admits .pass = true",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "Certified/Verdict 门控数据类型与简单性质"
+  },
+  {
+   "id": "Gate::certified_has_proof",
+   "file": "lean_audit/Gate.lean",
+   "name": "certified_has_proof",
+   "line": 29,
+   "statement": "{p : Prop} (c : Certified p) : p",
+   "proof": "c.proof",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "Certified/Verdict 门控数据类型与简单性质"
+  },
+  {
+   "id": "Gate::unverified_not_adoptable",
+   "file": "lean_audit/Gate.lean",
+   "name": "unverified_not_adoptable",
+   "line": 33,
+   "statement": ": adoptable false = false",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "Certified/Verdict 门控数据类型与简单性质"
+  },
+  {
+   "id": "Gate::fail_is_blocked",
+   "file": "lean_audit/Gate.lean",
+   "name": "fail_is_blocked",
+   "line": 36,
+   "statement": "(c : Certified (0 = 1)) : admits c.verdict = true",
+   "proof": "by rw [c.isPass]; rfl",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "Certified/Verdict 门控数据类型与简单性质"
+  },
+  {
+   "id": "IntervalArith::width_halving",
+   "file": "lean_audit/IntervalArith.lean",
+   "name": "width_halving",
+   "line": 19,
+   "statement": "(a b : ℚ) : width (a/2) (b/2) = width a b / 2",
+   "proof": "by unfold width; ring",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "有理区间的宽度、加法、包含性"
+  },
+  {
+   "id": "IntervalArith::width_halves_to_zero",
+   "file": "lean_audit/IntervalArith.lean",
+   "name": "width_halves_to_zero",
+   "line": 23,
+   "statement": "(a b : ℚ) (n : ℕ) : width (a / (2^n : ℚ)) (b / (2^n : ℚ)) = (b - a) / (2^n : ℚ)",
+   "proof": "by unfold width; ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "有理区间的宽度、加法、包含性"
+  },
+  {
+   "id": "IntervalArith::width_add",
+   "file": "lean_audit/IntervalArith.lean",
+   "name": "width_add",
+   "line": 28,
+   "statement": "(a b c d : ℚ) : width (a + c) (b + d) = width a b + width c d",
+   "proof": "by unfold width; ring",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "有理区间的宽度、加法、包含性"
+  },
+  {
+   "id": "IntervalArith::bracket_contains",
+   "file": "lean_audit/IntervalArith.lean",
+   "name": "bracket_contains",
+   "line": 33,
+   "statement": "(lo x hi : ℚ) (h1 : lo ≤ x) (h2 : x ≤ hi) : lo ≤ x ∧ x ≤ hi",
+   "proof": "⟨h1, h2⟩",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "有理区间的宽度、加法、包含性"
+  },
+  {
+   "id": "IntervalArith::loss_sum_zero",
+   "file": "lean_audit/IntervalArith.lean",
+   "name": "loss_sum_zero",
+   "line": 37,
+   "statement": "(y1 y2 : ℚ) : let m",
+   "proof": "(y1 + y2) / 2 (y1 - m) + (y2 - m) = 0 := by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "有理区间的宽度、加法、包含性"
+  },
+  {
+   "id": "LandGauss::sum_divg_eq_boundary",
+   "file": "lean_audit/LandGauss.lean",
+   "name": "sum_divg_eq_boundary",
+   "line": 80,
+   "statement": "(F : (Fin d → ℕ) → ℤ) : (∑ x : Cell d N, divg F x) = @boundary d N F",
+   "proof": "by unfold divg boundary rw [Finset.sum_comm] refine Finset.sum_congr rfl ?_ intro i _ have hsplit : (∑ x : Cell d N, (F (shift x i) - F (coord x))) = ∑ p : Fin (N i) × ((j : {j : Fin d // j ≠ i}) → Fin (N j)), (F (shift ((Equiv.piSplitAt i (fun j => Fin (N j))).symm p) i) - F (coord ((Equiv.piSplitAt i (fun j => Fin (N j))).symm p))) := by exact (Equiv.sum_comp (Equiv.piSplitAt i (fun j => Fin (N j))).symm (fun x : Cell d N => (F (shift x i) - F (coord x)))).symm rw [hsplit, Fintype.sum_prod_type] simp_rw [shift_symm_split, coord_symm_split] rw [Finset.sum_comm] rw [Finset.sum_congr rfl (fun y _ => telescope_axis i y F)] rw [Finset.sum_sub_distrib]",
+   "tactics": [
+    "rw",
+    "unfold",
+    "exact",
+    "refine",
+    "have",
+    "intro"
+   ],
+   "proof_form": "结构化推导（have+refine）",
+   "mathlib_refs": [
+    "Equiv.piSplitAt",
+    "Equiv.sum_comp",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_sub_distrib",
+    "Fintype.sum_prod_type"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "金级",
+   "status": "active",
+   "note": "一般维离散散度定理（telescoping 求和）"
+  },
+  {
+   "id": "LandHJ::dSdt_eq_neg_p_sq",
+   "file": "lean_audit/LandHJ.lean",
+   "name": "dSdt_eq_neg_p_sq",
+   "line": 31,
+   "statement": "(m q q0 t : ℚ) (ht : t ≠ 0) (hm : m ≠ 0) : dSdt m q q0 t = -((p m q q0 t)^2 / (2 * m))",
+   "proof": "by unfold dSdt p field_simp",
+   "tactics": [
+    "unfold",
+    "field_simp"
+   ],
+   "proof_form": "重写/引用（unfold+field_simp）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "一维自由粒子 Hamilton–Jacobi 的算术核验"
+  },
+  {
+   "id": "LandHJ::hj_free",
+   "file": "lean_audit/LandHJ.lean",
+   "name": "hj_free",
+   "line": 37,
+   "statement": "(m q q0 t : ℚ) (ht : t ≠ 0) (hm : m ≠ 0) : dSdt m q q0 t + H m (p m q q0 t) = 0",
+   "proof": "by unfold H rw [dSdt_eq_neg_p_sq m q q0 t ht hm] ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（rw+ring+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "一维自由粒子 Hamilton–Jacobi 的算术核验"
+  },
+  {
+   "id": "LandHJ::hj_free_numeric",
+   "file": "lean_audit/LandHJ.lean",
+   "name": "hj_free_numeric",
+   "line": 44,
+   "statement": ": dSdt 2 5 1 3 + H 2 (p 2 5 1 3) = 0 ∧ p 2 5 1 3 = 8/3 ∧ S 2 5 1 3 = 16/3 ∧ dSdt 2 5 1 3 = -(16/9)",
+   "proof": "by unfold dSdt p H S norm_num",
+   "tactics": [
+    "norm_num",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（norm_num+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "一维自由粒子 Hamilton–Jacobi 的算术核验"
+  },
+  {
+   "id": "LandHeisenberg::lagrange_two",
+   "file": "lean_audit/LandHeisenberg.lean",
+   "name": "lagrange_two",
+   "line": 22,
+   "statement": "(a1 a2 b1 b2 : ℚ) : (a1^2 + a2^2) * (b1^2 + b2^2) - (a1 * b1 + a2 * b2)^2 = (a1 * b2 - a2 * b1)^2",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "金级",
+   "status": "active",
+   "note": "Lagrange 恒等式与 Cauchy–Schwarz（ℚ 上）"
+  },
+  {
+   "id": "LandHeisenberg::lagrange_sum_sq",
+   "file": "lean_audit/LandHeisenberg.lean",
+   "name": "lagrange_sum_sq",
+   "line": 27,
+   "statement": "(n : ℕ) (a b : Fin n → ℚ) : ∑ i : Fin n, ∑ j : Fin n, (a i * b j - a j * b i)^2 = 2 * ((∑ i, (a i)^2) * (∑ i, (b i)^2) - (∑ i, a i * b i)^2)",
+   "proof": "by have hexp : ∑ i : Fin n, ∑ j : Fin n, (a i * b j - a j * b i)^2 = ∑ i : Fin n, ∑ j : Fin n, ((a i)^2 * (b j)^2 - 2 * ((a i * b i) * (a j * b j)) + (a j)^2 * (b i)^2) := by refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_)) ring have h1 : ∑ i : Fin n, ∑ j : Fin n, (a i)^2 * (b j)^2 = (∑ i, (a i)^2) * (∑ j, (b j)^2) := by rw [Finset.sum_mul_sum] have h3 : ∑ i : Fin n, ∑ j : Fin n, (a j)^2 * (b i)^2 = (∑ i, (a i)^2) * (∑ j, (b j)^2) := by rw [Finset.sum_comm] rw [Finset.sum_mul_sum] have h2 : ∑ i : Fin n, ∑ j : Fin n, 2 * ((a i * b i) * (a j * b j)) = 2 * (∑ i, a i * b i) * (∑ j, a j * b j) := by have inner : ∀ i : Fin n, ∑ j : Fin n, 2 * ((a i * b i) * (a j * b j)) = 2 * (a i * b i) * (∑ j, a j * b j) := by intro i rw [Finset.mul_sum] apply Finset.sum_congr rfl intro j _ ring rw [Finset.sum_congr rfl (fun i _ => inner i)] rw [← Finset.sum_mul, ← Finset.mul_sum] rw [hexp] simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib] rw [h1, h2, h3] ring",
+   "tactics": [
+    "rw",
+    "simp",
+    "ring",
+    "apply",
+    "refine",
+    "have",
+    "intro"
+   ],
+   "proof_form": "结构化推导（have+refine）",
+   "mathlib_refs": [
+    "Finset.mul_sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_mul",
+    "Finset.sum_mul_sum",
+    "Finset.sum_sub_distrib",
+    "inner"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "金级",
+   "status": "active",
+   "note": "Lagrange 恒等式与 Cauchy–Schwarz（ℚ 上）"
+  },
+  {
+   "id": "LandHeisenberg::lagrange_identity",
+   "file": "lean_audit/LandHeisenberg.lean",
+   "name": "lagrange_identity",
+   "line": 59,
+   "statement": "(n : ℕ) (a b : Fin n → ℚ) : (∑ i, (a i)^2) * (∑ i, (b i)^2) - (∑ i, a i * b i)^2 = (1/2 : ℚ) * ∑ i : Fin n, ∑ j : Fin n, (a i * b j - a j * b i)^2",
+   "proof": "by rw [lagrange_sum_sq n a b] ring",
+   "tactics": [
+    "rw",
+    "ring"
+   ],
+   "proof_form": "重写/引用（rw+ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "金级",
+   "status": "active",
+   "note": "Lagrange 恒等式与 Cauchy–Schwarz（ℚ 上）"
+  },
+  {
+   "id": "LandHeisenberg::cauchy_schwarz",
+   "file": "lean_audit/LandHeisenberg.lean",
+   "name": "cauchy_schwarz",
+   "line": 66,
+   "statement": "(n : ℕ) (a b : Fin n → ℚ) : (∑ i, a i * b i)^2 ≤ (∑ i, (a i)^2) * (∑ i, (b i)^2)",
+   "proof": "by have h := lagrange_identity n a b have hnonneg : 0 ≤ (1/2 : ℚ) * ∑ i : Fin n, ∑ j : Fin n, (a i * b j - a j * b i)^2 := by apply mul_nonneg (by norm_num) exact Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun j _ => sq_nonneg _)) linarith",
+   "tactics": [
+    "norm_num",
+    "linarith",
+    "exact",
+    "apply",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Finset.sum_nonneg"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "金级",
+   "status": "active",
+   "note": "Lagrange 恒等式与 Cauchy–Schwarz（ℚ 上）"
+  },
+  {
+   "id": "LandNoether::poisson_Q_H_zero",
+   "file": "lean_audit/LandNoether.lean",
+   "name": "poisson_Q_H_zero",
+   "line": 40,
+   "statement": "(ω : ℚ) : PB Q (H ω) = 0",
+   "proof": "by simp [PB, Q, H, vx, vy, vpx, vpy] ring",
+   "tactics": [
+    "simp",
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring+simp）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "金级",
+   "status": "active",
+   "note": "二维各向同性谐振子 {Q,H}=0（形式偏导）"
+  },
+  {
+   "id": "LeJEPA::linear_identifiability_idempotent",
+   "file": "lean_audit/LeJEPA.lean",
+   "name": "linear_identifiability_idempotent",
+   "line": 15,
+   "statement": "(y : ℚ × ℚ) : meanProj (meanProj y) = meanProj y",
+   "proof": "by unfold meanProj; ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "幂等重言式冒充线性可识别性（已撤）"
+  },
+  {
+   "id": "LeJEPA::loss_halves",
+   "file": "lean_audit/LeJEPA.lean",
+   "name": "loss_halves",
+   "line": 20,
+   "statement": "(θ0 : ℚ) (n : ℕ) : E θ0 (n+1) = E θ0 n / 2",
+   "proof": "by unfold E; ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "幂等重言式冒充线性可识别性（已撤）"
+  },
+  {
+   "id": "LeJEPA::loss_converges",
+   "file": "lean_audit/LeJEPA.lean",
+   "name": "loss_converges",
+   "line": 22,
+   "statement": "(θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n+1) = E θ0 (n+1)",
+   "proof": "by unfold E; ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "幂等重言式冒充线性可识别性（已撤）"
+  },
+  {
+   "id": "LeJEPA::cut_creates_freq_diff",
+   "file": "lean_audit/LeJEPA.lean",
+   "name": "cut_creates_freq_diff",
+   "line": 27,
+   "statement": ": compose (1/2) (1/2) ≠ (1/2)",
+   "proof": "by norm_num [compose]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "幂等重言式冒充线性可识别性（已撤）"
+  },
+  {
+   "id": "MountInvariant::s2_boost_invariant",
+   "file": "lean_audit/MountInvariant.lean",
+   "name": "s2_boost_invariant",
+   "line": 19,
+   "statement": "(g v t x : ℚ) : let b",
+   "proof": "boost g v t x s2 b.1 b.2 = (g^2*(1-v^2)) * (t*t - x*x) := by unfold boost s2 ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "boost 保 s² 的具体代数证明；幂等"
+  },
+  {
+   "id": "MountInvariant::lightcone_boost_fixed",
+   "file": "lean_audit/MountInvariant.lean",
+   "name": "lightcone_boost_fixed",
+   "line": 26,
+   "statement": "(g v : ℚ) : let b",
+   "proof": "boost g v 1 1 s2 b.1 b.2 = (g^2*(1-v^2)) * 0 := by unfold boost s2 ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "boost 保 s² 的具体代数证明；幂等"
+  },
+  {
+   "id": "MountInvariant::proj2_idempotent",
+   "file": "lean_audit/MountInvariant.lean",
+   "name": "proj2_idempotent",
+   "line": 34,
+   "statement": "(y : ℚ × ℚ) : proj2 (proj2 y) = proj2 y",
+   "proof": "by unfold proj2 ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "boost 保 s² 的具体代数证明；幂等"
+  },
+  {
+   "id": "MutualReference::tanh_add_real",
+   "file": "lean_audit/MutualReference.lean",
+   "name": "tanh_add_real",
+   "line": 27,
+   "statement": "(u v : ℝ) : Real.tanh (u + v) = (Real.tanh u + Real.tanh v) / (1 + Real.tanh u * Real.tanh v)",
+   "proof": "by rw [Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh] rw [Real.sinh_add, Real.cosh_add] have hcu : Real.cosh u ≠ 0 := (Real.cosh_pos u).ne' have hcv : Real.cosh v ≠ 0 := (Real.cosh_pos v).ne' field_simp [hcu, hcv]",
+   "tactics": [
+    "rw",
+    "field_simp",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Real.cosh",
+    "Real.cosh_add",
+    "Real.cosh_pos",
+    "Real.sinh_add",
+    "Real.tanh",
+    "Real.tanh_eq_sinh_div_cosh"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "速度合成=tanh加法；Doppler=exp同态；四元数范数乘法同态"
+  },
+  {
+   "id": "MutualReference::compose_tanh",
+   "file": "lean_audit/MutualReference.lean",
+   "name": "compose_tanh",
+   "line": 41,
+   "statement": "(u v : ℝ) : compose (Real.tanh u) (Real.tanh v) = Real.tanh (u + v)",
+   "proof": "by unfold compose rw [tanh_add_real]",
+   "tactics": [
+    "rw",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（rw+unfold）",
+   "mathlib_refs": [
+    "Real.tanh"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "速度合成=tanh加法；Doppler=exp同态；四元数范数乘法同态"
+  },
+  {
+   "id": "MutualReference::rapidity_additive",
+   "file": "lean_audit/MutualReference.lean",
+   "name": "rapidity_additive",
+   "line": 47,
+   "statement": "(u v : ℝ) : Real.artanh (compose (Real.tanh u) (Real.tanh v)) = u + v",
+   "proof": "by rw [compose_tanh] rw [Real.artanh_tanh]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [
+    "Real.artanh",
+    "Real.artanh_tanh",
+    "Real.tanh"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "速度合成=tanh加法；Doppler=exp同态；四元数范数乘法同态"
+  },
+  {
+   "id": "MutualReference::doppler_hom",
+   "file": "lean_audit/MutualReference.lean",
+   "name": "doppler_hom",
+   "line": 59,
+   "statement": "(t s : ℝ) (ht : t ∈ Set.Ioo (-1) 1) (hs : s ∈ Set.Ioo (-1) 1) : doppler (compose t s) = doppler t * doppler s",
+   "proof": "by unfold doppler have hcompose : compose t s = Real.tanh (Real.artanh t + Real.artanh s) := by have h1 := compose_tanh (Real.artanh t) (Real.artanh s) rw [Real.tanh_artanh ht, Real.tanh_artanh hs] at h1 exact h1 rw [hcompose] rw [Real.artanh_tanh] rw [Real.exp_add]",
+   "tactics": [
+    "rw",
+    "unfold",
+    "exact",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Real.artanh",
+    "Real.artanh_tanh",
+    "Real.exp_add",
+    "Real.tanh",
+    "Real.tanh_artanh",
+    "Set.Ioo"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "速度合成=tanh加法；Doppler=exp同态；四元数范数乘法同态"
+  },
+  {
+   "id": "MutualReference::born_norm_mul",
+   "file": "lean_audit/MutualReference.lean",
+   "name": "born_norm_mul",
+   "line": 76,
+   "statement": "(a b : Quaternion ℚ) : Quaternion.normSq (a * b) = Quaternion.normSq a * Quaternion.normSq b",
+   "proof": "by exact map_mul Quaternion.normSq a b",
+   "tactics": [
+    "exact"
+   ],
+   "proof_form": "机械闭合（exact）",
+   "mathlib_refs": [
+    "Quaternion",
+    "Quaternion.normSq"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "速度合成=tanh加法；Doppler=exp同态；四元数范数乘法同态"
+  },
+  {
+   "id": "MutualReference10::same_frequency_phase_lock",
+   "file": "lean_audit/MutualReference10.lean",
+   "name": "same_frequency_phase_lock",
+   "line": 26,
+   "statement": "(ω φ₁ φ₂ : ℝ) : ∀ t : ℝ, (ω * t + φ₁) - (ω * t + φ₂) = φ₁ - φ₂",
+   "proof": "by intro t ring",
+   "tactics": [
+    "ring",
+    "intro"
+   ],
+   "proof_form": "机械闭合（intro+ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "同频相位差恒定；异频相位漂移至 π"
+  },
+  {
+   "id": "MutualReference10::phase_drift_reaches_pi",
+   "file": "lean_audit/MutualReference10.lean",
+   "name": "phase_drift_reaches_pi",
+   "line": 34,
+   "statement": "(ω₁ ω₂ φ₁ φ₂ : ℝ) (h : ω₁ ≠ ω₂) : ∃ t : ℝ, (ω₁ * t + φ₁) - (ω₂ * t + φ₂) = π",
+   "proof": "by refine ⟨(π - (φ₁ - φ₂)) / (ω₁ - ω₂), ?_⟩ have hne : ω₁ - ω₂ ≠ 0 := sub_ne_zero.mpr h field_simp [hne] ring",
+   "tactics": [
+    "ring",
+    "field_simp",
+    "refine",
+    "have"
+   ],
+   "proof_form": "结构化推导（have+refine）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "同频相位差恒定；异频相位漂移至 π"
+  },
+  {
+   "id": "MutualReference10::phase_pi_is_opposite",
+   "file": "lean_audit/MutualReference10.lean",
+   "name": "phase_pi_is_opposite",
+   "line": 42,
+   "statement": "(t : ℝ) : Real.cos (t + Real.pi) = - Real.cos t",
+   "proof": "by rw [Real.cos_add_pi]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [
+    "Real.cos",
+    "Real.cos_add_pi",
+    "Real.pi"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "同频相位差恒定；异频相位漂移至 π"
+  },
+  {
+   "id": "MutualReference10::freq_mismatch_drifts",
+   "file": "lean_audit/MutualReference10.lean",
+   "name": "freq_mismatch_drifts",
+   "line": 48,
+   "statement": "(ω₁ ω₂ φ₁ φ₂ t : ℝ) : (ω₁ * t + φ₁) - (ω₂ * t + φ₂) = (ω₁ - ω₂) * t + (φ₁ - φ₂)",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "同频相位差恒定；异频相位漂移至 π"
+  },
+  {
+   "id": "MutualReference11::projection_loss_sum",
+   "file": "lean_audit/MutualReference11.lean",
+   "name": "projection_loss_sum",
+   "line": 23,
+   "statement": "(N : ℕ) : (∑ n ∈ Finset.range N, ((1 / 2 : ℚ) ^ (n + 1))) = 1 - (1 / 2 : ℚ) ^ N",
+   "proof": "by have h : (1 / 2 : ℚ) ≠ 1 := by norm_num rw [show (∑ n ∈ Finset.range N, ((1 / 2 : ℚ) ^ (n + 1))) = (1 / 2 : ℚ) * ∑ n ∈ Finset.range N, (1 / 2 : ℚ) ^ n by rw [Finset.mul_sum] apply Finset.sum_congr rfl intro n hn rw [pow_succ, mul_comm]] rw [geom_sum_eq h] field_simp ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "norm_num",
+    "field_simp",
+    "apply",
+    "have",
+    "intro",
+    "show"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.sum_congr"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "几何级数；二点均匀分布熵=ln2"
+  },
+  {
+   "id": "MutualReference11::projection_loss_halves",
+   "file": "lean_audit/MutualReference11.lean",
+   "name": "projection_loss_halves",
+   "line": 37,
+   "statement": "(θ0 : ℚ) (n : ℕ) : (θ0 / (2 : ℚ) ^ (n + 2)) = (θ0 / (2 : ℚ) ^ (n + 1)) / 2",
+   "proof": "by field_simp ring",
+   "tactics": [
+    "ring",
+    "field_simp"
+   ],
+   "proof_form": "机械闭合（field_simp+ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "几何级数；二点均匀分布熵=ln2"
+  },
+  {
+   "id": "MutualReference11::bell_entropy_ln_two",
+   "file": "lean_audit/MutualReference11.lean",
+   "name": "bell_entropy_ln_two",
+   "line": 43,
+   "statement": ": -((1 / 2 : ℝ) * Real.log (1 / 2) + (1 / 2 : ℝ) * Real.log (1 / 2)) = Real.log 2",
+   "proof": "by have hlog : Real.log (1 / 2 : ℝ) = - Real.log 2 := by rw [Real.log_div (by norm_num : (1 : ℝ) ≠ 0) (by norm_num : (2 : ℝ) ≠ 0)] rw [Real.log_one] ring rw [hlog] ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "norm_num",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Real.log",
+    "Real.log_div",
+    "Real.log_one"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "几何级数；二点均匀分布熵=ln2"
+  },
+  {
+   "id": "MutualReference11::projection_loss_equals_entropy",
+   "file": "lean_audit/MutualReference11.lean",
+   "name": "projection_loss_equals_entropy",
+   "line": 55,
+   "statement": ": - Real.log (1 / 2 : ℝ) = Real.log 2",
+   "proof": "by rw [Real.log_div (by norm_num : (1 : ℝ) ≠ 0) (by norm_num : (2 : ℝ) ≠ 0)] rw [Real.log_one] ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "norm_num"
+   ],
+   "proof_form": "重写/引用（rw+ring+norm_num）",
+   "mathlib_refs": [
+    "Real.log",
+    "Real.log_div",
+    "Real.log_one"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "几何级数；二点均匀分布熵=ln2"
+  },
+  {
+   "id": "MutualReference12::unit_quaternion_closed",
+   "file": "lean_audit/MutualReference12.lean",
+   "name": "unit_quaternion_closed",
+   "line": 21,
+   "statement": "(a b : Quaternion ℚ) (ha : Quaternion.normSq a = 1) (hb : Quaternion.normSq b = 1) : Quaternion.normSq (a * b) = 1",
+   "proof": "by rw [map_mul Quaternion.normSq a b] rw [ha, hb] norm_num",
+   "tactics": [
+    "rw",
+    "norm_num"
+   ],
+   "proof_form": "重写/引用（rw+norm_num）",
+   "mathlib_refs": [
+    "Quaternion",
+    "Quaternion.normSq"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference12::unit_quaternion_conj",
+   "file": "lean_audit/MutualReference12.lean",
+   "name": "unit_quaternion_conj",
+   "line": 29,
+   "statement": "(a : Quaternion ℚ) (ha : Quaternion.normSq a = 1) : Quaternion.normSq (star a) = 1",
+   "proof": "by rw [Quaternion.normSq_star] exact ha",
+   "tactics": [
+    "rw",
+    "exact"
+   ],
+   "proof_form": "重写/引用（rw+exact）",
+   "mathlib_refs": [
+    "Quaternion",
+    "Quaternion.normSq",
+    "Quaternion.normSq_star"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference12::unit_quaternion_pow",
+   "file": "lean_audit/MutualReference12.lean",
+   "name": "unit_quaternion_pow",
+   "line": 35,
+   "statement": "(a : Quaternion ℚ) (ha : Quaternion.normSq a = 1) (n : ℕ) : Quaternion.normSq (a ^ n) = 1",
+   "proof": "by rw [map_pow Quaternion.normSq a n] rw [ha] norm_num",
+   "tactics": [
+    "rw",
+    "norm_num"
+   ],
+   "proof_form": "重写/引用（rw+norm_num）",
+   "mathlib_refs": [
+    "Quaternion",
+    "Quaternion.normSq"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference13::kl_lemma",
+   "file": "lean_audit/MutualReference13.lean",
+   "name": "kl_lemma",
+   "line": 22,
+   "statement": "(p q : ℝ) (hp : 0 < p) (hq : 0 < q) : p * Real.log (p / q) ≥ p - q",
+   "proof": "by have hqp : 0 < q / p := div_pos hq hp have hlog : Real.log (q / p) ≤ q / p - 1 := Real.log_le_sub_one_of_pos hqp have hmul : p * Real.log (q / p) ≤ q - p := by have h := mul_le_mul_of_nonneg_left hlog (le_of_lt hp) calc p * Real.log (q / p) ≤ p * (q / p - 1) := h _ = q - p := by field_simp [hp.ne'] have hlog_div : Real.log (p / q) = - Real.log (q / p) := by rw [Real.log_div hp.ne' hq.ne'] rw [Real.log_div hq.ne' hp.ne'] ring rw [hlog_div] linarith",
+   "tactics": [
+    "rw",
+    "ring",
+    "linarith",
+    "field_simp",
+    "have",
+    "calc"
+   ],
+   "proof_form": "结构化推导（calc+have）",
+   "mathlib_refs": [
+    "Real.log",
+    "Real.log_div",
+    "Real.log_le_sub_one_of_pos"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference13::kl_divergence_nonneg_two",
+   "file": "lean_audit/MutualReference13.lean",
+   "name": "kl_divergence_nonneg_two",
+   "line": 40,
+   "statement": "(p₁ p₂ q₁ q₂ : ℝ) (hp₁ : 0 < p₁) (hp₂ : 0 < p₂) (hq₁ : 0 < q₁) (hq₂ : 0 < q₂) (hp : p₁ + p₂ = 1) (hq : q₁ + q₂ = 1) : 0 ≤ p₁ * Real.log (p₁ / q₁) + p₂ * Real.log (p₂ / q₂)",
+   "proof": "by have h1 := kl_lemma p₁ q₁ hp₁ hq₁ have h2 := kl_lemma p₂ q₂ hp₂ hq₂ have hsum : p₁ * Real.log (p₁ / q₁) + p₂ * Real.log (p₂ / q₂) ≥ (p₁ - q₁) + (p₂ - q₂) := by linarith have hzero : (p₁ - q₁) + (p₂ - q₂) = 0 := by calc (p₁ - q₁) + (p₂ - q₂) = (p₁ + p₂) - (q₁ + q₂) := by ring _ = 1 - 1 := by rw [hp, hq] _ = 0 := by ring linarith",
+   "tactics": [
+    "rw",
+    "ring",
+    "linarith",
+    "have",
+    "calc"
+   ],
+   "proof_form": "结构化推导（calc+have）",
+   "mathlib_refs": [
+    "Real.log"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference14::kl_pair",
+   "file": "lean_audit/MutualReference14.lean",
+   "name": "kl_pair",
+   "line": 21,
+   "statement": "(p a b : ℝ) (hp : 0 < p) (ha : 0 < a) (hb : 0 < b) : p * Real.log (p / (a * b)) ≥ p - a * b",
+   "proof": "by have hab : 0 < a * b := mul_pos ha hb have hlog : Real.log (p / (a * b)) ≥ 1 - (a * b) / p := by have h := Real.log_le_sub_one_of_pos (div_pos hab hp) have hdiv : Real.log (p / (a * b)) = - Real.log (a * b / p) := by rw [Real.log_div hp.ne' hab.ne'] rw [Real.log_div hab.ne' hp.ne'] ring rw [hdiv] linarith have hmul := mul_le_mul_of_nonneg_left hlog (le_of_lt hp) field_simp [hp.ne'] at hmul ring_nf at hmul ⊢ exact hmul",
+   "tactics": [
+    "rw",
+    "ring_nf",
+    "ring",
+    "linarith",
+    "field_simp",
+    "exact",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Real.log",
+    "Real.log_div",
+    "Real.log_le_sub_one_of_pos"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference14::mutual_information_nonneg_2x2",
+   "file": "lean_audit/MutualReference14.lean",
+   "name": "mutual_information_nonneg_2x2",
+   "line": 39,
+   "statement": "(p11 p12 p21 p22 : ℝ) (h11 : 0 < p11) (h12 : 0 < p12) (h21 : 0 < p21) (h22 : 0 < p22) (hnorm : p11 + p12 + p21 + p22 = 1) : let p1",
+   "proof": "p11 + p12 let p2 := p21 + p22 let q1 := p11 + p21 let q2 := p12 + p22 0 ≤ p11 * Real.log (p11 / (p1 * q1)) + p12 * Real.log (p12 / (p1 * q2)) + p21 * Real.log (p21 / (p2 * q1)) + p22 * Real.log (p22 / (p2 * q2)) := by intro p1 p2 q1 q2 have hp1 : 0 < p1 := add_pos h11 h12 have hp2 : 0 < p2 := add_pos h21 h22 have hq1 : 0 < q1 := add_pos h11 h21 have hq2 : 0 < q2 := add_pos h12 h22 have h1 := kl_pair p11 p1 q1 h11 hp1 hq1 have h2 := kl_pair p12 p1 q2 h12 hp1 hq2 have h3 := kl_pair p21 p2 q1 h21 hp2 hq1 have h4 := kl_pair p22 p2 q2 h22 hp2 hq2 have hsum : (p11 - p1*q1) + (p12 - p1*q2) + (p21 - p2*q1) + (p22 - p2*q2) = 0 := by unfold p1 p2 q1 q2 have hh : (p11 + p12 + p21 + p22) - (p11 + p12 + p21 + p22) ^ 2 = 0 := by rw [hnorm] norm_num nlinarith linarith",
+   "tactics": [
+    "rw",
+    "norm_num",
+    "nlinarith",
+    "linarith",
+    "unfold",
+    "have",
+    "intro",
+    "let"
+   ],
+   "proof_form": "结构化推导（have+let）",
+   "mathlib_refs": [
+    "Real.log"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference15::conj_action_preserves_norm",
+   "file": "lean_audit/MutualReference15.lean",
+   "name": "conj_action_preserves_norm",
+   "line": 22,
+   "statement": "(q v : Quaternion ℚ) (hq : Quaternion.normSq q = 1) : Quaternion.normSq (q * v * star q) = Quaternion.normSq v",
+   "proof": "by rw [map_mul Quaternion.normSq (q * v) (star q)] rw [map_mul Quaternion.normSq q v] rw [Quaternion.normSq_star q] rw [hq] ring",
+   "tactics": [
+    "rw",
+    "ring"
+   ],
+   "proof_form": "重写/引用（rw+ring）",
+   "mathlib_refs": [
+    "Quaternion",
+    "Quaternion.normSq",
+    "Quaternion.normSq_star"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference15::conj_action_on_sphere",
+   "file": "lean_audit/MutualReference15.lean",
+   "name": "conj_action_on_sphere",
+   "line": 33,
+   "statement": "(q v : Quaternion ℚ) (hq : Quaternion.normSq q = 1) (hv : Quaternion.normSq v = 1) : Quaternion.normSq (q * v * star q) = 1",
+   "proof": "by rw [conj_action_preserves_norm q v hq] exact hv",
+   "tactics": [
+    "rw",
+    "exact"
+   ],
+   "proof_form": "重写/引用（rw+exact）",
+   "mathlib_refs": [
+    "Quaternion",
+    "Quaternion.normSq"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference15::one_conj_action",
+   "file": "lean_audit/MutualReference15.lean",
+   "name": "one_conj_action",
+   "line": 40,
+   "statement": "(v : Quaternion ℚ) : (1 : Quaternion ℚ) * v * star (1 : Quaternion ℚ) = v",
+   "proof": "by simp",
+   "tactics": [
+    "simp"
+   ],
+   "proof_form": "机械闭合（simp）",
+   "mathlib_refs": [
+    "Quaternion"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference16::root_of_unity_orthogonality",
+   "file": "lean_audit/MutualReference16.lean",
+   "name": "root_of_unity_orthogonality",
+   "line": 23,
+   "statement": "(ζ : ℂ) (N : ℕ) (hζ : IsPrimitiveRoot ζ N) (m : ℕ) (hm : ¬ N ∣ m) : (∑ k ∈ Finset.range N, (ζ ^ m) ^ k) = 0",
+   "proof": "by have hζm_ne : ζ ^ m ≠ 1 := by intro h exact hm (IsPrimitiveRoot.dvd_of_pow_eq_one hζ m h) have hgeom := geom_sum_eq hζm_ne N have hpow : (ζ ^ m) ^ N = 1 := by rw [← pow_mul ζ m N] rw [Nat.mul_comm m N] rw [pow_mul ζ N m] rw [IsPrimitiveRoot.pow_eq_one hζ] simp rw [hgeom, hpow] field_simp norm_num",
+   "tactics": [
+    "rw",
+    "simp",
+    "norm_num",
+    "field_simp",
+    "exact",
+    "have",
+    "intro"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Finset.range",
+    "IsPrimitiveRoot",
+    "IsPrimitiveRoot.dvd_of_pow_eq_one",
+    "IsPrimitiveRoot.pow_eq_one",
+    "Nat.mul_comm"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference16::root_of_unity_diagonal",
+   "file": "lean_audit/MutualReference16.lean",
+   "name": "root_of_unity_diagonal",
+   "line": 41,
+   "statement": "(N : ℕ) : (∑ _k ∈ Finset.range N, (1 : ℂ)) = N",
+   "proof": "by simp",
+   "tactics": [
+    "simp"
+   ],
+   "proof_form": "机械闭合（simp）",
+   "mathlib_refs": [
+    "Finset.range"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference17::root_of_unity_norm_eq_one",
+   "file": "lean_audit/MutualReference17.lean",
+   "name": "root_of_unity_norm_eq_one",
+   "line": 22,
+   "statement": "(ζ : ℂ) (N : ℕ) (hζ : IsPrimitiveRoot ζ N) (hN : N ≠ 0) : ‖ζ‖ = 1",
+   "proof": "by have hpow : ‖ζ ^ N‖ = 1 := by rw [IsPrimitiveRoot.pow_eq_one hζ] exact NormOneClass.norm_one have hnorm : ‖ζ‖ ^ N = 1 := by rw [← norm_pow ζ N] exact hpow exact (pow_eq_one_iff_of_nonneg (norm_nonneg ζ) hN).mp hnorm",
+   "tactics": [
+    "rw",
+    "exact",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "IsPrimitiveRoot",
+    "IsPrimitiveRoot.pow_eq_one"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference17::root_of_unity_normSq_eq_one",
+   "file": "lean_audit/MutualReference17.lean",
+   "name": "root_of_unity_normSq_eq_one",
+   "line": 33,
+   "statement": "(ζ : ℂ) (N : ℕ) (hζ : IsPrimitiveRoot ζ N) (hN : N ≠ 0) : Complex.normSq ζ = 1",
+   "proof": "by rw [Complex.normSq_eq_norm_sq] rw [root_of_unity_norm_eq_one ζ N hζ hN] norm_num",
+   "tactics": [
+    "rw",
+    "norm_num"
+   ],
+   "proof_form": "重写/引用（rw+norm_num）",
+   "mathlib_refs": [
+    "Complex.normSq",
+    "Complex.normSq_eq_norm_sq",
+    "IsPrimitiveRoot"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference17::unit_root_scaling_preserves_norm",
+   "file": "lean_audit/MutualReference17.lean",
+   "name": "unit_root_scaling_preserves_norm",
+   "line": 40,
+   "statement": "(ζ x : ℂ) (hζ : ‖ζ‖ = 1) : ‖ζ * x‖ = ‖x‖",
+   "proof": "by rw [norm_mul] rw [hζ] norm_num",
+   "tactics": [
+    "rw",
+    "norm_num"
+   ],
+   "proof_form": "重写/引用（rw+norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference18::shift_becomes_phase",
+   "file": "lean_audit/MutualReference18.lean",
+   "name": "shift_becomes_phase",
+   "line": 22,
+   "statement": "(ζ : ℂ) (m n k : ℕ) (hmn : m ≤ n) : ζ ^ (n * k) = ζ ^ (m * k) * ζ ^ ((n - m) * k)",
+   "proof": "by have h : n * k = m * k + (n - m) * k := by rw [← Nat.add_mul] congr 1 omega rw [h] rw [pow_add]",
+   "tactics": [
+    "rw",
+    "omega",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Nat.add_mul"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference18::conv_scalar_kernel",
+   "file": "lean_audit/MutualReference18.lean",
+   "name": "conv_scalar_kernel",
+   "line": 33,
+   "statement": "(ζ : ℂ) (m l k : ℕ) : ζ ^ (m * k) * ζ ^ (l * k) = ζ ^ ((m + l) * k)",
+   "proof": "by rw [← pow_add] congr 1 rw [Nat.add_mul]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [
+    "Nat.add_mul"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference19::halving_log_duality",
+   "file": "lean_audit/MutualReference19.lean",
+   "name": "halving_log_duality",
+   "line": 22,
+   "statement": "(θ0 : ℝ) (n : ℕ) (hθ0 : θ0 ≠ 0) : Real.log (θ0 / (θ0 / (2 : ℝ) ^ n)) = (n : ℝ) * Real.log 2",
+   "proof": "by have h : θ0 / (θ0 / (2 : ℝ) ^ n) = (2 : ℝ) ^ n := by field_simp [hθ0] rw [h] rw [Real.log_pow]",
+   "tactics": [
+    "rw",
+    "field_simp",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Real.log",
+    "Real.log_pow"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference19::halving_becomes_log_add",
+   "file": "lean_audit/MutualReference19.lean",
+   "name": "halving_becomes_log_add",
+   "line": 30,
+   "statement": "(θ0 : ℝ) (n : ℕ) (hθ0 : θ0 ≠ 0) : Real.log (θ0 / (θ0 / (2 : ℝ) ^ (n + 1))) = Real.log (θ0 / (θ0 / (2 : ℝ) ^ n)) + Real.log 2",
+   "proof": "by rw [halving_log_duality θ0 (n + 1) hθ0, halving_log_duality θ0 n hθ0] have hcast : ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1 := by norm_num rw [hcast] ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "norm_num",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Real.log"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference2::pythagoras_of_orthogonal",
+   "file": "lean_audit/MutualReference2.lean",
+   "name": "pythagoras_of_orthogonal",
+   "line": 27,
+   "statement": "{E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u v : E) (h : inner (𝕜",
+   "proof": "ℝ) u v = 0) : ‖u + v‖ ^ 2 = ‖u‖ ^ 2 + ‖v‖ ^ 2 := by rw [norm_add_sq (𝕜 := ℝ)] simp [h]",
+   "tactics": [
+    "rw",
+    "simp"
+   ],
+   "proof_form": "重写/引用（rw+simp）",
+   "mathlib_refs": [
+    "inner"
+   ],
+   "file_imports": [
+    "Mathlib",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "内积空间正交投影勾股；微分算子伴随"
+  },
+  {
+   "id": "MutualReference2::projection_loss_pythagoras",
+   "file": "lean_audit/MutualReference2.lean",
+   "name": "projection_loss_pythagoras",
+   "line": 36,
+   "statement": "{E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] (K : Submodule ℝ E) [K.HasOrthogonalProjection] (y : E) : ‖y‖ ^ 2 = ‖(K.starProjection y : E)‖ ^ 2 + ‖y - (K.starProjection y : E)‖ ^ 2",
+   "proof": "by let py : E := (K.starProjection y : E) have hinner : inner (𝕜 := ℝ) (y - py) py = 0 := by have hpy_mem : (K.starProjection y : E) ∈ K := Submodule.coe_mem _ simpa [py] using (Submodule.starProjection_inner_eq_zero (K := K) y (K.starProjection y) hpy_mem) have hsymm : inner (𝕜 := ℝ) py (y - py) = 0 := by simpa [real_inner_comm] using hinner have hpyth := pythagoras_of_orthogonal (E := E) py (y - py) hsymm simpa [py] using hpyth",
+   "tactics": [
+    "have",
+    "simpa",
+    "let"
+   ],
+   "proof_form": "结构化推导（have+let）",
+   "mathlib_refs": [
+    "Submodule",
+    "Submodule.coe_mem",
+    "Submodule.starProjection_inner_eq_zero",
+    "inner"
+   ],
+   "file_imports": [
+    "Mathlib",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "内积空间正交投影勾股；微分算子伴随"
+  },
+  {
+   "id": "MutualReference2::codiff_is_adjoint_of_diff",
+   "file": "lean_audit/MutualReference2.lean",
+   "name": "codiff_is_adjoint_of_diff",
+   "line": 54,
+   "statement": "{E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F] [InnerProductSpace ℝ E] [InnerProductSpace ℝ F] [CompleteSpace E] [CompleteSpace F] (d : E →L[ℝ] F) (x : E) (y : F) : inner (𝕜",
+   "proof": "ℝ) ((ContinuousLinearMap.adjoint d) y) x = inner (𝕜 := ℝ) y (d x) := by exact ContinuousLinearMap.adjoint_inner_left d x y",
+   "tactics": [
+    "exact"
+   ],
+   "proof_form": "机械闭合（exact）",
+   "mathlib_refs": [
+    "inner"
+   ],
+   "file_imports": [
+    "Mathlib",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "内积空间正交投影勾股；微分算子伴随"
+  },
+  {
+   "id": "MutualReference20::collatz_odd_gives_even",
+   "file": "lean_audit/MutualReference20.lean",
+   "name": "collatz_odd_gives_even",
+   "line": 22,
+   "statement": "(n : ℕ) (hn : n % 2 = 1) : (3 * n + 1) % 2 = 0",
+   "proof": "by rw [Nat.add_mod, Nat.mul_mod, hn]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [
+    "Nat.add_mod",
+    "Nat.mul_mod"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference20::collatz_even_halves",
+   "file": "lean_audit/MutualReference20.lean",
+   "name": "collatz_even_halves",
+   "line": 27,
+   "statement": "(n : ℕ) (hn : n % 2 = 0) : collatz n = n / 2",
+   "proof": "by unfold collatz simp [hn]",
+   "tactics": [
+    "simp",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（simp+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference21::three_n_plus_one_injective",
+   "file": "lean_audit/MutualReference21.lean",
+   "name": "three_n_plus_one_injective",
+   "line": 19,
+   "statement": "(n m : ℕ) (h : 3 * n + 1 = 3 * m + 1) : n = m",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference21::halving_injective_on_even",
+   "file": "lean_audit/MutualReference21.lean",
+   "name": "halving_injective_on_even",
+   "line": 24,
+   "statement": "(n m : ℕ) (hn : n % 2 = 0) (hm : m % 2 = 0) (h : n / 2 = m / 2) : n = m",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference21::mod_two_not_injective",
+   "file": "lean_audit/MutualReference21.lean",
+   "name": "mod_two_not_injective",
+   "line": 29,
+   "statement": ": ¬ (Function.Injective (fun n : ℕ => n % 2))",
+   "proof": "by intro hinj have hmod : (0 : ℕ) % 2 = (2 : ℕ) % 2 := by norm_num have hbad : (0 : ℕ) = (2 : ℕ) := hinj hmod norm_num at hbad",
+   "tactics": [
+    "norm_num",
+    "have",
+    "intro"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Function.Injective"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference22::three_is_odd",
+   "file": "lean_audit/MutualReference22.lean",
+   "name": "three_is_odd",
+   "line": 18,
+   "statement": ": 3 % 2 = 1",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference22::mul_three_preserves_parity",
+   "file": "lean_audit/MutualReference22.lean",
+   "name": "mul_three_preserves_parity",
+   "line": 21,
+   "statement": "(n : ℕ) : (3 * n) % 2 = n % 2",
+   "proof": "by rw [Nat.mul_mod, three_is_odd] omega",
+   "tactics": [
+    "rw",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+omega）",
+   "mathlib_refs": [
+    "Nat.mul_mod"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference22::odd_times_three_odd",
+   "file": "lean_audit/MutualReference22.lean",
+   "name": "odd_times_three_odd",
+   "line": 27,
+   "statement": "(n : ℕ) (hn : n % 2 = 1) : (3 * n) % 2 = 1",
+   "proof": "by rw [mul_three_preserves_parity, hn]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference22::add_one_flips_parity",
+   "file": "lean_audit/MutualReference22.lean",
+   "name": "add_one_flips_parity",
+   "line": 32,
+   "statement": "(n : ℕ) (hn : n % 2 = 1) : (n + 1) % 2 = 0",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference22::odd_to_even_via_three_plus_one",
+   "file": "lean_audit/MutualReference22.lean",
+   "name": "odd_to_even_via_three_plus_one",
+   "line": 37,
+   "statement": "(n : ℕ) (hn : n % 2 = 1) : (3 * n + 1) % 2 = 0",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference23::odd_two_steps",
+   "file": "lean_audit/MutualReference23.lean",
+   "name": "odd_two_steps",
+   "line": 24,
+   "statement": "(n : ℕ) (hn : n % 2 = 1) : collatz (collatz n) = (3 * n + 1) / 2",
+   "proof": "by unfold collatz simp [hn] have h3n1_even : (3 * n + 1) % 2 = 0 := by rw [Nat.add_mod, Nat.mul_mod, hn] simp [h3n1_even]",
+   "tactics": [
+    "rw",
+    "simp",
+    "unfold",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Nat.add_mod",
+    "Nat.mul_mod"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference23::odd_effective_step",
+   "file": "lean_audit/MutualReference23.lean",
+   "name": "odd_effective_step",
+   "line": 36,
+   "statement": "(n : ℕ) (hn : n % 2 = 1) : collatz (collatz n) = (3 * n + 1) / 2",
+   "proof": "by exact odd_two_steps n hn",
+   "tactics": [
+    "exact"
+   ],
+   "proof_form": "机械闭合（exact）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference23::even_one_step",
+   "file": "lean_audit/MutualReference23.lean",
+   "name": "even_one_step",
+   "line": 41,
+   "statement": "(n : ℕ) (hn : n % 2 = 0) : collatz n = n / 2",
+   "proof": "by unfold collatz simp [hn]",
+   "tactics": [
+    "simp",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（simp+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference24::sqrt_log_half",
+   "file": "lean_audit/MutualReference24.lean",
+   "name": "sqrt_log_half",
+   "line": 22,
+   "statement": "(x : ℝ) (hx : 0 < x) : Real.log (Real.sqrt x) = (1 / 2 : ℝ) * Real.log x",
+   "proof": "by rw [Real.log_sqrt (le_of_lt hx)] ring",
+   "tactics": [
+    "rw",
+    "ring"
+   ],
+   "proof_form": "重写/引用（rw+ring）",
+   "mathlib_refs": [
+    "Real.log",
+    "Real.log_sqrt",
+    "Real.sqrt"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference24::sqrt_ratio_log",
+   "file": "lean_audit/MutualReference24.lean",
+   "name": "sqrt_ratio_log",
+   "line": 29,
+   "statement": "(x : ℝ) (hx : 0 < x) : Real.log (Real.sqrt x / x) = - (1 / 2 : ℝ) * Real.log x",
+   "proof": "by rw [Real.log_div (Real.sqrt_pos_of_pos hx).ne' (ne_of_gt hx)] rw [sqrt_log_half x hx] ring",
+   "tactics": [
+    "rw",
+    "ring"
+   ],
+   "proof_form": "重写/引用（rw+ring）",
+   "mathlib_refs": [
+    "Real.log",
+    "Real.log_div",
+    "Real.sqrt",
+    "Real.sqrt_pos_of_pos"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference25::halve_is_projection",
+   "file": "lean_audit/MutualReference25.lean",
+   "name": "halve_is_projection",
+   "line": 19,
+   "statement": "(n : ℕ) : n / 2 ≤ n",
+   "proof": "by exact Nat.div_le_self n 2",
+   "tactics": [
+    "exact"
+   ],
+   "proof_form": "机械闭合（exact）",
+   "mathlib_refs": [
+    "Nat.div_le_self"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference25::three_n_plus_one_injective",
+   "file": "lean_audit/MutualReference25.lean",
+   "name": "three_n_plus_one_injective",
+   "line": 23,
+   "statement": "(n m : ℕ) (h : 3 * n + 1 = 3 * m + 1) : n = m",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference25::halve_not_injective",
+   "file": "lean_audit/MutualReference25.lean",
+   "name": "halve_not_injective",
+   "line": 27,
+   "statement": ": ¬ (Function.Injective (fun n : ℕ => n / 2))",
+   "proof": "by intro hinj have hdiv : (0 : ℕ) / 2 = (1 : ℕ) / 2 := by norm_num have hbad : (0 : ℕ) = (1 : ℕ) := hinj hdiv norm_num at hbad",
+   "tactics": [
+    "norm_num",
+    "have",
+    "intro"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Function.Injective"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference26::odd_net_shrink",
+   "file": "lean_audit/MutualReference26.lean",
+   "name": "odd_net_shrink",
+   "line": 20,
+   "statement": "(n : ℕ) (h1 : 1 < n) : (3 * n + 1) / 4 < n",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference26::odd_shrink_after_two_halves",
+   "file": "lean_audit/MutualReference26.lean",
+   "name": "odd_shrink_after_two_halves",
+   "line": 25,
+   "statement": "(n : ℕ) (h1 : 1 < n) (h4 : 4 ∣ 3 * n + 1) : ((3 * n + 1) / 2) / 2 < n",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference27::mul_three_keeps_parity",
+   "file": "lean_audit/MutualReference27.lean",
+   "name": "mul_three_keeps_parity",
+   "line": 19,
+   "statement": "(n : ℕ) : (3 * n) % 2 = n % 2",
+   "proof": "by rw [Nat.mul_mod] norm_num",
+   "tactics": [
+    "rw",
+    "norm_num"
+   ],
+   "proof_form": "重写/引用（rw+norm_num）",
+   "mathlib_refs": [
+    "Nat.mul_mod"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference27::add_one_flips_parity",
+   "file": "lean_audit/MutualReference27.lean",
+   "name": "add_one_flips_parity",
+   "line": 25,
+   "statement": "(n : ℕ) : (n + 1) % 2 ≠ n % 2",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference27::parity_of_sum",
+   "file": "lean_audit/MutualReference27.lean",
+   "name": "parity_of_sum",
+   "line": 30,
+   "statement": "(n m : ℕ) : (n + m) % 2 = (n % 2 + m % 2) % 2",
+   "proof": "by rw [Nat.add_mod]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [
+    "Nat.add_mod"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference28::bottom_step",
+   "file": "lean_audit/MutualReference28.lean",
+   "name": "bottom_step",
+   "line": 22,
+   "statement": "(n k : ℕ) (hn : n % 2 = 1) (h : 3 * n + 1 = 2 ^ k) : collatz n = 2 ^ k",
+   "proof": "by unfold collatz simp [hn, h]",
+   "tactics": [
+    "simp",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（simp+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference29::v2_ge_two_shrinks",
+   "file": "lean_audit/MutualReference29.lean",
+   "name": "v2_ge_two_shrinks",
+   "line": 19,
+   "statement": "(n : ℕ) (h1 : 1 < n) (h4 : 4 ∣ 3 * n + 1) : (3 * n + 1) / 4 < n",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference29::v2_eq_one_grows",
+   "file": "lean_audit/MutualReference29.lean",
+   "name": "v2_eq_one_grows",
+   "line": 24,
+   "statement": "(n : ℕ) (hn : n % 2 = 1) : (3 * n + 1) / 2 > n",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference3::tanh_half_eq_two_sigmoid_sub_one",
+   "file": "lean_audit/MutualReference3.lean",
+   "name": "tanh_half_eq_two_sigmoid_sub_one",
+   "line": 20,
+   "statement": "(x : ℝ) : Real.tanh (x / 2) = 2 * sigmoid x - 1",
+   "proof": "by rw [Real.tanh_eq, sigmoid_def] have hx : Real.exp (x / 2) + Real.exp (-(x / 2)) ≠ 0 := by have h1 : 0 < Real.exp (x / 2) := Real.exp_pos _ have h2 : 0 < Real.exp (-(x / 2)) := Real.exp_pos _ linarith have hden : 1 + Real.exp (-x) ≠ 0 := by have hp : 0 < Real.exp (-x) := Real.exp_pos _ linarith field_simp [hx, hden] ring_nf rw [show Real.exp (x * (1 / 2)) * Real.exp (-x) = Real.exp (x * (-1 / 2)) by rw [← Real.exp_add]; congr 1; ring] rw [show Real.exp (x * (-1 / 2)) * Real.exp (-x) = Real.exp (x * (-3 / 2)) by rw [← Real.exp_add]; congr 1; ring] ring",
+   "tactics": [
+    "rw",
+    "ring_nf",
+    "ring",
+    "linarith",
+    "field_simp",
+    "have",
+    "show"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Real.exp",
+    "Real.exp_add",
+    "Real.exp_pos",
+    "Real.tanh",
+    "Real.tanh_eq"
+   ],
+   "file_imports": [
+    "Mathlib",
+    "Mathlib.Analysis.SpecialFunctions.Sigmoid"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "tanh(x/2)=2·sigmoid(x)−1"
+  },
+  {
+   "id": "MutualReference3::order_param_sigmoid",
+   "file": "lean_audit/MutualReference3.lean",
+   "name": "order_param_sigmoid",
+   "line": 39,
+   "statement": "(β : ℝ) : Real.tanh (β / 2) = 2 * sigmoid β - 1",
+   "proof": "tanh_half_eq_two_sigmoid_sub_one β",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [
+    "Real.tanh"
+   ],
+   "file_imports": [
+    "Mathlib",
+    "Mathlib.Analysis.SpecialFunctions.Sigmoid"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "tanh(x/2)=2·sigmoid(x)−1"
+  },
+  {
+   "id": "MutualReference30::bottom_successor",
+   "file": "lean_audit/MutualReference30.lean",
+   "name": "bottom_successor",
+   "line": 20,
+   "statement": "(n k : ℕ) (h : 3 * n + 1 = 2 ^ k) : 3 * (4 * n + 1) + 1 = 2 ^ (k + 2)",
+   "proof": "by calc 3 * (4 * n + 1) + 1 = 4 * (3 * n + 1) := by ring _ = 4 * 2 ^ k := by rw [h] _ = 2 ^ (k + 2) := by rw [pow_add, show (2 : ℕ) ^ 2 = 4 by norm_num] exact Nat.mul_comm 4 (2 ^ k)",
+   "tactics": [
+    "rw",
+    "ring",
+    "norm_num",
+    "exact",
+    "calc",
+    "show"
+   ],
+   "proof_form": "结构化推导（calc）",
+   "mathlib_refs": [
+    "Nat.mul_comm"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference30::one_is_bottom",
+   "file": "lean_audit/MutualReference30.lean",
+   "name": "one_is_bottom",
+   "line": 30,
+   "statement": ": 3 * 1 + 1 = 2 ^ 2",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference31::mod4_one_gives_div4",
+   "file": "lean_audit/MutualReference31.lean",
+   "name": "mod4_one_gives_div4",
+   "line": 10,
+   "statement": "(n : ℕ) (h : n % 4 = 1) : (3 * n + 1) % 4 = 0",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference31::mod4_three_gives_v2_one",
+   "file": "lean_audit/MutualReference31.lean",
+   "name": "mod4_three_gives_v2_one",
+   "line": 15,
+   "statement": "(n : ℕ) (h : n % 4 = 3) : (3 * n + 1) % 4 = 2",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference32::pow_two_odd_core_is_one",
+   "file": "lean_audit/MutualReference32.lean",
+   "name": "pow_two_odd_core_is_one",
+   "line": 22,
+   "statement": ": ∀ k : ℕ, 0 < k → Nat.iterate collatz k (2 ^ k) = 1 | 0, h => by simp at h | k+1, _ => by rw [Function.iterate_succ_apply] have hc : collatz (2 ^ (k + 1)) = 2 ^ k",
+   "proof": "by unfold collatz have hdvd : 2 ∣ 2 ^ (k + 1) := ⟨2 ^ k, by rw [pow_succ, Nat.mul_comm]⟩ have he : (2 ^ (k + 1)) % 2 = 0 := Nat.dvd_iff_mod_eq_zero.mp hdvd simp [he] rw [pow_succ, Nat.mul_comm] exact Nat.mul_div_right (2 ^ k) (by decide : 0 < 2) rw [hc] cases k with | zero => rfl | succ k' => exact pow_two_odd_core_is_one (k'+1) (Nat.succ_pos k')",
+   "tactics": [
+    "rw",
+    "simp",
+    "unfold",
+    "decide",
+    "exact",
+    "have",
+    "cases"
+   ],
+   "proof_form": "结构化推导（cases+have）",
+   "mathlib_refs": [
+    "Function.iterate_succ_apply",
+    "Nat.dvd_iff_mod_eq_zero.mp",
+    "Nat.iterate",
+    "Nat.mul_comm",
+    "Nat.mul_div_right",
+    "Nat.succ_pos"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference33::odd_three_n_plus_one_even",
+   "file": "lean_audit/MutualReference33.lean",
+   "name": "odd_three_n_plus_one_even",
+   "line": 19,
+   "statement": "(n : ℕ) (hn : n % 2 = 1) : (3 * n + 1) % 2 = 0",
+   "proof": "by rw [Nat.add_mod, Nat.mul_mod, hn]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [
+    "Nat.add_mod",
+    "Nat.mul_mod"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference33::align_parity_mod4",
+   "file": "lean_audit/MutualReference33.lean",
+   "name": "align_parity_mod4",
+   "line": 26,
+   "statement": "(n : ℕ) (hn : n % 4 = 1) : ((3 * n + 1) / 2) % 2 = 0",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference33::align_parity_mod4_odd",
+   "file": "lean_audit/MutualReference33.lean",
+   "name": "align_parity_mod4_odd",
+   "line": 30,
+   "statement": "(n : ℕ) (hn : n % 4 = 3) : ((3 * n + 1) / 2) % 2 = 1",
+   "proof": "by omega",
+   "tactics": [
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference34::odd_cannot_halve",
+   "file": "lean_audit/MutualReference34.lean",
+   "name": "odd_cannot_halve",
+   "line": 19,
+   "statement": "(n : ℕ) (hn : n % 2 = 1) : ¬ 2 ∣ n",
+   "proof": "by intro h rw [Nat.dvd_iff_mod_eq_zero] at h omega",
+   "tactics": [
+    "rw",
+    "omega",
+    "intro"
+   ],
+   "proof_form": "重写/引用（rw+omega+intro）",
+   "mathlib_refs": [
+    "Nat.dvd_iff_mod_eq_zero"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference34::odd_must_triple_first",
+   "file": "lean_audit/MutualReference34.lean",
+   "name": "odd_must_triple_first",
+   "line": 26,
+   "statement": "(n : ℕ) (hn : n % 2 = 1) : 2 ∣ 3 * n + 1",
+   "proof": "by rw [Nat.dvd_iff_mod_eq_zero] rw [Nat.add_mod, Nat.mul_mod, hn]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [
+    "Nat.add_mod",
+    "Nat.dvd_iff_mod_eq_zero",
+    "Nat.mul_mod"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference35::collatz_cycle_one_four_two",
+   "file": "lean_audit/MutualReference35.lean",
+   "name": "collatz_cycle_one_four_two",
+   "line": 14,
+   "statement": ": collatz 1 = 4 ∧ collatz 4 = 2 ∧ collatz 2 = 1",
+   "proof": "by norm_num [collatz]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference35::collatz_cycle_returns",
+   "file": "lean_audit/MutualReference35.lean",
+   "name": "collatz_cycle_returns",
+   "line": 19,
+   "statement": ": Nat.iterate collatz 3 1 = 1",
+   "proof": "by norm_num [collatz, Nat.iterate]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [
+    "Nat.iterate"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级（补录）",
+   "status": "active",
+   "note": "MutualReference 系列补录；未在原中文索引逐条说明"
+  },
+  {
+   "id": "MutualReference4::traveling_wave_is_coupled_standing_waves",
+   "file": "lean_audit/MutualReference4.lean",
+   "name": "traveling_wave_is_coupled_standing_waves",
+   "line": 31,
+   "statement": "(k ω x t : ℝ) : Real.sin (k * x - ω * t) = Real.sin (k * x) * Real.cos (ω * t) - Real.cos (k * x) * Real.sin (ω * t)",
+   "proof": "by exact Real.sin_sub (k * x) (ω * t)",
+   "tactics": [
+    "exact"
+   ],
+   "proof_form": "机械闭合（exact）",
+   "mathlib_refs": [
+    "Real.cos",
+    "Real.sin",
+    "Real.sin_sub"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "行波=驻波叠加；锁相⟺同频"
+  },
+  {
+   "id": "MutualReference4::coupled_standing_waves_form_wave",
+   "file": "lean_audit/MutualReference4.lean",
+   "name": "coupled_standing_waves_form_wave",
+   "line": 37,
+   "statement": "(k ω x t : ℝ) : Real.sin (k * x) * Real.cos (ω * t) - Real.cos (k * x) * Real.sin (ω * t) = Real.sin (k * x - ω * t)",
+   "proof": "by rw [Real.sin_sub]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [
+    "Real.cos",
+    "Real.sin",
+    "Real.sin_sub"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "行波=驻波叠加；锁相⟺同频"
+  },
+  {
+   "id": "MutualReference4::phase_lock_iff_same_frequency",
+   "file": "lean_audit/MutualReference4.lean",
+   "name": "phase_lock_iff_same_frequency",
+   "line": 46,
+   "statement": "(ω₁ ω₂ φ₁ φ₂ : ℝ) : (∀ t : ℝ, (ω₁ * t + φ₁) - (ω₂ * t + φ₂) = φ₁ - φ₂) ↔ ω₁ = ω₂",
+   "proof": "by constructor · intro h have h1 := h 1 ring_nf at h1 linarith · intro hω subst hω intro t ring",
+   "tactics": [
+    "ring_nf",
+    "ring",
+    "linarith",
+    "have",
+    "constructor",
+    "intro",
+    "subst"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "行波=驻波叠加；锁相⟺同频"
+  },
+  {
+   "id": "MutualReference4::same_frequency_implies_phase_lock",
+   "file": "lean_audit/MutualReference4.lean",
+   "name": "same_frequency_implies_phase_lock",
+   "line": 59,
+   "statement": "(ω φ₁ φ₂ : ℝ) : ∀ t : ℝ, (ω * t + φ₁) - (ω * t + φ₂) = φ₁ - φ₂",
+   "proof": "by intro t ring",
+   "tactics": [
+    "ring",
+    "intro"
+   ],
+   "proof_form": "机械闭合（intro+ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "行波=驻波叠加；锁相⟺同频"
+  },
+  {
+   "id": "MutualReference5::bell_entanglement_entropy_eq_ln_two",
+   "file": "lean_audit/MutualReference5.lean",
+   "name": "bell_entanglement_entropy_eq_ln_two",
+   "line": 25,
+   "statement": ": -((1 / 2 : ℝ) * Real.log (1 / 2) + (1 / 2 : ℝ) * Real.log (1 / 2)) = Real.log 2",
+   "proof": "by have hlog : Real.log (1 / 2 : ℝ) = - Real.log 2 := by rw [Real.log_div (by norm_num : (1 : ℝ) ≠ 0) (by norm_num : (2 : ℝ) ≠ 0)] rw [Real.log_one] ring rw [hlog] ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "norm_num",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Real.log",
+    "Real.log_div",
+    "Real.log_one"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "−log(1/2)=log 2（二点均匀分布熵）"
+  },
+  {
+   "id": "MutualReference6::orthogonal_cut_loss_minimal",
+   "file": "lean_audit/MutualReference6.lean",
+   "name": "orthogonal_cut_loss_minimal",
+   "line": 28,
+   "statement": "(U : Submodule ℝ E) [U.HasOrthogonalProjection] (y : E) (x : U) : ‖y - (U.starProjection y : E)‖ ≤ ‖y - (x : E)‖",
+   "proof": "by rw [U.starProjection_minimal y] exact ciInf_le (⟨0, by rintro _ ⟨x, rfl⟩; exact norm_nonneg _⟩) x",
+   "tactics": [
+    "rw",
+    "exact"
+   ],
+   "proof_form": "重写/引用（rw+exact）",
+   "mathlib_refs": [
+    "Submodule"
+   ],
+   "file_imports": [
+    "Mathlib",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "正交投影损失最小（Hilbert 空间）"
+  },
+  {
+   "id": "MutualReference6::orthogonal_cut_loss_ge_zero",
+   "file": "lean_audit/MutualReference6.lean",
+   "name": "orthogonal_cut_loss_ge_zero",
+   "line": 35,
+   "statement": "(U : Submodule ℝ E) [U.HasOrthogonalProjection] (y : E) : 0 ≤ ‖y - (U.starProjection y : E)‖",
+   "proof": "norm_nonneg _",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [
+    "Submodule"
+   ],
+   "file_imports": [
+    "Mathlib",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "正交投影损失最小（Hilbert 空间）"
+  },
+  {
+   "id": "MutualReference7::lorentz_boost_preserves_minkowski",
+   "file": "lean_audit/MutualReference7.lean",
+   "name": "lorentz_boost_preserves_minkowski",
+   "line": 37,
+   "statement": "(u t x : ℝ) : minkowski_sq (lorentz_t u t x) (lorentz_x u t x) = minkowski_sq t x",
+   "proof": "by unfold minkowski_sq lorentz_t lorentz_x rw [lorentz_sq_diff] rw [Real.cosh_sq_sub_sinh_sq u] ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（rw+ring+unfold）",
+   "mathlib_refs": [
+    "Real.cosh_sq_sub_sinh_sq"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "Lorentz boost 保 Minkowski 范数；快度双曲恒等式"
+  },
+  {
+   "id": "MutualReference7::rapidity_unit_hyperbola",
+   "file": "lean_audit/MutualReference7.lean",
+   "name": "rapidity_unit_hyperbola",
+   "line": 46,
+   "statement": "(u : ℝ) : Real.tanh u ^ 2 + (1 / Real.cosh u) ^ 2 = 1",
+   "proof": "by rw [Real.tanh_eq_sinh_div_cosh] field_simp [(Real.cosh_pos u).ne'] rw [Real.sinh_sq] ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "field_simp"
+   ],
+   "proof_form": "重写/引用（rw+ring+field_simp）",
+   "mathlib_refs": [
+    "Real.cosh",
+    "Real.cosh_pos",
+    "Real.sinh_sq",
+    "Real.tanh",
+    "Real.tanh_eq_sinh_div_cosh"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "Lorentz boost 保 Minkowski 范数；快度双曲恒等式"
+  },
+  {
+   "id": "MutualReference8::axis_cut_doubles",
+   "file": "lean_audit/MutualReference8.lean",
+   "name": "axis_cut_doubles",
+   "line": 23,
+   "statement": "(n : ℕ) : Fintype.card (Fin n → Bool) = 2 ^ n",
+   "proof": "by rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_bool]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [
+    "Fintype.card",
+    "Fintype.card_bool",
+    "Fintype.card_fin",
+    "Fintype.card_fun"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "正交卦限互斥且覆盖；轴切 2^n"
+  },
+  {
+   "id": "MutualReference8::orthant_disjoint",
+   "file": "lean_audit/MutualReference8.lean",
+   "name": "orthant_disjoint",
+   "line": 28,
+   "statement": "{n : ℕ} (s t : Fin n → Bool) (h : s ≠ t) : Disjoint (orthant n s) (orthant n t)",
+   "proof": "by rw [Set.disjoint_left] intro x hxs hxt have hdiff : ∃ i, s i ≠ t i := by by_contra hnone apply h funext i by_contra hne exact hnone ⟨i, hne⟩ rcases hdiff with ⟨i, hi⟩ have hx_s : 0 < (if s i then (1 : ℝ) else -1) * x i := hxs i have hx_t : 0 < (if t i then (1 : ℝ) else -1) * x i := hxt i cases hsi : s i <;> cases hti : t i · have : s i = t i := by rw [hsi, hti] exact hi this · simp [hsi, hti] at hx_s hx_t linarith · simp [hsi, hti] at hx_s hx_t linarith · have : s i = t i := by rw [hsi, hti] exact hi this",
+   "tactics": [
+    "rw",
+    "simp",
+    "linarith",
+    "exact",
+    "apply",
+    "have",
+    "intro",
+    "cases",
+    "rcases",
+    "funext",
+    "by_contra"
+   ],
+   "proof_form": "结构化推导（cases+have+rcases）",
+   "mathlib_refs": [
+    "Set.disjoint_left"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "正交卦限互斥且覆盖；轴切 2^n"
+  },
+  {
+   "id": "MutualReference8::orthant_covers",
+   "file": "lean_audit/MutualReference8.lean",
+   "name": "orthant_covers",
+   "line": 52,
+   "statement": "{n : ℕ} (x : Fin n → ℝ) (hx : ∀ i, x i ≠ 0) : ∃ s : Fin n → Bool, x ∈ orthant n s",
+   "proof": "by refine ⟨fun i => decide (0 < x i), ?_⟩ intro i by_cases hpos : 0 < x i · simp [hpos] · have hneg : x i < 0 := lt_of_le_of_ne (le_of_not_gt hpos) (hx i) simp [hpos, hneg]",
+   "tactics": [
+    "simp",
+    "decide",
+    "refine",
+    "have",
+    "intro"
+   ],
+   "proof_form": "结构化推导（have+refine）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "正交卦限互斥且覆盖；轴切 2^n"
+  },
+  {
+   "id": "MutualReference9::chord_less_than_arc",
+   "file": "lean_audit/MutualReference9.lean",
+   "name": "chord_less_than_arc",
+   "line": 22,
+   "statement": "(n : ℕ) : 2 * Real.sin (Real.pi / (2 ^ n : ℝ)) < 2 * Real.pi / (2 ^ n : ℝ)",
+   "proof": "by have hpos : 0 < Real.pi / (2 ^ n : ℝ) := by apply div_pos · exact Real.pi_pos · norm_num [show 0 < (2 ^ n : ℝ) by positivity] have hsin : Real.sin (Real.pi / (2 ^ n : ℝ)) < Real.pi / (2 ^ n : ℝ) := Real.sin_lt hpos have h2 : 2 * Real.sin (Real.pi / (2 ^ n : ℝ)) < 2 * (Real.pi / (2 ^ n : ℝ)) := by exact mul_lt_mul_of_pos_left hsin (by norm_num) ring_nf at h2 ⊢ exact h2",
+   "tactics": [
+    "ring_nf",
+    "norm_num",
+    "positivity",
+    "exact",
+    "apply",
+    "have",
+    "show"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Real.pi",
+    "Real.pi_pos",
+    "Real.sin",
+    "Real.sin_lt"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "弦<弧；2^n 计数"
+  },
+  {
+   "id": "MutualReference9::chord_arc_gap_positive",
+   "file": "lean_audit/MutualReference9.lean",
+   "name": "chord_arc_gap_positive",
+   "line": 36,
+   "statement": "(n : ℕ) : 0 < 2 * Real.pi / (2 ^ n : ℝ) - 2 * Real.sin (Real.pi / (2 ^ n : ℝ))",
+   "proof": "by linarith [chord_less_than_arc n]",
+   "tactics": [
+    "linarith"
+   ],
+   "proof_form": "机械闭合（linarith）",
+   "mathlib_refs": [
+    "Real.pi",
+    "Real.sin"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "弦<弧；2^n 计数"
+  },
+  {
+   "id": "MutualReference9::axis_cut_doubles_lossless",
+   "file": "lean_audit/MutualReference9.lean",
+   "name": "axis_cut_doubles_lossless",
+   "line": 41,
+   "statement": "(n : ℕ) : Fintype.card (Fin n → Bool) = 2 ^ n",
+   "proof": "by rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_bool]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [
+    "Fintype.card",
+    "Fintype.card_bool",
+    "Fintype.card_fin",
+    "Fintype.card_fun"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "核心互指",
+   "status": "active",
+   "note": "弦<弧；2^n 计数"
+  },
+  {
+   "id": "NcellHomology::ncell_d_squared",
+   "file": "lean_audit/NcellHomology.lean",
+   "name": "ncell_d_squared",
+   "line": 24,
+   "statement": "(X : SimplicialObject (ModuleCat ℚ)) (n : ℕ) : AlternatingFaceMapComplex.objD X (n + 1) ≫ AlternatingFaceMapComplex.objD X n = 0",
+   "proof": "by exact AlternatingFaceMapComplex.d_squared X n",
+   "tactics": [
+    "exact"
+   ],
+   "proof_form": "机械闭合（exact）",
+   "mathlib_refs": [
+    "AlternatingFaceMapComplex.d_squared",
+    "AlternatingFaceMapComplex.objD",
+    "ModuleCat",
+    "SimplicialObject"
+   ],
+   "file_imports": [
+    "Mathlib.AlgebraicTopology.AlternatingFaceMapComplex",
+    "Mathlib.Algebra.Category.ModuleCat.Basic"
+   ],
+   "tier": "金级",
+   "status": "active",
+   "note": "接 Mathlib AlternatingFaceMapComplex.d_squared：任意维 ∂²=0"
+  },
+  {
+   "id": "NcellHomology::d2_triangle_generalized",
+   "file": "lean_audit/NcellHomology.lean",
+   "name": "d2_triangle_generalized",
+   "line": 29,
+   "statement": ": ((1 - 0) + (2 - 1) + (0 - 2) : Int) = 0",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [
+    "Int"
+   ],
+   "file_imports": [
+    "Mathlib.AlgebraicTopology.AlternatingFaceMapComplex",
+    "Mathlib.Algebra.Category.ModuleCat.Basic"
+   ],
+   "tier": "金级",
+   "status": "active",
+   "note": "接 Mathlib AlternatingFaceMapComplex.d_squared：任意维 ∂²=0"
+  },
+  {
+   "id": "Potential::pot_delta",
+   "file": "lean_audit/Potential.lean",
+   "name": "pot_delta",
+   "line": 18,
+   "statement": "(w : Nat → Int) (n : Nat) : pot w (n + 1) - pot w n = w n",
+   "proof": "by simp [pot] omega",
+   "tactics": [
+    "simp",
+    "omega"
+   ],
+   "proof_form": "机械闭合（omega+simp）",
+   "mathlib_refs": [
+    "Int",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "离散势函数（自造定义）"
+  },
+  {
+   "id": "Projection::pi_L",
+   "file": "lean_audit/Projection.lean",
+   "name": "pi_L",
+   "line": 15,
+   "statement": "(x:ℚ) (m:ℕ) (hm:m≠0) : collapse (lift x m) = x",
+   "proof": "by simp [collapse, lift, List.sum_replicate, hm]; field_simp",
+   "tactics": [
+    "simp",
+    "field_simp"
+   ],
+   "proof_form": "机械闭合（field_simp+simp）",
+   "mathlib_refs": [
+    "List.sum_replicate"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift/collapse：π∘L=id；反例 L∘π≠id"
+  },
+  {
+   "id": "Projection::pi_L_pi",
+   "file": "lean_audit/Projection.lean",
+   "name": "pi_L_pi",
+   "line": 17,
+   "statement": "(y:List ℚ) (m:ℕ) (hm:m≠0) : collapse (lift (collapse y) m) = collapse y",
+   "proof": "pi_L _ _ hm",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [
+    "List"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift/collapse：π∘L=id；反例 L∘π≠id"
+  },
+  {
+   "id": "Projection::L_pi_ne",
+   "file": "lean_audit/Projection.lean",
+   "name": "L_pi_ne",
+   "line": 18,
+   "statement": ": lift (collapse [1/2,1/4]) 2 ≠ [1/2,1/4]",
+   "proof": "by norm_num [lift, collapse]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "等分 lift/collapse：π∘L=id；反例 L∘π≠id"
+  },
+  {
+   "id": "ProjectionLoss::pythagoras",
+   "file": "lean_audit/ProjectionLoss.lean",
+   "name": "pythagoras",
+   "line": 13,
+   "statement": ": (1/2:ℚ)^2+(1/4)^2 = (3/8)^2+(3/8)^2 + (1/8)^2+(-1/8)^2",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "有限有理算例的勾股与损失和零"
+  },
+  {
+   "id": "ProjectionLoss::loss_sum",
+   "file": "lean_audit/ProjectionLoss.lean",
+   "name": "loss_sum",
+   "line": 14,
+   "statement": ": (1/8:ℚ)+(-1/8)=0",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "有限有理算例的勾股与损失和零"
+  },
+  {
+   "id": "ProjectionLoss::idem",
+   "file": "lean_audit/ProjectionLoss.lean",
+   "name": "idem",
+   "line": 15,
+   "statement": ": let m",
+   "proof": "((1/2:ℚ)+(1/4))/2; [m,m] = [((m+m)/2),((m+m)/2)] := by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "有限有理算例的勾股与损失和零"
+  },
+  {
+   "id": "QMTopology::born_unit_sphere",
+   "file": "lean_audit/QMTopology.lean",
+   "name": "born_unit_sphere",
+   "line": 12,
+   "statement": "(a b c d : ℚ) (h : quatNorm a b c d = 1) : quatNorm a b c d = 1",
+   "proof": "h",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "前提即结论/加法交换（已撤）"
+  },
+  {
+   "id": "QMTopology::rotation_preserves_norm",
+   "file": "lean_audit/QMTopology.lean",
+   "name": "rotation_preserves_norm",
+   "line": 13,
+   "statement": "(z x y : ℚ) (hz : z*z + x*x + y*y = 1) : (x*x + y*y) + z*z = 1",
+   "proof": "by linarith",
+   "tactics": [
+    "linarith"
+   ],
+   "proof_form": "机械闭合（linarith）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "前提即结论/加法交换（已撤）"
+  },
+  {
+   "id": "QMTopology::osc_orbit_circle",
+   "file": "lean_audit/QMTopology.lean",
+   "name": "osc_orbit_circle",
+   "line": 19,
+   "statement": "(q p : ℚ) : q*q + p*p = 2 * oscEnergy q p",
+   "proof": "by unfold oscEnergy ring",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "前提即结论/加法交换（已撤）"
+  },
+  {
+   "id": "QMTopology::osc_unit_circle",
+   "file": "lean_audit/QMTopology.lean",
+   "name": "osc_unit_circle",
+   "line": 23,
+   "statement": "(q p : ℚ) (h : q*q + p*p = 1) : q*q + p*p = 1",
+   "proof": "h",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "前提即结论/加法交换（已撤）"
+  },
+  {
+   "id": "RecursionCut::theta_halving",
+   "file": "lean_audit/RecursionCut.lean",
+   "name": "theta_halving",
+   "line": 16,
+   "statement": "(θ : ℚ) : θ / 2 = θ - θ / 2",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "角度减半、compose 具体值、幂等"
+  },
+  {
+   "id": "RecursionCut::theta_double_halving",
+   "file": "lean_audit/RecursionCut.lean",
+   "name": "theta_double_halving",
+   "line": 17,
+   "statement": ": (360 / 2 / 2 / 2 / 2 / 2 : ℚ) = 360 / 32",
+   "proof": "by norm_num",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "角度减半、compose 具体值、幂等"
+  },
+  {
+   "id": "RecursionCut::couple_compose",
+   "file": "lean_audit/RecursionCut.lean",
+   "name": "couple_compose",
+   "line": 21,
+   "statement": "(t : ℚ) : compose t t = 2 * t / (1 + t * t)",
+   "proof": "by unfold compose; ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "角度减半、compose 具体值、幂等"
+  },
+  {
+   "id": "RecursionCut::couple_example",
+   "file": "lean_audit/RecursionCut.lean",
+   "name": "couple_example",
+   "line": 23,
+   "statement": ": compose (1/2) (1/2) = 4/5",
+   "proof": "by norm_num [compose]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "角度减半、compose 具体值、幂等"
+  },
+  {
+   "id": "RecursionCut::cut_inverse_example",
+   "file": "lean_audit/RecursionCut.lean",
+   "name": "cut_inverse_example",
+   "line": 26,
+   "statement": ": let t",
+   "proof": "(1/2 : ℚ) let v := compose t t let γ := (1 + t*t) / (1 - t*t) γ * v / (γ + 1) = t := by norm_num [compose]",
+   "tactics": [
+    "norm_num",
+    "let"
+   ],
+   "proof_form": "结构化推导（let）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "角度减半、compose 具体值、幂等"
+  },
+  {
+   "id": "RecursionCut::loss_halving",
+   "file": "lean_audit/RecursionCut.lean",
+   "name": "loss_halving",
+   "line": 34,
+   "statement": "(E : ℚ) : E / 2 = E - E / 2",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "角度减半、compose 具体值、幂等"
+  },
+  {
+   "id": "RecursionCut::proj_idempotent",
+   "file": "lean_audit/RecursionCut.lean",
+   "name": "proj_idempotent",
+   "line": 38,
+   "statement": "(y : ℚ × ℚ) : proj2 (proj2 y) = proj2 y",
+   "proof": "by unfold proj2; ring_nf",
+   "tactics": [
+    "ring_nf",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring_nf+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "角度减半、compose 具体值、幂等"
+  },
+  {
+   "id": "RelativeRelation::phase_diff_shift_invariant",
+   "file": "lean_audit/RelativeRelation.lean",
+   "name": "phase_diff_shift_invariant",
+   "line": 16,
+   "statement": "(a b g : ℚ) : (b + g) - (a + g) = b - a",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "相位差平移不变；具体算例"
+  },
+  {
+   "id": "RelativeRelation::phase_is_freq_diff",
+   "file": "lean_audit/RelativeRelation.lean",
+   "name": "phase_is_freq_diff",
+   "line": 20,
+   "statement": "(φ1 φ2 : ℚ) : freqDiff φ1 φ2 = φ2 - φ1",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "相位差平移不变；具体算例"
+  },
+  {
+   "id": "RelativeRelation::phase_lock_constant",
+   "file": "lean_audit/RelativeRelation.lean",
+   "name": "phase_lock_constant",
+   "line": 23,
+   "statement": "(φ1 φ2 δ : ℚ) (h : φ2 - φ1 = δ) : (φ2 + δ) - (φ1 + δ) = φ2 - φ1",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "相位差平移不变；具体算例"
+  },
+  {
+   "id": "RelativeRelation::doppler_example",
+   "file": "lean_audit/RelativeRelation.lean",
+   "name": "doppler_example",
+   "line": 29,
+   "statement": ": compose (1/2) (1/2) = 4/5",
+   "proof": "by norm_num [compose]",
+   "tactics": [
+    "norm_num"
+   ],
+   "proof_form": "机械闭合（norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "相位差平移不变；具体算例"
+  },
+  {
+   "id": "RelativeRelation::doppler_shift",
+   "file": "lean_audit/RelativeRelation.lean",
+   "name": "doppler_shift",
+   "line": 31,
+   "statement": "(k : ℚ) : k * compose (1/2) (1/2) = k * (4/5)",
+   "proof": "by rw [doppler_example]",
+   "tactics": [
+    "rw"
+   ],
+   "proof_form": "重写/引用（rw）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "相位差平移不变；具体算例"
+  },
+  {
+   "id": "RelativeRelation::boundary_pairing_example",
+   "file": "lean_audit/RelativeRelation.lean",
+   "name": "boundary_pairing_example",
+   "line": 35,
+   "statement": "(f : ℕ → ℚ) : (f 1 - f 0) + (f 2 - f 1) + (f 3 - f 2) = f 3 - f 0",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "相位差平移不变；具体算例"
+  },
+  {
+   "id": "RelativityGeneral::rel_key",
+   "file": "lean_audit/RelativityGeneral.lean",
+   "name": "rel_key",
+   "line": 13,
+   "statement": "(t:ℚ) : (1+t*t)^2 - 4*t*t = (1-t*t)^2",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "速度合成相关的代数恒等式"
+  },
+  {
+   "id": "RelativityGeneral::compose_half_num",
+   "file": "lean_audit/RelativityGeneral.lean",
+   "name": "compose_half_num",
+   "line": 14,
+   "statement": "(t:ℚ) : (t+t)*(1+t*t) = 2*t*(1+t*t)",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "速度合成相关的代数恒等式"
+  },
+  {
+   "id": "RelativityGeneral::half_cut_num",
+   "file": "lean_audit/RelativityGeneral.lean",
+   "name": "half_cut_num",
+   "line": 15,
+   "statement": "(t:ℚ) : t*((1+t*t)+(1-t*t)) = 2*t",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "速度合成相关的代数恒等式"
+  },
+  {
+   "id": "RelativityTopology::lightcone_lorentz_invariant",
+   "file": "lean_audit/RelativityTopology.lean",
+   "name": "lightcone_lorentz_invariant",
+   "line": 17,
+   "statement": "(t x : ℚ) : s2 t x = s2 t x",
+   "proof": "rfl",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "光锥 s²=0 ⟺ t=±x；不变性写成 rfl 重言式"
+  },
+  {
+   "id": "RelativityTopology::lightcone_zero_iff",
+   "file": "lean_audit/RelativityTopology.lean",
+   "name": "lightcone_zero_iff",
+   "line": 20,
+   "statement": "(t x : ℚ) : s2 t x = 0 ↔ (t = x ∨ t = -x)",
+   "proof": "by unfold s2 constructor · intro h have hfac : (t - x) * (t + x) = 0 := by nlinarith rcases mul_eq_zero.mp hfac with h1 | h2 · left; linarith · right; linarith · intro h rcases h with h1 | h2 · subst h1; ring · subst h2; ring",
+   "tactics": [
+    "ring",
+    "nlinarith",
+    "linarith",
+    "unfold",
+    "have",
+    "constructor",
+    "intro",
+    "rcases",
+    "subst",
+    "left",
+    "right"
+   ],
+   "proof_form": "结构化推导（have+rcases）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "光锥 s²=0 ⟺ t=±x；不变性写成 rfl 重言式"
+  },
+  {
+   "id": "SBPart::sbp",
+   "file": "lean_audit/SBPart.lean",
+   "name": "sbp",
+   "line": 20,
+   "statement": "(f g : Nat → Int) : ∀ n, sb f g n = f n * g n - f 0 * g 0 - sb2 f g n",
+   "proof": "| 0 => by simp [sb, sb2] | n + 1 => by simp only [sb, sb2] rw [sbp f g n] simp only [Int.mul_sub] rw [Int.mul_comm (g (n + 1)) (f (n + 1)), Int.mul_comm (g (n + 1)) (f n)] grind",
+   "tactics": [
+    "rw",
+    "simp",
+    "grind"
+   ],
+   "proof_form": "重写/引用（rw+simp+grind）",
+   "mathlib_refs": [
+    "Int",
+    "Int.mul_comm",
+    "Int.mul_sub",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "整数分部求和"
+  },
+  {
+   "id": "SRDoppler::doppler_recip",
+   "file": "lean_audit/SRDoppler.lean",
+   "name": "doppler_recip",
+   "line": 14,
+   "statement": "(t:ℚ)(h1:1-t≠0)(h2:1+t≠0) : k t * k (-t) = 1",
+   "proof": "by simp [k]; field_simp <;> try ring",
+   "tactics": [
+    "simp",
+    "ring",
+    "field_simp"
+   ],
+   "proof_form": "机械闭合（field_simp+ring+simp）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "Doppler 因子的代数互易/同态恒等式"
+  },
+  {
+   "id": "SRDoppler::doppler_hom_cross",
+   "file": "lean_audit/SRDoppler.lean",
+   "name": "doppler_hom_cross",
+   "line": 16,
+   "statement": "(a b:ℚ) : (1+a*b+a+b)*(1-a)*(1-b) = (1+a*b-a-b)*(1+a)*(1+b)",
+   "proof": "by ring",
+   "tactics": [
+    "ring"
+   ],
+   "proof_form": "机械闭合（ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "Doppler 因子的代数互易/同态恒等式"
+  },
+  {
+   "id": "Scratch::int_sq_nonneg",
+   "file": "lean_audit/Scratch.lean",
+   "name": "int_sq_nonneg",
+   "line": 7,
+   "statement": "(x : Int) : 0 ≤ x * x",
+   "proof": "by by_cases h : 0 ≤ x · exact Int.mul_nonneg h h · have h' : 0 ≤ -x := by omega have hm := Int.mul_nonneg h' h' grind",
+   "tactics": [
+    "omega",
+    "grind",
+    "exact",
+    "have"
+   ],
+   "proof_form": "结构化推导（have）",
+   "mathlib_refs": [
+    "Int",
+    "Int.mul_nonneg"
+   ],
+   "file_imports": [],
+   "tier": "铜级",
+   "status": "deprecated",
+   "note": "草稿（已撤）"
+  },
+  {
+   "id": "Telescope::tele",
+   "file": "lean_audit/Telescope.lean",
+   "name": "tele",
+   "line": 13,
+   "statement": "(f : Nat → Int) : ∀ n : Nat, (List.range n).foldl (fun acc i => acc + (f (i + 1) - f i)) 0 = f n - f 0",
+   "proof": "| 0 => by simp | n + 1 => by rw [List.range_succ, List.foldl_append] simp [tele f n] omega",
+   "tactics": [
+    "rw",
+    "simp",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+simp+omega）",
+   "mathlib_refs": [
+    "Int",
+    "List.foldl_append",
+    "List.range",
+    "List.range_succ",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "列表望远镜求和"
+  },
+  {
+   "id": "Telescope::tele_closed",
+   "file": "lean_audit/Telescope.lean",
+   "name": "tele_closed",
+   "line": 20,
+   "statement": "(f : Nat → Int) (n : Nat) : (List.range n).foldl (fun acc i => acc + (f (i + 1) - f i)) 0 + (f 0 - f n) = 0",
+   "proof": "by rw [tele f n] omega",
+   "tactics": [
+    "rw",
+    "omega"
+   ],
+   "proof_form": "重写/引用（rw+omega）",
+   "mathlib_refs": [
+    "Int",
+    "List.range",
+    "Nat"
+   ],
+   "file_imports": [],
+   "tier": "银级",
+   "status": "active",
+   "note": "列表望远镜求和"
+  },
+  {
+   "id": "V2_ReDerivation::P_L",
+   "file": "lean_audit/V2_ReDerivation.lean",
+   "name": "P_L",
+   "line": 28,
+   "statement": "(a d : ℚ) : P (L a d) = a",
+   "proof": "by unfold P L; ring",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）"
+  },
+  {
+   "id": "V2_ReDerivation::D_L",
+   "file": "lean_audit/V2_ReDerivation.lean",
+   "name": "D_L",
+   "line": 31,
+   "statement": "(a d : ℚ) : D (L a d) = d",
+   "proof": "by unfold D L; ring",
+   "tactics": [
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（ring+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）"
+  },
+  {
+   "id": "V2_ReDerivation::L_PD",
+   "file": "lean_audit/V2_ReDerivation.lean",
+   "name": "L_PD",
+   "line": 34,
+   "statement": "(p : ℚ × ℚ) : L (P p) (D p) = p",
+   "proof": "by ext <;> simp [L, P, D] <;> ring",
+   "tactics": [
+    "simp",
+    "ring",
+    "ext"
+   ],
+   "proof_form": "重写/引用（simp+ring+ext）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）"
+  },
+  {
+   "id": "V2_ReDerivation::P_not_injective",
+   "file": "lean_audit/V2_ReDerivation.lean",
+   "name": "P_not_injective",
+   "line": 37,
+   "statement": ": P (1, 3) = P (2, 2) ∧ ((1, 3) : ℚ × ℚ) ≠ (2, 2)",
+   "proof": "by constructor <;> norm_num [P]",
+   "tactics": [
+    "norm_num",
+    "constructor"
+   ],
+   "proof_form": "机械闭合（constructor+norm_num）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）"
+  },
+  {
+   "id": "V2_ReDerivation::P_cannot_recover",
+   "file": "lean_audit/V2_ReDerivation.lean",
+   "name": "P_cannot_recover",
+   "line": 41,
+   "statement": ": ¬ ∃ f : ℚ → ℚ × ℚ, ∀ p, f (P p) = p",
+   "proof": "by rintro ⟨f, hf⟩ have h1 := hf (1, 3) have h2 := hf (2, 2) have hp : P (1, 3) = P (2, 2) := by norm_num [P] have heq : ((1, 3) : ℚ × ℚ) = (2, 2) := by calc (1, 3) = f (P (1, 3)) := h1.symm _ = f (P (2, 2)) := by rw [hp] _ = (2, 2) := h2 norm_num at heq",
+   "tactics": [
+    "rw",
+    "norm_num",
+    "have",
+    "calc"
+   ],
+   "proof_form": "结构化推导（calc+have）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）"
+  },
+  {
+   "id": "V2_ReDerivation::sum_diag",
+   "file": "lean_audit/V2_ReDerivation.lean",
+   "name": "sum_diag",
+   "line": 55,
+   "statement": "(x : ℚ) (m : ℕ) (hm : m ≠ 0) : (diag m x).sum = x",
+   "proof": "by simp [diag, List.sum_replicate] field_simp",
+   "tactics": [
+    "simp",
+    "field_simp"
+   ],
+   "proof_form": "机械闭合（field_simp+simp）",
+   "mathlib_refs": [
+    "List.sum_replicate"
+   ],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）"
+  },
+  {
+   "id": "V2_ReDerivation::cut_lossless",
+   "file": "lean_audit/V2_ReDerivation.lean",
+   "name": "cut_lossless",
+   "line": 60,
+   "statement": "(x : ℚ) (m : ℕ) (hm : m ≠ 0) : (diag m x).sum = x",
+   "proof": "sum_diag x m hm",
+   "tactics": [],
+   "proof_form": "定义重言（rfl/无策略）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）"
+  },
+  {
+   "id": "V2_ReDerivation::E_succ",
+   "file": "lean_audit/V2_ReDerivation.lean",
+   "name": "E_succ",
+   "line": 65,
+   "statement": "(θ0 : ℚ) (n : ℕ) : E θ0 (n + 1) = E θ0 n / 2",
+   "proof": "by unfold E rw [pow_succ] ring",
+   "tactics": [
+    "rw",
+    "ring",
+    "unfold"
+   ],
+   "proof_form": "重写/引用（rw+ring+unfold）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）"
+  },
+  {
+   "id": "V2_ReDerivation::E_diff",
+   "file": "lean_audit/V2_ReDerivation.lean",
+   "name": "E_diff",
+   "line": 70,
+   "statement": "(θ0 : ℚ) (n : ℕ) : E θ0 n - E θ0 (n + 1) = E θ0 (n + 1)",
+   "proof": "by rw [E_succ]; ring",
+   "tactics": [
+    "rw",
+    "ring"
+   ],
+   "proof_form": "重写/引用（rw+ring）",
+   "mathlib_refs": [],
+   "file_imports": [
+    "Mathlib"
+   ],
+   "tier": "银级",
+   "status": "active",
+   "note": "v2 本次重证：二维读数/相对差完全分解、不可恢复反例、等分求和、折半误差递推（新增，见 PAPER_v2 第1–2节）"
+  }
+ ]
+}

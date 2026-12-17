@@ -1,3 +1,13 @@
+/-
+┌─ 来源（阿余口径）──────────────
+│ 硬门 Certified/Verdict（口径透明四门）
+├─ 人话（证什么）────────────────
+│ 证硬门裁决 Certified/Verdict/admits。
+├─ 参考文献────────────────────
+│ 自造定义，Lean 核心
+├─ 状态────────────────────────
+│ 银级·exit 0（但部分为自造定义，金级真接见 MutualReference 系列）
+-/
 namespace BottomGate
 
 -- 硬门：只有 verdict = pass（带证明）的声明才可被采纳

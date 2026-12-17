@@ -1,3 +1,9 @@
+/- ⚠ DEPRECATED（作废）══════════════════════════════
+来源：（已被 MutualReference7 的 Lorentz 保 s² 取代）
+人话：此文件只有 7 个 example decide 的勾股数算例，登记却写「boost 保 s²」，thm=0。
+参考文献：无有效引用
+状态：铜级·deprecated：Lorentz 保 s² 已由 cosh²−sinh²=1 真证
+════════════════════════════════════════════════ -/
 -- Relativity.lean : 半快度×切×QM 有理核 = 尺子刻度。Int 交叉相乘（Core decide）。只量逻辑，不证物理。
 def vpair (a b:Int) : Int×Int := (2*a*b, b*b+a*a)
 def gpair (a b:Int) : Int×Int := (b*b+a*a, b*b-a*a)

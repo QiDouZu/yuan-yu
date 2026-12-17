@@ -1,3 +1,13 @@
+/-
+┌─ 来源（阿余口径）──────────────
+│ Doppler 互易/同态（口径台账相对论侧）
+├─ 人话（证什么）────────────────
+│ 证 Doppler 互易、同态。
+├─ 参考文献────────────────────
+│ 自造 ℚ 定义，Lean ring（真版见 MutualReference.lean doppler_hom）
+├─ 状态────────────────────────
+│ 银级·exit 0（但部分为自造定义，金级真接见 MutualReference 系列）
+-/
 import Mathlib
 def k (t:ℚ) : ℚ := (1+t)/(1-t)
 def comp (a b:ℚ) : ℚ := (a+b)/(1+a*b)

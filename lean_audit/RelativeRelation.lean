@@ -1,3 +1,13 @@
+/-
+┌─ 来源（阿余口径）──────────────
+│ 相对关系=相位差（口径 cut_threeway relative_relation）
+├─ 人话（证什么）────────────────
+│ 证相位差换帧不变、锁相。
+├─ 参考文献────────────────────
+│ 自造 ℚ 定义，Lean ring
+├─ 状态────────────────────────
+│ 银级·exit 0（但部分为自造定义，金级真接见 MutualReference 系列）
+-/
 import Mathlib
 open scoped BigOperators
 -- RelativeRelation.lean：切三方向的「相对关系」= 相位差 = 频率不同（三个侧面统一）。

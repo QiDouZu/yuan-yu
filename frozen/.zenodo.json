@@ -1,0 +1,46 @@
+{
+  "title": "元语 · 切=同频：无损/有损投影、一类/二类错误与纠缠熵（统一精确基底）",
+  "description": "切=同频是唯一原语。无损切分=垂直（2ⁿ 卦限）；有损投影=弦逼近弧（一类错误，无穷逼近）；二类错误=同频误判（相位漂移π）；相对论=正交无损（Lorentz 保 s²）；投影损失=纠缠熵（丢一半=丢 ln2=1bit）。17 个定理 Lean 4.36.0 编译 exit 0（接 Mathlib）。撞见 ER=EPR（耦合=引力=纠缠）与 Unruh 效应（零点能=投影影子）。8 条可证伪假设 + 6 件 AI 幻觉撤稿声明。",
+  "creators": [
+    {
+      "name": "阿余",
+      "affiliation": "提出者/口径制定者"
+    },
+    {
+      "name": "阿深",
+      "affiliation": "AI 助手（执行整理）"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "meta-computing",
+    "meta-language",
+    "cut",
+    "same-frequency-coupling",
+    "projection-loss",
+    "type-I-error",
+    "type-II-error",
+    "entanglement-entropy",
+    "ER-EPR",
+    "Unruh-effect",
+    "lean",
+    "mathlib",
+    "exact-substrate"
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "relation": "cites",
+      "identifier": "arXiv:1306.0533"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2611.08313"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:1303.3790"
+    }
+  ]
+}
