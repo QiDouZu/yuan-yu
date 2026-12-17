@@ -7,7 +7,7 @@
 
 **保留：多数人读推导是有效的标准数学/物理事实（割圆递推、行波=驻波、锁相⟺同频、Lorentz 保 s²、速度合成=tanh 加法、四元数范数同态、投影勾股、离散散度定理等），并逐条接入「人读推导→Lean形态→Mathlib锚点」的过程证据链；保留一个严格的读法词典与两个精确计算件。撤回：把标准结果升格为「唯一原语/五态定理/统一理论」的越界说法、AI 复述造成的错配（同构 vs 互补、43 文件全编译等），以及与 OpenAI 类比的经验验证和产品化宣称。**
 
-## 先读这九份（当前口径）
+## 先读这十份（当前口径）
 
 | 文件 | 内容 |
 |---|---|
@@ -19,6 +19,7 @@
 | [audit/NL_TEST_REPORT.md](audit/NL_TEST_REPORT.md) | **人读口径数值测试 + 文献补全**：对同频/锁相、行波、卦限边界、弦弧差率（1/8 vs 1/4）、信息 bit、Lorentz、Collatz 的逐条测试与外部文献/Mathlib 锚点 |
 | [audit/RESEARCH_跨层桥接_权威锚点.md](audit/RESEARCH_跨层桥接_权威锚点.md) | **假设→Lean/Mathlib→外部权威**：正交/同频/参考系/Unruh/ER=EPR/RT/Jacobson/Landauer 的逐条定位、可做与不可做边界、下一步工单 |
 | [audit/FRAME_FUSION_两参考系融合.md](audit/FRAME_FUSION_两参考系融合.md) | **惯性帧 + 广义局部帧/连接** 的融合研究稿：各自原理、结合后局部/全局如何同时成立、同频的帧依赖、ER=EPR/RT/Unruh 等猜想的定位 |
+| [audit/PARITY_GRAVITY_信息交换_评估.md](audit/PARITY_GRAVITY_信息交换_评估.md) | 宇称（Z2、弱作用最大破坏）、连续频率/光电效应、引力红移与“一次耦合=信息交换=引力”的严格边界；“权威网不能充当证明”的逻辑说明 |
 | [audit/AUDIT.md](audit/AUDIT.md) | 逐文件分级、证明形态统计（自动生成） |
 | [audit/THEOREMS.md](audit/THEOREMS.md) | 全部 279 条 theorem 的逐条陈述/位置/证明形态 |
 
