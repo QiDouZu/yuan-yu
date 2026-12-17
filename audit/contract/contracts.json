@@ -157,7 +157,10 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-01",
+    "CPL-OBS-04"
+   ]
   },
   {
    "id": "S3-observer",
@@ -231,7 +234,12 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-01",
+    "CPL-OBS-02",
+    "CPL-OBS-03",
+    "CPL-OBS-05"
+   ]
   },
   {
    "id": "S5-entropy-max",
@@ -644,7 +652,9 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-02"
+   ]
   },
   {
    "id": "U2-type2-to-type1",
@@ -744,7 +754,10 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-03",
+    "CPL-OBS-04"
+   ]
   },
   {
    "id": "U3-loss-entropy-area",
@@ -1595,7 +1608,9 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-05"
+   ]
   },
   {
    "id": "YU-spacetime-default",
@@ -4064,7 +4079,13 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-01",
+    "CPL-OBS-02",
+    "CPL-OBS-03",
+    "CPL-OBS-04",
+    "CPL-OBS-05"
+   ]
   },
   {
    "id": "INT-gr-sr-dec",
@@ -4872,5 +4893,13 @@
    "coupling_refs": "耦合边 id 列表（指向 audit/contract/coupling/*.json 的 edges[].id；未登记 = []）"
   },
   "discipline": "P1 纯登记：不改 status / theorem_annotation / blocker / falsification / evidence / parents / connects；不改 Lean 源。"
+ },
+ "coupling_pilot": {
+  "schema": "COUPLING/1",
+  "date": "2026-12-18",
+  "files": [
+   "coupling/INT-observation-theory.json"
+  ],
+  "note": "P3 耦合试点：int-observation chain 的边；coupling_refs 由 build_coupling.py 从 coupling/*.json 重建。"
  }
 }

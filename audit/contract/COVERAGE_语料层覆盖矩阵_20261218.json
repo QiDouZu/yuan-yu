@@ -6,7 +6,7 @@
   "corpus_class": 47,
   "scope": 47,
   "provenance": 47,
-  "coupling_refs_nonempty": 0
+  "coupling_refs_nonempty": 6
  },
  "by_corpus_class": {
   "research_note": 41,
@@ -66,7 +66,10 @@
    ],
    "anchor": "MR2/6",
    "n_evidence": 4,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-01",
+    "CPL-OBS-04"
+   ]
   },
   {
    "id": "S3-observer",
@@ -86,7 +89,12 @@
    ],
    "anchor": "PROOF_ROUTE §5",
    "n_evidence": 2,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-01",
+    "CPL-OBS-02",
+    "CPL-OBS-03",
+    "CPL-OBS-05"
+   ]
   },
   {
    "id": "S5-entropy-max",
@@ -190,7 +198,9 @@
    ],
    "anchor": "总账 U1:45",
    "n_evidence": 5,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-02"
+   ]
   },
   {
    "id": "U2-type2-to-type1",
@@ -212,7 +222,10 @@
    ],
    "anchor": "总账 U2:46",
    "n_evidence": 8,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-03",
+    "CPL-OBS-04"
+   ]
   },
   {
    "id": "U3-loss-entropy-area",
@@ -422,7 +435,9 @@
    ],
    "anchor": "CAUSAL §0/§3（钉死因果序）",
    "n_evidence": 4,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-05"
+   ]
   },
   {
    "id": "YU-spacetime-default",
@@ -948,7 +963,13 @@
    ],
    "anchor": "阿余大模型逻辑（整合即证伪分层推理）",
    "n_evidence": 3,
-   "coupling_refs": []
+   "coupling_refs": [
+    "CPL-OBS-01",
+    "CPL-OBS-02",
+    "CPL-OBS-03",
+    "CPL-OBS-04",
+    "CPL-OBS-05"
+   ]
   },
   {
    "id": "INT-gr-sr-dec",

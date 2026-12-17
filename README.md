@@ -19,6 +19,10 @@
 | [bridge_20261218/MetaModel.lean](bridge_20261218/MetaModel.lean) | **大模型本体**：225 定理，exit 0，0 sorry/admit/axiom，0 顶层 rfl；自包含 |
 | [audit/contract/contracts.json](audit/contract/contracts.json) | **契约台账 47 条**（proven 32 / blocked 5 / open 7 / falsified 3） |
 | [audit/contract/validate_contracts.py](audit/contract/validate_contracts.py) · [CONTRACT_审核契约_schema.md](audit/contract/CONTRACT_审核契约_schema.md) | 契约校验器（FAILS: 0）与 schema：可证伪必填、拦截显式、状态凭证据 |
+| [audit/contract/README_框架层_v0_20261218.md](audit/contract/README_框架层_v0_20261218.md) | **框架层 v0（P1–P4 已落地）**：语料层 CONTRACT/3 → 判据卡 → 耦合试点 → framework.json + query.py；实测与缺口 |
+| [audit/contract/criteria.json](audit/contract/criteria.json) · [CRITERIA_判据卡索引_20261218.md](audit/contract/CRITERIA_判据卡索引_20261218.md) | **判据层**：proven 32 条六件套判据卡（P/H/R/F/L/S）+ 依赖图 |
+| [audit/contract/framework.json](audit/contract/framework.json) · [query.py](audit/contract/query.py) | **透明框架 v0**：47 节点 / 190 边 / 5 耦合边；查询 `--id/--theorem/--corpus-class/--status/--refs` |
+| [audit/contract/COVERAGE_语料层覆盖矩阵_20261218.md](audit/contract/COVERAGE_语料层覆盖矩阵_20261218.md) | **语料层覆盖矩阵**：47/47 有 corpus_class+scope+provenance；缺口显式登记 |
 | [bridge_20261218/BRIDGE_验明与连接_20261218.md](bridge_20261218/BRIDGE_验明与连接_20261218.md) | 权威验明：假设背景 / 推导过程 / 得到什么 / 得不到什么 |
 | [bridge_20261218/SOURCES_证据索引_20261218.md](bridge_20261218/SOURCES_证据索引_20261218.md) | 证据索引：逐环坐标 |
 | [PLAN_透明框架_条件与规划_20261218.md](PLAN_透明框架_条件与规划_20261218.md) | **条件与规划（草案 v0.1）**：准入硬门、判据六件套、耦合准入、重蒸馏规程、P0–P6 |
@@ -83,7 +87,20 @@
 
 推导卷 §14 是**阶段收尾**，不是终点。下一步分两条线：工程线按 PLAN 走，理论线按推导卷余 frontier 走；两条线都遵守同一条纪律——已证 / 待验假设 / 被证伪分开写，待验只立 Prop + 证伪条件，不冒充已证。
 
-### A. 工程线：透明框架（按 [PLAN_透明框架_条件与规划_20261218.md](PLAN_透明框架_条件与规划_20261218.md) §4 · P0–P5，先动 P1）
+### A. 工程线：透明框架（按 [PLAN_透明框架_条件与规划_20261218.md](PLAN_透明框架_条件与规划_20261218.md) §4）——**P1–P4 已落地，P5 演练已记录（2026-12-18）**
+
+已落地（实测，详见 [框架层 v0 说明](audit/contract/README_框架层_v0_20261218.md)）：
+
+- **P1 语料层**：`contracts.json` 升 CONTRACT/3；47/47 有 corpus_class / scope（regime+domain+outside）/ provenance（origins+anchor+indices）；覆盖矩阵 `COVERAGE_语料层覆盖矩阵_20261218.{md,json}`。
+- **P2 判据层**：32/32 proven 成卡（P/H/R/F/L/S 六件套全非空）；L 面 42 个定理名引用逐个按名命中（39 唯一名）；依赖图 120 条 proven→proven 边 + 26 条外部引用。
+- **P3 耦合试点**：INT-observation-theory 链 5 条边（CPL-OBS-01..05）登记，联合定理 `observation_chain_integration_verified` exit 0；见证强度诚实标注 2 substantive + 3 definitional。
+- **P4 透明框架 v0**：`framework.json` 47 节点 / 190 边 / 5 耦合边；`query.py` 可按 id / 定理名 / 语料类 / 状态 / 依赖闭包查询；抽查 12/12 节点指回通过，判据层孤儿 0。
+- **P5 重蒸馏演练**：REJ-loss-entropy-general（falsified）桌面演练（触发→影响面仅自身→维持 falsified→留痕），不改任何 status；见 [reevidence_drill_20261218.md](audit/contract/reevidence_drill_20261218.md)。
+- 校验：`validate_contracts.py` v3 FAILS 0（余 6 条 WARN 悬空引用）；`validate_framework.py` PASS；`build_all.py` 一键重建 PASS。Lean 本轮重跑 `compile_meta.py` → MetaModel.lean exit 0（56812 ms）。
+- 未做：悬空引用 S4-accel / S6-thermo 未补（47→49 会动 headline 数字，待点头）；耦合见证 3/5 为定义展开级；`V2:34` 未解析；无真实状态翻转演练。
+
+原计划表（P1–P6）保留如下：
+
 
 | 阶段 | 做什么 | 交付 | 验收 |
 |---|---|---|---|

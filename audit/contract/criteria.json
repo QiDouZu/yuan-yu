@@ -1,0 +1,3030 @@
+{
+ "schema": "CRITERIA/1",
+ "date": "2026-12-18",
+ "source": "audit/contract/contracts.json (CONTRACT/3)",
+ "definition": "判据 = proven 条目 + 六件套 (P 命题 / H 假设 / R 范围 / F 证伪 / L Lean 坐标 / S 来源)",
+ "total_proven": 32,
+ "non_proven_not_carded": {
+  "blocked": 5,
+  "open": 7,
+  "falsified": 3
+ },
+ "cards": [
+  {
+   "id": "S1-phase",
+   "kind": "theorem",
+   "P": {
+    "claim": "自由线性相位：相位差恒定 ⟺ ω₁=ω₂",
+    "statement": "(∀t, phaseDiff p t = φ₁−φ₂) ↔ ω₁=ω₂",
+    "proof_obligation": "Lean 编译 exit 0 + 陈述覆盖"
+   },
+   "H": [
+    "θᵢ=ωᵢt+φᵢ",
+    "无耦合",
+    "ℝ"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "ℝ 上自由线性相位 θᵢ=ωᵢt+φᵢ，无耦合（phase_lock_iff）",
+    "outside": "耦合振子、非线性相位、量子相位不在此定理内"
+   },
+   "F": {
+    "condition": "在假设内找相位差恒定但 ω₁≠ω₂ 的反例（Lean 已证不存在）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:phase_lock_iff",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "phase_lock_iff"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "phase_lock_iff"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "authority",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "authority",
+     "lean"
+    ],
+    "anchor": "MR4:46",
+    "evidence": [
+     "MR4:46",
+     "Strogatz 初等层"
+    ]
+   },
+   "depends_on": [],
+   "connects": [],
+   "coupling_refs": []
+  },
+  {
+   "id": "S2-proj",
+   "kind": "theorem",
+   "P": {
+    "claim": "正交投影勾股/最小性；斜投影丢相对放大范数",
+    "statement": "‖y‖²=‖Py‖²+‖y−Py‖²",
+    "proof_obligation": "Lean exit 0"
+   },
+   "H": [
+    "Hilbert 完备",
+    "闭子空间 HasOrthogonalProjection"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "Hilbert 完备内积空间 + 闭子空间（HasOrthogonalProjection）：勾股/最小性；附 ℝⁿ 坐标投影非单射",
+    "outside": "非完备/非闭子空间不适用；斜投影只作对比，不满足正交勾股"
+   },
+   "F": {
+    "condition": "假设内找勾股/最小性失败反例（Mathlib 已证）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:hilbert_pythagoras",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "hilbert_pythagoras"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "hilbert_pythagoras"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "lean_proof",
+     "research_note"
+    ],
+    "origins": [
+     "authority",
+     "lean",
+     "research"
+    ],
+    "anchor": "MR2/6",
+    "evidence": [
+     "MR2/6",
+     "Arnold R5",
+     "Mathlib starProjection",
+     "MetaModel.lean:projN_noninjective（一般 ℝⁿ 投影非单射，深化）"
+    ]
+   },
+   "depends_on": [],
+   "connects": [],
+   "coupling_refs": [
+    "CPL-OBS-01",
+    "CPL-OBS-04"
+   ]
+  },
+  {
+   "id": "S3-observer",
+   "kind": "theorem",
+   "P": {
+    "claim": "自项不可见 ⇒ 读数恰捕获外部、丢自身项",
+    "statement": "(∀t reading s t = reading s' t) ↔ extData s = extData s'",
+    "proof_obligation": "Lean exit 0"
+   },
+   "H": [
+    "自项不可见(构造性)",
+    "读数=外部相位"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "Observer 模型（ωs,ωe,φs,φe∈ℝ）：读数=外部相位 ωe·t+φe，自项不可见为构造性假设",
+    "outside": "一般 ω_self/Φ 定义不在此；非构造性/真实观测者需另证"
+   },
+   "F": {
+    "condition": "找读数相同但外部数据不同的反例（已证不存在）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:reading_captures_external",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "reading_captures_external"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "reading_captures_external"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "PROOF_ROUTE §5",
+    "evidence": [
+     "PROOF_ROUTE §5",
+     "CAUSAL"
+    ]
+   },
+   "depends_on": [],
+   "connects": [],
+   "coupling_refs": [
+    "CPL-OBS-01",
+    "CPL-OBS-02",
+    "CPL-OBS-03",
+    "CPL-OBS-05"
+   ]
+  },
+  {
+   "id": "S5-entropy-max",
+   "kind": "theorem",
+   "P": {
+    "claim": "二点熵 H(p,1−p)≤ln2，均匀取最大",
+    "statement": "binEntropy p ≤ Real.log 2",
+    "proof_obligation": "Lean exit 0"
+   },
+   "H": [
+    "0<p<1",
+    "Shannon 自然对数"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "二点分布 p∈(0,1)，自然对数 Shannon 熵 H(p,1−p)≤ln2，p=1/2 取等",
+    "outside": "多点/连续分布的最大熵不在此定理内"
+   },
+   "F": {
+    "condition": "找 p 使 H(p,1−p)>ln2（已证不存在）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:binEntropy_max",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "binEntropy_max"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "binEntropy_max"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "lean_proof"
+    ],
+    "origins": [
+     "authority",
+     "lean"
+    ],
+    "anchor": "Jaynes R3 MaxEnt",
+    "evidence": [
+     "Jaynes R3 MaxEnt",
+     "Cover-Thomas"
+    ]
+   },
+   "depends_on": [],
+   "connects": [],
+   "coupling_refs": []
+  },
+  {
+   "id": "S7-dec",
+   "kind": "theorem",
+   "P": {
+    "claim": "∂²=0 任意维（切=边界，边界再取边界=空）",
+    "statement": "objD X (n+1) ≫ objD X n = 0",
+    "proof_obligation": "exact Mathlib d_squared"
+   },
+   "H": [
+    "SimplicialObject (ModuleCat ℚ)"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "任意维单纯对象（Mathlib SimplicialObject，ModuleCat ℚ）：∂²=0",
+    "outside": "一般 QFT/曲率/物理解释层不在形式定理内"
+   },
+   "F": {
+    "condition": "找单纯对象使 ∂²≠0（Mathlib 已证）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:dec_d_squared",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "dec_d_squared"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "dec_d_squared"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "lean_proof",
+     "research_note"
+    ],
+    "origins": [
+     "lean",
+     "research"
+    ],
+    "anchor": "NcellHomology:24",
+    "evidence": [
+     "NcellHomology:24",
+     "Mathlib AlternatingFaceMapComplex.d_squared"
+    ]
+   },
+   "depends_on": [],
+   "connects": [],
+   "coupling_refs": []
+  },
+  {
+   "id": "R-obs-entropy",
+   "kind": "relation",
+   "P": {
+    "claim": "自项不可见 ⇒ 读数零信息 ⇒ 自项熵 ln2 不减（二类信息论内核）",
+    "statement": "H2(1/2,1/2)=ln2 ∧ reading_blind ∧ posterior=prior",
+    "proof_obligation": "Lean exit 0"
+   },
+   "H": [
+    "二点先验",
+    "常似然",
+    "自项不可见"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "二点先验(1/2,1/2)+常似然+自项不可见：后验=先验、读数盲、自项熵 ln2 不减",
+    "outside": "一般 ω_self/Φ 与连续/高维先验未定义，不外推"
+   },
+   "F": {
+    "condition": "找自项不可见但读数减少自项熵的反例（toy 内已证不存在）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:obs_entropy_relation",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "obs_entropy_relation"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "obs_entropy_relation"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "lean_proof"
+    ],
+    "origins": [
+     "authority",
+     "lean"
+    ],
+    "anchor": "Cover-Thomas DPI R2",
+    "evidence": [
+     "Cover-Thomas DPI R2",
+     "N&C"
+    ]
+   },
+   "depends_on": [
+    "S3-observer",
+    "S5-entropy-max"
+   ],
+   "connects": [],
+   "coupling_refs": []
+  },
+  {
+   "id": "R-ln2-bridge",
+   "kind": "relation",
+   "P": {
+    "claim": "均匀二点共同模型：边缘读数熵=量子约化熵=ln2（读数熵层面；一般投影损失=熵见 U3/REJ）",
+    "statement": "H2 λ₁ λ₂ = marginal_entropy ∧ = ln2 (given λ=1/2)",
+    "proof_obligation": "Lean exit 0 + 外部输入标注"
+   },
+   "H": [
+    "Bell 约化 ρ_A=I/2(外部输入)",
+    "二点谱"
+   ],
+   "R": {
+    "regime": "conditional",
+    "domain": "均匀二点共同模型（Bell 约化 ρ_A=I/2 作外部输入）：边缘读数熵=约化熵=ln2（仅读数熵层面）",
+    "outside": "一般投影损失=熵 不成立（经典信息损失=0 反例已证，见 REJ-loss-entropy-general）"
+   },
+   "F": {
+    "condition": "共同模型下两读数不等（已证相等）；但一般投影损失=熵可被经典信息损失=0 反例推翻",
+    "refutable": true
+   },
+   "L": {
+    "raw": "BridgeLn2.lean:bridge_reduced_reading",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/BridgeLn2.lean",
+      "names": [
+       "bridge_reduced_reading"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "bridge_reduced_reading"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "lean_proof"
+    ],
+    "origins": [
+     "authority",
+     "lean"
+    ],
+    "anchor": "N&C §2.4.3",
+    "evidence": [
+     "N&C §2.4.3",
+     "BridgeLn2:loss_not_reading_entropy",
+     "NL-06"
+    ]
+   },
+   "depends_on": [
+    "S5-entropy-max"
+   ],
+   "connects": [],
+   "coupling_refs": []
+  },
+  {
+   "id": "U1-omega-self",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 ω_self=观测者自身推动/时间/自耦合项（切/维度已有定义；ω_self 自项对象待定义），外部光只给相对读数",
+    "statement": "H_self/(ℏN)=ω_self ∧ 自项不可见（toy）；一般 −g(k,u_s) 待 GR",
+    "proof_obligation": "toy Lean exit 0；一般相对论 ω_self 待 GR 形式化"
+   },
+   "H": [
+    "待定义观测者自模型"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "有限维自模型自项本征频率 H_self=ℏω_self·N：ω_self 有定义、自项不可见（toy 已验明）",
+    "outside": "一般相对论 ω_self=−g(k,u_s) 需 GR 四速形式化；Φ 自判一般定义仍缺"
+   },
+   "F": {
+    "condition": "模型内自身项可被外部读数直接确定且与定义冲突；或某观测改变自身项而不变读数",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:u1_omega_self_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "u1_omega_self_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "u1_omega_self_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "hypothesis",
+     "research_note",
+     "authority",
+     "lean_proof"
+    ],
+    "origins": [
+     "hypothesis",
+     "research",
+     "authority",
+     "lean"
+    ],
+    "anchor": "总账 U1:45",
+    "evidence": [
+     "总账 U1:45",
+     "BRIDGE_三缺项 §1",
+     "Carroll §4 ω=−g(k,u)",
+     "MetaModel.lean:omega_self_is_self_frequency/self_term_invisible/self_energy_gap/u1_omega_self_verified（Round1 验明）",
+     "MetaModel.lean:phiCorrect/phiMisGeneral/phi_mis_error/phi_correct_error/phi_cannot_recover_self/phi_mis_error_nonzero/phi_verified（Φ 自判映射解锁，71 定理）"
+    ]
+   },
+   "depends_on": [],
+   "connects": [],
+   "coupling_refs": [
+    "CPL-OBS-02"
+   ]
+  },
+  {
+   "id": "U2-type2-to-type1",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我猜 二类(丢自身推动频率)→错认外部为自身→一类(错参考系读高维只得影子)",
+    "statement": "一般蕴含（Φ/H/R/错认显式）+ 一般 ℝⁿ 投影非单射 + 错认算子 n 维一般化（misrecognize 替换自身/非单射/不可恢复）",
+    "proof_obligation": "Lean exit 0；ℝ² toy 一般 ℝⁿ 同理；误差上界/收敛/无穷维待"
+   },
+   "H": [
+    "待定义 ω_self/Φ/H/错认算子"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "一般结构蕴含（模型内）+ 一般 ℝⁿ 投影非单射 + n 维错认算子（替换自身/非单射）",
+    "outside": "无穷维 Hilbert、误差率/收敛速度定量未做"
+   },
+   "F": {
+    "condition": "找满足模型的系统：自判丢自身项后仍完全恢复高维状态(无反例/误差)；或二类不导致读数变化",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:u2_general_implication/misrecognize_operator_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "u2_general_implication",
+       "misrecognize_operator_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "u2_general_implication",
+     "misrecognize_operator_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "hypothesis",
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "hypothesis",
+     "research",
+     "lean"
+    ],
+    "anchor": "总账 U2:46",
+    "evidence": [
+     "总账 U2:46",
+     "CAUSAL:7-18",
+     "PROOF_ROUTE §5",
+     "BridgeObserver",
+     "MetaModel.lean:phiId/phiMis/highDim/readR/misState/type2_mis_loses_self/type1_readR_noninjective/u2_general_implication/mis_error_invisible_to_readR（Round4，PROOF_ROUTE §2 三对象）",
+     "MetaModel.lean:projN/projN_noninjective/projN_error_bound/type1_error_invisible_general（深化：一般 ℝⁿ，61 定理）",
+     "MetaModel.lean:phi_verified（Φ 误差结构：错认误差=ω_e−ω_self，异频非零）",
+     "MetaModel.lean:misrecognize/misrecognize_replaces_self/misrecognize_other/misrecognize_noninjective/misrecognize_operator_verified（错认算子 n 维一般化，125 定理）"
+    ]
+   },
+   "depends_on": [
+    "S3-observer",
+    "R-obs-entropy"
+   ],
+   "connects": [],
+   "coupling_refs": [
+    "CPL-OBS-03",
+    "CPL-OBS-04"
+   ]
+  },
+  {
+   "id": "YU-cut-orthant",
+   "kind": "theorem",
+   "P": {
+    "claim": "切=数学面切（轴切/超平面切）：n 轴→2ⁿ 开卦限，两两不交，非零点恰属一个；维度=轴数=切次数（有定义，无损原型）",
+    "statement": "card(Fin n→Bool)=2^n ∧ Disjoint(orthant s)(orthant t) ∧ covers(hx)",
+    "proof_obligation": "Lean exit 0"
+   },
+   "H": [
+    "ℝⁿ 坐标轴",
+    "开卦限 sign(x)",
+    "xᵢ≠0",
+    "维度=轴数（面切次数）"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "ℝⁿ 坐标轴、开卦限 sign(x)、xᵢ≠0：n 轴→2ⁿ 开卦限两两不交且覆盖；维度=轴数=切次数（定义层）",
+    "outside": "物理/本体论解释不在形式定理内"
+   },
+   "F": {
+    "condition": "假设内找点同属两卦限或非零点不属任一（已证不存在）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MutualReference8.lean:23/28/52",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "lean_audit/MutualReference8.lean",
+      "names": [
+       "axis_cut_doubles",
+       "orthant_disjoint",
+       "orthant_covers"
+      ],
+      "lines": [
+       23,
+       28,
+       52
+      ],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "axis_cut_doubles",
+     "orthant_disjoint",
+     "orthant_covers"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "authority",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "authority",
+     "lean"
+    ],
+    "anchor": "DERIVATION §2.1",
+    "evidence": [
+     "DERIVATION §2.1",
+     "MR8",
+     "Bourbaki Ch.4-6/Orlik-Terao"
+    ]
+   },
+   "depends_on": [],
+   "connects": [
+    "S2-proj"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-lossy-approx",
+   "kind": "theorem",
+   "P": {
+    "claim": "精度递推/割圆是有损逼近：弦<弧，差距恒正（不等式层面；「一类错误=无穷逼近」解释层见 YU-type1-interpret）",
+    "statement": "2sin(π/2^n) < 2π/2^n ∧ 0 < 差",
+    "proof_obligation": "Lean exit 0"
+   },
+   "H": [
+    "θ→θ/2 自变量减半",
+    "Real.sin_lt"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "θ→θ/2 二分：2sin(π/2^n) < 2π/2^n 且差恒正（弦<弧，不等式层）",
+    "outside": "「一类错误=区间」解释层不在内（另见 YU-type1-interpret）"
+   },
+   "F": {
+    "condition": "找弦≥弧的反例（已证不存在）；但「一类=区间」标签超出陈述",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MutualReference9.lean:22/36",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "lean_audit/MutualReference9.lean",
+      "names": [
+       "chord_less_than_arc",
+       "chord_arc_gap_positive"
+      ],
+      "lines": [
+       22,
+       36
+      ],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "chord_less_than_arc",
+     "chord_arc_gap_positive"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "authority",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "authority",
+     "lean"
+    ],
+    "anchor": "DERIVATION §2.4/thread §4",
+    "evidence": [
+     "DERIVATION §2.4/thread §4",
+     "MR9",
+     "Archimedes/Real.sin_lt",
+     "NL-04"
+    ]
+   },
+   "depends_on": [],
+   "connects": [
+    "YU-cut-orthant",
+    "S2-proj"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-recover-relative",
+   "kind": "theorem",
+   "P": {
+    "claim": "投影丢相对，补回相对差 D 可完全重建（正切耦合恢复精确）",
+    "statement": "lift(proj x)(rel x)=x ∧ L∘R≠id",
+    "proof_obligation": "Lean exit 0"
+   },
+   "H": [
+    "ℚ² 均值投影",
+    "相对差 rel=y−x"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "ℚ² 均值投影 proj=(x+y)/2、相对差 rel=y−x：lift(proj)(rel)=id，补差可完全重建",
+    "outside": "一般维度/一般线性投影未形式化"
+   },
+   "F": {
+    "condition": "找补差后仍不可重建的反例（已证可重建）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "CouplingLift.lean:26 / V2:34",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "lean_audit/CouplingLift.lean",
+      "names": [
+       "couple_reconstructs"
+      ],
+      "lines": [
+       26
+      ],
+      "unresolved": []
+     },
+     {
+      "file": null,
+      "names": [],
+      "lines": [],
+      "unresolved": [
+       "V2:34"
+      ]
+     }
+    ],
+    "theorem_names": [
+     "couple_reconstructs"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "DERIVATION §2.4",
+    "evidence": [
+     "DERIVATION §2.4",
+     "CouplingLift/V2",
+     "Projection.pi_L/L_pi_ne"
+    ]
+   },
+   "depends_on": [],
+   "connects": [
+    "S2-proj",
+    "S3-observer"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-causal-chain",
+   "kind": "relation",
+   "P": {
+    "claim": "二类(自判丢ω_self)→错认ω_ext为自身→一类(错参考系读高维只得影子)——因果序，非统计",
+    "statement": "mis_hides_drift_and_loses_self（模型内蕴含）",
+    "proof_obligation": "toy Lean exit 0；一般链待定义"
+   },
+   "H": [
+    "线性相位",
+    "自项不可见(构造性)",
+    "Φ_mis=频率替换",
+    "读数=外部相位"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "线性相位 + 自项不可见 + Φ_mis=频率替换 + 读数=外部相位的 toy 因果序（mis_hides_drift_and_loses_self）",
+    "outside": "一般 ω_self/Φ/高维 H 未定义；不作统计因果推断"
+   },
+   "F": {
+    "condition": "找自判丢自身项后仍完全恢复高维状态的系统；或二类不导致读数变化",
+    "refutable": true
+   },
+   "L": {
+    "raw": "BridgeObserver.lean:63 / MetaModel:obs_entropy_relation",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/BridgeObserver.lean",
+      "names": [
+       "mis_hides_drift_and_loses_self"
+      ],
+      "lines": [
+       63
+      ],
+      "unresolved": []
+     },
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "obs_entropy_relation"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "mis_hides_drift_and_loses_self",
+     "obs_entropy_relation"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "CAUSAL §0/§3（钉死因果序）",
+    "evidence": [
+     "CAUSAL §0/§3（钉死因果序）",
+     "thread §7",
+     "DERIVATION §0",
+     "BridgeObserver/MetaModel S3"
+    ]
+   },
+   "depends_on": [
+    "S3-observer",
+    "R-obs-entropy",
+    "YU-recover-relative"
+   ],
+   "connects": [
+    "U1-omega-self",
+    "U2-type2-to-type1",
+    "S2-proj"
+   ],
+   "coupling_refs": [
+    "CPL-OBS-05"
+   ]
+  },
+  {
+   "id": "YU-spacetime-default",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 时空一体；空间=默认耦合形式，默认又是投影；投影磨损",
+    "statement": "空间=默认耦合（耦合图→距离→投影）+ 时间=耦合频率（H 生成时间，频率=谱隙，同频⟺同谱隙）",
+    "proof_obligation": "Lean exit 0；一般度规/曲率/GR/耦合→时空动力学待"
+   },
+   "H": [
+    "待定义耦合H/g/空间graph-metric/磨损量"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "空间=默认耦合（耦合图→距离→投影非单射）+ 时间=耦合频率（H 生成、谱隙）toy 已编译",
+    "outside": "一般度规/曲率/GR 与耦合动力学待；RT/Jacobson 仅条件性提及"
+   },
+   "F": {
+    "condition": "模型内频率与时间不能对应(量纲/守恒)；耦合图改变但空间读数不变",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:space_default_coupling_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "space_default_coupling_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "space_default_coupling_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "hypothesis",
+     "research_note",
+     "authority",
+     "conjecture",
+     "lean_proof"
+    ],
+    "origins": [
+     "hypothesis",
+     "research",
+     "authority",
+     "conjecture",
+     "lean"
+    ],
+    "anchor": "thread §8",
+    "evidence": [
+     "thread §8",
+     "总账 U5:49",
+     "Carroll §4 (3+1)分解",
+     "RT/Jacobson 条件性",
+     "MetaModel.lean:couplingDist/default_coupling_uniform/spaceProj/spaceProj_noninjective/space_default_coupling_verified（空间=默认耦合解锁，83 定理）",
+     "MetaModel.lean:couplingFreq/timePhase/time_from_coupling_freq/freq_is_spectral_gap/same_freq_iff_same_gap/time_coupling_freq_verified（时间=耦合频率解锁，87 定理）"
+    ]
+   },
+   "depends_on": [],
+   "connects": [
+    "U3-loss-entropy-area",
+    "U6-coupling-gravity"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-hilbert",
+   "kind": "relation",
+   "P": {
+    "claim": "Hilbert 正交投影 ↔ 正交切/读法、投影丢相对（外部标准接元语）",
+    "statement": "P²=P/勾股/最小/直和",
+    "proof_obligation": "Lean exit 0"
+   },
+   "H": [
+    "完备内积空间",
+    "闭子空间"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "完备内积空间+闭子空间：正交投影定理（P²=P、勾股、最小性、直和）与元语投影对接",
+    "outside": "非完备/非闭/非凸不适用"
+   },
+   "F": {
+    "condition": "非完备/非闭/非正交不满足假设（边界）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:hilbert_pythagoras",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "hilbert_pythagoras"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "hilbert_pythagoras"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "authority",
+     "research",
+     "lean"
+    ],
+    "anchor": "thread §10 Hilbert行",
+    "evidence": [
+     "thread §10 Hilbert行",
+     "Arnold R5",
+     "MR2/6/V3"
+    ]
+   },
+   "depends_on": [
+    "S2-proj"
+   ],
+   "connects": [
+    "YU-cut-orthant",
+    "YU-recover-relative"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-lorentz",
+   "kind": "relation",
+   "P": {
+    "claim": "Lorentz/Poincaré ↔ 相对频率、Doppler、惯性参考系",
+    "statement": "boost 保 s²；Doppler exp；速度合成 tanh",
+    "proof_obligation": "Lean exit 0"
+   },
+   "H": [
+    "平直闵氏",
+    "惯性系",
+    "c 不变"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "平直闵氏、惯性系、c 不变：1+1 boost 保 s²、Doppler exp、速度合成 tanh",
+    "outside": "3+1 维 boost 与非惯性 Φ 未形式化；曲率不在假设内"
+   },
+   "F": {
+    "condition": "假设内不守恒/因子≠e^{-u}（已证）；3+1/曲率不在假设",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:accel_exp / MutualReference7:37 / MutualReference:41",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "accel_exp"
+      ],
+      "lines": [],
+      "unresolved": []
+     },
+     {
+      "file": "lean_audit/MutualReference7.lean",
+      "names": [
+       "lorentz_boost_preserves_minkowski"
+      ],
+      "lines": [
+       37
+      ],
+      "unresolved": []
+     },
+     {
+      "file": "lean_audit/MutualReference.lean",
+      "names": [
+       "compose_tanh"
+      ],
+      "lines": [
+       41
+      ],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "accel_exp",
+     "lorentz_boost_preserves_minkowski",
+     "compose_tanh"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "authority",
+     "research",
+     "lean"
+    ],
+    "anchor": "thread §10 Lorentz行",
+    "evidence": [
+     "thread §10 Lorentz行",
+     "Einstein §3/§7",
+     "Carroll §1",
+     "Mattingly"
+    ]
+   },
+   "depends_on": [
+    "S4-accel"
+   ],
+   "connects": [
+    "YU-spacetime-default",
+    "U1-omega-self"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-kuramoto",
+   "kind": "relation",
+   "P": {
+    "claim": "Kuramoto/同步 ↔ 同频、锁相（注意：耦合层≠自由线性相位层）",
+    "statement": "平均场恒等式 ∧ 锁相充要 |ω|≤Kr⟺∃θ ω=Kr·sinθ（有限N）",
+    "proof_obligation": "Lean exit 0；N→∞ 自洽/K_c/相变待"
+   },
+   "H": [
+    "弱耦合近全同极限环",
+    "相位约化",
+    "全连接正弦"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "弱耦合近全同极限环、相位约化、全连接正弦、有限 N：平均场恒等式+锁相必要条件",
+    "outside": "N→∞ 自洽方程/K_c/相变稳定性待；强耦合/噪声超出相位约化"
+   },
+   "F": {
+    "condition": "强耦合/大频差/噪声超出相位约化（边界）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:kuramoto_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "kuramoto_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "kuramoto_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "authority",
+     "research",
+     "lean"
+    ],
+    "anchor": "thread §10 Kuramoto行",
+    "evidence": [
+     "thread §10 Kuramoto行",
+     "Strogatz §3-4",
+     "子代理卡5④.1 两层区分",
+     "MetaModel.lean:kuramoto_mean_field_identity/locking_condition/locking_necessary/verified（Round2 验明，Strogatz Eq.3.2-3.3/§4）"
+    ]
+   },
+   "depends_on": [
+    "S1-phase"
+   ],
+   "connects": [
+    "H1-cut-samefreq"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-landauer-jaynes",
+   "kind": "relation",
+   "P": {
+    "claim": "Landauer/Jaynes/Gibbs ↔ 信息—能量—温度、零点能",
+    "statement": "Gibbs 细致平衡+β=0熵=ln2 ∧ Landauer 等温步 Q≥kBTln2（假设显式）",
+    "proof_obligation": "Lean exit 0；ΔS_env≥kln2 是 Bennett 外部输入，Q=TΔS 等温假设"
+   },
+   "H": [
+    "平衡MaxEnt",
+    "热库T",
+    "擦除逻辑不可逆"
+   ],
+   "R": {
+    "regime": "conditional",
+    "domain": "平衡 MaxEnt+热库 T+逻辑不可逆擦除：Gibbs 细致平衡、β=0 熵=ln2、等温步 Q≥kBTln2（Bennett 熵补偿为外部输入）",
+    "outside": "非平衡/非广延/可逆绕过下界不适用；ΔS_env≥kln2 未 Lean 内证"
+   },
+   "F": {
+    "condition": "可逆计算/无热库绕过下界（边界）；非平衡不适用",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:landauer_verified/gibbs_detailed_balance",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "landauer_verified",
+       "gibbs_detailed_balance"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "landauer_verified",
+     "gibbs_detailed_balance"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "authority",
+     "research",
+     "lean"
+    ],
+    "anchor": "thread §10 Landauer行",
+    "evidence": [
+     "thread §10 Landauer行",
+     "Bennett physics/0210005",
+     "Jaynes §3 R3",
+     "子代理卡1/2",
+     "MetaModel.lean:landauer_isothermal_step/bound/bound_positive/verified（Round3 验明，Bennett 熵补偿+等温步）"
+    ]
+   },
+   "depends_on": [
+    "S6-thermo",
+    "S5-entropy-max"
+   ],
+   "connects": [
+    "U3-loss-entropy-area",
+    "YU-spacetime-default"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-unruh",
+   "kind": "relation",
+   "P": {
+    "claim": "Unruh/Rindler ↔ 观测者自判、频率—温度（加速观测者读数依赖参考系）",
+    "statement": "加速读数 exp(−aτ) 运动学接口已证；温度 T=aℏ/2πckB 未形式化",
+    "proof_obligation": "QFT Bogoliubov 热谱形式化（Mathlib 缺）"
+   },
+   "H": [
+    "QFT Minkowski",
+    "匀加速Rindler楔",
+    "Bogoliubov"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "仅运动学接口已证：加速读数 exp(−aτ)、固有时（finite toy）",
+    "outside": "Unruh 温度 T=aℏ/2πckB 需 QFT/Bogoliubov，未形式化；非 QFT 不适用"
+   },
+   "F": {
+    "condition": "非匀加速/非QFT不适用；探测器不进热谱（假设内）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:accel_exp/worldline_proper_time",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "accel_exp",
+       "worldline_proper_time"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "accel_exp",
+     "worldline_proper_time"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "authority",
+     "research",
+     "lean"
+    ],
+    "anchor": "thread §10 Unruh行",
+    "evidence": [
+     "thread §10 Unruh行",
+     "Crispino 2008 §II.C/II.H",
+     "子代理卡3",
+     "Mashhoon locality"
+    ]
+   },
+   "depends_on": [
+    "S4-accel",
+    "S3-observer"
+   ],
+   "connects": [
+    "U1-omega-self",
+    "YU-causal-chain"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-bell-vn",
+   "kind": "relation",
+   "P": {
+    "claim": "Bell/von Neumann ↔ 最小二分=1bit、投影磨损",
+    "statement": "ρ_A=I/2 内证（bellRhoA 偏迹计算）∧ 约化熵=ln2",
+    "proof_obligation": "Lean exit 0；一般密度矩阵/偏迹/量子公设 Mathlib 仍缺；纯态 S(AB)=0 外部事实"
+   },
+   "H": [
+    "密度矩阵Trρ=1",
+    "偏迹",
+    "量子公设"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "2×2 对角 toy：偏迹计算 ρ_A=I/2、约化熵=ln2（纯态 S(AB)=0 为外部输入）",
+    "outside": "一般密度矩阵/偏迹/量子公设 Mathlib 缺；一般投影损失=熵有反例"
+   },
+   "F": {
+    "condition": "无模型定义则不成立；一般投影损失=熵有反例",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:bell_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "bell_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "bell_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "authority",
+     "research",
+     "lean"
+    ],
+    "anchor": "thread §10 Bell行",
+    "evidence": [
+     "thread §10 Bell行",
+     "N&C §2.4.3/§11.3",
+     "Preskill Eq.5.216",
+     "子代理卡4",
+     "MetaModel.lean:bellAmp/bellRhoA/bellRhoA_diag/offdiag/is_half_I/bell_reduced_entropy_ln2/bell_verified（Round6 内证，N&C §2.4.3）",
+     "MetaModel.lean:density_structure_verified（一般密度矩阵/偏迹/熵结构，Bell 是 n=2 实例）"
+    ]
+   },
+   "depends_on": [
+    "S5-entropy-max",
+    "R-ln2-bridge"
+   ],
+   "connects": [
+    "U3-loss-entropy-area",
+    "U6-coupling-gravity"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "EXT-gr",
+   "kind": "relation",
+   "P": {
+    "claim": "GR 连接/曲率 ↔ 广义参考系、空间=默认耦合候选",
+    "statement": "平坦极限测地线=惯性已证；一般曲率/tetrad/EFE Mathlib 缺",
+    "proof_obligation": "GR 连接/曲率/EFE 形式化（Mathlib 缺）"
+   },
+   "H": [
+    "Lorentz流形",
+    "Levi-Civita",
+    "EFE",
+    "局部tetrad"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "Lorentz 流形/Levi-Civita/EFE/局部 tetrad 为一般框架；Lean 仅证平坦极限测地线=惯性直线",
+    "outside": "一般曲率/tetrad/EFE Mathlib 缺；弱场/强场实验偏离/奇点经典失效"
+   },
+   "F": {
+    "condition": "弱场/强场实验对 EFE 偏离；奇点经典失效",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:lorentz_gr_relation",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "lorentz_gr_relation"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "lorentz_gr_relation"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "authority",
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "authority",
+     "research",
+     "lean"
+    ],
+    "anchor": "thread §10 GR行",
+    "evidence": [
+     "thread §10 GR行",
+     "Carroll §3/§4 R5",
+     "Wald/MTW"
+    ]
+   },
+   "depends_on": [
+    "S4-accel"
+   ],
+   "connects": [
+    "YU-spacetime-default",
+    "U1-omega-self"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "HEB-struct-coupling",
+   "kind": "relation",
+   "P": {
+    "claim": "启发=结构耦合：两结构共享子结构 S（部分原理相似），相似点=耦合点，耦合映射 f:A→S/g:B→S，重组=纤维积{(a,b):f(a)=g(b)}，重组保持共享结构",
+    "statement": "纤维积 + 函子两律 + 相似点检测（similarCoupling 共享不变量→耦合非空→蕴含结构耦合，Z2 实例）",
+    "proof_obligation": "Lean exit 0；具体重组算子/函子性/高阶耦合待"
+   },
+   "H": [
+    "两结构 A,B",
+    "共享子结构 S",
+    "耦合映射 f,g",
+    "重组沿 S 约束"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "任意类型 A,B,S 的集合层纤维积结构耦合 + 函子两律（保恒等/保合成/自然性）+ 相似点检测（Z2 实例）",
+    "outside": "自动结构匹配算法/一般相似点检测待；非形式化的「启发」类比不作证明"
+   },
+   "F": {
+    "condition": "找重组态耦合点不一致（f(a)≠g(b)）的反例（纤维积定义已排除）；或共享子结构不存在则耦合无定义",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:coupling_functorial_verified/struct_coupling_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "coupling_functorial_verified",
+       "struct_coupling_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "coupling_functorial_verified",
+     "struct_coupling_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "阿余口径：启发=结构耦合，相似点耦合→连接→重组",
+    "evidence": [
+     "阿余口径：启发=结构耦合，相似点耦合→连接→重组",
+     "MetaModel.lean:structCoupling/coupling_preserves_shared/recombine_projects/same_freq_is_struct_coupling/struct_coupling_verified",
+     "SAME_ASSUMPTIONS_BRIDGE 四分（共享子结构=第3类交集模型）",
+     "MetaModel.lean:coupling_lift/coupling_naturality/coupling_lift_id/coupling_functorial_verified（函子性深化，78 定理）",
+     "MetaModel.lean:coupling_lift_comp/coupling_functor_laws（函子合成律，80 定理）",
+     "MetaModel.lean:similarCoupling/similarCoupling_nonempty/similar_implies_structCoupling/parityQM/parityDEC/z2_similarity_coupling/similarity_detection_verified（相似点检测，140 定理）"
+    ]
+   },
+   "depends_on": [
+    "S1-phase",
+    "S2-proj"
+   ],
+   "connects": [
+    "S1-phase",
+    "S2-proj",
+    "R-obs-entropy",
+    "YU-causal-chain"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-three-sides-shared",
+   "kind": "relation",
+   "P": {
+    "claim": "三侧面（QM/DEC/相对论）共享具体子结构：Z2 符号 + 投影非单射 + 平移不变群作用（结构耦合交集模型，非全同构）",
+    "statement": "z2_shared_struct（Bool 耦合）+ projection_shared_noninjective + group_action_shared（relDiff_shift）",
+    "proof_obligation": "Lean exit 0；全同构 G7 需保运算映射 φ 互译定理，未证"
+   },
+   "H": [
+    "三侧面各自模型",
+    "共享子结构 S",
+    "结构耦合映射"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "具体共享点：Z2（Bool 耦合）、投影非单射、平移不变群作用 relDiff_shift",
+    "outside": "全同构 G7（保运算映射 φ 双向互译）开放，不声称"
+   },
+   "F": {
+    "condition": "找某侧面无 Z2/投影/平移不变结构（反例）；全同构需找保运算映射不存在反例",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:three_sides_shared_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "three_sides_shared_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "three_sides_shared_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "DERIVATION §2-4",
+    "evidence": [
+     "DERIVATION §2-4",
+     "thread §5/§10",
+     "MetaModel.lean:z2_shared_struct/projection_shared_noninjective/group_action_shared/three_sides_shared_verified",
+     "RECHECK G7 三侧面同构开放"
+    ]
+   },
+   "depends_on": [
+    "HEB-struct-coupling",
+    "S1-phase",
+    "S2-proj",
+    "S7-dec"
+   ],
+   "connects": [
+    "HEB-struct-coupling",
+    "YU-cut-orthant",
+    "S7-dec",
+    "EXT-lorentz"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "YU-emergence",
+   "kind": "hypothesis",
+   "P": {
+    "claim": "我以为 连续=离散涌现（4 由 3 生）；具体线性实例已证，一般涌现 G8 开放",
+    "statement": "discrete_to_continuous + emergence_linear_instance + discrete_translation_emergence（线性实例）",
+    "proof_obligation": "Lean exit 0；一般涌现（非线性/无穷维/相变/4由3生）G8 未证"
+   },
+   "H": [
+    "离散结构序列",
+    "极限/余极限",
+    "线性相位 toy"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "线性/有限维离散相位→连续的涌现实例（discrete_to_continuous 等）",
+    "outside": "一般涌现 G8（非线性/无穷维/相变）与「4由3生」生成映射未证"
+   },
+   "F": {
+    "condition": "找离散序列极限不产生连续结构的反例；或 4 由 3 生的生成映射不存在",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:emergence_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "emergence_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "emergence_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "hypothesis",
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "hypothesis",
+     "research",
+     "lean"
+    ],
+    "anchor": "thread §5（连续=离散涌现）",
+    "evidence": [
+     "thread §5（连续=离散涌现）",
+     "MetaModel.lean:discretePhase/discrete_to_continuous/emergence_linear_instance/discrete_translation_emergence/emergence_verified",
+     "RECHECK G8 开放"
+    ]
+   },
+   "depends_on": [
+    "S1-phase",
+    "HEB-struct-coupling"
+   ],
+   "connects": [
+    "S1-phase",
+    "HEB-struct-coupling",
+    "YU-three-sides-shared"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "REL-circle-method-closure",
+   "kind": "relation",
+   "P": {
+    "claim": "割圆术精度递推=二类错误叠加→一类错误无限接近但不等价；自身一次推动≥1次耦合；耦合频率递推→维度可递推→相对时间回狭义自身/外部时间",
+    "statement": "割圆闭环 + 收敛速率 + 单弦差夹逼≤1/8 + 周长亏比率≤1/4：E_n 1/2精确 + chordArcGap界 + singleChordGap夹逼 + perimeterDeficit=2ⁿ·弦弧差/立方界/比率1/4",
+    "proof_obligation": "Lean exit 0；一般收敛速率/无穷维待"
+   },
+   "H": [
+    "割圆弦代弧（投影有损）",
+    "精度递推 E_n=θ0/2^{n+1}",
+    "自身推动≥耦合",
+    "耦合递推→维度→相对时间"
+   ],
+   "R": {
+    "regime": "exact",
+    "domain": "割圆递推的已证不等式闭环：E_n=θ0/2^{n+1} 精确、单弦差≤1/8、周长亏≤1/4、收敛速率",
+    "outside": "精确渐近极限（sin 五阶）、面积亏、无穷维 Hilbert 待"
+   },
+   "F": {
+    "condition": "找精度递推误差=0（等价）的反例；或自身推动不产生耦合；或耦合递推不增维度",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:circle_method_closure_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "circle_method_closure_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "circle_method_closure_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "hypothesis",
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "hypothesis",
+     "research",
+     "lean"
+    ],
+    "anchor": "阿余割圆术根源（DERIVATION §3/thread §4/MR9 弦<弧差距恒正）",
+    "evidence": [
+     "阿余割圆术根源（DERIVATION §3/thread §4/MR9 弦<弧差距恒正）",
+     "MetaModel.lean:precisionError/precisionError_positive/halving/approaches_but_never_zero/self_push_implies_coupling/coupling_recursion_dimension/relative_time_back_to_sr/circle_method_closure_verified",
+     "MR9:chord_less_than_arc/chord_arc_gap_positive",
+     "Archimedes 割圆术；Mathlib Real.sin_lt",
+     "MetaModel.lean:precisionError_halving_ratio/precisionError_explicit/precisionError_geometric_bound/chordArcGap/chordArcGap_positive/chordArcGap_bounded_by_arc/convergence_rate_verified（收敛速率，170 定理）",
+     "MetaModel.lean:singleChordGap/singleChordGap_nonneg/singleChordGap_cubic_bound/singleChordGap_halving_bound/single_chord_rate_verified（单弦差Taylor界，174 定理）；Mathlib Real.abs_sub_sin_le",
+     "MetaModel.lean:singleChordGap_squeeze/singleChordGap_ratio_upper/singleChordGap_squeeze_zero/singleChordGap_asymptotic_ratio（夹逼比率上界，177 定理）；Mathlib sin_ge_sub_cube/sin_le",
+     "MetaModel.lean:perimeterDeficit/perimeterDeficit_eq/nonneg/cubic_bound/ratio_upper/perimeter_deficit_verified（周长亏比率1/4，182 定理）"
+    ]
+   },
+   "depends_on": [
+    "YU-lossy-approx",
+    "YU-causal-chain",
+    "U2-type2-to-type1",
+    "S1-phase",
+    "EXT-lorentz"
+   ],
+   "connects": [
+    "YU-lossy-approx",
+    "YU-causal-chain",
+    "U2-type2-to-type1",
+    "S1-phase",
+    "EXT-lorentz",
+    "HYP-one-infinity"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-projection-loss-unified",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：投影损失统一链（S2投影+S3观测者+S5熵+割圆+纠缠熵 子模型参考→共享读数熵结构耦合→分层结论→整合即证伪）",
+    "statement": "unifiedProjectionLoss 各实例一致=ln2（S5/纠缠/退相干）+ 正性 + 证伪分界（≠经典信息损失0）",
+    "proof_obligation": "整合 Lean exit 0；一般投影损失泛函/非均匀待"
+   },
+   "H": [
+    "子模型已证（参考依据）",
+    "共享结构：投影丢信息→读数熵增",
+    "均匀二点实例"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "均匀二点实例的统一读数熵=ln2（S5/纠缠/退相干）且≠经典信息损失 0",
+    "outside": "一般投影损失泛函/非均匀/无穷维待"
+   },
+   "F": {
+    "condition": "找某子模型投影损失≠统一读数熵的反例；或经典信息损失=读数熵（覆盖分界消失）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:big_model_integration_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "big_model_integration_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "big_model_integration_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "阿余大模型逻辑（小模型参考→整合即证伪→分层推理）",
+    "evidence": [
+     "阿余大模型逻辑（小模型参考→整合即证伪→分层推理）",
+     "MetaModel.lean:unifiedProjectionLoss/unify_S5_entropy/unify_entanglement/unify_decoherence/unified_loss_positive/unify_falsification_check/big_model_integration_verified",
+     "子模型 S2/S3/S5/割圆/纠缠熵（参考依据）"
+    ]
+   },
+   "depends_on": [
+    "S2-proj",
+    "S3-observer",
+    "S5-entropy-max",
+    "REL-circle-method-closure",
+    "U3-loss-entropy-area",
+    "HEB-struct-coupling"
+   ],
+   "connects": [
+    "S2-proj",
+    "S3-observer",
+    "S5-entropy-max",
+    "REL-circle-method-closure",
+    "U3-loss-entropy-area",
+    "HEB-struct-coupling"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-time-freq-dimension",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：时间/频率/维度统一链（S1相位+S4加速+时间耦合频率+维度递推+相对时间回狭义 子模型参考→共享相对时间结构→分层结论规范不变量→整合即证伪）",
+    "statement": "unifiedRelativeTime=Δω·t=相位差 + 规范不变（平移不变）+ 同频零 + 证伪分界（≠绝对时间）",
+    "proof_obligation": "整合 Lean exit 0；一般耦合 H/无穷维待"
+   },
+   "H": [
+    "子模型已证（参考）",
+    "共享结构：耦合频率差→相对时间",
+    "线性相位 toy"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "线性相位 toy：相对时间 Δω·t、平移规范不变、同频零漂移",
+    "outside": "一般耦合 H/无穷维未形式化；绝对时间不可读是分界"
+   },
+   "F": {
+    "condition": "找相对时间随平移变的反例；或绝对时间=相对时间（分界消失）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:time_chain_integration_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "time_chain_integration_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "time_chain_integration_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "阿余大模型逻辑（整合即证伪分层推理）",
+    "evidence": [
+     "阿余大模型逻辑（整合即证伪分层推理）",
+     "MetaModel.lean:unifiedRelativeTime/unify_relative_time_phase/gauge/same_freq_zero/unified_time_gauge_invariant/unify_time_falsification_check/time_chain_integration_verified",
+     "子模型 S1/S4/时间耦合频率/维度递推（参考）"
+    ]
+   },
+   "depends_on": [
+    "S1-phase",
+    "S4-accel",
+    "YU-spacetime-default",
+    "REL-circle-method-closure",
+    "EXT-lorentz"
+   ],
+   "connects": [
+    "S1-phase",
+    "S4-accel",
+    "YU-spacetime-default",
+    "REL-circle-method-closure",
+    "EXT-lorentz",
+    "HYP-one-infinity"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-observation-theory",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：观察论统一链（S3观测者+Φ自判+错认算子+投影+二类一类 子模型参考→共享投影丢自身结构→分层结论观察论统一→整合即证伪）",
+    "statement": "unifiedObservation=外部（丢自身）+ 非单射（一类不可恢复）+ 错认=外部当自身 + 证伪分界（捕获外部≠恢复自身）",
+    "proof_obligation": "整合 Lean exit 0；一般 n 维/无穷维待"
+   },
+   "H": [
+    "子模型已证（参考）",
+    "共享结构：观测=投影丢自身项",
+    "ℝ toy"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "ℝ toy：统一观测=外部（丢自身）、非单射、错认=外部当自身、证伪分界",
+    "outside": "一般 n 维/无穷维 Hilbert 未证；捕获外部≠恢复自身"
+   },
+   "F": {
+    "condition": "找观测能恢复自身项的反例；或观测不丢自身（分界消失）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:observation_chain_integration_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "observation_chain_integration_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "observation_chain_integration_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "阿余大模型逻辑（整合即证伪分层推理）",
+    "evidence": [
+     "阿余大模型逻辑（整合即证伪分层推理）",
+     "MetaModel.lean:unifiedObservation/unify_observation_loses_self/noninjective/misrecognition/unified_observation_chain/unify_observation_falsification/observation_chain_integration_verified",
+     "子模型 S3/Φ/错认/投影/二类一类（参考）"
+    ]
+   },
+   "depends_on": [
+    "S3-observer",
+    "U1-omega-self",
+    "U2-type2-to-type1",
+    "S2-proj",
+    "YU-causal-chain"
+   ],
+   "connects": [
+    "S3-observer",
+    "U1-omega-self",
+    "U2-type2-to-type1",
+    "S2-proj",
+    "YU-causal-chain",
+    "INT-projection-loss-unified"
+   ],
+   "coupling_refs": [
+    "CPL-OBS-01",
+    "CPL-OBS-02",
+    "CPL-OBS-03",
+    "CPL-OBS-04",
+    "CPL-OBS-05"
+   ]
+  },
+  {
+   "id": "INT-gr-sr-dec",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：GR/SR/DEC 统一链（曲率+切分观测+Regge缺陷角+∂²=0 子模型参考→共享平坦零结构→分层结论GR平坦极限=SR→整合即证伪全等价待验）",
+    "statement": "平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR；全等价 GR=DEC 是猜想",
+    "proof_obligation": "整合 Lean exit 0；一般 Riemann/Regge 连续极限/EFE 全等价待"
+   },
+   "H": [
+    "子模型已证（参考）",
+    "共享结构：曲率=离散缺陷=单纯复形",
+    "toy 曲率/缺陷"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR（toy）",
+    "outside": "全等价 GR=DEC 是猜想待验；一般曲率张量缺"
+   },
+   "F": {
+    "condition": "找平坦极限≠SR 的反例；或曲率非零但缺陷0（对应断裂）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:gr_chain_integration_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "gr_chain_integration_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "gr_chain_integration_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof",
+     "authority"
+    ],
+    "origins": [
+     "research",
+     "lean",
+     "authority"
+    ],
+    "anchor": "阿余大模型逻辑（整合即证伪）",
+    "evidence": [
+     "阿余大模型逻辑（整合即证伪）",
+     "MetaModel.lean:unify_flat_zero_curvature/deficit/action/unified_flat_limit_sr/unify_gr_falsification_check/gr_chain_integration_verified",
+     "子模型 EXT-gr/cutObservation/deficitAngle/reggeAction/dec_d_squared（参考）",
+     "Regge arXiv:1812.06193"
+    ]
+   },
+   "depends_on": [
+    "EXT-gr",
+    "HYP-gr-sr-cut",
+    "HYP-gr-dec-topology",
+    "S7-dec",
+    "EXT-lorentz"
+   ],
+   "connects": [
+    "EXT-gr",
+    "HYP-gr-sr-cut",
+    "HYP-gr-dec-topology",
+    "S7-dec",
+    "EXT-lorentz",
+    "YU-three-sides-shared"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-number-coupling-contraction",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：数论/耦合/收缩统一链（1+1=2+维度递推+收缩根+割圆 子模型参考→共享切/收缩循环结构→分层结论循环→整合即证伪一般Collatz待验）",
+    "statement": "切生维度（1→2→2ⁿ）+ 收缩回1（2ⁿ→1）+ 1吸引子 + 割圆减半 + 奇数3/5/7→1；一般任意态收缩=Collatz猜想",
+    "proof_obligation": "整合 Lean exit 0；一般 Collatz 待"
+   },
+   "H": [
+    "子模型已证（参考）",
+    "共享结构：正向切生维度+反向收缩回1",
+    "2的幂循环"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "切生维度 1→2→2ⁿ、收缩回 1（2ⁿ→1）、1 吸引子、割圆减半、奇数 3/5/7→1",
+    "outside": "一般任意态收缩=Collatz 猜想未证；不声称一般循环"
+   },
+   "F": {
+    "condition": "找2ⁿ收缩不回1的反例；或一般态收缩反例（Collatz反例）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:number_chain_integration_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "number_chain_integration_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "number_chain_integration_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "阿余大模型逻辑（整合即证伪）",
+    "evidence": [
+     "阿余大模型逻辑（整合即证伪）",
+     "MetaModel.lean:unify_cut_doubles/unify_contraction_halves/unified_cut_contraction_cycle/unify_contraction_falsification/number_chain_integration_verified",
+     "子模型 first_cut/coupling_recursion/contraction/割圆（参考）"
+    ]
+   },
+   "depends_on": [
+    "HYP-one-infinity",
+    "HYP-general-to-special",
+    "REL-circle-method-closure",
+    "YU-cut-orthant"
+   ],
+   "connects": [
+    "HYP-one-infinity",
+    "HYP-general-to-special",
+    "REL-circle-method-closure",
+    "YU-cut-orthant",
+    "YU-emergence"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-thermo-info-entropy",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：热力学/信息/熵统一链（Landauer+Jaynes+Bell+退相干 子模型参考→共享熵泛函连接信息-能量-温度→分层结论→整合即证伪等温/平衡假设）",
+    "statement": "熵统一ln2（Gibbs β=0/Bell约化/最大混合）+ 信息-能量连接（Landauer Q≥kBTln2）+ 正性；等温/平衡假设显式",
+    "proof_obligation": "整合 Lean exit 0；非平衡/非广延/一般态待"
+   },
+   "H": [
+    "子模型已证（参考）",
+    "共享结构：熵泛函H=−Σp ln p",
+    "均匀二点/平衡/等温"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "均匀二点/平衡/等温：熵统一 ln2（Gibbs β=0/Bell 约化/最大混合）+ Landauer Q≥kBTln2",
+    "outside": "非平衡/非广延/一般态待；等温/平衡假设不可去"
+   },
+   "F": {
+    "condition": "找均匀二点熵≠ln2反例；或Landauer下界无等温仍成立（假设可去）",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:thermo_chain_integration_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "thermo_chain_integration_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "thermo_chain_integration_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "阿余大模型逻辑（整合即证伪）",
+    "evidence": [
+     "阿余大模型逻辑（整合即证伪）",
+     "MetaModel.lean:unify_gibbs_entropy/unify_bell_entropy/unify_maxmixed_entropy/unified_entropy_ln2/unify_info_energy/unify_thermo_falsification/thermo_chain_integration_verified",
+     "子模型 Jaynes/Landauer/Bell/退相干（参考）"
+    ]
+   },
+   "depends_on": [
+    "EXT-landauer-jaynes",
+    "EXT-bell-vn",
+    "S5-entropy-max",
+    "U3-loss-entropy-area",
+    "INT-projection-loss-unified"
+   ],
+   "connects": [
+    "EXT-landauer-jaynes",
+    "EXT-bell-vn",
+    "S5-entropy-max",
+    "U3-loss-entropy-area",
+    "INT-projection-loss-unified"
+   ],
+   "coupling_refs": []
+  },
+  {
+   "id": "INT-three-sides",
+   "kind": "relation",
+   "P": {
+    "claim": "大模型整合：三侧面统一链（QM/DEC/相对论 子模型参考→共享切=读法结构Z2/投影/群作用→分层结论共享点→整合即证伪全同构G7待验）",
+    "statement": "三侧面共享Z2/投影/群作用 + ∂²=0（DEC）+ Lorentz保s²（自包含）；全同构G7开放",
+    "proof_obligation": "整合 Lean exit 0；全同构G7（保运算映射φ互译）待"
+   },
+   "H": [
+    "子模型已证（参考）",
+    "共享结构：Z2/投影非单射/群作用",
+    "具体共享点（非全同构）"
+   ],
+   "R": {
+    "regime": "toy",
+    "domain": "三侧面具体共享点：Z2、投影非单射、群作用、∂²=0、Lorentz 保 s²",
+    "outside": "全同构 G7 开放；不声称三侧面全同构"
+   },
+   "F": {
+    "condition": "找某侧面无Z2/投影/群作用结构的反例；或全同构映射不存在反例",
+    "refutable": true
+   },
+   "L": {
+    "raw": "MetaModel.lean:three_sides_integration_verified",
+    "exit": 0,
+    "refs": [
+     {
+      "file": "bridge_20261218/MetaModel.lean",
+      "names": [
+       "three_sides_integration_verified"
+      ],
+      "lines": [],
+      "unresolved": []
+     }
+    ],
+    "theorem_names": [
+     "three_sides_integration_verified"
+    ]
+   },
+   "S": {
+    "corpus_class": [
+     "research_note",
+     "lean_proof"
+    ],
+    "origins": [
+     "research",
+     "lean"
+    ],
+    "anchor": "阿余大模型逻辑（整合即证伪）",
+    "evidence": [
+     "阿余大模型逻辑（整合即证伪）",
+     "MetaModel.lean:lorentzT/lorentzX/minkowskiSq/lorentz_preserves_minkowski/unify_three_sides_projection/z2/group/unified_three_sides_shared/unify_three_sides_falsification/three_sides_integration_verified",
+     "子模型 QM/DEC/相对论（参考）；YU-three-sides-shared"
+    ]
+   },
+   "depends_on": [
+    "YU-three-sides-shared",
+    "S7-dec",
+    "EXT-lorentz",
+    "EXT-bell-vn",
+    "HEB-struct-coupling"
+   ],
+   "connects": [
+    "YU-three-sides-shared",
+    "S7-dec",
+    "EXT-lorentz",
+    "EXT-bell-vn",
+    "HEB-struct-coupling",
+    "INT-gr-sr-dec"
+   ],
+   "coupling_refs": []
+  }
+ ],
+ "dependency_graph": {
+  "nodes": [
+   "EXT-bell-vn",
+   "EXT-gr",
+   "EXT-hilbert",
+   "EXT-kuramoto",
+   "EXT-landauer-jaynes",
+   "EXT-lorentz",
+   "EXT-unruh",
+   "HEB-struct-coupling",
+   "INT-gr-sr-dec",
+   "INT-number-coupling-contraction",
+   "INT-observation-theory",
+   "INT-projection-loss-unified",
+   "INT-thermo-info-entropy",
+   "INT-three-sides",
+   "INT-time-freq-dimension",
+   "R-ln2-bridge",
+   "R-obs-entropy",
+   "REL-circle-method-closure",
+   "S1-phase",
+   "S2-proj",
+   "S3-observer",
+   "S5-entropy-max",
+   "S7-dec",
+   "U1-omega-self",
+   "U2-type2-to-type1",
+   "YU-causal-chain",
+   "YU-cut-orthant",
+   "YU-emergence",
+   "YU-lossy-approx",
+   "YU-recover-relative",
+   "YU-spacetime-default",
+   "YU-three-sides-shared"
+  ],
+  "edges": [
+   {
+    "from": "R-obs-entropy",
+    "to": "S3-observer",
+    "kind": "depends_on"
+   },
+   {
+    "from": "R-obs-entropy",
+    "to": "S5-entropy-max",
+    "kind": "depends_on"
+   },
+   {
+    "from": "R-ln2-bridge",
+    "to": "S5-entropy-max",
+    "kind": "depends_on"
+   },
+   {
+    "from": "U2-type2-to-type1",
+    "to": "S3-observer",
+    "kind": "depends_on"
+   },
+   {
+    "from": "U2-type2-to-type1",
+    "to": "R-obs-entropy",
+    "kind": "depends_on"
+   },
+   {
+    "from": "YU-cut-orthant",
+    "to": "S2-proj",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-lossy-approx",
+    "to": "YU-cut-orthant",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-lossy-approx",
+    "to": "S2-proj",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-recover-relative",
+    "to": "S2-proj",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-recover-relative",
+    "to": "S3-observer",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-causal-chain",
+    "to": "S3-observer",
+    "kind": "depends_on"
+   },
+   {
+    "from": "YU-causal-chain",
+    "to": "R-obs-entropy",
+    "kind": "depends_on"
+   },
+   {
+    "from": "YU-causal-chain",
+    "to": "YU-recover-relative",
+    "kind": "depends_on"
+   },
+   {
+    "from": "YU-causal-chain",
+    "to": "U1-omega-self",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-causal-chain",
+    "to": "U2-type2-to-type1",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-causal-chain",
+    "to": "S2-proj",
+    "kind": "connects"
+   },
+   {
+    "from": "EXT-hilbert",
+    "to": "S2-proj",
+    "kind": "depends_on"
+   },
+   {
+    "from": "EXT-hilbert",
+    "to": "YU-cut-orthant",
+    "kind": "connects"
+   },
+   {
+    "from": "EXT-hilbert",
+    "to": "YU-recover-relative",
+    "kind": "connects"
+   },
+   {
+    "from": "EXT-lorentz",
+    "to": "YU-spacetime-default",
+    "kind": "connects"
+   },
+   {
+    "from": "EXT-lorentz",
+    "to": "U1-omega-self",
+    "kind": "connects"
+   },
+   {
+    "from": "EXT-kuramoto",
+    "to": "S1-phase",
+    "kind": "depends_on"
+   },
+   {
+    "from": "EXT-landauer-jaynes",
+    "to": "S5-entropy-max",
+    "kind": "depends_on"
+   },
+   {
+    "from": "EXT-landauer-jaynes",
+    "to": "YU-spacetime-default",
+    "kind": "connects"
+   },
+   {
+    "from": "EXT-unruh",
+    "to": "S3-observer",
+    "kind": "depends_on"
+   },
+   {
+    "from": "EXT-unruh",
+    "to": "U1-omega-self",
+    "kind": "connects"
+   },
+   {
+    "from": "EXT-unruh",
+    "to": "YU-causal-chain",
+    "kind": "connects"
+   },
+   {
+    "from": "EXT-bell-vn",
+    "to": "S5-entropy-max",
+    "kind": "depends_on"
+   },
+   {
+    "from": "EXT-bell-vn",
+    "to": "R-ln2-bridge",
+    "kind": "depends_on"
+   },
+   {
+    "from": "EXT-gr",
+    "to": "YU-spacetime-default",
+    "kind": "connects"
+   },
+   {
+    "from": "EXT-gr",
+    "to": "U1-omega-self",
+    "kind": "connects"
+   },
+   {
+    "from": "HEB-struct-coupling",
+    "to": "S1-phase",
+    "kind": "depends_on"
+   },
+   {
+    "from": "HEB-struct-coupling",
+    "to": "S2-proj",
+    "kind": "depends_on"
+   },
+   {
+    "from": "HEB-struct-coupling",
+    "to": "S1-phase",
+    "kind": "connects"
+   },
+   {
+    "from": "HEB-struct-coupling",
+    "to": "S2-proj",
+    "kind": "connects"
+   },
+   {
+    "from": "HEB-struct-coupling",
+    "to": "R-obs-entropy",
+    "kind": "connects"
+   },
+   {
+    "from": "HEB-struct-coupling",
+    "to": "YU-causal-chain",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-three-sides-shared",
+    "to": "HEB-struct-coupling",
+    "kind": "depends_on"
+   },
+   {
+    "from": "YU-three-sides-shared",
+    "to": "S1-phase",
+    "kind": "depends_on"
+   },
+   {
+    "from": "YU-three-sides-shared",
+    "to": "S2-proj",
+    "kind": "depends_on"
+   },
+   {
+    "from": "YU-three-sides-shared",
+    "to": "S7-dec",
+    "kind": "depends_on"
+   },
+   {
+    "from": "YU-three-sides-shared",
+    "to": "HEB-struct-coupling",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-three-sides-shared",
+    "to": "YU-cut-orthant",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-three-sides-shared",
+    "to": "S7-dec",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-three-sides-shared",
+    "to": "EXT-lorentz",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-emergence",
+    "to": "S1-phase",
+    "kind": "depends_on"
+   },
+   {
+    "from": "YU-emergence",
+    "to": "HEB-struct-coupling",
+    "kind": "depends_on"
+   },
+   {
+    "from": "YU-emergence",
+    "to": "S1-phase",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-emergence",
+    "to": "HEB-struct-coupling",
+    "kind": "connects"
+   },
+   {
+    "from": "YU-emergence",
+    "to": "YU-three-sides-shared",
+    "kind": "connects"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "YU-lossy-approx",
+    "kind": "depends_on"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "YU-causal-chain",
+    "kind": "depends_on"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "U2-type2-to-type1",
+    "kind": "depends_on"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "S1-phase",
+    "kind": "depends_on"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "EXT-lorentz",
+    "kind": "depends_on"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "YU-lossy-approx",
+    "kind": "connects"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "YU-causal-chain",
+    "kind": "connects"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "U2-type2-to-type1",
+    "kind": "connects"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "S1-phase",
+    "kind": "connects"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "EXT-lorentz",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "S2-proj",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "S3-observer",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "S5-entropy-max",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "REL-circle-method-closure",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "HEB-struct-coupling",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "S2-proj",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "S3-observer",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "S5-entropy-max",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "REL-circle-method-closure",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "HEB-struct-coupling",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "S1-phase",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "YU-spacetime-default",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "REL-circle-method-closure",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "EXT-lorentz",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "S1-phase",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "YU-spacetime-default",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "REL-circle-method-closure",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "EXT-lorentz",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "S3-observer",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "U1-omega-self",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "U2-type2-to-type1",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "S2-proj",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "YU-causal-chain",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "S3-observer",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "U1-omega-self",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "U2-type2-to-type1",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "S2-proj",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "YU-causal-chain",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-observation-theory",
+    "to": "INT-projection-loss-unified",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "EXT-gr",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "S7-dec",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "EXT-lorentz",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "EXT-gr",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "S7-dec",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "EXT-lorentz",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "YU-three-sides-shared",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-number-coupling-contraction",
+    "to": "REL-circle-method-closure",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-number-coupling-contraction",
+    "to": "YU-cut-orthant",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-number-coupling-contraction",
+    "to": "REL-circle-method-closure",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-number-coupling-contraction",
+    "to": "YU-cut-orthant",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-number-coupling-contraction",
+    "to": "YU-emergence",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-thermo-info-entropy",
+    "to": "EXT-landauer-jaynes",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-thermo-info-entropy",
+    "to": "EXT-bell-vn",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-thermo-info-entropy",
+    "to": "S5-entropy-max",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-thermo-info-entropy",
+    "to": "INT-projection-loss-unified",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-thermo-info-entropy",
+    "to": "EXT-landauer-jaynes",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-thermo-info-entropy",
+    "to": "EXT-bell-vn",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-thermo-info-entropy",
+    "to": "S5-entropy-max",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-thermo-info-entropy",
+    "to": "INT-projection-loss-unified",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "YU-three-sides-shared",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "S7-dec",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "EXT-lorentz",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "EXT-bell-vn",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "HEB-struct-coupling",
+    "kind": "depends_on"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "YU-three-sides-shared",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "S7-dec",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "EXT-lorentz",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "EXT-bell-vn",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "HEB-struct-coupling",
+    "kind": "connects"
+   },
+   {
+    "from": "INT-three-sides",
+    "to": "INT-gr-sr-dec",
+    "kind": "connects"
+   }
+  ],
+  "external_refs": [
+   {
+    "from": "YU-spacetime-default",
+    "to": "U3-loss-entropy-area",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "YU-spacetime-default",
+    "to": "U6-coupling-gravity",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "EXT-lorentz",
+    "to": "S4-accel",
+    "kind": "depends_on",
+    "reason": "missing_contract"
+   },
+   {
+    "from": "EXT-kuramoto",
+    "to": "H1-cut-samefreq",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "EXT-landauer-jaynes",
+    "to": "S6-thermo",
+    "kind": "depends_on",
+    "reason": "missing_contract"
+   },
+   {
+    "from": "EXT-landauer-jaynes",
+    "to": "U3-loss-entropy-area",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "EXT-unruh",
+    "to": "S4-accel",
+    "kind": "depends_on",
+    "reason": "missing_contract"
+   },
+   {
+    "from": "EXT-bell-vn",
+    "to": "U3-loss-entropy-area",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "EXT-bell-vn",
+    "to": "U6-coupling-gravity",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "EXT-gr",
+    "to": "S4-accel",
+    "kind": "depends_on",
+    "reason": "missing_contract"
+   },
+   {
+    "from": "REL-circle-method-closure",
+    "to": "HYP-one-infinity",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "U3-loss-entropy-area",
+    "kind": "depends_on",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-projection-loss-unified",
+    "to": "U3-loss-entropy-area",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "S4-accel",
+    "kind": "depends_on",
+    "reason": "missing_contract"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "S4-accel",
+    "kind": "connects",
+    "reason": "missing_contract"
+   },
+   {
+    "from": "INT-time-freq-dimension",
+    "to": "HYP-one-infinity",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "HYP-gr-sr-cut",
+    "kind": "depends_on",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "HYP-gr-dec-topology",
+    "kind": "depends_on",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "HYP-gr-sr-cut",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-gr-sr-dec",
+    "to": "HYP-gr-dec-topology",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-number-coupling-contraction",
+    "to": "HYP-one-infinity",
+    "kind": "depends_on",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-number-coupling-contraction",
+    "to": "HYP-general-to-special",
+    "kind": "depends_on",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-number-coupling-contraction",
+    "to": "HYP-one-infinity",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-number-coupling-contraction",
+    "to": "HYP-general-to-special",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-thermo-info-entropy",
+    "to": "U3-loss-entropy-area",
+    "kind": "depends_on",
+    "reason": "not_proven_or_self"
+   },
+   {
+    "from": "INT-thermo-info-entropy",
+    "to": "U3-loss-entropy-area",
+    "kind": "connects",
+    "reason": "not_proven_or_self"
+   }
+  ]
+ }
+}

@@ -58,11 +58,14 @@ def main():
     teacher = SubprocessSlot('teacher_base', 'teacher', ['--no-lora'], 'Qwen2.5-1.5B-Instruct without LoRA')
     router = Router({'code': 'teacher_base', 'general': None})
     wb = Workbench(store, router, {'student': student, 'teacher_base': teacher}, {'code': verifier_code})
-    tid = sys.argv[1] if len(sys.argv) > 1 else 'T0004'
+    pos = [a for a in sys.argv[1:] if not a.startswith('--')]
+    tid = pos[0] if pos else 'T0004'
     tdir = os.path.join(SANDBOX_DIR, 'tasks', tid)
     spec = open(os.path.join(tdir, 'spec.md'), encoding='utf-8').read()[:1500]
     q = '请解答代码沙箱任务 ' + tid + '。只输出 Python 代码块。\n\n' + spec
     ep = wb.ask(q)
+    if '--json' in sys.argv:
+        print(json.dumps(ep, ensure_ascii=False)); return
     print(json.dumps({'id': ep['id'], 'task_type': ep['task_type'], 'route_to': ep['route_to'], 'student_ok': ep['student_ok'], 'teacher_slot': ep['teacher_slot'], 'teacher_ok': ep['teacher_ok'], 'gap': ep['gap'], 'recommendation': ep['recommendation'], 'verified_by': ep['verified_by'], 'teacher_answer_head': (ep['teacher_answer'] or '')[:160]}, ensure_ascii=False, indent=1))
     mem = retrieve(store, 'T0004 kappa')
     print('retrieved:', json.dumps(mem[:1], ensure_ascii=False)[:400])
