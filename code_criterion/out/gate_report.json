@@ -1,0 +1,1516 @@
+{
+ "source": "D:\\大肥鱼工作区\\研究\\代码沙箱_20261212",
+ "tasks": 150,
+ "passed_criteria": 150,
+ "negatives_rejected": 150,
+ "negatives_ok_unexpected": 0,
+ "positive_failed": 0,
+ "by_type_pass": {
+  "write": 88,
+  "test": 32,
+  "fix": 30
+ },
+ "rows": [
+  {
+   "task": "T0001",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0002",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0003",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0004",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0005",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0006",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0007",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0008",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0009",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 7,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0010",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0011",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0012",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0013",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0014",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0015",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0016",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 7,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0017",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 7,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0018",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 5,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0019",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 5,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0020",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 5,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0021",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 5,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0022",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 5,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0023",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 3,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0024",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 3,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0025",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 2,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0026",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0027",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0028",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0029",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0030",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0031",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0032",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0033",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0034",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0035",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0036",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0037",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0038",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0039",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0040",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0041",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0042",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0043",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0044",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0045",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0046",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0047",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0048",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0049",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0050",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0051",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0052",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0053",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0054",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0055",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0056",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0057",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 7,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0058",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0059",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0060",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 7,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0061",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0062",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0063",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 7,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0064",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0065",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0066",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 7,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0067",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0068",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0069",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0070",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0071",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0072",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 7,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0073",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0074",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0075",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0076",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0077",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0078",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0079",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0080",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0081",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0082",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0083",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0084",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0085",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0086",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0087",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0088",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0089",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0090",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0091",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0092",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0093",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0094",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0095",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0096",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0097",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0098",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0099",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0100",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0101",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0102",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0103",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0104",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0105",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0106",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0107",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0108",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0109",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0110",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0111",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 7,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0112",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0113",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0114",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 7,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0115",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0116",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0117",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0118",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0119",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0120",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0121",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0122",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0123",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0124",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0125",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0126",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0127",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0128",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0129",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0130",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0131",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0132",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0133",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0134",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0135",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0136",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0137",
+   "type": "test",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0138",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0139",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0140",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0141",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0142",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0143",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0144",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0145",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0146",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0147",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0148",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0149",
+   "type": "write",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  },
+  {
+   "task": "T0150",
+   "type": "fix",
+   "pos_ok": true,
+   "pos_status": "ok",
+   "pos_det": true,
+   "pos_tests": 8,
+   "neg_ok": false,
+   "neg_status": "test_fail"
+  }
+ ],
+ "elapsed_s": 86.6
+}
