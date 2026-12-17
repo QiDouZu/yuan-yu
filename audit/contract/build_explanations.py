@@ -118,7 +118,11 @@ def main():
         if st == 'falsified' and not (ce or nr): gaps.append('counterexample 未收录')
         expl = None
         if st == 'proven':
-            expl = '证明说明：' + (c['theorem_annotation'].get('statement') or c['claim'])[:220] + '；由下表 Lean 定理 exit 0 兑现。'
+            parts = []
+            for p in proofs:
+                tact = ','.join(p.get('tactics') or []) or '(term proof)'
+                parts.append('%s [%s] tactics[%s]' % (p['theorem'], p.get('proof_style'), tact))
+            expl = '推导参考：' + (c['theorem_annotation'].get('statement') or c['claim'])[:180] + '。形式化参考：' + '；'.join(parts)[:360] + '；详见 derivation_records.json#' + cid
         if st == 'falsified':
             expl = nr if nr else ('证伪说明：' + (ce or c['falsification'].get('condition', ''))[:260])
         entry = {'id': cid, 'kind': c['kind'], 'status': st, 'claim': c['claim'],

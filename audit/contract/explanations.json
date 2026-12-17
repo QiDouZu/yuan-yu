@@ -59,7 +59,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：(∀t, phaseDiff p t = φ₁−φ₂) ↔ ω₁=ω₂；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：(∀t, phaseDiff p t = φ₁−φ₂) ↔ ω₁=ω₂。形式化参考：phase_lock_iff [tactic] tactics[simp,ring,linarith,constructor,intro,have]；详见 derivation_records.json#S1-phase",
    "refutation_explanation": null,
    "positive_example": {
     "text": "取 ω₁=ω₂=1, φ₁=φ₂=0：phaseDiff ≡ 0 恒定（同频 ⟺ 相位差恒定，正例）。",
@@ -131,7 +131,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：‖y‖²=‖Py‖²+‖y−Py‖²；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：‖y‖²=‖Py‖²+‖y−Py‖²。形式化参考：hilbert_pythagoras [tactic] tactics[simp,rw,have]；详见 derivation_records.json#S2-proj",
    "refutation_explanation": null,
    "positive_example": {
     "text": "E=ℝ²，U=x 轴，y=(3,4)：starProjection y=(3,0)，‖y‖²=25=9+16（勾股正例）；非单射例：proj(1,3)=2=proj(2,2)。",
@@ -193,7 +193,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：(∀t reading s t = reading s' t) ↔ extData s = extData s'；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：(∀t reading s t = reading s' t) ↔ extData s = extData s'。形式化参考：reading_captures_external [tactic] tactics[simp,linarith,constructor,intro,ext,have]；详见 derivation_records.json#S3-observer",
    "refutation_explanation": null,
    "positive_example": {
     "text": "两观测者 extData 相同（ωe=1, φe=0）：obsReading 恒同 → 读数相等 ⟺ 外部数据相等。",
@@ -259,7 +259,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：accelReading a τ ω₀ = ω₀ * Real.exp (-(a * τ))；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：accelReading a τ ω₀ = ω₀ * Real.exp (-(a * τ))。形式化参考：accel_exp [tactic] tactics[ring,rw,calc,unfold]；详见 derivation_records.json#S4-accel",
    "refutation_explanation": null,
    "positive_example": {
     "text": "a=1, τ=1, ω₀=1：accelReading = e^{−1} = 1·exp(−1)。",
@@ -339,7 +339,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：binEntropy p ≤ Real.log 2；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：binEntropy p ≤ Real.log 2。形式化参考：binEntropy_max [tactic] tactics[simp,ring,linarith,field_simp,rw,norm_num,positivity,have]；详见 derivation_records.json#S5-entropy-max",
    "refutation_explanation": null,
    "positive_example": {
     "text": "p=1/2：binEntropy(1/2)=ln2 取最大（NL-06 数值核对）。",
@@ -438,7 +438,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：(gibbsP β E₀ E₁).2 / (gibbsP β E₀ E₁).1 = Real.exp (-β * (E₁ - E₀)) ∧ gibbsEntropy 0 E₀ E₁ = Real.log 2；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：(gibbsP β E₀ E₁).2 / (gibbsP β E₀ E₁).1 = Real.exp (-β * (E₁ - E₀)) ∧ gibbsEntropy 0 E₀ E₁ = Real.log 2。形式化参考：gibbs_detailed_balance [tactic] tactics[simp,ring,linarith,field_simp,rw,have]；gibbs_zero_beta_entropy [tactic] tactics[simp,exact,norm_num,have]；详见 derivation_records.json#S6-thermo",
    "refutation_explanation": null,
    "positive_example": {
     "text": "β=0：gibbsEntropy 0 E₀ E₁ = ln2（均匀）；细致平衡 p₁/p₀=exp(−β(E₁−E₀))。",
@@ -500,7 +500,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：objD X (n+1) ≫ objD X n = 0；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：objD X (n+1) ≫ objD X n = 0。形式化参考：dec_d_squared [term] tactics[(term proof)]；详见 derivation_records.json#S7-dec",
    "refutation_explanation": null,
    "positive_example": {
     "text": "任意 SimplicialObject X 与 n：objD X (n+1) ≫ objD X n = 0（任意维）。",
@@ -570,7 +570,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：H2(1/2,1/2)=ln2 ∧ reading_blind ∧ posterior=prior；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：H2(1/2,1/2)=ln2 ∧ reading_blind ∧ posterior=prior。形式化参考：obs_entropy_relation [term] tactics[(term proof)]；详见 derivation_records.json#R-obs-entropy",
    "refutation_explanation": null,
    "positive_example": {
     "text": "ωs∈{0,1}、同一 ωe,φe：读数相同 → 后验=先验=1/2，自项熵 ln2 不减。",
@@ -645,7 +645,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：H2 λ₁ λ₂ = marginal_entropy ∧ = ln2 (given λ=1/2)；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：H2 λ₁ λ₂ = marginal_entropy ∧ = ln2 (given λ=1/2)。形式化参考：bridge_reduced_reading [tactic] tactics[exact,subst]；详见 derivation_records.json#R-ln2-bridge",
    "refutation_explanation": null,
    "positive_example": {
     "text": "Bell 约化 ρ_A=I/2（对角 1/2,1/2）：H2=ln2=读数熵。",
@@ -713,7 +713,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：H_self/(ℏN)=ω_self ∧ 自项不可见（toy）；一般 −g(k,u_s) 待 GR；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：H_self/(ℏN)=ω_self ∧ 自项不可见（toy）；一般 −g(k,u_s) 待 GR。形式化参考：u1_omega_self_verified [term] tactics[(term proof)]；详见 derivation_records.json#U1-omega-self",
    "refutation_explanation": null,
    "positive_example": {
     "text": "SelfModel：H_self=ℏ·ω_self·N；ω_s=0 与 ω_s=1 外部读数相同。",
@@ -809,7 +809,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：一般蕴含（Φ/H/R/错认显式）+ 一般 ℝⁿ 投影非单射 + 错认算子 n 维一般化（misrecognize 替换自身/非单射/不可恢复）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：一般蕴含（Φ/H/R/错认显式）+ 一般 ℝⁿ 投影非单射 + 错认算子 n 维一般化（misrecognize 替换自身/非单射/不可恢复）。形式化参考：u2_general_implication [tactic] tactics[rw,refine,obtain]；misrecognize_operator_verified [term] tactics[(term proof)]；详见 derivation_records.json#U2-type2-to-type1",
    "refutation_explanation": null,
    "positive_example": {
     "text": "phiMis s e = e（不依赖 s）；readR(0,0)=readR(0,1)=0 而 (0,0)≠(0,1)（非单射）。",
@@ -1127,7 +1127,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：card(Fin n→Bool)=2^n ∧ Disjoint(orthant s)(orthant t) ∧ covers(hx)；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：card(Fin n→Bool)=2^n ∧ Disjoint(orthant s)(orthant t) ∧ covers(hx)。形式化参考：axis_cut_doubles [tactic] tactics[rw]；orthant_disjoint [tactic] tactics[simp,linarith,exact,rw,apply,cases,rcases,intro,have]；orthant_covers [tactic] tactics[simp,refine,intro,have]；详见 derivation_records.json#YU-cut-orthant",
    "refutation_explanation": null,
    "positive_example": {
     "text": "n=2：Fin 2→Bool 4 个卦限；x=(1,−1) 属符号 (+,−) 的卦限。",
@@ -1226,7 +1226,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：2sin(π/2^n) < 2π/2^n ∧ 0 < 差；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：2sin(π/2^n) < 2π/2^n ∧ 0 < 差。形式化参考：chord_less_than_arc [tactic] tactics[exact,norm_num,apply,positivity,ring_nf,have]；chord_arc_gap_positive [tactic] tactics[linarith]；详见 derivation_records.json#YU-lossy-approx",
    "refutation_explanation": null,
    "positive_example": {
     "text": "n=2：2sin(π/4)=√2 < 2π/4≈1.5708。",
@@ -1311,7 +1311,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：lift(proj x)(rel x)=x ∧ L∘R≠id；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：lift(proj x)(rel x)=x ∧ L∘R≠id。形式化参考：couple_reconstructs [tactic] tactics[unfold,ring_nf]；L_PD [tactic] tactics[simp,ring,ext]；详见 derivation_records.json#YU-recover-relative",
    "refutation_explanation": null,
    "positive_example": {
     "text": "(a,b)=(1,2)：proj=3/2, rel=1 → lift(3/2,1)=(1,2)（couple_reconstructs）。",
@@ -1417,7 +1417,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：mis_hides_drift_and_loses_self（模型内蕴含）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：mis_hides_drift_and_loses_self（模型内蕴含）。形式化参考：mis_hides_drift_and_loses_self [tactic] tactics[linarith,rw,refine,use,apply,intro]；obs_entropy_relation [term] tactics[(term proof)]；详见 derivation_records.json#YU-causal-chain",
    "refutation_explanation": null,
    "positive_example": {
     "text": "ObsState ωs=0,ωe=1,φs=0,φe=0：misRel≡0（无漂移）而 trueRel=t≠0；读数对 ωs 不敏感。",
@@ -1483,7 +1483,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：空间=默认耦合（耦合图→距离→投影）+ 时间=耦合频率（H 生成时间，频率=谱隙，同频⟺同谱隙）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：空间=默认耦合（耦合图→距离→投影）+ 时间=耦合频率（H 生成时间，频率=谱隙，同频⟺同谱隙）。形式化参考：space_default_coupling_verified [term] tactics[(term proof)]；详见 derivation_records.json#YU-spacetime-default",
    "refutation_explanation": null,
    "positive_example": {
     "text": "n=2,k=1,c=1：couplingDist=1/(1+1)=1/2（均匀耦合→均匀距离）；g₁≡0 与 g₂(1,1)=1 的 spaceProj n 1 读数相同而 g₁≠g₂（投影非单射）；couplingFreq E₀=0,E₁=2,ħ=1 → 2（谱隙），timePhase t=1 → 2。",
@@ -1555,7 +1555,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：P²=P/勾股/最小/直和；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：P²=P/勾股/最小/直和。形式化参考：hilbert_pythagoras [tactic] tactics[simp,rw,have]；详见 derivation_records.json#EXT-hilbert",
    "refutation_explanation": null,
    "positive_example": {
     "text": "E=ℝ²，U=x 轴，y=(3,4)：‖y‖²=‖(3,0)‖²+‖(0,4)‖²。",
@@ -1677,7 +1677,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：boost 保 s²；Doppler exp；速度合成 tanh；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：boost 保 s²；Doppler exp；速度合成 tanh。形式化参考：accel_exp [tactic] tactics[ring,rw,calc,unfold]；lorentz_boost_preserves_minkowski [tactic] tactics[ring,rw,unfold]；compose_tanh [tactic] tactics[rw,unfold]；详见 derivation_records.json#EXT-lorentz",
    "refutation_explanation": null,
    "positive_example": {
     "text": "u=1,t=1,x=0：minkowski_sq 保持；accel_exp(a=1,τ=1,ω₀=1)=e^{−1}；compose_tanh 合成。",
@@ -1755,7 +1755,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：平均场恒等式 ∧ 锁相充要 |ω|≤Kr⟺∃θ ω=Kr·sinθ（有限N）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：平均场恒等式 ∧ 锁相充要 |ω|≤Kr⟺∃θ ω=Kr·sinθ（有限N）。形式化参考：kuramoto_verified [tactic] tactics[exact,constructor,refine,intro]；详见 derivation_records.json#EXT-kuramoto",
    "refutation_explanation": null,
    "positive_example": {
     "text": "N+1 振子平均场恒等式；|ω|≤Kr ⟺ ω=Kr·sinθx（正例 ω=0→θx=0）。",
@@ -1867,7 +1867,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：Gibbs 细致平衡+β=0熵=ln2 ∧ Landauer 等温步 Q≥kBTln2（假设显式）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：Gibbs 细致平衡+β=0熵=ln2 ∧ Landauer 等温步 Q≥kBTln2（假设显式）。形式化参考：landauer_verified [term] tactics[(term proof)]；gibbs_detailed_balance [tactic] tactics[simp,ring,linarith,field_simp,rw,have]；详见 derivation_records.json#EXT-landauer-jaynes",
    "refutation_explanation": null,
    "positive_example": {
     "text": "T>0,k>0,ΔS_env=k·ln2,Q=T·ΔS_env：Q≥kTln2 取等。",
@@ -1964,7 +1964,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：加速读数 exp(−aτ) 运动学接口已证；温度 T=aℏ/2πckB 未形式化；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：加速读数 exp(−aτ) 运动学接口已证；温度 T=aℏ/2πckB 未形式化。形式化参考：accel_exp [tactic] tactics[ring,rw,calc,unfold]；worldline_proper_time [tactic] tactics[field_simp,rw,calc,unfold]；详见 derivation_records.json#EXT-unruh",
    "refutation_explanation": null,
    "positive_example": {
     "text": "worldline_proper_time：x²−t²=1/a²（双曲世界线）；accel_exp toy。",
@@ -2028,7 +2028,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：ρ_A=I/2 内证（bellRhoA 偏迹计算）∧ 约化熵=ln2；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：ρ_A=I/2 内证（bellRhoA 偏迹计算）∧ 约化熵=ln2。形式化参考：bell_verified [term] tactics[(term proof)]；详见 derivation_records.json#EXT-bell-vn",
    "refutation_explanation": null,
    "positive_example": {
     "text": "bellRhoA diag(1/2,1/2,0,0) → 熵 H2=ln2。",
@@ -2154,7 +2154,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：平坦极限测地线=惯性已证；一般曲率/tetrad/EFE Mathlib 缺；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：平坦极限测地线=惯性已证；一般曲率/tetrad/EFE Mathlib 缺。形式化参考：lorentz_gr_relation [term] tactics[(term proof)]；详见 derivation_records.json#EXT-gr",
    "refutation_explanation": null,
    "positive_example": {
     "text": "Γ=0（平坦）：geodesicAccel 0 v a = a；曲率 R≠0 时 geodesicCurved R v a ≠ a。",
@@ -2364,7 +2364,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：纤维积 + 函子两律 + 相似点检测（similarCoupling 共享不变量→耦合非空→蕴含结构耦合，Z2 实例）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：纤维积 + 函子两律 + 相似点检测（similarCoupling 共享不变量→耦合非空→蕴含结构耦合，Z2 实例）。形式化参考：coupling_functorial_verified [tactic] tactics[exact,refine]；struct_coupling_verified [term] tactics[(term proof)]；详见 derivation_records.json#HEB-struct-coupling",
    "refutation_explanation": null,
    "positive_example": {
     "text": "Z2 共享 Bool：structCoupling Bool Bool Bool z2QM z2DEC 的见证 (true,true)。",
@@ -2427,7 +2427,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：z2_shared_struct（Bool 耦合）+ projection_shared_noninjective + group_action_shared（relDiff_shift）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：z2_shared_struct（Bool 耦合）+ projection_shared_noninjective + group_action_shared（relDiff_shift）。形式化参考：three_sides_shared_verified [term] tactics[(term proof)]；详见 derivation_records.json#YU-three-sides-shared",
    "refutation_explanation": null,
    "positive_example": {
     "text": "z2 见证 (true,true)；readR(0,0)=readR(0,1)=0；relDiff_shift 取 ω₁=2,ω₂=1,g=5 → 1=1。",
@@ -2494,7 +2494,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：discrete_to_continuous + emergence_linear_instance + discrete_translation_emergence（线性实例）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：discrete_to_continuous + emergence_linear_instance + discrete_translation_emergence（线性实例）。形式化参考：emergence_verified [term] tactics[(term proof)]；详见 derivation_records.json#YU-emergence",
    "refutation_explanation": null,
    "positive_example": {
     "text": "discretePhase ω (t/n) n = ω·t（线性实例）。",
@@ -2701,7 +2701,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：割圆闭环 + 收敛速率 + 单弦差夹逼≤1/8 + 周长亏比率≤1/4：E_n 1/2精确 + chordArcGap界 + singleChordGap夹逼 + perimeterDeficit=2ⁿ·弦弧差/立方界/比率1/4；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：割圆闭环 + 收敛速率 + 单弦差夹逼≤1/8 + 周长亏比率≤1/4：E_n 1/2精确 + chordArcGap界 + singleChordGap夹逼 + perimeterDeficit=2ⁿ·弦弧差/立方界/比率1/4。形式化参考：circle_method_closure_verified [term] tactics[(term proof)]；详见 derivation_records.json#REL-circle-method-closure",
    "refutation_explanation": null,
    "positive_example": {
     "text": "precisionError θ0 n = θ0/2^{n+1}：E_{n+1}=E_n/2，E_n>0 递减→0（NL-04/05）。",
@@ -2793,7 +2793,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：unifiedProjectionLoss 各实例一致=ln2（S5/纠缠/退相干）+ 正性 + 证伪分界（≠经典信息损失0）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：unifiedProjectionLoss 各实例一致=ln2（S5/纠缠/退相干）+ 正性 + 证伪分界（≠经典信息损失0）。形式化参考：big_model_integration_verified [term] tactics[(term proof)]；详见 derivation_records.json#INT-projection-loss-unified",
    "refutation_explanation": null,
    "positive_example": {
     "text": "均匀二点 (1/2,1/2)：unifiedProjectionLoss=ln2 ∧ loss_info=0。",
@@ -2890,7 +2890,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：unifiedRelativeTime=Δω·t=相位差 + 规范不变（平移不变）+ 同频零 + 证伪分界（≠绝对时间）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：unifiedRelativeTime=Δω·t=相位差 + 规范不变（平移不变）+ 同频零 + 证伪分界（≠绝对时间）。形式化参考：time_chain_integration_verified [term] tactics[(term proof)]；详见 derivation_records.json#INT-time-freq-dimension",
    "refutation_explanation": null,
    "positive_example": {
     "text": "ω_self=1, ω_ext=3, t=1 → unifiedRelativeTime=2；+g=5 仍 2；ω 同 → 0。",
@@ -2984,7 +2984,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：unifiedObservation=外部（丢自身）+ 非单射（一类不可恢复）+ 错认=外部当自身 + 证伪分界（捕获外部≠恢复自身）；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：unifiedObservation=外部（丢自身）+ 非单射（一类不可恢复）+ 错认=外部当自身 + 证伪分界（捕获外部≠恢复自身）。形式化参考：observation_chain_integration_verified [term] tactics[(term proof)]；详见 derivation_records.json#INT-observation-theory",
    "refutation_explanation": null,
    "positive_example": {
     "text": "external=5, self₁=1, self₂=2 → unifiedObservation 都 =5，而 (5,1)≠(5,2)。",
@@ -3093,7 +3093,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR；全等价 GR=DEC 是猜想；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：平坦统一零（曲率0/缺陷0/作用量0=SR）+ 曲率非零=缺陷非零 + 平坦=SR；全等价 GR=DEC 是猜想。形式化参考：gr_chain_integration_verified [term] tactics[(term proof)]；详见 derivation_records.json#INT-gr-sr-dec",
    "refutation_explanation": null,
    "positive_example": {
     "text": "R≠0,v≠0 ⇒ geodesicCurved≠a；dihedralSum≠2π ⇒ deficit≠0；平坦时曲率0/缺陷0/作用量0=SR。",
@@ -3197,7 +3197,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：切生维度（1→2→2ⁿ）+ 收缩回1（2ⁿ→1）+ 1吸引子 + 割圆减半 + 奇数3/5/7→1；一般任意态收缩=Collatz猜想；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：切生维度（1→2→2ⁿ）+ 收缩回1（2ⁿ→1）+ 1吸引子 + 割圆减半 + 奇数3/5/7→1；一般任意态收缩=Collatz猜想。形式化参考：number_chain_integration_verified [term] tactics[(term proof)]；详见 derivation_records.json#INT-number-coupling-contraction",
    "refutation_explanation": null,
    "positive_example": {
     "text": "n=2：2² 迭代 contractStep 2 次→1；precisionError θ0 (n+1)=θ0/2^{n+1}（割圆减半）。",
@@ -3294,7 +3294,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：熵统一ln2（Gibbs β=0/Bell约化/最大混合）+ 信息-能量连接（Landauer Q≥kBTln2）+ 正性；等温/平衡假设显式；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：熵统一ln2（Gibbs β=0/Bell约化/最大混合）+ 信息-能量连接（Landauer Q≥kBTln2）+ 正性；等温/平衡假设显式。形式化参考：thermo_chain_integration_verified [term] tactics[(term proof)]；详见 derivation_records.json#INT-thermo-info-entropy",
    "refutation_explanation": null,
    "positive_example": {
     "text": "β=0：gibbsEntropy=ln2；Bell 约化=ln2；H2(1/2,1/2)=ln2；k,T>0 ⇒ 0<kTln2。",
@@ -3388,7 +3388,7 @@
      }
     ]
    },
-   "proof_explanation": "证明说明：三侧面共享Z2/投影/群作用 + ∂²=0（DEC）+ Lorentz保s²（自包含）；全同构G7开放；由下表 Lean 定理 exit 0 兑现。",
+   "proof_explanation": "推导参考：三侧面共享Z2/投影/群作用 + ∂²=0（DEC）+ Lorentz保s²（自包含）；全同构G7开放。形式化参考：three_sides_integration_verified [term] tactics[(term proof)]；详见 derivation_records.json#INT-three-sides",
    "refutation_explanation": null,
    "positive_example": {
     "text": "z2 见证 (true,true)、readR(0,0)=readR(0,1)、Lorentz 保 s²、∂²=0 同时成立。",

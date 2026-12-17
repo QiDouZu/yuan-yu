@@ -1,0 +1,875 @@
+{
+ "schema": "AUTHORITY_FORMS/1",
+ "date": "2026-12-18",
+ "note": "权威的推导记录四段式（P/H/R/C）作为高价值参考。H curated 的来自 SOURCES coords / META §7；未抽的标 not_extracted_from_original（不编造）。原文未在本地，original_sha256=null。",
+ "count": 30,
+ "with_curated_H": 16,
+ "entries": [
+  {
+   "id": "AUTH-01",
+   "name": "Einstein 1905 SR",
+   "P": {
+    "claim_area": "引言/§1/§3/§5/§7；lead 实测 rapidity/tanh/cosh/sinh/hyperbolic 全 0 命中（87384字符）；1923 Methuen 英译，非德文原扫描",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "惯性系（狭义相对论公设）",
+     "光速不变",
+     "接收器瞬时速度局部读数"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "一手理论推导",
+    "verification_level": "子代理实测+lead抽查",
+    "urls": [
+     "https://www.fourmilab.ch/etexts/einstein/specrel/www/"
+    ]
+   },
+   "C": {
+    "summary": "引言/§1/§3/§5/§7；lead 实测 rapidity/tanh/cosh/sinh/hyperbolic 全 0 命中（87384字符）；1923 Methuen 英译，非德文原扫描",
+    "boundary": "惯性系/平直时空；rapidity 是现代表示；非 Unruh 温度"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-02",
+   "name": "Carroll GR 讲义",
+   "P": {
+    "claim_area": "§1 Eqs.1.18-1.21（双曲 boost 现代表示）；§3 连接3.21/曲率3.67/测地偏离3.113/tetrad3.114-3.119；§4 EEP/红移4.5-4.6；EEP→弯曲是 plausibility 非 prove",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "Lorentz 流形",
+     "Levi-Civita 连接",
+     "爱因斯坦等效原理 EEP（locality，局部惯性系）"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "讲义（权威综述）",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://ar5iv.labs.arxiv.org/html/gr-qc/9712019"
+    ]
+   },
+   "C": {
+    "summary": "§1 Eqs.1.18-1.21（双曲 boost 现代表示）；§3 连接3.21/曲率3.67/测地偏离3.113/tetrad3.114-3.119；§4 EEP/红移4.5-4.6；EEP→弯曲是 plausibility 非 prove",
+    "boundary": "局部；EEP→弯曲是 plausibility 非 prove；GR 全等价 GR=DEC 待验"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-03",
+   "name": "Einstein 1905 光量子",
+   "P": {
+    "claim_area": "AJP 1965 英译；§4-6 熵类推得量子 Rβν/N；§8 单电子全吸收是附加假设（否则只得不等式）；Kmax=hν−W 现代记号",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "单色光",
+     "单电子全吸收（§8 附加假设）",
+     "逸出功 W"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "一手理论",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://personal.lse.ac.uk/robert49/teaching/ph232/pdf/einstein-lightquantum.pdf"
+    ]
+   },
+   "C": {
+    "summary": "AJP 1965 英译；§4-6 熵类推得量子 Rβν/N；§8 单电子全吸收是附加假设（否则只得不等式）；Kmax=hν−W 现代记号",
+    "boundary": "单光子单电子极限；多光子/能带需修"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-04",
+   "name": "Millikan 1916",
+   "P": {
+    "claim_area": "p.356 ½mv²=Ve=hν−p；p.374 Na 偏离<.01V；p.390 h 精度~0.5%；OCR 指数损坏，只取可读数字",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://journals.aps.org/pr/pdf/10.1103/PhysRev.7.355"
+    ]
+   },
+   "C": {
+    "summary": "p.356 ½mv²=Ve=hν−p；p.374 Na 偏离<.01V；p.390 h 精度~0.5%；OCR 指数损坏，只取可读数字",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-05",
+   "name": "Lee-Yang 1956",
+   "P": {
+    "claim_area": "p.254 θ-τ 谜「not to be taken seriously」；p.255 赝标量 p·σ/取向核 I(θ)∝1+αcosθ；是提问+suggested experiments，非证明",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://journals.aps.org/pr/pdf/10.1103/PhysRev.104.254"
+    ]
+   },
+   "C": {
+    "summary": "p.254 θ-τ 谜「not to be taken seriously」；p.255 赝标量 p·σ/取向核 I(θ)∝1+αcosθ；是提问+suggested experiments，非证明",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-06",
+   "name": "Wu 1957",
+   "P": {
+    "claim_area": "p.1413-1414 极化 Co60 β 不对称 α<0；unequivocal proof 判据成立；未测引力 P",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://journals.aps.org/pr/pdf/10.1103/PhysRev.105.1413"
+    ]
+   },
+   "C": {
+    "summary": "p.1413-1414 极化 Co60 β 不对称 α<0；unequivocal proof 判据成立；未测引力 P",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-07",
+   "name": "Feynman-Gell-Mann 1958",
+   "P": {
+    "claim_area": "V−A 是后续理论化，非 Lee-Yang/Wu 原文结论",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://journals.aps.org/pr/abstract/10.1103/PhysRev.109.193"
+    ]
+   },
+   "C": {
+    "summary": "V−A 是后续理论化，非 Lee-Yang/Wu 原文结论",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-08",
+   "name": "Kuramoto（经 Strogatz 2000）",
+   "P": {
+    "claim_area": "§3.1 弱耦合近全同相位约化；Eq.3.1-3.3 序参量/平均场；§4 锁相",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "弱耦合近全同极限环",
+     "相位约化",
+     "全连接正弦耦合",
+     "有限 N"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "综述转述 Kuramoto",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://web.mit.edu/~jadbabai/www/ESE680/Strogatz_Kuramoto.pdf"
+    ]
+   },
+   "C": {
+    "summary": "§3.1 弱耦合近全同相位约化；Eq.3.1-3.3 序参量/平均场；§4 锁相",
+    "boundary": "N→∞ 自洽/Kc/稳定性未证；不等于自由线性相位同频（两层）"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-09",
+   "name": "Landauer（经 Bennett 2003）",
+   "P": {
+    "claim_area": "正确 ID physics/0210005v2（lead 给错 0210058 已纠）；review+argued；结论是熵补偿 k ln2，kT ln2 是作者反驳的反对意见；Q≥kBTln2 未由综述逐式证明；1961 原文未抓",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "热库 T",
+     "逻辑不可逆擦除",
+     "等温过程（额外假设）"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "综述+argued",
+    "verification_level": "子代理实测+lead抽查",
+    "urls": [
+     "https://ar5iv.labs.arxiv.org/html/physics/0210005"
+    ]
+   },
+   "C": {
+    "summary": "正确 ID physics/0210005v2（lead 给错 0210058 已纠）；review+argued；结论是熵补偿 k ln2，kT ln2 是作者反驳的反对意见；Q≥kBTln2 未由综述逐式证明；1961 原文未抓",
+    "boundary": "ΔS_env≥k ln2 是 Bennett 熵补偿；Q≥kBTln2 未由综述逐式证明；非平衡/可逆绕过"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-10",
+   "name": "Jaynes 1957",
+   "P": {
+    "claim_area": "proposed reinterpretation+约束变分；Eq.2-10/3-1 β=1/kT；§5 温度需热库定义；官方 bayes.wustl 纯扫描，用 OCR 重印；Eq.2-4 OCR 损坏",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "平衡态",
+     "约束变分（MaxEnt）",
+     "固定 β=1/kT"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "proposed reinterpretation",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://journals.aps.org/pr/abstract/10.1103/PhysRev.106.620",
+     "https://files.batistalab.com/teaching/attachments/chem584/Jaynes.pdf"
+    ]
+   },
+   "C": {
+    "summary": "proposed reinterpretation+约束变分；Eq.2-10/3-1 β=1/kT；§5 温度需热库定义；官方 bayes.wustl 纯扫描，用 OCR 重印；Eq.2-4 OCR 损坏",
+    "boundary": "平衡/MaxEnt 内；§5 温度需热库定义"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-11",
+   "name": "Unruh（经 Crispino 2008）",
+   "P": {
+    "claim_area": "QFT derived result 非 conjecture；§II.A Bogoliubov；§II.C Eq.2.60/2.68-2.78 热谱 T=a/2π（自然单位）；§II.H T=ℏa/2πc；不依赖 detector；1976 原文未抓",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "QFT on Minkowski",
+     "匀加速 Rindler 楔",
+     "Bogoliubov 变换"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "综述（derived result）",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://ar5iv.labs.arxiv.org/html/0710.5373"
+    ]
+   },
+   "C": {
+    "summary": "QFT derived result 非 conjecture；§II.A Bogoliubov；§II.C Eq.2.60/2.68-2.78 热谱 T=a/2π（自然单位）；§II.H T=ℏa/2πc；不依赖 detector；1976 原文未抓",
+    "boundary": "QFT derived；不依赖 detector；1976 原文未抓；我们只做运动学 toy"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-12",
+   "name": "Bell 1964",
+   "P": {
+    "claim_area": "proved 条件性 no-go；Eq.15",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://inters.org/files/bell1964.pdf"
+    ]
+   },
+   "C": {
+    "summary": "proved 条件性 no-go；Eq.15",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-13",
+   "name": "CHSH 1969",
+   "P": {
+    "claim_area": "lead 实测标题「Proposed Experiment to Test Local Hidden-Variable Theories」PRL 23,880；",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "子代理实测+lead抽查",
+    "urls": [
+     "http://www.sophphx.caltech.edu/Adv_Lab/References/CHCSPhysRevLett.23.880.pdf"
+    ]
+   },
+   "C": {
+    "summary": "lead 实测标题「Proposed Experiment to Test Local Hidden-Variable Theories」PRL 23,880；",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-14",
+   "name": "Horodecki 综述",
+   "P": {
+    "claim_area": "§IV.A Eq.15-18 CHSH/Tsirelson 2√2；§V.A Eq.28 S=−Trρlogρ",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://ar5iv.labs.arxiv.org/html/quant-ph/0702225"
+    ]
+   },
+   "C": {
+    "summary": "§IV.A Eq.15-18 CHSH/Tsirelson 2√2；§V.A Eq.28 S=−Trρlogρ",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-15",
+   "name": "Nielsen-Chuang",
+   "P": {
+    "claim_area": "§2.4.3 Eq.2.177-2.191 偏迹/Bell 约化 I/2；§11.3 Eq.11.39-40 S=−trρlogρ；**底 2**（1 bit），自然对数则 ln2",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "量子公设（密度矩阵 Trρ=1）",
+     "偏迹定义",
+     "底 2：1 bit；自然对数 ln2"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "教材",
+    "verification_level": "子代理实测",
+    "urls": [
+     "https://sites.math.rutgers.edu/~zeilberg/EM25/QCaQI.pdf"
+    ]
+   },
+   "C": {
+    "summary": "§2.4.3 Eq.2.177-2.191 偏迹/Bell 约化 I/2；§11.3 Eq.11.39-40 S=−trρlogρ；**底 2**（1 bit），自然对数则 ln2",
+    "boundary": "§2.4.3 Bell 约化 I/2 是外部输入；底 2 与自然对数要换算"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-16",
+   "name": "RT 2006",
+   "P": {
+    "claim_area": "proposed+argued；Eq.1.5 面积律提案；§II AdS3/CFT2 精确核对 Eq.2.5；§III AdS5×S5 vs 自由 N=4 系数~3/2 非精确；非一般 QFT 定理",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "AdS/CFT 全息",
+     "半经典",
+     "广义纠缠熵（MVEH 等）"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "proposal（非已证）",
+    "verification_level": "子代理实测+lead抽查abs",
+    "urls": [
+     "https://ar5iv.labs.arxiv.org/html/hep-th/0603001"
+    ]
+   },
+   "C": {
+    "summary": "proposed+argued；Eq.1.5 面积律提案；§II AdS3/CFT2 精确核对 Eq.2.5；§III AdS5×S5 vs 自由 N=4 系数~3/2 非精确；非一般 QFT 定理",
+    "boundary": "proposed+argued，非一般 QFT 定理；§II AdS3/CFT2 精确，§III ~3/2 非精确"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-17",
+   "name": "ER=EPR 2013",
+   "P": {
+    "claim_area": "suggest/conjecture/speculate；§2.1 热场双态已有解；§3.2 Eq.3.1 猜想；§6「we do not claim to prove」；非已证",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "AdS/CFT 全息",
+     "热场双态已有解"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "conjecture（非已证）",
+    "verification_level": "子代理实测+lead抽查abs",
+    "urls": [
+     "https://ar5iv.labs.arxiv.org/html/1306.0533"
+    ]
+   },
+   "C": {
+    "summary": "suggest/conjecture/speculate；§2.1 热场双态已有解；§3.2 Eq.3.1 猜想；§6「we do not claim to prove」；非已证",
+    "boundary": "suggest/conjecture/speculate；§6 自认 not claim to prove"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-18",
+   "name": "Jacobson 2016",
+   "P": {
+    "claim_area": "hypothesis+conditional；§IV Eq.21 非共形「conjecture—and we shall assume」；§V Eq.24-27 共形一阶驻值⟺EFE；§VI 有限变分/非共形保留",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "半经典",
+     "局部 Rindler 视界",
+     "共形一阶驻值"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "hypothesis（条件）",
+    "verification_level": "子代理实测+lead抽查abs",
+    "urls": [
+     "https://ar5iv.labs.arxiv.org/html/1505.04753"
+    ]
+   },
+   "C": {
+    "summary": "hypothesis+conditional；§IV Eq.21 非共形「conjecture—and we shall assume」；§V Eq.24-27 共形一阶驻值⟺EFE；§VI 有限变分/非共形保留",
+    "boundary": "hypothesis+conditional；§IV Eq.21 非共形 conjecture-and-assume"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-19",
+   "name": "Lorentz 不变性实验证据",
+   "P": {
+    "claim_area": "Mattingly《Modern tests of Lorentz invariance》综述；terrestrial+astrophysical 约束；假设环的衍生权威；具体实验原文未逐篇抓",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "lead实测",
+    "urls": [
+     "https://arxiv.org/abs/gr-qc/0502097"
+    ]
+   },
+   "C": {
+    "summary": "Mattingly《Modern tests of Lorentz invariance》综述；terrestrial+astrophysical 约束；假设环的衍生权威；具体实验原文未逐篇抓",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-20",
+   "name": "Arnold Functional Analysis",
+   "P": {
+    "claim_area": "Projection Theorem p.5/p.6；勾股/直和",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "META §7 R5 引用",
+    "urls": [
+     "https://www.cs.mcgill.ca/~akroit/math/analysis/Arnold%20Functional%20Analysis.pdf"
+    ]
+   },
+   "C": {
+    "summary": "Projection Theorem p.5/p.6；勾股/直和",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-21",
+   "name": "Cover–Thomas Ch.2",
+   "P": {
+    "claim_area": "Eq.2.1 熵定义；Thm.2.2.1 链式；Thm.2.8.1 DPI",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "离散随机变量",
+     "Shannon 熵"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "教材",
+    "verification_level": "META §7 R2 引用",
+    "urls": [
+     "https://sites.stat.columbia.edu/liam/teaching/neurostat-fall17/papers/EM/Cover&Thomas-Ch2.pdf"
+    ]
+   },
+   "C": {
+    "summary": "Eq.2.1 熵定义；Thm.2.2.1 链式；Thm.2.8.1 DPI",
+    "boundary": "DPI 是互信息非熵单调；H(marginal)≤H(joint)"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-22",
+   "name": "Preskill Ph229 Ch.5",
+   "P": {
+    "claim_area": "Eq.5.216 纯态纠缠熵",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "纯态",
+     "二分系统",
+     "偏迹"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "讲义",
+    "verification_level": "META §7 R2 引用",
+    "urls": [
+     "https://www.preskill.caltech.edu/ph229/notes/chap5.pdf"
+    ]
+   },
+   "C": {
+    "summary": "Eq.5.216 纯态纠缠熵",
+    "boundary": "Eq.5.216 纯态纠缠熵 E=S(ρ_A)；一般混合态不同"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-23",
+   "name": "Mashhoon locality",
+   "P": {
+    "claim_area": "Eq.10 locality 假设 + 适用界限",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "局部短波列",
+     "瞬时共动惯性系等价（locality）"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "综述（locality 假设+界限）",
+    "verification_level": "META §7 R4 引用",
+    "urls": [
+     "https://ar5iv.labs.arxiv.org/html/hep-th/0407278"
+    ]
+   },
+   "C": {
+    "summary": "Eq.10 locality 假设 + 适用界限",
+    "boundary": "只在 v(t) 变化可忽略的时段成立"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-24",
+   "name": "Regge 1961 / 综述 1812.06193",
+   "P": {
+    "claim_area": "Regge 曲率=缺陷角；离散 Einstein 理论综述",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "Regge 离散化（单纯复形）",
+     "曲率=缺陷角"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "综述+原始",
+    "verification_level": "META §13.3 引用",
+    "urls": [
+     "https://arxiv.org/abs/1812.06193"
+    ]
+   },
+   "C": {
+    "summary": "Regge 曲率=缺陷角；离散 Einstein 理论综述",
+    "boundary": "离散 toy；连续极限→EFE 未证；全等价 GR=DEC 待验"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-25",
+   "name": "Rinaldo CMU 36-752 Notes 6",
+   "P": {
+    "claim_area": "p.4 Thm.11 Hilbert 闭子空间唯一最近元",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "META §7 R1 引用",
+    "urls": [
+     "https://stat.cmu.edu/~arinaldo/Teaching/36752/S18/Notes/lec_notes_6.pdf"
+    ]
+   },
+   "C": {
+    "summary": "p.4 Thm.11 Hilbert 闭子空间唯一最近元",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-26",
+   "name": "Lalley Conditional Expectation",
+   "P": {
+    "claim_area": "p.1 Def.1 条件期望=正交投影；塔性质 p.2",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "META §7 R1 引用",
+    "urls": [
+     "https://galton.uchicago.edu/~lalley/Courses/385/ConditionalExpectation.pdf"
+    ]
+   },
+   "C": {
+    "summary": "p.1 Def.1 条件期望=正交投影；塔性质 p.2",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-27",
+   "name": "Zanchini EJP 2025",
+   "P": {
+    "claim_area": "§4 Eq.16 加速接收器瞬时读数",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [
+     "源惯性",
+     "加速接收器",
+     "短波列极限"
+    ],
+    "H_status": "curated_from_coords"
+   },
+   "R": {
+    "nature": "理论推导",
+    "verification_level": "META §7 R4 引用",
+    "urls": [
+     "https://iopscience.iop.org/article/10.1088/1361-6404/adbd99/pdf"
+    ]
+   },
+   "C": {
+    "summary": "§4 Eq.16 加速接收器瞬时读数",
+    "boundary": "§4 Eq.16 瞬时读数；非任意长时加速"
+   },
+   "url_status": "listed_in_sources",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-28",
+   "name": "Wald/MTW",
+   "P": {
+    "claim_area": "GR 教材；SOURCES 索引未列",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "引用中提及（无 URL）",
+    "urls": []
+   },
+   "C": {
+    "summary": "GR 教材；SOURCES 索引未列",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "missing",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-29",
+   "name": "Bourbaki Ch.4-6 / Orlik-Terao",
+   "P": {
+    "claim_area": "超平面排列；SOURCES 索引未列",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "引用中提及（无 URL）",
+    "urls": []
+   },
+   "C": {
+    "summary": "超平面排列；SOURCES 索引未列",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "missing",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  },
+  {
+   "id": "AUTH-30",
+   "name": "Archimedes 割圆术",
+   "P": {
+    "claim_area": "割圆术；SOURCES 索引未列",
+    "note": "原文声称（coords 级；未逐字回读原文）"
+   },
+   "H": {
+    "assumptions": [],
+    "H_status": "not_extracted_from_original"
+   },
+   "R": {
+    "nature": "参见 coords",
+    "verification_level": "引用中提及（无 URL）",
+    "urls": []
+   },
+   "C": {
+    "summary": "割圆术；SOURCES 索引未列",
+    "boundary": "见 coords；未逐字回读原文"
+   },
+   "url_status": "missing",
+   "original_sha256": null,
+   "sha256_status": "not_local_unverified",
+   "reference_value": "high-value reference（不是证明、不是门槛）"
+  }
+ ]
+}

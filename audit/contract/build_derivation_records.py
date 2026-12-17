@@ -15,6 +15,26 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
+TACTICS = ['simp','ring','linarith','field_simp','exact','rw','induction','omega','norm_num','constructor','refine','calc','use','apply','unfold','subst','cases','rcases','obtain','positivity','ring_nf','simp_all','intro','ext','have']
+
+def extract_proof(rel, line, name, allnames, cache):
+    """从源文件第 line 行（1-based）的 theorem/lemma 开始，取 proof block，抽 tactics / lemmas_used。"""
+    if rel not in cache:
+        cache[rel] = open(os.path.join(ROOT, rel.replace('/', os.sep)), encoding='utf-8').read().splitlines()
+    ls = cache[rel]
+    s = line - 1
+    j = s + 1
+    while j < len(ls):
+        l = ls[j]
+        if l and not l[0].isspace() and not l.startswith('--') and not l.startswith('/-'):
+            break
+        j += 1
+    block = '\n'.join(ls[s:j])
+    tact = [t for t in TACTICS if __import__('re').search(r'\b' + t + r'\b', block)]
+    ids = set(__import__('re').findall(r"[A-Za-z_\u03b1-\u03c9\u0391-\u03a9][A-Za-z0-9_']*", block))
+    used = sorted((ids & allnames) - {name})
+    return {'tactics': tact, 'proof_style': ('tactic' if tact else 'term'), 'lemmas_used': used[:30], 'proof_lines': [s + 1, j]}
+
 def main():
     ex = json.load(open(os.path.join(HERE, 'explanations.json'), encoding='utf-8'))
     idx = json.load(open(os.path.join(HERE, 'lean_shape_index.json'), encoding='utf-8'))
@@ -29,23 +49,24 @@ def main():
             proof_by_thm.setdefault(p['theorem'], p)
     cards = {c['id']: c for c in crit['cards']}
 
-    # ---- LEAN_FORMS: all 547 entries ----
+    # ---- LEAN_FORMS: all 547 entries (R extracted for all from source proof block) ----
+    allnames = set(e['name'] for e in idx['entries'])
+    cache = {}
     forms = []
     for e in idx['entries']:
-        p = proof_by_thm.get(e['name'])
+        rr = extract_proof(e['file'], e['line'], e['name'], allnames, cache)
         forms.append({
             'name': e['name'], 'kind': e.get('kind'), 'file': e['file'], 'line': e['line'],
             'P': {'conclusion': e.get('conclusion', ''), 'shape': e.get('conclusion_shape', [])},
             'H': {'binders': e.get('binders', ''), 'hypotheses': e.get('hypotheses', []),
                   'typeclasses': e.get('typeclasses', []), 'model_tags': e.get('model_tags', [])},
-            'R': ({'tactics': p.get('tactics', []), 'proof_style': p.get('proof_style', 'term'),
-                   'lemmas_used': p.get('lemmas_used', []), 'mathlib_hits': p.get('mathlib_hits', []),
-                   'proof_lines': [p.get('start_line'), p.get('end_line')]} if p else None),
+            'R': {'tactics': rr['tactics'], 'proof_style': rr['proof_style'], 'lemmas_used': rr['lemmas_used'],
+                  'mathlib_hits': e.get('mathlib_hits', []), 'proof_lines': rr['proof_lines']},
             'C': e.get('conclusion', ''),
             'reference_only': True,
         })
     lf = {'schema': 'LEAN_FORMS/1', 'date': '2026-12-18',
-          'note': '把 Lean 形式翻译成推导记录四段式（P 结论 / H 假设=binders+hypotheses+typeclasses / R 规则=tactics+lemmas_used+mathlib_hits / C 结论）。参考用，不是门槛。R 为 null 表示未从该条 proof block 抽取（非本次契约定理）。',
+          'note': '把 Lean 形式翻译成推导记录四段式（P 结论 / H 假设=binders+hypotheses+typeclasses / R 规则=tactics+lemmas_used+mathlib_hits+proof_lines / C 结论）。参考用，不是门槛。R 对全部 547 条从源证明块抽取。',
           'count': len(forms), 'entries': forms}
     with open(os.path.join(HERE, 'lean_forms.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(lf, f, ensure_ascii=False, indent=1); f.write('\n')
@@ -80,6 +101,12 @@ def main():
            'count': len(recs), 'with_lean_forms': sum(1 for r in recs if r.get('lean_forms')), 'records': recs}
     with open(os.path.join(HERE, 'derivation_records.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(out, f, ensure_ascii=False, indent=1); f.write('\n')
+
+    # 把 derivation_ref 写回 contracts.json（指向 derivation_records.json 的条目）
+    for c in data['contracts']:
+        c['derivation_ref'] = 'audit/contract/derivation_records.json#' + c['id']
+    with open(os.path.join(HERE, 'contracts.json'), 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1); f.write('\n')
 
     md = ['# 推导记录索引（DERIVATIONS/1 · 2026-12-18）', '',
           '> 推导记录是主体：命题 P → 假设 H → 规则 R（形式化参考的 tactics/引理）→ 结论 C → 边界 → 证伪 → 正例/反例。Lean 四段式参考（lean_forms.json）是把现有形式翻译成同一形式。', '']

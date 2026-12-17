@@ -97,7 +97,8 @@
     "CPL-TIME-01",
     "CPL-TIME-02",
     "CPL-TIME-03"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#S1-phase"
   },
   {
    "id": "S2-proj",
@@ -185,7 +186,8 @@
     "CPL-OBS-01",
     "CPL-OBS-04",
     "CPL-PROJ-01"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#S2-proj"
   },
   {
    "id": "S3-observer",
@@ -265,7 +267,8 @@
     "CPL-OBS-03",
     "CPL-OBS-05",
     "CPL-PROJ-02"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#S3-observer"
   },
   {
    "id": "S4-accel",
@@ -348,7 +351,8 @@
    },
    "coupling_refs": [
     "CPL-TIME-01"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#S4-accel"
   },
   {
    "id": "S5-entropy-max",
@@ -435,7 +439,8 @@
     "CPL-PROJ-02",
     "CPL-THERMO-01",
     "CPL-THERMO-03"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#S5-entropy-max"
   },
   {
    "id": "S6-thermo",
@@ -518,7 +523,8 @@
    },
    "coupling_refs": [
     "CPL-THERMO-02"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#S6-thermo"
   },
   {
    "id": "S7-dec",
@@ -594,7 +600,8 @@
    "coupling_refs": [
     "CPL-GR-01",
     "CPL-3S-02"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#S7-dec"
   },
   {
    "id": "R-obs-entropy",
@@ -672,7 +679,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#R-obs-entropy"
   },
   {
    "id": "R-ln2-bridge",
@@ -758,7 +766,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#R-ln2-bridge"
   },
   {
    "id": "U1-omega-self",
@@ -870,7 +879,8 @@
    },
    "coupling_refs": [
     "CPL-OBS-02"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#U1-omega-self"
   },
   {
    "id": "U2-type2-to-type1",
@@ -973,7 +983,8 @@
    "coupling_refs": [
     "CPL-OBS-03",
     "CPL-OBS-04"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#U2-type2-to-type1"
   },
   {
    "id": "U3-loss-entropy-area",
@@ -1108,7 +1119,8 @@
     "action": "narrowed_claim",
     "date": "2026-12-18",
     "note": "claim 收窄为投影损失=读数熵（toy）；不再声称一般无条件等式（归 U3-general-equation, falsified）"
-   }
+   },
+   "derivation_ref": "audit/contract/derivation_records.json#U3-loss-entropy-area"
   },
   {
    "id": "U6-coupling-gravity",
@@ -1202,7 +1214,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#U6-coupling-gravity"
   },
   {
    "id": "H1-cut-samefreq",
@@ -1281,7 +1294,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#H1-cut-samefreq"
   },
   {
    "id": "REJ-proof-1plus1",
@@ -1342,7 +1356,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#REJ-proof-1plus1"
   },
   {
    "id": "REJ-p-equals-np",
@@ -1403,7 +1418,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#REJ-p-equals-np"
   },
   {
    "id": "REJ-loss-entropy-general",
@@ -1478,7 +1494,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#REJ-loss-entropy-general"
   },
   {
    "id": "YU-cut-orthant",
@@ -1579,7 +1596,8 @@
    },
    "coupling_refs": [
     "CPL-NUM-01"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#YU-cut-orthant"
   },
   {
    "id": "YU-lossy-approx",
@@ -1679,7 +1697,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#YU-lossy-approx"
   },
   {
    "id": "YU-recover-relative",
@@ -1767,7 +1786,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#YU-recover-relative"
   },
   {
    "id": "YU-causal-chain",
@@ -1868,7 +1888,8 @@
    },
    "coupling_refs": [
     "CPL-OBS-05"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#YU-causal-chain"
   },
   {
    "id": "YU-spacetime-default",
@@ -1988,7 +2009,8 @@
    },
    "coupling_refs": [
     "CPL-TIME-03"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#YU-spacetime-default"
   },
   {
    "id": "EXT-hilbert",
@@ -2080,7 +2102,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#EXT-hilbert"
   },
   {
    "id": "EXT-lorentz",
@@ -2198,7 +2221,8 @@
     "CPL-3S-02",
     "CPL-3S-03",
     "CPL-TIME-02"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#EXT-lorentz"
   },
   {
    "id": "EXT-kuramoto",
@@ -2294,7 +2318,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#EXT-kuramoto"
   },
   {
    "id": "EXT-landauer-jaynes",
@@ -2397,7 +2422,8 @@
    "coupling_refs": [
     "CPL-THERMO-02",
     "CPL-THERMO-03"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#EXT-landauer-jaynes"
   },
   {
    "id": "EXT-unruh",
@@ -2495,7 +2521,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#EXT-unruh"
   },
   {
    "id": "EXT-bell-vn",
@@ -2600,7 +2627,8 @@
    "coupling_refs": [
     "CPL-PROJ-03",
     "CPL-THERMO-01"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#EXT-bell-vn"
   },
   {
    "id": "EXT-photoelectric",
@@ -2693,7 +2721,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#EXT-photoelectric"
   },
   {
    "id": "EXT-parity",
@@ -2791,7 +2820,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#EXT-parity"
   },
   {
    "id": "EXT-gr",
@@ -2890,7 +2920,8 @@
    "coupling_refs": [
     "CPL-GR-01",
     "CPL-GR-02"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#EXT-gr"
   },
   {
    "id": "EXT-rt-erepr-jacobson",
@@ -2990,7 +3021,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#EXT-rt-erepr-jacobson"
   },
   {
    "id": "YU-type1-interpret",
@@ -3085,7 +3117,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#YU-type1-interpret"
   },
   {
    "id": "U3-general-equation",
@@ -3212,7 +3245,8 @@
      "U3-general-equation"
     ],
     "note": "原 blocked/coverage_gap 记录保留在 from；改判后作为撤回记录，不删经验。"
-   }
+   },
+   "derivation_ref": "audit/contract/derivation_records.json#U3-general-equation"
   },
   {
    "id": "HEB-struct-coupling",
@@ -3326,7 +3360,8 @@
    },
    "coupling_refs": [
     "CPL-3S-01"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#HEB-struct-coupling"
   },
   {
    "id": "YU-three-sides-shared",
@@ -3429,7 +3464,8 @@
    "coupling_refs": [
     "CPL-3S-01",
     "CPL-3S-03"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#YU-three-sides-shared"
   },
   {
    "id": "YU-emergence",
@@ -3527,7 +3563,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#YU-emergence"
   },
   {
    "id": "HYP-one-infinity",
@@ -3640,7 +3677,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#HYP-one-infinity"
   },
   {
    "id": "HYP-general-to-special",
@@ -3770,7 +3808,8 @@
     "status_after": "open (unchanged) — 有限范围不等于一般猜想",
     "numeric_max_steps": 261,
     "numeric_argmax": 6171
-   }
+   },
+   "derivation_ref": "audit/contract/derivation_records.json#HYP-general-to-special"
   },
   {
    "id": "HYP-gr-sr-cut",
@@ -3886,7 +3925,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#HYP-gr-sr-cut"
   },
   {
    "id": "HYP-gr-dec-topology",
@@ -3994,7 +4034,8 @@
     ],
     "note": "anchor=evidence[0]；evidence_indices 指向本契约 evidence[] 的下标（全部为据）。"
    },
-   "coupling_refs": []
+   "coupling_refs": [],
+   "derivation_ref": "audit/contract/derivation_records.json#HYP-gr-dec-topology"
   },
   {
    "id": "REL-circle-method-closure",
@@ -4127,7 +4168,8 @@
    },
    "coupling_refs": [
     "CPL-NUM-01"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#REL-circle-method-closure"
   },
   {
    "id": "INT-projection-loss-unified",
@@ -4234,7 +4276,8 @@
     "CPL-PROJ-01",
     "CPL-PROJ-02",
     "CPL-PROJ-03"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#INT-projection-loss-unified"
   },
   {
    "id": "INT-time-freq-dimension",
@@ -4340,7 +4383,8 @@
     "CPL-TIME-01",
     "CPL-TIME-02",
     "CPL-TIME-03"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#INT-time-freq-dimension"
   },
   {
    "id": "INT-observation-theory",
@@ -4448,7 +4492,8 @@
     "CPL-OBS-03",
     "CPL-OBS-04",
     "CPL-OBS-05"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#INT-observation-theory"
   },
   {
    "id": "INT-gr-sr-dec",
@@ -4557,7 +4602,8 @@
    "coupling_refs": [
     "CPL-GR-01",
     "CPL-GR-02"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#INT-gr-sr-dec"
   },
   {
    "id": "INT-number-coupling-contraction",
@@ -4658,7 +4704,8 @@
    },
    "coupling_refs": [
     "CPL-NUM-01"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#INT-number-coupling-contraction"
   },
   {
    "id": "INT-thermo-info-entropy",
@@ -4763,7 +4810,8 @@
     "CPL-THERMO-01",
     "CPL-THERMO-02",
     "CPL-THERMO-03"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#INT-thermo-info-entropy"
   },
   {
    "id": "INT-three-sides",
@@ -4868,7 +4916,8 @@
     "CPL-3S-01",
     "CPL-3S-02",
     "CPL-3S-03"
-   ]
+   ],
+   "derivation_ref": "audit/contract/derivation_records.json#INT-three-sides"
   }
  ],
  "faces_note": "参考面 kind: lean | authority | experiment | falsification | definition；status: available | partial | missing | conjecture。Lean 是参考面之一，非唯一依赖；missing/partial 面可补全（completion_path）。",

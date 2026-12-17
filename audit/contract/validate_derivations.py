@@ -32,8 +32,8 @@ def main():
     if lf.get('count') != idx.get('total'): fails.append('lean_forms count != shape index total (%s vs %s)' % (lf.get('count'), idx.get('total')))
     for e in lf.get('entries', []):
         if not e.get('name') or not e.get('C'): fails.append('lean_form 条目缺 name/C: %s' % e.get('name'))
-        if e.get('R') is not None:
-            if 'tactics' not in e['R'] or 'proof_style' not in e['R']: fails.append('lean_form R 字段不全: %s' % e['name'])
+        if not e.get('R') or 'tactics' not in e['R'] or 'proof_style' not in e['R']:
+            fails.append('lean_form R 字段缺: %s' % e['name'])
     print('derivation_records=%d with_lean_forms=%d | lean_forms=%d (R filled %d)' % (len(recs), sum(1 for r in recs.values() if r.get('lean_forms')), lf.get('count', 0), sum(1 for e in lf.get('entries', []) if e.get('R'))))
     print('FAILS:', len(fails))
     for f in fails[:20]: print('  ', f)
