@@ -1,0 +1,53 @@
+[
+ {
+  "k": 16,
+  "params": 148,
+  "fidelity": 0.9746666666666667,
+  "note": "full (no prune)"
+ },
+ {
+  "k": 12,
+  "params": 100,
+  "fidelity": 0.9747
+ },
+ {
+  "k": 10,
+  "params": 84,
+  "fidelity": 0.9727
+ },
+ {
+  "k": 8,
+  "params": 68,
+  "fidelity": 0.9613
+ },
+ {
+  "k": 6,
+  "params": 52,
+  "fidelity": 0.9413
+ },
+ {
+  "k": 5,
+  "params": 44,
+  "fidelity": 0.8973
+ },
+ {
+  "k": 4,
+  "params": 36,
+  "fidelity": 0.836
+ },
+ {
+  "k": 3,
+  "params": 28,
+  "fidelity": 0.8167
+ },
+ {
+  "k": 2,
+  "params": 20,
+  "fidelity": 0.7353
+ },
+ {
+  "k": 1,
+  "params": 12,
+  "fidelity": 0.546
+ }
+]
