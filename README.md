@@ -12,6 +12,7 @@
 | 文件 | 内容 |
 |---|---|
 | [PAPER_v2_重推版.md](PAPER_v2_重推版.md) | 人读论文：定义 → 命题 → 推导 → 边界；v2 的主文档 |
+| [PAPER_人读推导_原始前十六轮补全.md](PAPER_人读推导_原始前十六轮补全.md) | **按原始对话前 16 轮重建的人读推导稿**：无损原型（定心/直径/正交轴/2ⁿ面）与有损逼近（精度递推/割圆/斜投影）分开；同频的严格内核；外部权威文献对应；未证假设单列 |
 | [audit/DICTIONARY.md](audit/DICTIONARY.md) | 「元语」词 → 标准数学/物理 的逐项对照与裁决 |
 | [audit/REVIEW.md](audit/REVIEW.md) | 全量审计报告：证据、实测、缺陷与 v2 改动 |
 | [audit/PROCESS_CHAIN.md](audit/PROCESS_CHAIN.md) | **过程证据链**：每条 theorem 的人读推导、Lean 形态、实际策略与 Mathlib/标准锚点；以及 G1–G8 未闭合桥 |
